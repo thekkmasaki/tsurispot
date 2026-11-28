@@ -287,12 +287,20 @@ describe("check_fishing_rules", () => {
   });
 
   it("全面釣り禁止のスポットは「釣り禁止」と出典つきで返す", () => {
-    const banned = fishingSpots.find((s) => s.fishingBan?.scope === "full");
+    const banned = fishingSpots.find((s) => s.fishingBan?.scope === "full" && s.fishingBan.basis !== "unofficial");
     if (!banned) return;
     const r = checkFishingRules({ slug: banned.slug });
     if (!("spot" in r)) throw new Error("spot mode expected");
     expect(r.restriction?.summary).toBe("釣り禁止");
     expect(r.restriction?.sources?.length).toBeGreaterThan(0);
+  });
+
+  it("公式未確認の禁止情報は「未確認」と明示して返す", () => {
+    const banned = fishingSpots.find((s) => s.fishingBan?.basis === "unofficial");
+    if (!banned) return;
+    const r = checkFishingRules({ slug: banned.slug });
+    if (!("spot" in r)) throw new Error("spot mode expected");
+    expect(r.restriction?.summary).toMatch(/未確認/);
   });
 
   it("都道府県: 「京都」で東京都に当たらない。制限スポット一覧つき", async () => {

@@ -1,5 +1,5 @@
 import type { FishingSpot } from "@/types";
-import { banScopeText } from "@/lib/fishing-ban-label";
+import { banSummaryLabel } from "@/lib/fishing-ban-label";
 
 /**
  * スポット単位の「釣り禁止・制限」情報の要約。
@@ -61,7 +61,7 @@ export function getSpotRestrictionSummary(
   if (ban) {
     return {
       level: ban.scope === "full" ? "ban-full" : "ban-partial",
-      label: banScopeText(ban),
+      label: banSummaryLabel(ban),
       detail: ban.reason,
       sourceUrls: ban.sourceUrls,
       confirmedAt: ban.confirmedAt,
