@@ -73,7 +73,19 @@ describe("fishingBan の整合性", () => {
     }
   });
 
-  it("代替スポットは実在し、それ自体が釣り禁止でない", () => {
+  it("本文やルール欄に「立入禁止との情報（公式未確認）」があるスポットは警告バナー（fishingBan）も出す", () => {
+    // 2026-11-28 禁止表示の統一: 西浦漁港で、告知が本文の中だけにありバナーが出ていなかった。
+    // 根拠が見つからず、あえてバナーにしていないもの
+    const textOnly = new Set(["bandakou"]);
+    const re = /(立入禁止|関係者以外).{0,80}(公式の公表は未確認|公式発表は未確認|公式の公表は確認できていない)/;
+    for (const spot of fishingSpots) {
+      if (spot.fishingBan || textOnly.has(spot.slug)) continue;
+      const texts = [spot.description ?? "", ...(spot.rules?.restrictedAreas ?? [])];
+      expect(texts.some((t) => re.test(t)), `${spot.slug}: 立入禁止の告知が本文だけにある（spot-ban-overrides.ts に載せる）`).toBe(false);
+    }
+  });
+
+    it("代替スポットは実在し、それ自体が釣り禁止でない", () => {
     const bySlug = new Map(fishingSpots.map((s) => [s.slug, s]));
     for (const spot of banned) {
       for (const altSlug of spot.fishingBan!.alternativeSpotSlugs ?? []) {

@@ -368,7 +368,8 @@ export const spotFacilityOverrides: Record<string, SpotFacilityOverride> = {
   // ─────────── 2026-11-23 指示書03（禁止の疑い35件の公式調査、docs/fishing-ban-investigation-03.md）の反映 ───────────
   // 遊漁券が必要なのに「無料」になっていたもの・料金の根拠がないものを、県が掲載する遊漁規則・遊漁料の値に直す。
   // 位置の誤りは国土地理院の地名検索・逆ジオコーダで確定した点に直す。
-  // 公式の公表を確認できなかった立入禁止情報は fishingBan にせず、本文と rules.restrictedAreas の注意喚起にとどめる。
+  // 公式の公表を確認できなかった立入禁止情報は、本文と rules.restrictedAreas の注意喚起に加えて、
+  // 2026-11-28 から spot-ban-overrides.ts の UNIFY_1128_OVERRIDES で「未確認情報」の警告バナーも出す。
   ...Object.fromEntries(
     ["tonegawa-lower-unagi", "tonegawa-lower-chiba", "tonegawa-sawara"].map((slug) => [slug, TONEGAWA_LOWER]),
   ),
