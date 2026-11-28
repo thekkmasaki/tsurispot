@@ -50,10 +50,18 @@ describe("fishingBan の整合性", () => {
   it("fishingBan には一次情報の出典と確認日が必ずある", () => {
     for (const spot of banned) {
       const ban = spot.fishingBan!;
-      expect(
-        ban.sourceUrls.length,
-        `${spot.slug}: sourceUrls が空。釣り禁止の断定には一次情報が必要`
-      ).toBeGreaterThan(0);
+      if (ban.basis === "unofficial") {
+        // 二次情報のみ（公式未確認）: URL か出どころの説明のどちらかが必須
+        expect(
+          ban.sourceUrls.length > 0 || (ban.sourceNote ?? "").length > 0,
+          `${spot.slug}: 未確認情報には出典URLか sourceNote が必要`
+        ).toBe(true);
+      } else {
+        expect(
+          ban.sourceUrls.length,
+          `${spot.slug}: sourceUrls が空。釣り禁止の断定には一次情報が必要`
+        ).toBeGreaterThan(0);
+      }
       for (const url of ban.sourceUrls) {
         expect(url, `${spot.slug}: 出典が http(s) URL でない`).toMatch(/^https?:\/\//);
       }

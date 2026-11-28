@@ -207,8 +207,16 @@ export interface FishingBan {
   scope: "full" | "partial";
   /** 禁止の内容と根拠（ページに表示される本文） */
   reason: string;
-  /** 一次情報のURL。釣り情報サイトは不可 */
+  /**
+   * 根拠の種類。official（省略時）= 管理者・自治体の一次情報で確認済み。
+   * unofficial = 公式の公表は未確認だが、漁協の告知を伝える報道・釣りサイト・利用者の指摘など具体的な二次情報がある。
+   * どちらも同じ警告バナーで表示し、unofficial は「未確認情報」と明示する（2026-11 表示の統一）。
+   */
+  basis?: "official" | "unofficial";
+  /** 出典URL。official は一次情報のみ。unofficial は二次情報のURL（無い場合は sourceNote に出どころを書く） */
   sourceUrls: string[];
+  /** 出典の説明（unofficial で URL が無い・URLだけでは出どころが分からないとき。例: 「2026年11月、利用者からの指摘」） */
+  sourceNote?: string;
   /** 確認日 "YYYY-MM-DD" */
   confirmedAt: string;
   /** 代替として案内する釣り可能スポットの slug */

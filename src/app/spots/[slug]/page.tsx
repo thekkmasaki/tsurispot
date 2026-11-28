@@ -60,6 +60,7 @@ import { GoTodayButton } from "@/components/spots/go-today-button";
 import { GearGuideList } from "@/components/spots/gear-guide";
 import { SafetyWarning } from "@/components/spots/safety-warning";
 import { FishingBanNotice } from "@/components/spots/fishing-ban-notice";
+import { banShortLabel } from "@/lib/fishing-ban-label";
 import { ChumRegulationNotice } from "@/components/spots/chum-regulation-notice";
 import { YouTubeVideoList } from "@/components/youtube-video-card";
 import {
@@ -896,7 +897,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           /* B: 行くか決めるための要点（料金・駐車場・トイレ・難易度・釣り禁止）を1行で */
           <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs" aria-label={`${spot.name}の要点`}>
             {spot.fishingBan && (
-              <li className="font-bold text-destructive">{spot.fishingBan.scope === "full" ? "釣り禁止" : "一部釣り禁止"}</li>
+              <li className="font-bold text-destructive">{banShortLabel(spot.fishingBan)}</li>
             )}
             <li><span className="text-muted-foreground">料金 </span><span className="font-medium">{spot.isFree ? "無料" : spot.feeDetail ? "有料" : "要確認"}</span></li>
             <li><span className="text-muted-foreground">駐車場 </span><span className={spot.hasParking ? "font-bold text-primary" : "text-muted-foreground"}>{spot.hasParking ? "○" : "−"}</span></li>
