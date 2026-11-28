@@ -3,6 +3,7 @@
 // 返す URL には utm を付け、GA4 で AI アシスタント経由の流入を計測できるようにする
 // （canonical はページ側で固定されているため SEO への影響はない）。
 import type { FishingSpot } from "@/types";
+import { banScopeText } from "@/lib/fishing-ban-label";
 import { fishingSpots, dedupRedirects } from "@/lib/data/spots";
 import { fishSpecies } from "@/lib/data/fish";
 import { katakanaToHiragana } from "@/lib/search/spot-match";
@@ -211,7 +212,7 @@ export function requireSpot(args: Record<string, unknown>): FishingSpot {
 export function banInfo(spot: FishingSpot) {
   if (!spot.fishingBan) return undefined;
   return {
-    scope: spot.fishingBan.scope === "full" ? "全面釣り禁止" : "一部区域・条件付きで釣り禁止",
+    scope: banScopeText(spot.fishingBan),
     reason: spot.fishingBan.reason,
     confirmedAt: spot.fishingBan.confirmedAt,
   };
@@ -247,7 +248,7 @@ export function spotSummary(spot: FishingSpot, m: number) {
       .slice(0, 6)
       .map((cf) => cf.fish.name + (cf.peakSeason ? "（最盛期）" : "")),
     facilities: facilityList(spot),
-    warning: spot.fishingBan ? `一部釣り禁止: ${spot.fishingBan.reason}` : undefined,
+    warning: spot.fishingBan ? `${banScopeText(spot.fishingBan)}: ${spot.fishingBan.reason}` : undefined,
     url: siteUrl(`/spots/${spot.slug}`),
   };
 }

@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { getSpotBySlug } from "@/lib/data/spots";
 import type { FishingBan } from "@/types";
+import { banShortLabel, isUnofficialBan } from "@/lib/fishing-ban-label";
 
 /** "2026-08-17" → "2026年8月17日" */
 function formatConfirmedAt(iso: string): string {
@@ -37,6 +38,7 @@ export function FishingBanNotice({
   spotName: string;
 }) {
   const isFull = ban.scope === "full";
+  const unofficial = isUnofficialBan(ban);
   const alternatives = (ban.alternativeSpotSlugs ?? [])
     .map((slug) => getSpotBySlug(slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -56,7 +58,7 @@ export function FishingBanNotice({
             <AlertTriangle className="size-5 shrink-0 text-amber-600" />
           )}
           <Badge variant={isFull ? "danger" : "warning"} className="text-xs">
-            {isFull ? "釣り禁止" : "一部区域が釣り禁止"}
+            {banShortLabel(ban)}
           </Badge>
           <span
             className={cn(
@@ -74,9 +76,13 @@ export function FishingBanNotice({
             isFull ? "text-red-900" : "text-amber-900"
           )}
         >
-          {isFull
-            ? `${spotName}は現在、釣りが禁止されています`
-            : `${spotName}には釣り禁止区域があります`}
+          {unofficial
+            ? isFull
+              ? `${spotName}は立入禁止になっているとの情報があります`
+              : `${spotName}には立入禁止の場所があるとの情報があります`
+            : isFull
+              ? `${spotName}は現在、釣りが禁止されています`
+              : `${spotName}には釣り禁止区域があります`}
         </h2>
 
         <p
@@ -87,6 +93,14 @@ export function FishingBanNotice({
         >
           {ban.reason}
         </p>
+
+        {unofficial && (
+          <p className={cn("mt-2 text-xs leading-relaxed", isFull ? "text-red-700/90" : "text-amber-700/90")}>
+            港の管理者（県・市など）の公式の公表は確認できていません。
+            {ban.sourceNote ? `情報の出どころ: ${ban.sourceNote}。` : ""}
+            立入禁止の掲示やフェンスがある場所には入らないでください。
+          </p>
+        )}
 
         {ban.sourceUrls.length > 0 && (
           <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">

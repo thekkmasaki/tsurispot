@@ -6,6 +6,7 @@
  * - 根拠を示せない主張（「現地調査」「専門家ネットワーク」「週次更新」等）は書かない。
  * - 内部実装（JSON-LD の種類等）の説明は載せない。
  */
+import { banScopeText } from "@/lib/fishing-ban-label";
 import { fishingSpots } from "@/lib/data/spots";
 import { fishSpecies } from "@/lib/data/fish";
 import { prefectures } from "@/lib/data/prefectures";
@@ -136,7 +137,7 @@ export function spotBestSeason(spot: FishingSpot): string {
 /** 禁止・制限事項の要約（データに記録があるもののみ） */
 export function spotRestrictions(spot: FishingSpot): string {
   const items: string[] = [];
-  if (spot.fishingBan) items.push(spot.fishingBan.scope === "full" ? "釣り禁止" : "一部区域・条件付きで釣り禁止");
+  if (spot.fishingBan) items.push(banScopeText(spot.fishingBan));
   const r = spot.rules;
   if (r) {
     if (!r.castingAllowed) items.push("投げ釣り禁止");

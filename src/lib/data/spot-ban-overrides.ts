@@ -5,8 +5,8 @@ import type { FishingBan } from "@/types";
  *
  * 外部監査で「立入禁止・釣り禁止なのに通常の釣り場として掲載」と指摘された場所を、
  * 港湾管理者・自治体の公式ページで1件ずつ確認したものだけを載せる。
- * 公式で裏が取れなかった指摘（名古屋港・潮見ふ頭、博多埠頭、堺・大浜埠頭、竹芝、館山自衛隊堤防）は載せない
- * （FishingBan の運用ルールと同じ。出典は一次情報のみ）。
+ * 2026-11-28 から、公式で裏が取れなくても具体的な二次情報があるものは basis: "unofficial" で載せる
+ * （同じバナーに「未確認情報」と表示する。表示の統一）。根拠が見つからないものは載せない。
  *
  * - description: 本文を丸ごと差し替える（全面禁止で、元の本文が釣行を勧めているとき）
  * - notice: 元の本文の先頭に足す注記（一部禁止で、元の本文を残すとき）
@@ -465,6 +465,389 @@ const AUDIT_1125_OVERRIDES: Record<string, SpotBanOverride> = {
   },
 };
 
+
+// ── 2026-11-28 禁止表示の統一 ──
+// 本文やルール欄にだけ書かれていた立入禁止・釣り禁止の告知を、同じ警告バナー（fishingBan）にそろえる。
+// 公式で確認できたものは basis 省略（official）、公式未確認で二次情報が具体的なものは basis: "unofficial"
+// （バナーに「未確認情報」と出る）。根拠が見つからなかった坂田港は載せない。調査記録: docs/fishing-ban-unify-2026-11-28.md
+const UNIFY_1128_OVERRIDES: Record<string, SpotBanOverride> = {
+  "katsuura-port": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、2024年4月から勝浦漁協の掲示で、製氷工場付近から漁協前までの区域が関係者以外立入禁止になりました。港内で釣りができるのは船揚げ場左右の護岸など一部に限られるとされます。県・市の公式発表は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://tsuritasu.com/diary_katsuuragyokou_ban_20240320/",
+        "https://tsuribaannai.com/katsuurafishingport/",
+        "https://www.anahazetaro.com/entry/2024/12/20/000000",
+        "https://a-libertyblog.com/katsuura-gyoko-fishing-guide-new/"
+      ],
+      "sourceNote": "勝浦漁協の掲示・説明を伝える釣りサイト・ブログ。管理者の千葉県の公式ページには一般的な啓発（https://www.pref.chiba.lg.jp/gyokou/keihatu.html）しかない",
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※2024年4月から、漁協の掲示で港内の多くが関係者以外立入禁止になったとの情報があります（公式の公表は未確認）。"
+  },
+  "katsuura-suminawa-breakwater": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、勝浦漁港では2024年4月から勝浦漁協の掲示で港内の多くが関係者以外立入禁止です。墨名堤防の先端は以前から立入禁止とされます。県・市の公式発表は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://tsuritasu.com/diary_katsuuragyokou_ban_20240320/",
+        "https://tsuribaannai.com/katsuurafishingport/",
+        "https://www.anahazetaro.com/entry/2024/12/20/000000"
+      ],
+      "sourceNote": "勝浦漁協の掲示を伝える釣りサイト・ブログ",
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "katsuura-kou-e8": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、勝浦漁港では2024年4月から勝浦漁協の掲示で港内の多くが関係者以外立入禁止になり、釣りができるのは船揚げ場の護岸など一部に限られるとされます。公式発表は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://tsuritasu.com/diary_katsuuragyokou_ban_20240320/",
+        "https://tsuribaannai.com/katsuurafishingport/",
+        "https://tsurimap.net/chiba/katsuurakou"
+      ],
+      "sourceNote": "勝浦漁協の掲示を伝える釣りサイト",
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "choshi-port": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、銚子市漁協の告知で、2023年9月28日から銚子外港・黒生港・夫婦ヶ鼻堤防などが関係者以外立入禁止です。漁協建屋のある中央埠頭も釣り禁止との報告があります。県（漁港管理者）の公式発表は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://anglers.jp/areas/3367",
+        "https://tsuriyoho.com/port/choshi-gyokou",
+        "https://jpcmap.com/fishing/map/chiba/sotobou/kurohae-port",
+        "https://fish-on-search.jp/fishing-spot/kurohae-harbor/"
+      ],
+      "sourceNote": "銚子市漁協の告知を伝える釣りサイト",
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "choshi-gaiko": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、銚子市漁協の告知で2023年9月28日から銚子外港は関係者以外立入禁止です。2026年3月時点で、夫婦ヶ鼻堤防とそこへ続く堤防に入れないとの報告もあります。公式発表は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://anglers.jp/areas/3367",
+        "https://tsuriyoho.com/port/choshi-gyokou",
+        "https://tsuribaannai.com/tyoshioutsidefishingport/"
+      ],
+      "sourceNote": "銚子市漁協の告知を伝える釣りサイト",
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※銚子市漁協の告知で、2023年9月から銚子外港は関係者以外立入禁止との情報があります（公式の公表は未確認）。"
+  },
+  "choshi-soto-boutei-e8": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、銚子市漁協の告知で2023年9月以降、夫婦ヶ鼻堤防など銚子港の外側の堤防は関係者以外立入禁止とされます（2026年3月時点でも入れないとの報告あり）。公式発表は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://anglers.jp/areas/3367",
+        "https://tsuriyoho.com/port/choshi-gyokou"
+      ],
+      "sourceNote": "銚子市漁協の告知を伝える釣りサイト",
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "choshi-marina-teibo": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "マリーナ内は立入禁止・釣り禁止という点で釣りサイトの記述は一致しています。マリーナを囲う堤防については「立入禁止」とするサイトと「出入り自由」とするサイトに分かれます。港湾管理者（千葉県）の公式な告知は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://tsurimap.net/chiba/choshi-marina-teibou",
+        "https://fish-on-search.jp/fishing-spot/choshi-marina/",
+        "https://fishing.nabeconblog.com/chiba-07-tyoushimarina/",
+        "https://www.gyonet.jp/place/kanto/chiba/2/4112.html"
+      ],
+      "sourceNote": "釣りサイト（堤防の扱いはサイトにより食い違い）",
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "shimonoseki-port": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、南風泊地区では波止・消波ブロック・道路沿いの外海側護岸が立入禁止で、釣りができるのは港内の岸壁の一部に限られるとされます。西波止の入口には「漁業関係者以外立入禁止」の掲示があるとの記述もあります。管理者（山口県）の公式発表は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://www.turi-search.jp/2018/09/14/%E4%B8%8B%E9%96%A2%E5%B8%82-%E5%8D%97%E9%A2%A8%E6%B3%8A%E6%B8%AF/",
+        "https://fishcast.jp/restrictions/yamaguchi",
+        "https://tsuriyoho.com/port/shimonoseki-kou"
+      ],
+      "sourceNote": "現地の掲示を伝える釣りサイト（2018年の記事が中心）",
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※南風泊地区の波止・消波ブロック・外海側の護岸は立入禁止との情報があります（公式の公表は未確認）。"
+  },
+  "hikoshima-hayatomari-w6": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、南風泊港では波止・テトラ・道路沿いの外海側護岸・沖の一文字波止が立入禁止で、釣りができるのは港内の岸壁の一部に限られるとされます。公式発表は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://www.turi-search.jp/2018/09/14/%E4%B8%8B%E9%96%A2%E5%B8%82-%E5%8D%97%E9%A2%A8%E6%B3%8A%E6%B8%AF/",
+        "https://fishcast.jp/restrictions/yamaguchi",
+        "http://d-tako0701.cocolog-nifty.com/blog/2017/10/post-82aa.html"
+      ],
+      "sourceNote": "現地の掲示を伝える釣りサイト・ブログ",
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "nishiura-gyoko-teibo-fukuoka": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "2026年8月ごろから、防波堤の途中にフェンスと扉が設けられ、その先と荷捌き所が関係者以外立入禁止になったと、釣りメディアや個人ブログが伝えています。管理者の福岡市による告知は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://fishhook-line.com/2026/08/19/%E6%82%B2%E5%A0%B1-%E9%87%A3%E3%82%8A%E7%A6%81%E6%AD%A2%EF%BC%9F%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%86%85%E3%81%A7%E3%82%82%E5%B1%88%E6%8C%87%E3%81%AE%E4%BA%BA%E6%B0%97%E6%BC%81%E6%B8%AF%E3%81%AB/",
+        "https://fukuoka-leapup.jp/city/202507.59018",
+        "https://plaza.rakuten.co.jp/uchounotawagoto/diary/202608120000/"
+      ],
+      "sourceNote": "釣りメディア（2026年10月追記）と個人ブログ（2026/8/12）。市の資料には西浦漁港の放置艇51隻の報告（https://www.city.fukuoka.lg.jp/shisei/kouhou-hodo/hodo-happyo/2025/documents/250909pbpuresu.pdf）があるだけで、立入禁止の告知はない",
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "mera-gyokou-shizuoka": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "静岡県の告知で、2024年10月1日から妻良漁港親水施設の開放は7月1日〜9月30日（8:30〜17:00）になりました。期間外は施設全体が関係者以外立入禁止です。白灯堤防・先端・外側テトラの立入禁止は釣りサイトの情報です。",
+      "sourceUrls": [
+        "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/040/189/meragyokoushinnsuishisetsu.pdf",
+        "https://tsuribaannai.com/merafishport/",
+        "https://uosoku.com/home/tokai/shizuoka/izu/mera/"
+      ],
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "sado-himezu-gyokou": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "新潟県は、転落事故が起きているため漁港の防波堤への立入を禁止しています。姫津漁港は西防波堤のみ釣り場として開放され、開放期間は5月1日〜10月31日、時間は10時〜16時です。気象や修繕で閉鎖されることがあります。",
+      "sourceUrls": [
+        "https://www.pref.niigata.lg.jp/sec/gyoko/kaihouturiba.html",
+        "https://www.pref.niigata.lg.jp/sec/gyoko/turi-raihousya.html"
+      ],
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "tomakomai-nishi-port": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "苫小牧港管理組合は、防波堤・離岸堤・波消しブロックを関係者以外立入禁止としています。ふ頭（岸壁・荷さばき地）でも釣りを控えるよう求めています。釣りができるのは管理組合が指定した施設（入船公園など）に限られます。",
+      "sourceUrls": [
+        "https://www.jptmk.com/040citizens/05keepoff.html"
+      ],
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※苫小牧港管理組合は、防波堤・離岸堤・波消しブロックを関係者以外立入禁止としています。"
+  },
+  "oiso-port-west-breakwater": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "大磯町は、東防波堤を「大磯港活性化整備計画」に基づく立入禁止区域としています。釣りができるのは西防波堤の港内側の釣り場です。",
+      "sourceUrls": [
+        "https://www.town.oiso.kanagawa.jp/soshiki/sangyokankoubu/sangyo/tanto/oisoko/1358496911892.html",
+        "https://hama-angler.com/archives/38118"
+      ],
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "otomi-oohato": {
+    "fishingBan": {
+      "scope": "full",
+      "reason": "若狭高浜観光協会の告知によると、2024年3月から、音海大波止は事故防止のため立入禁止です。2026年現在も入口にフェンスと看板があるとされます。町・県（管理者）の告知は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://wakasa-takahama.jp/2024037382/",
+        "https://wakasa-takahama.jp/2024047672/",
+        "https://tsuritasu.com/diary_otomiohato_ban_20240320/",
+        "https://canpblog.com/2026/02/25/%E3%80%902026%E5%B9%B4%E6%9C%80%E6%96%B0%E3%80%91%E9%9F%B3%E6%B5%B7%E5%A4%A7%E6%B3%A2%E6%AD%A2%E3%81%AF%E9%87%A3%E3%82%8A%E7%A6%81%E6%AD%A2%E3%83%BB%E9%96%89%E9%8E%96%E4%B8%AD%EF%BC%81%E7%A6%8F/"
+      ],
+      "sourceNote": "若狭高浜観光協会の公式告知「音海大波止での釣りについて」（2024年3月・4月）と釣りサイト。観光協会は管理者ではないため準公式",
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※音海大波止は2024年3月から事故防止のため立入禁止です（若狭高浜観光協会の告知）。"
+  },
+  "nishinomiyahama": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "兵庫県尼崎港管理事務所は、西宮内防波堤（通称・西宮ケーソン）への立入を禁止しています（2024年2月末からフェンスで封鎖と報道）。西宮浜全体が釣り禁止という意味ではありません。",
+      "sourceUrls": [
+        "https://web.pref.hyogo.lg.jp/org/amagasakikokanri/documents/nishinomiya.pdf",
+        "https://tsuriba-navi.com/nishinomiya_caisson/",
+        "https://tsurikatsu.com/6511/"
+      ],
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "shioya-gyoko": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、塩屋漁港の大波止は立入禁止で、釣りができるのは短波止・東波止など一部に限られます（2026年7月確認との記載あり）。大波止の全体か先端だけかはサイトにより異なります。神戸市の公式告知は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://fishcast.jp/restrictions/hyogo",
+        "https://fishingnavi-kansai.com/shioya-fishing-point-underwater/",
+        "https://tsuriba-navi.com/shioya-gyoko/"
+      ],
+      "sourceNote": "現地の掲示を伝える釣りサイト",
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※大波止は立入禁止との情報があります（公式の公表は未確認）。"
+  },
+  "maiko-gyoko": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、舞子漁港（西舞子）北西側の波止ブロックは柵があり立入禁止です。近隣のアジュール舞子では、2024年11月から国の立入制限が出され、2025年に一部が解除されています。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://lifewak.com/nishimaiko/",
+        "https://lifewak.com/kobe-nishimaiko/",
+        "https://tsuriba-navi.com/%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1%E3%80%91%E5%A4%A7%E8%94%B5%E6%B5%B7%E5%B2%B8%E3%83%BB%E8%88%9E%E5%AD%90%E5%85%AC%E5%9C%92%E3%83%BB%E3%82%A2%E3%82%B8%E3%83%A5%E3%83%BC/"
+      ],
+      "sourceNote": "釣りサイト。アジュール舞子の制限は国交省姫路河川国道事務所の記者発表（https://www.kkr.mlit.go.jp/himeji/kisya/2024/20241113）。漁港そのものの制限ではない",
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "minato-ko-minamiawaji": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトの2019年6月の調査では、長波止の付け根付近から並んで延びる桟橋に立入禁止のフェンスがありました。赤灯台の長波止にはフェンスがなく、釣り禁止ではないとされます。現在の状況と公式の告知は確認できていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://hyougo-awajisima.okaturitai.com/4awajishima-nishi/05minato/"
+      ],
+      "sourceNote": "釣りサイトの現地調査（2019年6月）",
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "ine-gyoko": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、伊根では平田駐車場前の堤防や浮き桟橋など一部が釣り禁止です。漁業施設・船着き場付近と、立入禁止の看板がある場所でも釣りは禁止とされます。舟屋は個人の所有物で、観光協会が配慮を求めています。「舟屋前面は釣り禁止」と明記した公式の告知は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://tsuriyoho.com/port/ine-gyokou",
+        "https://kitakinki-turiba-navi.com/inegyokou/",
+        "https://www.ine-kankou.jp/first"
+      ],
+      "sourceNote": "釣りサイトと伊根町観光協会の案内（舟屋は私有物との注意）",
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※堤防や浮き桟橋の一部、漁業施設・船着き場付近は釣り禁止との情報があります（公式の公表は未確認）。"
+  },
+  "okinawa-naha-migusuku-bulk": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、三重城の漁港内（船着き場）は釣り禁止で、釣りができるのはフェンス裏や外海側に限られます。駐車場は21時に閉まります。那覇港管理組合・那覇市の公式告知は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://turido.net/migusuku/",
+        "https://fukase-fishing-info.com/fishing-point-01/",
+        "https://tokyo360photo.com/miegusuku-harbor"
+      ],
+      "sourceNote": "現地の看板を伝える釣りサイト・ブログ",
+      "confirmedAt": "2026-11-28"
+    }
+  },
+  "chigasaki-headland": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、ヘッドランド（Tバー）の上と先端のテトラ帯は立入禁止です。根元の砂浜では投げ釣りができるとされます。神奈川県・茅ヶ崎市の公式告知は見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://tsuribaannai.com/chigasakiheadland/",
+        "https://turiba.tokyo/2021/06/19/chigasaki-hedland-fishing/",
+        "https://tokyo360photo.com/chigasaki-coast-fishing"
+      ],
+      "sourceNote": "釣りサイト",
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※ヘッドランド（Tバー）の上と先端のテトラ帯は立入禁止との情報があります。釣りは根元の砂浜から。"
+  },
+  "numazu-port": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、沼津港では赤灯台・白灯台のある堤防が立入禁止で、港内の釣り禁止区域は広がっています。「深海水族館前は釣り禁止」の根拠は見つかりませんでした。県・市の公式告知も見つかっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://ameblo.jp/salt-angler1990/entry-12427661120.html",
+        "https://suzuki-shounika.com/fishing-prohibited-at-numazu-port/",
+        "https://fishcast.jp/spots/numazu-port"
+      ],
+      "sourceNote": "釣りサイト・ブログ",
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※赤灯台・白灯台のある堤防は立入禁止との情報があります（公式の公表は未確認）。"
+  },
+  "sakai-senboku-port": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "大阪府は、大阪府港湾施設条例に基づき、堺泉北港の大浜5号・助松・小松・松の浜・汐見・夕凪などの岸壁と関連施設を立入制限区域に指定しています（前面水域を含む）。釣りサイトでは、ほかの防波堤も立入禁止とされます。",
+      "sourceUrls": [
+        "https://www.pref.osaka.lg.jp/houbun/reiki/reiki_honbun/k201RG00001270.html",
+        "https://www.pref.osaka.lg.jp/o150010010/kowan/bousai-kikikanri/hoantaisaku.html",
+        "https://jpcmap.com/fishing/map/osaka/senshu/sakai-senboku-port"
+      ],
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※堺泉北港の岸壁の多くは大阪府の立入制限区域です。釣りは開放された護岸に限られます。"
+  },
+  "hakata-wharf": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "釣りサイトによると、ベイサイドプレイス前とフェリー乗り場の岸壁は釣り禁止で、釣りは対岸のイベント広場周辺やサンセットパーク内に限られます（約5年前の記事）。福岡市港湾管理課は、条例で釣りを禁止してはいないが積極的に認めてもいない、と説明しているそうです。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://tsuritai.com/hakatawan/chuoufuto/",
+        "https://yumuya-brog.com/hakatahutou20260914/",
+        "https://fukuoka-leapup.jp/city/202407.34117"
+      ],
+      "sourceNote": "釣りサイト・ブログ（市の見解は2026年9月のブログでの引用）",
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※ベイサイドプレイス前とフェリー乗り場の岸壁は釣り禁止との情報があります（公式の公表は未確認）。"
+  },
+  "tateyama-jieitai-breakwater": {
+    "fishingBan": {
+      "scope": "full",
+      "reason": "釣りサイトや報道によると、館山自衛隊堤防（館山港2号防波堤）は自衛隊敷地を通る必要があり、2020年ごろから立入禁止で釣りはできません。釣り場として使えるか、国・県が検討しています（試し釣り調査あり）が、開放は決まっていません。",
+      "basis": "unofficial",
+      "sourceUrls": [
+        "https://tsuricast.jp/chiba/uchibo/tateyama/tateyama-jieitai-breakwater",
+        "https://news.yahoo.co.jp/articles/95ab588812a315f67a3376b792533867e92f538d",
+        "https://jpcmap.com/fishing/map/chiba/nanbou/tateyama-embankment",
+        "https://www.pref.chiba.lg.jp/kouwan/press/2024/documents/press-r6tsuribunka.pdf"
+      ],
+      "sourceNote": "釣りサイト・房日新聞の報道。千葉県の釣り文化振興モデル港の発表では、2号防波堤は「活用方策を検討」とされる",
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※館山自衛隊堤防は2020年ごろから立入禁止で、釣りはできないとされています（公式の公表は未確認）。"
+  },
+  "sakai-ohama-futo": {
+    "fishingBan": {
+      "scope": "partial",
+      "reason": "大阪府は、大阪府港湾施設条例に基づき、堺泉北港の大浜5号岸壁などを立入制限区域に指定しています（前面水域を含む）。釣りサイトでは、ほかの防波堤も立入禁止とされます。",
+      "sourceUrls": [
+        "https://www.pref.osaka.lg.jp/houbun/reiki/reiki_honbun/k201RG00001270.html",
+        "https://www.pref.osaka.lg.jp/o150010010/kowan/bousai-kikikanri/hoantaisaku.html",
+        "https://jpcmap.com/fishing/map/osaka/senshu/sakai-senboku-port"
+      ],
+      "confirmedAt": "2026-11-28"
+    },
+    "notice": "※大浜5号岸壁などは大阪府の立入制限区域です。釣りは開放された護岸に限られます。"
+  },
+};
+
 export const spotBanOverrides: Record<string, SpotBanOverride> = {
   // ─────────── 指示書03（2026-11-23） ───────────
   "kagoshima-port": kagoshimaPort(
@@ -676,4 +1059,5 @@ export const spotBanOverrides: Record<string, SpotBanOverride> = {
   },
   ...Object.fromEntries(TOTTORI_GYOKO_SLUGS.map((slug) => [slug, TOTTORI_GYOKO])),
   ...AUDIT_1125_OVERRIDES,
+  ...UNIFY_1128_OVERRIDES,
 };
