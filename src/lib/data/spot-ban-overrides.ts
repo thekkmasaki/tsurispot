@@ -471,6 +471,25 @@ const AUDIT_1125_OVERRIDES: Record<string, SpotBanOverride> = {
 // 公式で確認できたものは basis 省略（official）、公式未確認で二次情報が具体的なものは basis: "unofficial"
 // （バナーに「未確認情報」と出る）。根拠が見つからなかった坂田港は載せない。調査記録: docs/fishing-ban-unify-2026-11-28.md
 const UNIFY_1128_OVERRIDES: Record<string, SpotBanOverride> = {
+  // 2026-11-29 リールのコメント「姫路市立遊漁センターは何年も前に無くなりましたが？」→ 2024年3月31日で休園（老朽化）
+  "himeji-yugyo-center": {
+    fishingBan: {
+      scope: "full",
+      basis: "unofficial",
+      reason:
+        "姫路市立遊漁センターは、施設の老朽化のため2024年3月31日で休園し、4月1日以降は入園・営業していないと複数の釣りサイトが伝えています。再開の見通しは発表されていません。",
+      sourceUrls: [
+        "https://kaijo-fishing.com/fishing-facility/himeji-city-fishing-center/",
+        "https://rental-boatfishing.com/archives/5587",
+        "https://m0679147.hatenadiary.jp/entry/2024/04/11/153706",
+      ],
+      sourceNote: "姫路市の休園の発表を伝える釣りサイト・ブログ（市のページ本文は未確認）",
+      confirmedAt: "2026-11-29",
+      alternativeSpotSlugs: ["hiraiso-fishing-park", "hyogo-himeji-ieshima-tsuribori-suiho"],
+    },
+    description:
+      "姫路市的形町にあった有料の海釣り施設。施設の老朽化のため2024年3月31日で休園し、現在は入園できず釣りもできない（再開の見通しは発表されていない）。近くで釣りをするなら、平磯海づり公園などの営業中の施設を選んでほしい。",
+  },
   "katsuura-port": {
     "fishingBan": {
       "scope": "partial",
