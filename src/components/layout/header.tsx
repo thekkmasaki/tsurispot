@@ -138,7 +138,7 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
           <SearchOverlayClient />
-          {/* md〜lg はナビとの幅取り合いで折返しの原因になるため LINE 訴求を一時的に隠す */}
+          {/* LINE + Instagram。md〜lg はナビとの幅取り合いで折返しの原因になるため一時的に隠す */}
           <span className="md:max-lg:hidden">
             <LineButton />
           </span>
