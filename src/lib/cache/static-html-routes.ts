@@ -30,6 +30,7 @@ export const STATIC_HTML_ROUTES: readonly string[] = [
   "/fishing-rules/:prefecture",
   "/fishing/:method",
   "/fishing/:method/area/:region",
+  "/gear/compare/:category",
   "/methods/:slug",
   "/prefecture/:slug/all",
   "/prefecture/:slug/:month/:fishSlug",
