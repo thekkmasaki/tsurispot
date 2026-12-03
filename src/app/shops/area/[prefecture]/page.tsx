@@ -80,8 +80,8 @@ export async function generateMetadata({
   //
   // GSC 実測（2026-09-21〜10-18）: /shops/area/* の表示の 87% は「釣具屋」「近くの釣具屋」
   // 「◯◯ 釣具屋」の汎用・地名クエリ（CTR 0.3〜0.6%）で、旧 title が前方で答えていた
-  // 時間帯系（24時間/営業中）は 7%。県名・件数・市区町村名で汎用意図に先に答え、
-  // 時間帯・エサの実件数は description と H1 直下に残す（文言生成は shop-meta.ts に集約）。
+  // 時間帯系（24時間/営業中）は 7%。県名・件数と「近くの店・時間帯で探せる」（ページの実機能）で
+  // 汎用意図に答え、時間帯・エサの実件数は description と H1 直下に残す（文言生成は shop-meta.ts に集約）。
   const title = buildShopAreaTitle({ prefName: pref.name, shops });
   const description = buildShopAreaDescription({ prefName: pref.name, shops });
 
