@@ -126,18 +126,31 @@ export interface ShopAreaMetaInput {
 }
 
 /**
- * エリア一覧 title。「◯◯県の釣具屋」「釣具屋」（ローカル）クエリに県名・件数・市区町村名で答える。
- * 例: 大阪府の釣具屋・釣具店35件｜大阪市・堺市など営業時間掲載
+ * エリア一覧 title。「釣具屋」「近くの釣具屋」（ローカル）クエリに、県名・件数と
+ * 「このページで何ができるか（近い店・時間帯で探せる）」で答える。
+ * 例: 大阪府の釣具屋・釣具店35件｜近くの店・24時間営業が探せる
+ *
+ * 2026-12 改訂: /shops/area/* の表示の約8割は「釣具屋」「近くの釣具屋」「釣具屋 近く」
+ * （GSC 90日: 6.2万表示・CTR 0.3〜0.5%・平均6〜7位）。旧 title 後半の市区町村列挙
+ * （「江東区・渋谷区など営業時間掲載」）は「近い店・今開いている店を知りたい」意図に答えていなかった。
+ * ページは現在地から近い順の並べ替えと 24時間・早朝の絞り込みを持つため、その実機能を前に出す。
+ * 「24時間営業」「早朝営業」は該当店が実在する県だけに出す（実データから算出）。
  */
 export function buildShopAreaTitle({ prefName, shops }: ShopAreaMetaInput): string {
   const count = shops.length;
   if (count === 0) return `${prefName}の釣具屋・釣具店一覧`;
-  const cities = countShopsByCity(shops);
-  const base = `${prefName}の釣具屋・釣具店${count}件`;
+  const { n24, nEarly } = countShopUtility(shops);
+  const finder =
+    n24 > 0
+      ? "近くの店・24時間営業が探せる"
+      : nEarly > 0
+        ? "近くの店・早朝営業が探せる"
+        : "現在地から近い店が探せる";
   return pickTitle([
-    cities.length >= 2 && `${base}｜${joinCities(cities, 2)}営業時間掲載`,
-    cities.length >= 1 && `${base}｜${joinCities(cities, 1)}営業時間掲載`,
-    `${base}｜営業時間・住所掲載`,
+    `${prefName}の釣具屋・釣具店${count}件｜${finder}`,
+    `${prefName}の釣具屋${count}件｜${finder}`,
+    `${prefName}の釣具屋・釣具店${count}件｜近くの店が探せる`,
+    `${prefName}の釣具屋・釣具店${count}件`,
   ]);
 }
 

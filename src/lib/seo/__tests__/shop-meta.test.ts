@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { tackleShops } from "@/lib/data/shops";
 import { prefectures } from "@/lib/data/prefectures";
+import { getShopHoursTraits, is24HourShop } from "@/lib/shop-hours";
 import {
   buildShopAreaDescription,
   buildShopAreaLead,
@@ -55,10 +56,10 @@ describe("shortBusinessHours", () => {
 });
 
 describe("エリア一覧 title / description / lead", () => {
-  it("大阪府: 県名・件数・市区町村名が入り32字以内", () => {
+  it("大阪府: 県名・件数と「近くの店」が入り32字以内", () => {
     const shops = shopsOf("大阪府");
     const title = buildShopAreaTitle({ prefName: "大阪府", shops });
-    expect(title).toMatch(/^大阪府の釣具屋・釣具店\d+件｜大阪市・/);
+    expect(title).toMatch(/^大阪府の釣具屋・釣具店\d+件｜近くの店/);
     expect(cpLength(title)).toBeLessThanOrEqual(SHOP_TITLE_MAX);
     const desc = buildShopAreaDescription({ prefName: "大阪府", shops });
     expect(desc.startsWith(`大阪府の釣具屋・釣具店${shops.length}件を一覧掲載。`)).toBe(true);
@@ -92,8 +93,17 @@ describe("エリア一覧 title / description / lead", () => {
     const cities = countShopsByCity(shops);
     const total = cities.reduce((a, c) => a + c.count, 0);
     expect(total).toBe(shops.length);
-    const title = buildShopAreaTitle({ prefName: "福岡県", shops });
-    expect(title).toContain(cities[0].name);
+  });
+
+  it("「24時間営業」「早朝営業」は該当店が実在する県だけ title に出る", () => {
+    for (const pref of prefectures) {
+      const shops = shopsOf(pref.name);
+      const title = buildShopAreaTitle({ prefName: pref.name, shops });
+      const has24 = shops.some((s) => is24HourShop(s.businessHours));
+      const hasEarly = shops.some((s) => getShopHoursTraits(s.businessHours).early);
+      if (title.includes("24時間営業")) expect(has24, `${pref.slug}: ${title}`).toBe(true);
+      if (title.includes("早朝営業")) expect(hasEarly, `${pref.slug}: ${title}`).toBe(true);
+    }
   });
 });
 
