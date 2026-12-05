@@ -7,6 +7,13 @@ export interface FishingMethodDef {
   slug: string;
   name: string;
   methods: string[]; // fish.fishingMethods.methodName or spot.catchableFish.method に一致するキー
+  /**
+   * 釣り方名の一致に加えて「この魚をこの釣り方で釣った記録」もこの釣り方とみなす条件。
+   * 例: アジングは釣果データで「アジング」と書かれた記録が少ないため、
+   * アジ・メバルを「ルアー」「ワーム」で釣った記録も含める（同じ道具・同じ釣り場で成り立つため）。
+   * スポットの釣果（catchableFish）の判定にだけ使う。魚種側の釣り方（fishingMethods）には使わない。
+   */
+  extraCatches?: { fishSlugs: string[]; methods: string[] };
   icon: string;
   guide: string;
   description: string;
@@ -110,6 +117,19 @@ export const FISHING_METHODS: FishingMethodDef[] = [
     description:
       "カゴにコマセを詰めて遠投し、マダイやアジなどを狙う本格的な釣り方。",
   },
+  {
+    slug: "ajing",
+    name: "アジング",
+    methods: ["アジング"],
+    extraCatches: {
+      fishSlugs: ["aji", "mebaru"],
+      methods: ["ルアー", "ワーム", "ルアー釣り"],
+    },
+    icon: "🌙",
+    guide: "/guide/lure",
+    description:
+      "1〜2g前後の軽いジグヘッドとワームでアジを狙うルアー釣り。常夜灯のある漁港や堤防で、夕方から夜に釣果が出やすい。",
+  },
 ];
 
 // ===== 月定義 =====
@@ -136,6 +156,23 @@ export const MONTHS: MonthDef[] = [
 ];
 
 // ===== ヘルパー =====
+
+/**
+ * スポットの釣果1件（catchableFish）が、この釣り方に当てはまるか。
+ * 釣り方名の一致に加え、extraCatches（魚種×釣り方）の条件も見る。
+ */
+export function catchMatchesMethod(
+  method: Pick<FishingMethodDef, "methods" | "extraCatches">,
+  cf: { method: string; fish: { slug: string } }
+): boolean {
+  if (method.methods.includes(cf.method)) return true;
+  const extra = method.extraCatches;
+  return (
+    extra !== undefined &&
+    extra.fishSlugs.includes(cf.fish.slug) &&
+    extra.methods.includes(cf.method)
+  );
+}
 
 export function getMethodBySlug(slug: string): FishingMethodDef | undefined {
   return FISHING_METHODS.find((m) => m.slug === slug);
@@ -233,7 +270,7 @@ export function getSpotsForMethodAndMonth(
     .filter((spot) =>
       spot.catchableFish.some(
         (cf) =>
-          method.methods.includes(cf.method) &&
+          catchMatchesMethod(method, cf) &&
           isMonthInRange(monthNum, cf.monthStart, cf.monthEnd)
       )
     )
@@ -241,7 +278,7 @@ export function getSpotsForMethodAndMonth(
       ...spot,
       matchingFishCount: spot.catchableFish.filter(
         (cf) =>
-          method.methods.includes(cf.method) &&
+          catchMatchesMethod(method, cf) &&
           isMonthInRange(monthNum, cf.monthStart, cf.monthEnd)
       ).length,
     }))
@@ -501,6 +538,18 @@ const METHOD_HOWTO_DATA: Record<string, HowToData> = {
     supply: ["天秤カゴ（遠投用）", "遠投ウキ", "ハリス・針（ハリス2〜4号）", "コマセ（オキアミ・アミエビ）", "刺しエサ（オキアミ）"],
     tool: ["遠投磯竿（3〜4号、5.3m前後）", "大型スピニングリール（4000〜5000番）", "ナイロンまたはPE道糸", "タモ網・バッカン"],
     totalTime: "PT4H",
+  },
+  ajing: {
+    steps: [
+      { name: "常夜灯のある釣り場を選ぶ", text: "アジは夜、常夜灯の明かりに集まる小魚やプランクトンを追って岸近くに寄ってきます。明かりが海面に落ちている漁港や堤防の角を選び、夕方から入ると場所を確保しやすくなります。" },
+      { name: "ジグヘッドとワームを付ける", text: "細い糸（エステル0.3号前後かPE0.2〜0.3号）の先にフロロカーボンのリーダーを結び、1〜1.5gのジグヘッドに1〜2インチのワームを真っすぐ刺します。曲がって刺さると回転して食いが落ちます。" },
+      { name: "明暗の境目に投げてカウントする", text: "明かりと暗がりの境目の少し先に投げ、着水からの秒数を数えて沈めます。5秒、10秒と数える秒数を変えて、アジがいる深さを探します。" },
+      { name: "小さく誘ってから止める", text: "竿先を小さく2〜3回あおってワームを跳ね上げ、そのあと止めて沈ませます。アジは止めて沈んでいる間に食うことが多いので、糸の張りを保って手元の変化を待ちます。" },
+      { name: "コツッと来たら手首で合わせる", text: "手元にコツッと小さな感触が来たら、手首を返して素早く合わせます。アジは口が柔らかく切れやすいので、強く引き抜かず一定の速さで巻いて取り込みます。" },
+    ],
+    supply: ["ジグヘッド（0.6〜2g）", "ワーム（1〜2インチ）", "リーダー（フロロカーボン0.8〜1.5号）"],
+    tool: ["アジング用ロッド（5〜6.5ft・ソリッドティップ）", "小型スピニングリール（1000〜2000番）", "エステルまたはPEライン（0.2〜0.4号）", "ヘッドライト"],
+    totalTime: "PT3H",
   },
 };
 

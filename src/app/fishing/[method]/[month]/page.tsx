@@ -25,6 +25,7 @@ import {
   getMethodBySlug,
   getMonthBySlug,
   getMethodMonthPageData,
+  catchMatchesMethod,
 } from "@/lib/data/fishing-methods";
 import { DIFFICULTY_LABELS } from "@/types";
 import {
@@ -109,7 +110,7 @@ export default async function MethodMonthPage({ params }: Props) {
     longitude: spot.longitude,
     matchingFishCount: spot.matchingFishCount,
     matchingFishNames: spot.catchableFish
-      .filter((cf) => method.methods.includes(cf.method))
+      .filter((cf) => catchMatchesMethod(method, cf))
       .slice(0, 4)
       .map((cf) => cf.fish.name),
   }));

@@ -36,7 +36,7 @@ import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
 import { areaGuides, type AreaGuide } from "@/lib/data/area-guides";
 import { SpotSearchFilter } from "@/components/prefecture/spot-search-filter";
 import { monthlyGuides } from "@/lib/data/monthly-guides";
-import { FISHING_METHODS, MONTHS, isMonthInRange } from "@/lib/data/fishing-methods";
+import { FISHING_METHODS, MONTHS, isMonthInRange, catchMatchesMethod } from "@/lib/data/fishing-methods";
 import { InArticleAd, DisplayAd, StickySidebarAd } from "@/components/ads/ad-unit";
 import { AD_MEDIA_DESKTOP } from "@/lib/ads-config";
 import { getRelevantAffiliateProducts } from "@/lib/data/affiliate-products";
@@ -356,7 +356,7 @@ export default async function PrefecturePage({ params }: PageProps) {
     count: spots.filter((s) =>
       s.catchableFish.some(
         (cf) =>
-          fm.methods.includes(cf.method) &&
+          catchMatchesMethod(fm, cf) &&
           // 釣れる度ゲート: sitemap の県×釣法カウントと同一基準
           isFishListedAtSpot(s, cf.fish.slug)
       )

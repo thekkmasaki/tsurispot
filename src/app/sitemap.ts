@@ -15,7 +15,7 @@ import { getFishWithLatestCatches } from "@/lib/data/weekly-fish-latest";
 import { seasonalGuides } from "@/lib/data/seasonal-guides";
 import { seasons as seasonCategories } from "@/lib/data/seasonal-data";
 import { tackleShops, isSampleShopSlug } from "@/lib/data/shops";
-import { FISHING_METHODS, MONTHS, isMonthInRange } from "@/lib/data/fishing-methods";
+import { FISHING_METHODS, MONTHS, isMonthInRange, catchMatchesMethod } from "@/lib/data/fishing-methods";
 import { REGION_GROUPS } from "@/lib/data/regions-group";
 import {
   getEligiblePrefFishCombos,
@@ -640,7 +640,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
               s.region.prefecture === pref.name &&
               s.catchableFish.some(
                 (cf) =>
-                  method.methods.includes(cf.method) &&
+                  catchMatchesMethod(method, cf) &&
                   // 釣れる度ゲート: 生息域外の魚のエントリを釣法カウントに含めない
                   isFishListedAtSpot(s, cf.fish.slug)
               )

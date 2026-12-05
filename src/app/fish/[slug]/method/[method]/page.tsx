@@ -21,6 +21,7 @@ import { fishingSpots } from "@/lib/data/spots";
 import {
   FISHING_METHODS,
   getMethodBySlug,
+  catchMatchesMethod,
 } from "@/lib/data/fishing-methods";
 import {
   affiliateProducts,
@@ -142,7 +143,7 @@ export default async function FishMethodPage({ params }: PageProps) {
     spot.catchableFish.some(
       (cf) =>
         cf.fish.slug === slug &&
-        methodDef.methods.includes(cf.method)
+        catchMatchesMethod(methodDef, cf)
     )
   );
 
@@ -151,7 +152,7 @@ export default async function FishMethodPage({ params }: PageProps) {
     const catchInfo = spot.catchableFish.find(
       (cf) =>
         cf.fish.slug === slug &&
-        methodDef.methods.includes(cf.method)
+        catchMatchesMethod(methodDef, cf)
     );
     return { spot, catchInfo };
   });
