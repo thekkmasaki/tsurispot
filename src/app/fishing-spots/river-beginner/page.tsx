@@ -4,16 +4,20 @@ import { fishingSpots } from "@/lib/data/spots";
 import { AreaFilteredSpotList, type SpotCardData } from "@/components/spots/area-filter";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
+
+// 年号は日本時間で自動更新（直書きすると年明けに古く見えて CTR が落ちる）
+const TITLE_YEAR = getTitleYearJst();
 
 export const dynamic = "force-static";
 export const revalidate = 604800;
 
 export const metadata: Metadata = {
-  title: "初心者におすすめの川釣りスポット一覧【2026年版】",
+  title: `初心者におすすめの川釣りスポット一覧【${TITLE_YEAR}年版】`,
   description:
     "川釣り初心者におすすめの釣りスポットを厳選紹介。全国の河川釣り場を難易度別に掲載。渓流釣り・バス釣り・ハゼ釣りなど、川で楽しめる釣り方や釣れる魚の情報も充実。初めての川釣りに最適な場所が見つかります。",
   openGraph: {
-    title: "初心者におすすめの川釣りスポット一覧【2026年版】",
+    title: `初心者におすすめの川釣りスポット一覧【${TITLE_YEAR}年版】`,
     description:
       "川釣り初心者におすすめの釣りスポットを厳選。全国の河川釣り場を難易度別に掲載。",
     type: "website",

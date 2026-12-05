@@ -46,6 +46,7 @@ import {
 import { DIFFICULTY_LABELS } from "@/types";
 import type { FishingSpot } from "@/types";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
 
 interface Props {
   params: Promise<{ method: string; region: string }>;
@@ -136,7 +137,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const region = getRegionGroupBySlug(regionSlug);
   if (!method || !region) return {};
 
-  const title = `${region.name}の${method.name}スポット・釣り場ランキング【2026年版】`;
+  const title = `${region.name}の${method.name}スポット・釣り場ランキング【${getTitleYearJst()}年版】`;
   const description = `${region.name}地方で${method.name}ができるおすすめ釣り場・釣りスポットを厳選紹介。初心者向けの穴場から上級者向けポイントまで、釣れる魚・アクセス・攻略法を掲載。${region.name}の${method.name}スポット探しの参考にどうぞ。`;
 
   return {

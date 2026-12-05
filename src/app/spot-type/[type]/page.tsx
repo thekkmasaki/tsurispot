@@ -14,6 +14,7 @@ import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
 import type { FishingSpot } from "@/types";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
 
 type PageProps = {
   params: Promise<{ type: string }>;
@@ -54,7 +55,7 @@ export async function generateMetadata({
   // 「管理釣り場（ポンド）の釣り場」のような重複表現を避ける
   const place = type === "pond" ? label : `${label}の釣り場`;
   const spots = fishingSpots.filter((s) => s.spotType === type);
-  const title = `${place}一覧 - 全国${spots.length}件【2026年最新】`;
+  const title = `${place}一覧 - 全国${spots.length}件【${getTitleYearJst()}年最新】`;
   const description = `全国の${place}${spots.length}件を都道府県別に紹介。${label}で釣れる魚・難易度・設備情報を完全ガイド。`;
 
   return {

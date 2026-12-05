@@ -4,16 +4,20 @@ import { fishingSpots } from "@/lib/data/spots";
 import { AreaFilteredSpotList, type SpotCardData } from "@/components/spots/area-filter";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
+
+// 年号は日本時間で自動更新（直書きすると年明けに古く見えて CTR が落ちる）
+const TITLE_YEAR = getTitleYearJst();
 
 export const dynamic = "force-static";
 export const revalidate = 604800;
 
 export const metadata: Metadata = {
-  title: "海釣りおすすめスポット一覧｜全国の人気釣り場【2026年版】",
+  title: `海釣りおすすめスポット一覧｜全国の人気釣り場【${TITLE_YEAR}年版】`,
   description:
     "全国の海釣りおすすめスポットを評価順にランキング。漁港・堤防・磯・砂浜・桟橋など海釣りスポットを網羅。初心者向けの安全な釣り場から上級者向けの本格磯まで、釣れる魚や設備情報も掲載。",
   openGraph: {
-    title: "海釣りおすすめスポット一覧｜全国の人気釣り場【2026年版】",
+    title: `海釣りおすすめスポット一覧｜全国の人気釣り場【${TITLE_YEAR}年版】`,
     description:
       "全国の海釣りおすすめスポットを評価順にランキング。漁港・堤防・磯・砂浜など海釣り場を網羅。",
     type: "website",
