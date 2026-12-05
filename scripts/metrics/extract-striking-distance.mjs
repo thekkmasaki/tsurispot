@@ -3,7 +3,9 @@
 // ROIスコア降順のワークリスト memory/metrics/striking-distance.json を出力する。
 //
 // ROIスコア = impressions × CTRギャップ × affiliate係数 × WoWモメンタム × 学習重み
-//   - CTRギャップ: 順位帯の期待CTR − 実CTR(正のときだけ伸びしろ)
+//   - CTRギャップ: 期待CTR − 実CTR(正のときだけ伸びしろ)。期待CTRは検索語の種類×順位で出す
+//     (lib/expected-ctr.mjs。latest.json のクエリ行で毎回推定)。--legacy-ctr で旧来の固定カーブ
+//     (順位のみ)に戻せる
 //   - affiliate係数: ページタイプ別の収益寄与(classify-url.mjs)
 //   - WoWモメンタム: 前週比でimpression増/順位改善なら加点(伸び始めを優先)
 //   - 学習重み: priorities.json の boost/suppress/excludeUrls を反映
@@ -14,6 +16,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { affiliateCoeff, expectedCtr, guessSourcePaths } from "./lib/classify-url.mjs";
+import { fitCtrModel, groupQueriesByPage, pageExpectedCtr } from "./lib/expected-ctr.mjs";
+
+const LEGACY_CTR = process.argv.includes("--legacy-ctr");
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
@@ -72,12 +77,10 @@ function loadPrevGscPages(currentWeek) {
   return prev?.pages || {};
 }
 
-function topQueryFor(pagePath, queries) {
-  const cand = queries.filter((q) => q.page === pagePath);
-  if (!cand.length) return null;
+function topQueryFor(cand) {
+  if (!cand || !cand.length) return null;
   // 表示回数が多く、順位5-20の「狙えるクエリ」を優先
-  cand.sort((a, b) => b.impressions - a.impressions);
-  return cand[0];
+  return [...cand].sort((a, b) => b.impressions - a.impressions)[0];
 }
 
 function main() {
@@ -90,6 +93,13 @@ function main() {
   const prevPages = loadPrevGscPages(latest.week);
   const queries = latest.queries || [];
   const exclude = buildExcludeSet(pri.excludeUrls || []);
+  const queriesByPage = groupQueriesByPage(queries);
+  const ctrModel = LEGACY_CTR ? null : fitCtrModel(queries);
+  if (ctrModel) {
+    const modelPath = path.join(METRICS_DIR, "ctr-model.json");
+    fs.mkdirSync(path.dirname(modelPath), { recursive: true });
+    fs.writeFileSync(modelPath, JSON.stringify({ generatedAt: new Date().toISOString(), basedOnWeek: latest.week, ...ctrModel }, null, 2) + "\n");
+  }
 
   const work = [];
   for (const [p, m] of Object.entries(latest.pages)) {
@@ -99,7 +109,9 @@ function main() {
     if (pos < sd.posLo || pos > sd.posHi) continue;
     if (impr < sd.minImpressions) continue;
 
-    const ctrGap = Math.max(0, expectedCtr(pos) - (m.ctr || 0)); // %ポイント
+    const pageQueries = queriesByPage.get(p) || [];
+    const expCtr = ctrModel ? pageExpectedCtr(ctrModel, m, pageQueries) : expectedCtr(pos);
+    const ctrGap = Math.max(0, expCtr - (m.ctr || 0)); // %ポイント
     const affCoeff = affiliateCoeff(m.type);
 
     // WoWモメンタム: 前週があれば impression比 + 順位改善を 0.7〜1.4 にマップ
@@ -125,7 +137,7 @@ function main() {
       Math.pow(momentum, w.momentum) *
       typeWeight;
 
-    const tq = topQueryFor(p, queries);
+    const tq = topQueryFor(pageQueries);
     work.push({
       path: p,
       url: m.url,
@@ -134,6 +146,7 @@ function main() {
       impressions: impr,
       clicks: m.clicks || 0,
       ctr: m.ctr || 0,
+      expectedCtr: +expCtr.toFixed(2),
       ctrGap: +ctrGap.toFixed(2),
       affiliateClicks: m.affiliateClicks || 0,
       momentum: +momentum.toFixed(2),
@@ -152,6 +165,7 @@ function main() {
     generatedAt: new Date().toISOString(),
     basedOnWeek: latest.week,
     criteria: { posLo: sd.posLo, posHi: sd.posHi, minImpressions: sd.minImpressions },
+    ctrModel: ctrModel ? "intent-x-position" : "fixed-curve",
     count: work.length,
     items: work,
   };
@@ -160,6 +174,12 @@ function main() {
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2) + "\n");
 
   console.log(`striking-distance: ${work.length}件 → ${path.relative(REPO_ROOT, outPath)}`);
+  if (ctrModel) {
+    const ratios = Object.entries(ctrModel.intents).map(([k, v]) => `${k}${v.ratio}`).join(" ");
+    console.log(`期待CTR: 検索語の種類×順位（全体比${ctrModel.global} / ${ratios}）`);
+  } else {
+    console.log("期待CTR: 固定カーブ（--legacy-ctr）");
+  }
   console.log("\n=== ROI上位15 ===");
   for (const [i, it] of work.slice(0, 15).entries()) {
     console.log(
