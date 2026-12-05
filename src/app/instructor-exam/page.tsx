@@ -12,47 +12,54 @@ import {
 } from "lucide-react";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
 
 const baseUrl = "https://tsurispot.com";
 
-export const metadata: Metadata = {
-  title: "釣りインストラクター資格の取り方と試験問題集・過去問対策【無料290問】2026年版",
-  description:
-    "釣りインストラクター資格の取り方を解説。受験資格は20歳以上、費用は約4万円、試験は筆記・論文・実技・面接。公認釣りインストラクター試験（JOFI認定・全釣協）の筆記対策として漁業法・釣りマナー・釣り具など全7章＋確認クイズ290問以上を無料で学べる。過去問の傾向と対策も網羅。",
-  alternates: {
-    canonical: `${baseUrl}/instructor-exam`,
-  },
-  openGraph: {
-    title: "釣りインストラクター試験 問題集・過去問対策【無料290問】",
+// 2027年版: 中身は2026年12月に見直し済み。年号は日本時間で自動更新する。
+// 完全静的ページ（STATIC_HTML_ROUTES / next.config の個別キャッシュ）のためビルド時に評価され、
+// 元日以降の最初のデプロイで【2027年版】に切り替わる。
+export function generateMetadata(): Metadata {
+  const year = getTitleYearJst();
+  return {
+    title: `釣りインストラクター資格の取り方と試験問題集・過去問対策【無料290問】${year}年版`,
     description:
-      "公認釣りインストラクター試験の筆記対策をオンラインで無料学習。全7章・確認クイズ290問以上で合格をサポート。",
-    url: `${baseUrl}/instructor-exam`,
-    type: "website",
-    siteName: "ツリスポ",
-    images: [{ url: "https://tsurispot.com/api/og?title=釣りインストラクター試験対策【無料290問】&emoji=📝", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "釣りインストラクター試験 問題集・過去問対策【無料290問】",
-    description:
-      "漁業法・マナー・釣り具の知識を全7章・確認クイズ290問以上で無料学習。合格に必要な知識を網羅。",
-    images: ["https://tsurispot.com/api/og?title=釣りインストラクター試験対策【無料290問】&emoji=📝"],
-  },
-  keywords: [
-    "釣りインストラクター 試験",
-    "釣りインストラクター 過去問",
-    "釣りインストラクター 問題集",
-    "公認釣りインストラクター 試験対策",
-    "釣りインストラクター 合格",
-    "JOFI 試験",
-    "全釣協 インストラクター",
-    "釣り 資格 試験",
-    "釣りインストラクター 難易度",
-    "釣りインストラクター 勉強法",
-    "漁業法 試験",
-    "釣りインストラクター 費用",
-  ],
-};
+      "釣りインストラクター資格の取り方を解説。受験資格は20歳以上、費用は約3万円、試験は筆記・論文・実技・面接。公認釣りインストラクター試験（JOFI認定・全釣協）の筆記対策として漁業法・釣りマナー・釣り具など全7章＋確認クイズ290問以上を無料で学べる。過去問の傾向と対策も網羅。",
+    alternates: {
+      canonical: `${baseUrl}/instructor-exam`,
+    },
+    openGraph: {
+      title: "釣りインストラクター試験 問題集・過去問対策【無料290問】",
+      description:
+        "公認釣りインストラクター試験の筆記対策をオンラインで無料学習。全7章・確認クイズ290問以上で合格をサポート。",
+      url: `${baseUrl}/instructor-exam`,
+      type: "website",
+      siteName: "ツリスポ",
+      images: [{ url: "https://tsurispot.com/api/og?title=釣りインストラクター試験対策【無料290問】&emoji=📝", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "釣りインストラクター試験 問題集・過去問対策【無料290問】",
+      description:
+        "漁業法・マナー・釣り具の知識を全7章・確認クイズ290問以上で無料学習。合格に必要な知識を網羅。",
+      images: ["https://tsurispot.com/api/og?title=釣りインストラクター試験対策【無料290問】&emoji=📝"],
+    },
+    keywords: [
+      "釣りインストラクター 試験",
+      "釣りインストラクター 過去問",
+      "釣りインストラクター 問題集",
+      "公認釣りインストラクター 試験対策",
+      "釣りインストラクター 合格",
+      "JOFI 試験",
+      "全釣協 インストラクター",
+      "釣り 資格 試験",
+      "釣りインストラクター 難易度",
+      "釣りインストラクター 勉強法",
+      "漁業法 試験",
+      "釣りインストラクター 費用",
+    ],
+  };
+}
 
 /** 章データ */
 const chapters: {
@@ -226,7 +233,7 @@ export default function InstructorExamPage() {
                 name: "釣りインストラクター試験の費用はいくらですか？",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "費用の目安は、受講料 約1万円 + 受験料 約1万円 + 登録費 約2万円 = 計約4万円です。合格後は3年ごとに更新研修を受ける必要があります。",
+                  text: "費用は、受講受験料 1万円 + 合格後の登録料 2万円 = 計3万円です（全釣り協の募集要項）。登録は3年ごとに更新（再登録）します。",
                 },
               },
               {
@@ -293,7 +300,7 @@ export default function InstructorExamPage() {
                     費用の目安
                   </th>
                   <td className="px-4 py-3">
-                    受講料 約1万円 + 受験料 約1万円 + 登録費 約2万円 = <strong>計 約4万円</strong>
+                    受講受験料 1万円 + 登録料 2万円（合格後） = <strong>計 3万円</strong>
                   </td>
                 </tr>
                 <tr>
@@ -314,7 +321,7 @@ export default function InstructorExamPage() {
                   <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">
                     更新
                   </th>
-                  <td className="px-4 py-3">3年ごとの更新研修</td>
+                  <td className="px-4 py-3">3年ごとに更新（再登録）</td>
                 </tr>
               </tbody>
             </table>
@@ -331,15 +338,15 @@ export default function InstructorExamPage() {
             </li>
             <li className="flex gap-3">
               <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-sky-700 text-xs font-bold text-white">2</span>
-              <span>養成講習会を受講する（海面・内水面の区分ごと）</span>
+              <span>試験当日の午前に養成講習会を受講する（海面・内水面の区分ごと）</span>
             </li>
             <li className="flex gap-3">
               <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-sky-700 text-xs font-bold text-white">3</span>
-              <span>試験を受ける — 筆記（選択式60分）・論文・実技・面接の4科目</span>
+              <span>同じ日の午後に試験を受ける — 筆記（選択式60分）・論文・実技・面接の4科目</span>
             </li>
             <li className="flex gap-3">
               <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-sky-700 text-xs font-bold text-white">4</span>
-              <span>合格後に登録手続きを行い、公認釣りインストラクターとして認定される（3年ごとに更新研修あり）</span>
+              <span>合格後に登録手続きを行い、公認釣りインストラクターとして認定される（3年ごとに更新・再登録あり）</span>
             </li>
           </ol>
           <p className="mt-3 text-xs text-muted-foreground">
@@ -353,7 +360,7 @@ export default function InstructorExamPage() {
           <p className="text-sm text-sky-800 leading-relaxed">
             公認釣りインストラクター制度は、<strong>一般社団法人 全日本釣り団体協議会（全釣り協 / JOFI）</strong>が運営する公認資格です。
             釣りの安全指導、マナー啓発、技術向上を目的とし、全国で<strong>約2,000名以上</strong>のインストラクターが活動しています。
-            試験は年に数回実施され、筆記（選択式60分）・論文・実技・面接の4科目で構成されます。
+            講習会と試験は年1回、全国の数か所で同じ日に行われ（2026年度は東京・大阪・名古屋）、試験は筆記（選択式60分）・論文・実技・面接の4科目で構成されます。
           </p>
           <p className="mt-2 text-sm text-sky-800 leading-relaxed">
             当ガイドでは筆記試験の主要範囲を<strong>全7章・確認クイズ{chapters.reduce((sum, ch) => sum + ch.quizCount, 0)}問</strong>でカバーしています。
@@ -565,7 +572,7 @@ export default function InstructorExamPage() {
             <details className="rounded-xl border p-4">
               <summary className="cursor-pointer font-semibold text-sm">試験の費用はいくらですか？</summary>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                費用の目安は、受講料 約1万円 + 受験料 約1万円 + 登録費 約2万円 = 計約4万円です。合格後は3年ごとに更新研修を受ける必要があります。
+                費用は、受講受験料 1万円 + 合格後の登録料 2万円 = 計3万円です（全釣り協の募集要項）。登録は3年ごとに更新（再登録）します。
               </p>
             </details>
             <details className="rounded-xl border p-4">
@@ -583,7 +590,7 @@ export default function InstructorExamPage() {
           <p className="mt-1">
             当ガイドは試験対策の学習補助を目的とした非公式コンテンツです。
             一般社団法人 全日本釣り団体協議会（全釣り協）とは一切関係ありません。
-            法令・制度の情報は2025年時点の内容に基づいていますが、最新の改正が反映されていない場合があります。
+            法令・制度・費用の情報は2026年12月時点の内容に基づいていますが、最新の改正が反映されていない場合があります。
             正確な試験範囲・内容については、
             <a
               href="https://www.zenturi-jofi.or.jp/"

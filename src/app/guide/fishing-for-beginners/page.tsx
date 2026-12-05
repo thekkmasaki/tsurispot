@@ -25,40 +25,47 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
 
-export const metadata: Metadata = {
-  title: "釣り初心者完全ガイド｜ゼロから始める釣り入門【2026年版】",
-  description:
-    "釣り初心者のための完全ガイド。最初にやるべきこと、おすすめスポット、必要な道具リスト、初心者向け釣り方TOP5、狙いやすい魚TOP10、費用を抑えるコツまで徹底解説。この記事だけで釣りデビューできます。",
-  openGraph: {
-    title: "釣り初心者完全ガイド｜ゼロから始める釣り入門【2026年版】",
+// 2027年版: 中身は2026年12月に見直し済み。年号は日本時間で自動更新する。
+// 完全静的ページ（STATIC_HTML_ROUTES / next.config の個別キャッシュ）のためビルド時に評価され、
+// 元日以降の最初のデプロイで【2027年版】に切り替わる。
+export function generateMetadata(): Metadata {
+  const year = getTitleYearJst();
+  return {
+    title: `釣り初心者完全ガイド｜ゼロから始める釣り入門【${year}年版】`,
     description:
-      "釣り初心者のための完全ガイド。道具選び・場所選び・釣り方・狙いやすい魚まで網羅的に解説。",
-    type: "article",
-    url: "https://tsurispot.com/guide/fishing-for-beginners",
-    siteName: "ツリスポ",
-    images: [{
-      url: `/api/og?title=${encodeURIComponent("釣り初心者完全ガイド【2026年版】")}&emoji=${encodeURIComponent("🎣")}`,
-      width: 1200,
-      height: 630,
-    }],
-  },
-  alternates: {
-    canonical: "https://tsurispot.com/guide/fishing-for-beginners",
-  },
-};
+      "釣り初心者のための完全ガイド。最初にやるべきこと、おすすめスポット、必要な道具リスト、初心者向け釣り方TOP5、狙いやすい魚TOP10、費用を抑えるコツまで徹底解説。この記事だけで釣りデビューできます。",
+    openGraph: {
+      title: `釣り初心者完全ガイド｜ゼロから始める釣り入門【${year}年版】`,
+      description:
+        "釣り初心者のための完全ガイド。道具選び・場所選び・釣り方・狙いやすい魚まで網羅的に解説。",
+      type: "article",
+      url: "https://tsurispot.com/guide/fishing-for-beginners",
+      siteName: "ツリスポ",
+      images: [{
+        url: `/api/og?title=${encodeURIComponent(`釣り初心者完全ガイド【${year}年版】`)}&emoji=${encodeURIComponent("🎣")}`,
+        width: 1200,
+        height: 630,
+      }],
+    },
+    alternates: {
+      canonical: "https://tsurispot.com/guide/fishing-for-beginners",
+    },
+  };
+}
 
 // SpeakableSpecification for GEO (Generative Engine Optimization)
-const guideSpeakableJsonLd = {
+const guideSpeakableJsonLd = (year: number) => ({
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "釣り初心者完全ガイド｜ゼロから始める釣り入門【2026年版】",
+  name: `釣り初心者完全ガイド｜ゼロから始める釣り入門【${year}年版】`,
   url: "https://tsurispot.com/guide/fishing-for-beginners",
   speakable: {
     "@type": "SpeakableSpecification",
     cssSelector: ["h1", ".page-description", ".guide-summary"],
   },
-};
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -361,7 +368,7 @@ export default function FishingForBeginnersPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(guideSpeakableJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(guideSpeakableJsonLd(getTitleYearJst())) }}
       />
       <script
         type="application/ld+json"

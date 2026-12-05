@@ -7,24 +7,31 @@ import { PageHeader } from "@/components/ui/page-header";
 import { FishListClient } from "@/components/fish/fish-list-client";
 import { InArticleAd, NativeAdBreak } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
 
-export const metadata: Metadata = {
-  title: "魚種図鑑100種以上｜2026年最新の旬・釣り方・食べ方ガイド【初心者向け】",
-  description:
-    "100種以上の海水魚・淡水魚・汽水魚を図鑑形式で収録。2026年最新の旬カレンダー、初心者でもわかる釣り方・難易度・おすすめの食べ方を魚ごとに詳しく解説。アジ・サバ・カサゴ・シーバス・タチウオ・メバルなど人気ターゲットの仕掛けと旬がすぐ分かる。",
-  openGraph: {
-    title: "魚種図鑑100種以上｜2026年最新の旬・釣り方・食べ方ガイド",
+// 2027年版: 中身は2026年12月に見直し済み。年号は日本時間で自動更新する。
+// 完全静的ページ（STATIC_HTML_ROUTES / next.config の個別キャッシュ）のためビルド時に評価され、
+// 元日以降の最初のデプロイで【2027年版】に切り替わる。
+export function generateMetadata(): Metadata {
+  const year = getTitleYearJst();
+  return {
+    title: `魚種図鑑100種以上｜${year}年最新の旬・釣り方・食べ方ガイド【初心者向け】`,
     description:
-      "100種以上の海水魚・淡水魚・汽水魚を図鑑形式で紹介。2026年最新の旬・難易度・おすすめ釣り方と食べ方まで網羅。",
-    type: "website",
-    url: "https://tsurispot.com/fish",
-    siteName: "ツリスポ",
-    images: [{ url: "https://tsurispot.com/api/og?title=魚種図鑑｜釣りで狙える魚ガイド&emoji=🐟", width: 1200, height: 630 }],
-  },
-  alternates: {
-    canonical: "https://tsurispot.com/fish",
-  },
-};
+      `100種以上の海水魚・淡水魚・汽水魚を図鑑形式で収録。${year}年最新の旬カレンダー、初心者でもわかる釣り方・難易度・おすすめの食べ方を魚ごとに詳しく解説。アジ・サバ・カサゴ・シーバス・タチウオ・メバルなど人気ターゲットの仕掛けと旬がすぐ分かる。`,
+    openGraph: {
+      title: `魚種図鑑100種以上｜${year}年最新の旬・釣り方・食べ方ガイド`,
+      description:
+        `100種以上の海水魚・淡水魚・汽水魚を図鑑形式で紹介。${year}年最新の旬・難易度・おすすめ釣り方と食べ方まで網羅。`,
+      type: "website",
+      url: "https://tsurispot.com/fish",
+      siteName: "ツリスポ",
+      images: [{ url: "https://tsurispot.com/api/og?title=魚種図鑑｜釣りで狙える魚ガイド&emoji=🐟", width: 1200, height: 630 }],
+    },
+    alternates: {
+      canonical: "https://tsurispot.com/fish",
+    },
+  };
+}
 
 export default function FishListPage() {
   return <FishListContent />;

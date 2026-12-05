@@ -23,40 +23,47 @@ import { Button } from "@/components/ui/button";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
 
-export const metadata: Metadata = {
-  title: "釣り道具の選び方完全ガイド｜初心者が揃えるべき道具と予算【2026年版】",
-  description:
-    "釣り道具の選び方を初心者向けに完全解説。竿（ロッド）・リール・ライン・仕掛けの選び方、予算別おすすめセット、釣り方別の必要道具リストまで網羅。3,000円から始められる道具ガイドです。",
-  openGraph: {
-    title: "釣り道具の選び方完全ガイド｜初心者が揃えるべき道具と予算【2026年版】",
+// 2027年版: 中身は2026年12月に見直し済み。年号は日本時間で自動更新する。
+// 完全静的ページ（STATIC_HTML_ROUTES / next.config の個別キャッシュ）のためビルド時に評価され、
+// 元日以降の最初のデプロイで【2027年版】に切り替わる。
+export function generateMetadata(): Metadata {
+  const year = getTitleYearJst();
+  return {
+    title: `釣り道具の選び方完全ガイド｜初心者が揃えるべき道具と予算【${year}年版】`,
     description:
-      "釣り道具の選び方を初心者向けに完全解説。竿・リール・ライン・仕掛けの基礎知識と予算別おすすめセットを紹介。",
-    type: "article",
-    url: "https://tsurispot.com/guide/fishing-gear-guide",
-    siteName: "ツリスポ",
-    images: [{
-      url: `/api/og?title=${encodeURIComponent("釣り道具の選び方完全ガイド")}&emoji=${encodeURIComponent("🎒")}`,
-      width: 1200,
-      height: 630,
-    }],
-  },
-  alternates: {
-    canonical: "https://tsurispot.com/guide/fishing-gear-guide",
-  },
-};
+      "釣り道具の選び方を初心者向けに完全解説。竿（ロッド）・リール・ライン・仕掛けの選び方、予算別おすすめセット、釣り方別の必要道具リストまで網羅。3,000円から始められる道具ガイドです。",
+    openGraph: {
+      title: `釣り道具の選び方完全ガイド｜初心者が揃えるべき道具と予算【${year}年版】`,
+      description:
+        "釣り道具の選び方を初心者向けに完全解説。竿・リール・ライン・仕掛けの基礎知識と予算別おすすめセットを紹介。",
+      type: "article",
+      url: "https://tsurispot.com/guide/fishing-gear-guide",
+      siteName: "ツリスポ",
+      images: [{
+        url: `/api/og?title=${encodeURIComponent("釣り道具の選び方完全ガイド")}&emoji=${encodeURIComponent("🎒")}`,
+        width: 1200,
+        height: 630,
+      }],
+    },
+    alternates: {
+      canonical: "https://tsurispot.com/guide/fishing-gear-guide",
+    },
+  };
+}
 
 // SpeakableSpecification for GEO (Generative Engine Optimization)
-const guideSpeakableJsonLd = {
+const guideSpeakableJsonLd = (year: number) => ({
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "釣り道具の選び方完全ガイド｜初心者が揃えるべき道具と予算【2026年版】",
+  name: `釣り道具の選び方完全ガイド｜初心者が揃えるべき道具と予算【${year}年版】`,
   url: "https://tsurispot.com/guide/fishing-gear-guide",
   speakable: {
     "@type": "SpeakableSpecification",
     cssSelector: ["h1", ".page-description", ".guide-summary"],
   },
-};
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -397,7 +404,7 @@ export default function FishingGearGuidePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(guideSpeakableJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(guideSpeakableJsonLd(getTitleYearJst())) }}
       />
 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }} />
