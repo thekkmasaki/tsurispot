@@ -16,10 +16,9 @@ import { getTitleYearJst } from "@/lib/seo/title-year";
 
 const baseUrl = "https://tsurispot.com";
 
-// 2027年版: 中身は2026年12月に見直し済み。年号は日本時間で自動更新し、
-// 元日以降の最初の再生成（revalidate）で切り替わる（このページ型は定期デプロイが無いため）。
-export const revalidate = 86400;
-
+// 2027年版: 中身は2026年12月に見直し済み。年号は日本時間で自動更新する。
+// 完全静的ページ（STATIC_HTML_ROUTES / next.config の個別キャッシュ）のためビルド時に評価され、
+// 元日以降の最初のデプロイで【2027年版】に切り替わる。
 export function generateMetadata(): Metadata {
   const year = getTitleYearJst();
   return {
