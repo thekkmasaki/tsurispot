@@ -12,6 +12,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { classify, expectedCtr } from "./lib/classify-url.mjs";
+import { fitCtrModel, groupQueriesByPage, pageExpectedCtr } from "./lib/expected-ctr.mjs";
+
+const LEGACY_CTR = process.argv.includes("--legacy-ctr");
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
@@ -46,31 +49,45 @@ function main() {
   const latest = readJsonSafe(path.join(METRICS, "latest.json"));
   if (!latest) { console.error("latest.json なし → 先に fetch-all.mjs を実行"); process.exit(1); }
 
-  const agg = {}; // type -> { pages, impressions, clicks, posWeighted, posDenom }
-  for (const [, m] of Object.entries(latest.pages)) {
+  const queriesByPage = groupQueriesByPage(latest.queries || []);
+  const ctrModel = LEGACY_CTR ? null : fitCtrModel(latest.queries || []);
+
+  const agg = {}; // type -> { pages, impressions, clicks, posWeighted, posDenom, expWeighted }
+  for (const [p, m] of Object.entries(latest.pages)) {
     const type = m.type || classify(m.url || "").type;
     if (!TEMPLATE_TYPES.has(type)) continue;
-    const a = (agg[type] ||= { type, pages: 0, impressions: 0, clicks: 0, posWeighted: 0, posDenom: 0 });
+    const a = (agg[type] ||= { type, pages: 0, impressions: 0, clicks: 0, posWeighted: 0, posDenom: 0, expWeighted: 0 });
     a.pages++;
     a.impressions += m.impressions || 0;
     a.clicks += m.clicks || 0;
-    if (m.position && m.impressions) { a.posWeighted += m.position * m.impressions; a.posDenom += m.impressions; }
+    if (m.position && m.impressions) {
+      a.posWeighted += m.position * m.impressions;
+      a.posDenom += m.impressions;
+      // 期待CTRはページ単位で出して表示回数で加重平均する(型の平均順位1点で引くと検索語の種類が消える)
+      if (ctrModel) a.expWeighted += pageExpectedCtr(ctrModel, m, queriesByPage.get(p) || []) * m.impressions;
+    }
   }
 
   const rows = Object.values(agg).map((a) => {
     const avgPosition = a.posDenom ? +(a.posWeighted / a.posDenom).toFixed(2) : 0;
     const ctr = a.impressions ? +(100 * a.clicks / a.impressions).toFixed(3) : 0;
-    const ctrGap = avgPosition ? Math.max(0, +(expectedCtr(avgPosition) - ctr).toFixed(2)) : 0;
+    const expCtr = ctrModel ? (a.posDenom ? a.expWeighted / a.posDenom : 0) : (avgPosition ? expectedCtr(avgPosition) : 0);
+    const ctrGap = avgPosition ? Math.max(0, +(expCtr - ctr).toFixed(2)) : 0;
     // 機会スコア = 総表示 × CTRギャップ。テンプレ改善1発で効く規模を表す。
     const opportunity = Math.round(a.impressions * Math.max(ctrGap, 0.1));
     return {
       type: a.type, pages: a.pages, impressions: a.impressions, clicks: a.clicks,
-      ctr, avgPosition, ctrGap, opportunity,
+      ctr, avgPosition, expectedCtr: +expCtr.toFixed(2), ctrGap, opportunity,
       templateFile: TEMPLATE_FILE_HINT[a.type] || `src/app/ 配下(${a.type})`,
     };
   }).sort((x, y) => y.opportunity - x.opportunity);
 
-  const out = { generatedAt: new Date().toISOString(), basedOnWeek: latest.week, items: rows };
+  const out = {
+    generatedAt: new Date().toISOString(),
+    basedOnWeek: latest.week,
+    ctrModel: ctrModel ? "intent-x-position" : "fixed-curve",
+    items: rows,
+  };
   const outPath = path.join(METRICS, "template-opportunities.json");
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2) + "\n");
 
