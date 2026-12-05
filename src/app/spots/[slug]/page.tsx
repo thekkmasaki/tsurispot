@@ -54,6 +54,7 @@ import { SeasonCalendar } from "@/components/spots/season-calendar";
 import { TackleCard } from "@/components/spots/tackle-card";
 import { TideMazumeInfo } from "@/components/spots/tide-mazume-info";
 import { FavoriteButton } from "@/components/spots/favorite-button";
+import { SpotProblemReport } from "@/components/spots/spot-problem-report";
 import { WishlistButton } from "@/components/spots/wishlist-button";
 import { CheckinButton } from "@/components/spots/checkin-button";
 import { GoTodayButton } from "@/components/spots/go-today-button";
@@ -753,6 +754,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
             )}
           </h1>
           <div className="flex shrink-0 items-center gap-2">
+            <SpotProblemReport spotSlug={spot.slug} spotName={spot.name} />
             <FavoriteButton spotSlug={spot.slug} />
           </div>
         </div>

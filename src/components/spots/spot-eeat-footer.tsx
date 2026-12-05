@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ShieldCheck, FileText, Flag } from "lucide-react";
+import { ShieldCheck, FileText } from "lucide-react";
+import { SpotProblemReport } from "@/components/spots/spot-problem-report";
 
 type Props = {
   spotName: string;
@@ -59,16 +60,9 @@ export function SpotEeatFooter({
         ))}
       </ul>
       {/* 訂正の受付導線。釣り場の規制は変わるため、読者からの指摘が最も早い検知手段になる。
-          /contact はカテゴリのプリフィルに対応済みだが、これまでスポット詳細から張られていなかった。 */}
+          Googleマップの「問題を報告」と同じく、選ぶだけで送れる（ログイン・メール不要）。 */}
       <p className="mt-3 border-t pt-3">
-        <Link
-          prefetch={false}
-          href={`/contact?category=spot-correction&spot=${encodeURIComponent(spotSlug)}`}
-          className="inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-2"
-        >
-          <Flag className="size-3.5" />
-          この釣り場の情報の誤り・釣り禁止化を報告する
-        </Link>
+        <SpotProblemReport spotSlug={spotSlug} spotName={spotName} variant="link" />
       </p>
     </section>
   );
