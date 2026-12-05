@@ -23,6 +23,7 @@ import {
   getMethodBySlug,
   MONTHS,
   isMonthInRange,
+  catchMatchesMethod,
 } from "@/lib/data/fishing-methods";
 import { REGION_GROUPS } from "@/lib/data/regions-group";
 import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS, type FishingSpot } from "@/types";
@@ -59,14 +60,14 @@ const getMethodAggregates = cache(
           s.region.prefecture === prefName &&
           s.catchableFish.some(
             (cf) =>
-              method.methods.includes(cf.method) &&
+              catchMatchesMethod(method, cf) &&
               isFishListedAtSpot(s, cf.fish.slug) // 釣れる度ゲート
           )
       )
       .map((spot) => {
         const matchingFish = spot.catchableFish.filter(
           (cf) =>
-            method.methods.includes(cf.method) &&
+            catchMatchesMethod(method, cf) &&
             isFishListedAtSpot(spot, cf.fish.slug)
         );
         return {
@@ -84,7 +85,7 @@ const getMethodAggregates = cache(
     const fishCountMap = new Map<string, MethodFish>();
     for (const { spot } of matchingSpots) {
       for (const cf of spot.catchableFish) {
-        if (!method.methods.includes(cf.method)) continue;
+        if (!catchMatchesMethod(method, cf)) continue;
         if (!isFishListedAtSpot(spot, cf.fish.slug)) continue; // 釣れる度ゲート
         const existing = fishCountMap.get(cf.fish.slug);
         if (existing) {
@@ -115,7 +116,7 @@ function getValidCombos() {
           s.region.prefecture === pref.name &&
           s.catchableFish.some(
             (cf) =>
-              fm.methods.includes(cf.method) &&
+              catchMatchesMethod(fm, cf) &&
               isFishListedAtSpot(s, cf.fish.slug) // 釣れる度ゲート（sitemapと同一基準）
           )
       ).length;
@@ -211,7 +212,7 @@ export default async function PrefectureFishingMethodPage({
       for (const { spot } of matchingSpots) {
         for (const cf of spot.catchableFish) {
           if (
-            method.methods.includes(cf.method) &&
+            catchMatchesMethod(method, cf) &&
             isMonthInRange(m.num, cf.monthStart, cf.monthEnd)
           ) {
             count++;

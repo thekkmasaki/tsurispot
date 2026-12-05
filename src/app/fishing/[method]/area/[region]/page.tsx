@@ -19,6 +19,7 @@ import {
   MONTHS,
   generateHowToJsonLd,
   type FishingMethodDef,
+  catchMatchesMethod,
 } from "@/lib/data/fishing-methods";
 import {
   REGION_GROUPS,
@@ -88,7 +89,7 @@ function getSpotsForMethodAndRegion(
     if (!prefs.has(spot.region.prefecture)) continue;
     const matchingFish = spot.catchableFish.filter(
       (cf) =>
-        method.methods.includes(cf.method) &&
+        catchMatchesMethod(method, cf) &&
         isFishListedAtSpot(spot, cf.fish.slug) // 釣れる度ゲート
     );
     if (matchingFish.length === 0) continue;
@@ -307,7 +308,7 @@ export default async function MethodRegionPage({ params }: Props) {
         s.region.prefecture === prefName &&
         s.catchableFish.some(
           (cf) =>
-            method.methods.includes(cf.method) &&
+            catchMatchesMethod(method, cf) &&
             isFishListedAtSpot(s, cf.fish.slug) // 釣れる度ゲート（sitemapと同一基準）
         )
     ).length;

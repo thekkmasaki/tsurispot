@@ -24,6 +24,7 @@ import {
   FISHING_METHODS,
   getMonthBySlug,
   isMonthInRange,
+  catchMatchesMethod,
 } from "@/lib/data/fishing-methods";
 import {
   REGIONAL_WATER_TEMP,
@@ -332,14 +333,14 @@ describe("buildPrefMethodDescription（県×釣り方）", () => {
       const matchingSpots = fishingSpots.filter(
         (s) =>
           s.region.prefecture === prefName &&
-          s.catchableFish.some((cf) => method.methods.includes(cf.method)),
+          s.catchableFish.some((cf) => catchMatchesMethod(method, cf)),
       );
       if (matchingSpots.length < 3) return null;
 
       const fishMap = new Map<string, { name: string; count: number }>();
       for (const spot of matchingSpots)
         for (const cf of spot.catchableFish)
-          if (method.methods.includes(cf.method)) {
+          if (catchMatchesMethod(method, cf)) {
             const e = fishMap.get(cf.fish.slug);
             if (e) e.count++;
             else fishMap.set(cf.fish.slug, { name: cf.fish.name, count: 1 });
