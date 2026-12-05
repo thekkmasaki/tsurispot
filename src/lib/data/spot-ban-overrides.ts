@@ -471,6 +471,25 @@ const AUDIT_1125_OVERRIDES: Record<string, SpotBanOverride> = {
 // 公式で確認できたものは basis 省略（official）、公式未確認で二次情報が具体的なものは basis: "unofficial"
 // （バナーに「未確認情報」と出る）。根拠が見つからなかった坂田港は載せない。調査記録: docs/fishing-ban-unify-2026-11-28.md
 const UNIFY_1128_OVERRIDES: Record<string, SpotBanOverride> = {
+  // 2026-12-05 リールのコメント「大原港は釣り禁止ですよ」→ 2023年1月から港内釣り禁止（看板）、堤防も立入禁止との報告多数
+  "ohara-port": {
+    fishingBan: {
+      scope: "full",
+      basis: "unofficial",
+      reason:
+        "大原漁港は2023年1月ごろから港内が釣り禁止になり、堤防の入口に「港内釣り禁止」の看板があると、複数の釣りサイトが伝えています。沖側の堤防も立ち入りできなくなったとの報告があります。漁港を管理する千葉県の公式の公表は確認できていません。",
+      sourceUrls: [
+        "https://anglers.jp/areas/3374",
+        "https://tsuribaannai.com/oharafishingport/",
+        "https://jpcmap.com/fishing/map/chiba/sotobou/ohara-fishing-port",
+        "https://bonjourphoto.yokohama/oohara-port.html",
+      ],
+      sourceNote: "現地の看板を伝える釣りサイト（千葉県の公式の公表は未確認）",
+      confirmedAt: "2026-12-05",
+    },
+    description:
+      "千葉県いすみ市の大原漁港。外房を代表する大規模漁港で、かつてはマダコ釣りなどで知られた。2023年1月ごろから港内は釣り禁止で、堤防も立ち入りできないとされている。立入禁止の看板やフェンスがある場所には入らないこと。",
+  },
   // 2026-11-29 リールのコメント「姫路市立遊漁センターは何年も前に無くなりましたが？」→ 2024年3月31日で休園（老朽化）
   "himeji-yugyo-center": {
     fishingBan: {
