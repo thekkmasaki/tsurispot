@@ -15,6 +15,10 @@ import { isQuietSpot, QUIET_MAX_REVIEWS } from "@/lib/quiet-spot";
 import { SpotCard } from "@/components/spots/spot-card";
 import { toListSpot } from "@/lib/data/list-spot";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
+
+// 年号は日本時間で自動更新（直書きすると年明けに古く見えて CTR が落ちる）
+const TITLE_YEAR = getTitleYearJst();
 
 export const dynamic = "force-static";
 export const revalidate = 604800;
@@ -115,7 +119,7 @@ const monthNames = ["", "1月", "2月", "3月", "4月", "5月", "6月", "7月", 
 
 /* ---------- Metadata ---------- */
 export const metadata: Metadata = {
-  title: `近くの釣り場・穴場を現在地から探す【2026年最新】全国${totalSpotLabel}箇所以上`,
+  title: `近くの釣り場・穴場を現在地から探す【${TITLE_YEAR}年最新】全国${totalSpotLabel}箇所以上`,
   description: `近くの釣り場を現在地から近い順に表示。全国${totalSpotLabel}箇所以上の堤防・漁港・磯・河川から、口コミが少なく混みにくい「穴場」${quietCount}か所も絞り込めます。地域別の穴場・人気ランキング、電車で行ける釣り場も掲載。`,
   keywords: [
     "近くの釣り場",
@@ -131,7 +135,7 @@ export const metadata: Metadata = {
     "釣り場 おすすめ",
   ],
   openGraph: {
-    title: `近くの釣り場・穴場を現在地から探す【2026年最新】全国${totalSpotLabel}箇所以上`,
+    title: `近くの釣り場・穴場を現在地から探す【${TITLE_YEAR}年最新】全国${totalSpotLabel}箇所以上`,
     description: `近くの釣り場を現在地から近い順に表示。口コミが少なく混みにくい「穴場」${quietCount}か所も絞り込めます。`,
     type: "website",
     url: "https://tsurispot.com/fishing-spots/near-me",
@@ -254,7 +258,7 @@ const articleJsonLd = {
 const webPageJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: `近くの釣り場を探す【2026年最新】全国${totalSpotLabel}箇所以上`,
+  name: `近くの釣り場を探す【${TITLE_YEAR}年最新】全国${totalSpotLabel}箇所以上`,
   url: "https://tsurispot.com/fishing-spots/near-me",
   speakable: {
     "@type": "SpeakableSpecification",

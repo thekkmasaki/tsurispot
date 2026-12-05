@@ -4,16 +4,20 @@ import { fishingSpots } from "@/lib/data/spots";
 import { AreaFilteredSpotList, type SpotCardData } from "@/components/spots/area-filter";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
+
+// 年号は日本時間で自動更新（直書きすると年明けに古く見えて CTR が落ちる）
+const TITLE_YEAR = getTitleYearJst();
 
 export const dynamic = "force-static";
 export const revalidate = 604800;
 
 export const metadata: Metadata = {
-  title: "初心者におすすめの堤防釣りスポット一覧【2026年版】",
+  title: `初心者におすすめの堤防釣りスポット一覧【${TITLE_YEAR}年版】`,
   description:
     "堤防釣り初心者におすすめの釣りスポットを厳選紹介。足場が安定して安全な堤防・漁港・桟橋の釣り場を難易度別に掲載。駐車場・トイレ情報や釣れる魚も確認できます。初めての堤防釣りはここから。",
   openGraph: {
-    title: "初心者におすすめの堤防釣りスポット一覧【2026年版】",
+    title: `初心者におすすめの堤防釣りスポット一覧【${TITLE_YEAR}年版】`,
     description:
       "堤防釣り初心者におすすめの釣りスポットを厳選紹介。安全で足場の良い堤防・漁港を難易度別に掲載。",
     type: "website",

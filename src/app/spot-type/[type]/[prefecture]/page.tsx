@@ -17,6 +17,7 @@ import { getRelevantAffiliateProducts } from "@/lib/data/affiliate-products";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { MIN_SPOTS_PER_PREF } from "@/lib/data/spot-features";
 import { getManagedByPrefecture, MIN_MANAGED_PER_PREF } from "@/lib/managed-pond-hub";
+import { getTitleYearJst } from "@/lib/seo/title-year";
 
 type PageProps = {
   params: Promise<{ type: string; prefecture: string }>;
@@ -57,7 +58,7 @@ export async function generateMetadata({
   const spots = fishingSpots.filter(
     (s) => s.spotType === type && s.region.prefecture === pref.name
   );
-  const title = `${pref.name}の${placeShort}${spots.length}選【2026年最新】`;
+  const title = `${pref.name}の${placeShort}${spots.length}選【${getTitleYearJst()}年最新】`;
   const description = `${pref.name}の${place}${spots.length}件を紹介。釣れる魚・難易度・設備・アクセス情報を完全ガイド。初心者から上級者まで${pref.name}の${label}で釣りをするならツリスポ。`;
 
   return {

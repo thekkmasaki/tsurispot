@@ -34,6 +34,7 @@ import {
 import { getRelevantAffiliateProducts } from "@/lib/data/affiliate-products";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
 
 interface Props {
   params: Promise<{ method: string; month: string }>;
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const month = getMonthBySlug(monthSlug);
   if (!method || !month) return {};
 
-  const title = `${method.name} ${month.num}月の攻略法・釣れる魚とおすすめスポット【2026年版】`;
+  const title = `${method.name} ${month.num}月の攻略法・釣れる魚とおすすめスポット【${getTitleYearJst()}年版】`;
   const description = `${month.name}の${method.name}を徹底攻略。${month.name}に${method.name}で釣れる魚一覧、初心者にもおすすめの釣り場TOP10、水温・タックル・仕掛け情報を完全ガイド。穴場スポットや季節別のコツも紹介。`;
 
   return {

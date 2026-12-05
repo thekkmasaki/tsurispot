@@ -29,6 +29,7 @@ import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS, type FishingSpot } from "@/types";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { buildPrefMethodDescription } from "@/lib/seo/meta-description";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTitleYearJst } from "@/lib/seo/title-year";
 
 type PageProps = {
   params: Promise<{ slug: string; method: string }>;
@@ -144,7 +145,7 @@ export async function generateMetadata({
   const method = getMethodBySlug(methodSlug);
   if (!pref || !method) return { title: "ページが見つかりません" };
 
-  const title = `${pref.name}の${method.name}おすすめスポット・釣れる魚【2026年】`;
+  const title = `${pref.name}の${method.name}おすすめスポット・釣れる魚【${getTitleYearJst()}年】`;
 
   // 実データ（対応スポット件数・実績スポット名・狙える魚）を織り込んだ description。集計は cache() で本体と共有。
   const { matchingSpots, catchableFishList } = getMethodAggregates(
