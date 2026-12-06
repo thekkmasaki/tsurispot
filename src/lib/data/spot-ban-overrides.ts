@@ -471,6 +471,26 @@ const AUDIT_1125_OVERRIDES: Record<string, SpotBanOverride> = {
 // 公式で確認できたものは basis 省略（official）、公式未確認で二次情報が具体的なものは basis: "unofficial"
 // （バナーに「未確認情報」と出る）。根拠が見つからなかった坂田港は載せない。調査記録: docs/fishing-ban-unify-2026-11-28.md
 const UNIFY_1128_OVERRIDES: Record<string, SpotBanOverride> = {
+  // 2026-12-06 釣果投稿に「立ち禁の場所で釣りをさせてもらっている」と本人が書き込み（ガシラ・穴釣り）→ 堤防の一部が立入禁止との報告多数
+  "tsu-karashu-gyokou": {
+    fishingBan: {
+      scope: "partial",
+      basis: "unofficial",
+      reason:
+        "香良洲漁港は南北の堤防（突堤）に釣り禁止・立入禁止の区域があり、北側の突堤はバリケードで入れないようにしてあると、複数の釣りサイトが伝えています（2026年1月の現地確認の報告あり）。土日祝は関係者以外立入禁止になるとの情報もあります。津市・漁協の公式の公表は確認できていません。",
+      sourceUrls: [
+        "https://turiniikou.com/home/map-mie-kita/map-mie-chuubu-2/point-karasu/",
+        "https://uosoku.com/home/tokai/mie/karasg/",
+        "https://ameblo.jp/mierikimaru/entry-12699910471.html",
+        "https://www.youtube.com/watch?v=Eqfp4tq5oH4",
+      ],
+      sourceNote: "現地の看板・バリケードを伝える釣りサイトと地元の釣り船の告知（津市・漁協の公式の公表は未確認）",
+      confirmedAt: "2026-12-06",
+      alternativeSpotSlugs: ["karasugawa-kaigan-k8"],
+    },
+    description:
+      "津市香良洲町の漁港。伊勢湾に面した砂地の港で、キスやハゼが釣れる。ただし南北の堤防（突堤）には釣り禁止・立入禁止の区域があり、土日祝は関係者以外立入禁止になるとの情報もある。柵・看板・バリケードのある場所には入らず、漁業者の作業の邪魔にならない場所で釣ること。近くの香良洲海岸（サーフ）ならキスの投げ釣りが楽しめる。",
+  },
   // 2026-12-05 リールのコメント「大原港は釣り禁止ですよ」→ 2023年1月から港内釣り禁止（看板）、堤防も立入禁止との報告多数
   "ohara-port": {
     fishingBan: {
