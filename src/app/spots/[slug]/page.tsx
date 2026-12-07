@@ -1912,14 +1912,15 @@ export default async function SpotDetailPage({ params }: PageProps) {
         <LazyAd><InArticleAd media={AD_MEDIA_MOBILE} /></LazyAd>
       </div>
 
-      {/* 関連スポット・ガイド（初期状態で展開）
-          中身は折りたたみ時も常時DOM描画されている（高さ0にしているだけ）ため、
-          defaultOpen にしてもHTMLサイズは増えない。初期高さが確定するぶんCLSはむしろ改善方向。
-          隠されたコンテンツは事実上クリックされないため、回遊導線として展開しておく。 */}
+      {/* 関連スポット・ガイド（スマホは閉じて表示、md以上は常に展開）
+          2026-12: スマホでページが縦に長すぎる（この一覧だけで約3,500px）ため、スマホでは閉じた状態にした。
+          中身は閉じていても常時DOM描画される（高さ0にしているだけ）ので、内部リンクとしての
+          SEO効果は変わらない。すぐ上の「周辺の釣りスポット」は開いたまま残している。 */}
       <CollapsibleSection
         title={`${spot.region.prefecture}の関連スポット・ガイド`}
         icon={<Compass className="size-5 text-primary" />}
-        defaultOpen
+        mobileOnly
+        previewText="同じ県・同じ魚のスポット"
       >
         {/* 同じ都道府県の釣りスポット */}
         {(() => {
@@ -2004,8 +2005,10 @@ export default async function SpotDetailPage({ params }: PageProps) {
 
         {/* 広告: 関連スポット一覧の途中。
             以前は FAQ の後にあり、ページ末尾の約1,400pxに3枠（これ・モバイル広告C・フッター前）が
-            折りたたみ見出しだけを挟んで並んでいた。広告のない一覧区間（スマホで約3,500px）へ上げる。 */}
-        <LazyAd className="my-6"><InArticleAd /></LazyAd>
+            折りたたみ見出しだけを挟んで並んでいた。広告のない一覧区間（スマホで約3,500px）へ上げる。
+            2026-12: この一覧はスマホで閉じた表示になったため、閉じた枠の中（高さ0）に広告を出さないよう
+            PC幅（AD_MEDIA_DESKTOP）でだけマウントする。PCではこの一覧は常に展開されている。 */}
+        <LazyAd className="my-6"><InArticleAd media={AD_MEDIA_DESKTOP} /></LazyAd>
 
         {/* 同じ釣り方の他のスポット (Phase A 内部リンク強化) */}
         {(() => {
