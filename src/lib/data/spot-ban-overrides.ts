@@ -490,7 +490,6 @@ const AYUKAWA_NOTICE =
   "※鮎川港は観光桟橋が釣り禁止、赤灯堤防と最南端の大型堤防（外堤防の先端部）が立入禁止との情報があります。看板・柵のある場所には入らず、白灯堤防や港内の岸壁など釣りができる場所で、漁業者の作業の邪魔にならないように釣ってください。";
 const AYUKAWA_OVERRIDES: Record<string, SpotBanOverride> = {
   "oshika-ayukawa-kou": { fishingBan: AYUKAWA_BAN, notice: AYUKAWA_NOTICE },
-  "oshika-ayukawa-kou-e8": { fishingBan: AYUKAWA_BAN, notice: AYUKAWA_NOTICE },
   "ayukawa-kou6": { fishingBan: AYUKAWA_BAN, notice: AYUKAWA_NOTICE },
   "ishinomaki-ayukawa-outer-a13": { fishingBan: AYUKAWA_BAN, notice: AYUKAWA_NOTICE },
   // 鮎川浜の堤防（鮎川港に駐車）。リールの4位「金華山沖堤防」
