@@ -801,6 +801,13 @@
    "status": "unknown",
    "summary": "検索で該当施設の情報が見つからない（実在要確認）。"
   },
+  "gunma-fujioka-ayukawako": {
+   "name": "鮎川湖",
+   "pref": "群馬県",
+   "kind": "釣り堀",
+   "status": "closed",
+   "summary": "2026-12-08 リール「釣り堀 関東のおすすめTOP10」1位に「残念ながら鮎川湖は営業してません」とコメント。堰堤工事のため2025-11-16でへら・ワカサギとも終了（釣りビジョン）、再開情報なし・廃業の噂あり。"
+  },
   "gunma-itakura-yagyu-fishing-park": {
    "name": "柳生フィッシングパーク",
    "pref": "群馬県",

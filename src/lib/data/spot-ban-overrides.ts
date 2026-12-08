@@ -467,6 +467,41 @@ const AUDIT_1125_OVERRIDES: Record<string, SpotBanOverride> = {
 
 
 // ── 2026-11-28 禁止表示の統一 ──
+// ── 石巻市 鮎川港（牡鹿半島） ──
+// 2026-12-07 リール「アイナメが釣れる宮城の釣り場TOP10」に「鮎川は釣り禁止になったような」とコメント。
+// 港全体の禁止ではないが、観光桟橋は釣り禁止（看板）、赤灯堤防・最南端の大型堤防・外堤防の先端は立入禁止で
+// 警察も巡回しているとの報告が複数ある。石巻市・宮城県・漁協の公式の公表は未確認 → unofficial / partial。
+const AYUKAWA_BAN: FishingBan = {
+  scope: "partial",
+  basis: "unofficial",
+  reason:
+    "鮎川港は、港内の観光桟橋が釣り禁止（釣り禁止の看板あり）、赤灯堤防と最南端の大型堤防（外堤防の先端部）が立入禁止になっていて、警察も巡回していると、複数の釣りサイトが伝えています（2025年の現地情報）。牡鹿半島では2024〜2025年に釣り禁止の場所が増えているとの情報もあります。白灯堤防や港内の岸壁では釣りができるとされていますが、石巻市・宮城県・漁協の公式の公表は確認できていません。",
+  sourceUrls: [
+    "https://uosoku.com/home/touhoku/miyagi/ayu/",
+    "https://t.turihiroba.com/turiba1/miyagiayukawakou.html",
+    "https://turi-post.com/3502",
+    "https://prdse.net/ayukawa/",
+    "https://prdse.net/oshika-nofishing/",
+  ],
+  sourceNote: "現地の看板・立入禁止を伝える釣りサイト（石巻市・宮城県・漁協の公式の公表は未確認）",
+  confirmedAt: "2026-12-07",
+};
+const AYUKAWA_NOTICE =
+  "※鮎川港は観光桟橋が釣り禁止、赤灯堤防と最南端の大型堤防（外堤防の先端部）が立入禁止との情報があります。看板・柵のある場所には入らず、白灯堤防や港内の岸壁など釣りができる場所で、漁業者の作業の邪魔にならないように釣ってください。";
+const AYUKAWA_OVERRIDES: Record<string, SpotBanOverride> = {
+  "oshika-ayukawa-kou": { fishingBan: AYUKAWA_BAN, notice: AYUKAWA_NOTICE },
+  "ayukawa-kou6": { fishingBan: AYUKAWA_BAN, notice: AYUKAWA_NOTICE },
+  "ishinomaki-ayukawa-outer-a13": { fishingBan: AYUKAWA_BAN, notice: AYUKAWA_NOTICE },
+  // 鮎川浜の堤防（鮎川港に駐車）。リールの4位「金華山沖堤防」
+  "kinkazan-breakwater-a10": { fishingBan: AYUKAWA_BAN, notice: AYUKAWA_NOTICE },
+  // 観光桟橋そのもの。元の本文が「観光釣りスポット」と釣りを勧めているため本文を差し替える
+  "ishinomaki-ayukawa-pier-a12": {
+    fishingBan: AYUKAWA_BAN,
+    description:
+      "牡鹿半島先端、かつての捕鯨の町・鮎川の港にある観光桟橋。金華山航路の船が発着し、金華山を望む景色が楽しめる。ただし観光桟橋は釣り禁止との情報があり（看板あり）、赤灯堤防や最南端の大型堤防も立入禁止とされている。釣りをするなら、看板・柵のない白灯堤防や港内の岸壁で、船の発着や漁業者の作業の邪魔にならないようにすること。",
+  },
+};
+
 // 本文やルール欄にだけ書かれていた立入禁止・釣り禁止の告知を、同じ警告バナー（fishingBan）にそろえる。
 // 公式で確認できたものは basis 省略（official）、公式未確認で二次情報が具体的なものは basis: "unofficial"
 // （バナーに「未確認情報」と出る）。根拠が見つからなかった坂田港は載せない。調査記録: docs/fishing-ban-unify-2026-11-28.md
@@ -1118,4 +1153,5 @@ export const spotBanOverrides: Record<string, SpotBanOverride> = {
   ...Object.fromEntries(TOTTORI_GYOKO_SLUGS.map((slug) => [slug, TOTTORI_GYOKO])),
   ...AUDIT_1125_OVERRIDES,
   ...UNIFY_1128_OVERRIDES,
+  ...AYUKAWA_OVERRIDES,
 };
