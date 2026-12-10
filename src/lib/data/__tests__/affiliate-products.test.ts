@@ -6,9 +6,11 @@ describe("affiliate products data", () => {
     expect(affiliateProducts.length).toBeGreaterThan(0);
   });
 
-  it("全商品のURLがamzn.toまたはa.r10.to形式", () => {
+  it("全商品のURLがアフィリエイトリンク（amzn.to / a.r10.to / tag=tsurispot-22 付きの amazon.co.jp）", () => {
     affiliateProducts.forEach((p) => {
-      expect(p.url).toMatch(/^https:\/\/(amzn\.to|a\.r10\.to)\//);
+      const isShort = /^https:\/\/(amzn\.to|a\.r10\.to)\//.test(p.url);
+      const isTaggedAmazon = /^https:\/\/www\.amazon\.co\.jp\/.*[?&]tag=tsurispot-22(&|$)/.test(p.url);
+      expect(isShort || isTaggedAmazon, `${p.id}: ${p.url}`).toBe(true);
     });
   });
 
