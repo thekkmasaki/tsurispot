@@ -447,7 +447,7 @@ export const additionalSpotsChubu: FishingSpot[] = [
     id: "s70",
     name: "碧南海釣り広場",
     slug: "hekinan-fishing-park",
-    description: "碧南釣り広場はサビキのアジ、ちょい投げのハゼが年中釣れる無料施設。火力発電所の温排水口近くにあり、冬でも魚が集まり年中楽しめる。柵付きで家族連れも安心して釣りができ、無料駐車場やトイレも完備。",
+    description: "碧南釣り広場はサビキのアジ、足元で釣るハゼが楽しめる無料施設。火力発電所の温排水口近くにあり、冬でも魚が集まり年中楽しめる。柵付きで家族連れも安心して釣りができ、無料駐車場やトイレも完備。投げ釣り・ひっかけ釣りは禁止で、ルアー釣りも禁止とする情報が多いので、ショアジギングなどの投げる釣りはしないこと。",
     latitude: 34.8528,
     longitude: 136.9694,
     address: "〒447-0824 愛知県碧南市港南町2丁目8-2 中部電力 釣り広場",
@@ -468,8 +468,7 @@ export const additionalSpotsChubu: FishingSpot[] = [
     reviewCount: 167, googleRating: 3.4, googleReviewCount: 13,
     catchableFish: [
       { fish: fish("aji"), monthStart: 5, monthEnd: 11, peakSeason: true, catchDifficulty: "easy", recommendedTime: "朝マヅメ", method: "サビキ釣り" },
-      { fish: fish("haze"), monthStart: 7, monthEnd: 12, peakSeason: true, catchDifficulty: "easy", recommendedTime: "日中", method: "ちょい投げ" },
-      { fish: fish("suzuki"), monthStart: 1, monthEnd: 12, peakSeason: false, catchDifficulty: "medium", recommendedTime: "夕マヅメ", method: "ルアー" },
+      { fish: fish("haze"), monthStart: 7, monthEnd: 12, peakSeason: true, catchDifficulty: "easy", recommendedTime: "日中", method: "ミャク釣り（足元）" },
       { fish: fish("kurodai"), monthStart: 4, monthEnd: 11, peakSeason: false, catchDifficulty: "medium", recommendedTime: "朝マヅメ", method: "ウキフカセ" },
     ],
     bestTimes: [
@@ -491,7 +490,7 @@ export const additionalSpotsChubu: FishingSpot[] = [
       contactUrl: "https://www.hekinan-kanko.jp/highlight/detail/14/",
       closedDays: "年中無休",
       fishingFee: "無料",
-      notes: ["利用時間と禁止事項は公式ページに記載がありません。現地の掲示に従ってください", "「碧南海釣り公園」は同じ釣り広場の別称で、別の有料施設はありません"],
+      notes: ["利用時間と禁止事項は公式ページに記載がありません。現地の掲示に従ってください", "投げ釣り・ひっかけ釣り・投網は禁止と複数の釣りサイトが伝えています。ルアーは「禁止」とする情報が多く、「投げなければ可」とする情報もあります（2026-12 利用者から「ショアジギをやったら怒られる」との指摘）", "「碧南海釣り公園」は同じ釣り広場の別称で、別の有料施設はありません"],
       verifiedAt: "2026-11-20",
       sourceUrl: "https://www.city.hekinan.lg.jp/soshiki/kaihatsu_suido/toshi_seibi/park_info/13828.html",
     },
