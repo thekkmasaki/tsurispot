@@ -6,18 +6,20 @@
  *   node scripts/catch-evidence/fetch-weekly-reports.mjs --stdout   # 書き込まずに件数だけ表示
  *
  * 目的: 週報は「日付・出典つきの、釣り場ごとの釣果」なのに、サイトでは直近4週間の「最新釣果」表示にしか
- * 使っていない。全期間ぶんを集めて、スポット×魚種の根拠（build-evidence.mjs）にする。
+ * 使っていない。全期間ぶんを集めて、スポット×魚種の根拠（build-weekly-evidence.mjs）にする。
  *
  * 取得元（scripts/sns/weekly-carousel/data.mjs と同じ二段構え）:
  *   - MICROCMS_API_KEY があれば microCMS API（環境変数、無ければ .env.local）
  *   - 無ければ公開サイト（sitemap.xml → 各記事のHTML）
  *
- * ここでは「CMSにある表の写し」だけを作る。魚名の正規化・スポットの照合はしない（build-evidence.mjs の役割）。
- * 表は 2026-03 の初期が4列（スポット・魚種・釣り方・好調度）、以降が5列（＋サイズ）。見出し行で列を判定する。
+ * ここでは「CMSにある表の写し」だけを作る。魚名の正規化・スポットの照合はしない（build-weekly-evidence.mjs の役割）。
+ * 表の読み取り（4列／5列、見出しの揺れ）は src/lib/catch-evidence/weekly-table.ts。
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { build } from "esbuild";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const OUT = path.join(ROOT, "scripts/catch-evidence/data/weekly-raw.json");
@@ -112,66 +114,28 @@ async function fetchFromSite() {
 }
 
 // ── 表の読み取り ─────────────────────────────────────────
+// 読み取りの本体は src/lib/catch-evidence/weekly-table.ts（テストもそちら）。
+// build-weekly-evidence.mjs と同じく esbuild で一時的にまとめて読み込む。
 
-const text = (s) => decode(s.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
-
-const COLUMN_OF = [
-  [/スポット|釣り場|ポイント|場所/, "spot"],
-  [/魚種|魚/, "fish"],
-  [/サイズ|型|大きさ/, "size"],
-  [/釣り方|仕掛|釣法/, "method"],
-  [/好調度|調子|状況/, "heat"],
-];
-
-/** 見出しセルの並びから列の位置を決める。見出しが無い表は列数から推定（5列=サイズあり、4列=なし） */
-function columnIndex(headerCells, width) {
-  const idx = {};
-  headerCells.forEach((h, i) => {
-    for (const [re, name] of COLUMN_OF) {
-      if (idx[name] === undefined && re.test(h)) {
-        idx[name] = i;
-        break;
-      }
-    }
-  });
-  if (idx.spot !== undefined && idx.fish !== undefined) return idx;
-  return width >= 5 ? { spot: 0, fish: 1, size: 2, method: 3, heat: 4 } : { spot: 0, fish: 1, method: 2, heat: 3 };
-}
-
-/** 記事HTML → 「釣果速報（一覧）」表の行 */
-export function parseReportRows(html) {
-  const src = html ?? "";
-  const at = src.search(/釣果速報/);
-  const from = at >= 0 ? src.slice(at) : src;
-  const table = /<table[\s\S]*?<\/table>/i.exec(from)?.[0] ?? "";
-  if (!table) return [];
-  const header = [...(/<thead[\s\S]*?<\/thead>/i.exec(table)?.[0] ?? "").matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)].map((m) => text(m[1]));
-  const rows = [];
-  for (const tr of table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
-    const cells = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((c) => c[1]);
-    if (cells.length < 3) continue;
-    const col = columnIndex(header, cells.length);
-    const spotCell = cells[col.spot] ?? "";
-    const spotSlug = /href="(?:https?:\/\/(?:www\.)?tsurispot\.com)?\/spots\/([a-z0-9-]+)\/?"/i.exec(spotCell)?.[1] ?? null;
-    const heatCell = col.heat !== undefined ? cells[col.heat] ?? "" : "";
-    rows.push({
-      spot: text(spotCell),
-      spotSlug,
-      fish: text(cells[col.fish] ?? ""),
-      size: col.size !== undefined ? text(cells[col.size] ?? "") : "",
-      method: col.method !== undefined ? text(cells[col.method] ?? "") : "",
-      heat: (heatCell.match(/🔥/g) ?? []).length,
+async function loadTableParser() {
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), "tsurispot-weekly-table-"));
+  const outfile = path.join(tmpDir, "weekly-table.mjs");
+  try {
+    await build({
+      entryPoints: [path.join(ROOT, "src/lib/catch-evidence/weekly-table.ts")],
+      bundle: true,
+      format: "esm",
+      platform: "node",
+      outfile,
+      logLevel: "error",
     });
+    return await import(pathToFileURL(outfile).href);
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
   }
-  return rows;
 }
 
-/** 冒頭やタイトルにある対象期間（例 "3/14〜3/20"）。無ければ null */
-function reportPeriod(title, html) {
-  const head = `${title} ${text((html ?? "").slice(0, 1500))}`;
-  const m = /(\d{1,2})\/(\d{1,2})\s*[〜～~-]\s*(\d{1,2})\/(\d{1,2})/.exec(head);
-  return m ? `${+m[1]}/${+m[2]}〜${+m[3]}/${+m[4]}` : null;
-}
+const { parseReportRows, reportPeriod } = await loadTableParser();
 
 function toRecord(post) {
   const week = /(\d{4})-(\d{2})-week(\d)/.exec(post.slug);
