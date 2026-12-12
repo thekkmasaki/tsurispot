@@ -5,7 +5,9 @@ import {
   fishRegionalAptitude,
   spotTypeOverrides,
   getSpotTypeAptitude,
+  getCatchTier,
 } from "@/lib/data/fish-aptitude";
+import { fishingSpots } from "@/lib/data/spots";
 import { fishRegionalSeasons } from "@/lib/data/fish-regional-seasons";
 import { resolveBroadSea } from "@/lib/geo/sea-label";
 import type { RegionSlug, SpotSummary } from "@/types";
@@ -141,5 +143,35 @@ describe("地域偏重の是正（アオリイカ）", () => {
 
   it("△まずまず（fair）が実際に生成されている（デッドコード解消）", () => {
     expect(spots.some((s) => s.catchRating === "fair")).toBe(true);
+  });
+});
+
+describe("何も釣れないスポットを出さない", () => {
+  it("魚が載っている全スポットで、表示される魚（excluded 以外）が1種以上ある", () => {
+    const empty = fishingSpots
+      .filter((s) => s.catchableFish.length > 0)
+      .filter((s) => !s.catchableFish.some((cf) => getCatchTier(s, cf.fish.slug) !== "excluded"))
+      .map((s) => s.slug);
+    expect(empty).toEqual([]);
+  });
+
+  it("出典つきの魚は地形の一般則では excluded にならない（海の魚の釣り堀）", () => {
+    const pond = fishingSpots.filter(
+      (s) => s.spotType === "pond" && s.catchableFish.some((cf) => cf.source && cf.fish.category === "sea"),
+    );
+    expect(pond.length).toBeGreaterThan(0);
+    for (const s of pond) {
+      for (const cf of s.catchableFish) {
+        if (cf.source && cf.fish.category === "sea") {
+          expect(getCatchTier(s, cf.fish.slug), `${s.slug} ${cf.fish.slug}`).not.toBe("excluded");
+        }
+      }
+    }
+  });
+
+  it("琵琶湖の護岸・漁港は湖として扱い、淡水魚が表示される", () => {
+    const hikone = fishingSpots.find((s) => s.slug === "hikone-kou-k8")!;
+    expect(hikone.spotType).toBe("lake");
+    expect(getCatchTier(hikone, "blackbass")).not.toBe("excluded");
   });
 });
