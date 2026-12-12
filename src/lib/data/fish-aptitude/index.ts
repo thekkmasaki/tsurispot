@@ -119,7 +119,11 @@ function resolveRegionalLevel(spot: FishingSpot, apt: FishRegionalAptitude): Apt
 
 const assessmentCache = new Map<string, CatchAssessment | null>();
 
-function computeAssessment(spot: FishingSpot, fishSlug: string): CatchAssessment | null {
+/**
+ * strict=true は 2026-12 の変更前の判定（出典の例外・池の放流魚の例外なし）。
+ * SNS（毎日リール）は投稿の顔ぶれを変えないよう strict を使う。
+ */
+function computeAssessment(spot: FishingSpot, fishSlug: string, strict = false): CatchAssessment | null {
   // 同一スポット同一魚の複数エントリ（春/秋エギング等）はベスト値で集約
   let found = false;
   let anyPeak = false;
@@ -149,9 +153,10 @@ function computeAssessment(spot: FishingSpot, fishSlug: string): CatchAssessment
   // ただし出典つきの魚は、地形と点数のゲートでは落とさない（海の魚を放流する釣り堀、
   // 河口の海水魚など、出典がある掲載を地形の一般則で消さないため）。生息域外は出典があっても落とす。
   // 例外: 池・管理釣り場は放流魚（イトウ・サクラマス・海の魚）なので、出典があれば地域の一般則でも落とさない。
-  const stocked = spot.spotType === "pond" && anySource;
+  const bypass = anySource && !strict;
+  const stocked = spot.spotType === "pond" && bypass;
   if (regional === 0 && !stocked) return { tier: "excluded", score: 0 };
-  if (!anySource) {
+  if (!bypass) {
     if (terrain === 0) return { tier: "excluded", score: 0 };
     if (regional === 1 && terrain === 1) return { tier: "excluded", score: 0 };
   }
@@ -164,7 +169,7 @@ function computeAssessment(spot: FishingSpot, fishSlug: string): CatchAssessment
     spot.rating * 2.4;
 
   let tier: CatchTier;
-  if (score < 28) tier = anySource ? "fair" : "excluded";
+  if (score < 28) tier = bypass ? "fair" : "excluded";
   else if (regional <= 1 || terrain <= 1) tier = "fair"; // 境界域（出典つきの地形不適合を含む）は最高でも△
   else if (score >= 70 && regional >= 3 && terrain >= 2) tier = "excellent";
   else if (score >= 45) tier = "good";
@@ -224,6 +229,22 @@ export function getCatchScore(spot: FishingSpot, fishSlug: string): number {
  */
 export function isFishListedAtSpot(spot: FishingSpot, fishSlug: string): boolean {
   return getCatchTier(spot, fishSlug) !== "excluded";
+}
+
+const strictCache = new Map<string, boolean>();
+
+/**
+ * 変更前の判定での掲載可否（出典の例外・安全網なし）。
+ * SNS の自動投稿（毎日リール）の候補選びだけで使い、投稿の顔ぶれを変えない。
+ */
+export function isFishListedAtSpotStrict(spot: FishingSpot, fishSlug: string): boolean {
+  const key = `${spot.id}|${fishSlug}`;
+  let v = strictCache.get(key);
+  if (v === undefined) {
+    v = (computeAssessment(spot, fishSlug, true)?.tier ?? "excluded") !== "excluded";
+    strictCache.set(key, v);
+  }
+  return v;
 }
 
 /** この魚種に地域適性データが投入済みか（テスト・レポート用） */

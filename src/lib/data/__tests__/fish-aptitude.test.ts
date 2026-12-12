@@ -6,6 +6,7 @@ import {
   spotTypeOverrides,
   getSpotTypeAptitude,
   getCatchTier,
+  isFishListedAtSpotStrict,
 } from "@/lib/data/fish-aptitude";
 import { fishingSpots } from "@/lib/data/spots";
 import { fishRegionalSeasons } from "@/lib/data/fish-regional-seasons";
@@ -169,9 +170,14 @@ describe("何も釣れないスポットを出さない", () => {
     }
   });
 
-  it("琵琶湖の護岸・漁港は湖として扱い、淡水魚が表示される", () => {
+  it("全部の魚がルールで外れる釣り場（琵琶湖の彦根港）でも、表示される魚がある", () => {
     const hikone = fishingSpots.find((s) => s.slug === "hikone-kou-k8")!;
-    expect(hikone.spotType).toBe("lake");
-    expect(getCatchTier(hikone, "blackbass")).not.toBe("excluded");
+    expect(hikone.catchableFish.some((cf) => getCatchTier(hikone, cf.fish.slug) !== "excluded")).toBe(true);
+  });
+
+  it("SNS用の判定は変更前のまま（出典つきでも釣り堀の海の魚は候補にしない）", () => {
+    const bonds = fishingSpots.find((s) => s.slug === "chiba-tomisato-bonds-fishing-park")!;
+    expect(getCatchTier(bonds, "madai")).not.toBe("excluded");
+    expect(isFishListedAtSpotStrict(bonds, "madai")).toBe(false);
   });
 });

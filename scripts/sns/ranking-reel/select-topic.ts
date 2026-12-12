@@ -2,7 +2,7 @@
  * SNSランキング投稿のお題選定（県×月×魚種 TOP10）
  *
  * サイトの県×月×魚種ページ（/prefecture/[slug]/[month]/[fishSlug]）と同じ掲載基準
- * （釣れる度ゲート isFishListedAtSpot + 月範囲）でスポットを抽出し、
+ * （釣れる度ゲート isFishListedAtSpotStrict ＝2026-12の変更前の判定 + 月範囲）でスポットを抽出し、
  * 旬 → 釣れる度スコア → rating の順に並べる。
  *
  * 使い方:
@@ -14,7 +14,7 @@
 import { fishingSpots } from "@/lib/data/spots";
 import { fishSpecies } from "@/lib/data/fish";
 import { prefectures } from "@/lib/data/prefectures";
-import { getEligiblePrefMonthFishCombos, getCatchScore, isFishListedAtSpot } from "@/lib/data";
+import { getEligiblePrefMonthFishCombos, getCatchScore, isFishListedAtSpotStrict } from "@/lib/data";
 import { MONTHS, isMonthInRange } from "@/lib/data/fishing-methods";
 import { resolveSpotImageSrc } from "@/lib/data/spot-image-resolver";
 import { SPOT_TYPE_LABELS } from "@/types";
@@ -142,7 +142,7 @@ function areaGroups(spots: Spot[], national: boolean): { area: Area; count: numb
 
 function matchingSpots(area: Area, fishSlug: string) {
   return fishingSpots
-    .filter((s) => area.prefNames.has(s.region.prefecture) && snsSafe(s) && !spotExcluded(s.slug, fishSlug) && isFishListedAtSpot(s, fishSlug))
+    .filter((s) => area.prefNames.has(s.region.prefecture) && snsSafe(s) && !spotExcluded(s.slug, fishSlug) && isFishListedAtSpotStrict(s, fishSlug))
     .map((spot) => {
       const cfs = spot.catchableFish.filter(
         (cf) => cf.fish.slug === fishSlug && isMonthInRange(monthNum, cf.monthStart, cf.monthEnd)
@@ -304,7 +304,7 @@ interface Candidate {
 const candidates: Candidate[] = [];
 
 // 1) 魚種 × 県（サイトの県×月×魚ページと同じ基準）
-for (const c of getEligiblePrefMonthFishCombos(MIN_FOR_POST)) {
+for (const c of getEligiblePrefMonthFishCombos(MIN_FOR_POST, true)) {
   if (c.monthSlug !== month.slug) continue;
   const fish = fishBySlug.get(c.fishSlug);
   const p = prefectures.find((x) => x.slug === c.prefSlug);

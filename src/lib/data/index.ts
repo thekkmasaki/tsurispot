@@ -4,7 +4,7 @@ import { fishingSpots } from "./spots";
 import { prefectures } from "./prefectures";
 import { MONTHS, isMonthInRange } from "./fishing-methods";
 import { fishMetadata } from "./fish-metadata";
-import { getCatchAssessment, isFishListedAtSpot } from "./fish-aptitude";
+import { getCatchAssessment, isFishListedAtSpot, isFishListedAtSpotStrict } from "./fish-aptitude";
 import { monthlyGuides } from "./monthly-guides";
 import { prefectureInfoList } from "./prefecture-info";
 
@@ -391,7 +391,8 @@ export const MATRIX_MIN_SPOTS = 2;
  * 索引は広いが事前生成は厳選、という非対称でロングテール index と容量を両立する。
  */
 export function getEligiblePrefMonthFishCombos(
-  minSpots: number = MATRIX_MIN_SPOTS
+  minSpots: number = MATRIX_MIN_SPOTS,
+  strict = false
 ): { prefSlug: string; monthSlug: string; fishSlug: string; count: number }[] {
   const out: {
     prefSlug: string;
@@ -410,7 +411,7 @@ export function getEligiblePrefMonthFishCombos(
         // 同一スポット内の複数エントリ（釣法・期間違い）を 1 スポットに正規化
         const seen = new Set<string>();
         for (const cf of spot.catchableFish) {
-          if (!isFishListedAtSpot(spot, cf.fish.slug)) continue; // 適性ゲート
+          if (!(strict ? isFishListedAtSpotStrict : isFishListedAtSpot)(spot, cf.fish.slug)) continue; // 適性ゲート（SNSは変更前の判定）
           if (isMonthInRange(month.num, cf.monthStart, cf.monthEnd)) {
             seen.add(cf.fish.slug);
           }
@@ -708,7 +709,7 @@ export function getIndexablePrefMonthFishCombos(): {
 }
 
 // 釣れる度ゲート（県×魚種/マトリクスページの掲載判定・テストで共用）
-export { isFishListedAtSpot, getCatchTier, getCatchScore, hasRegionalAptitude } from "./fish-aptitude";
+export { isFishListedAtSpot, isFishListedAtSpotStrict, getCatchTier, getCatchScore, hasRegionalAptitude } from "./fish-aptitude";
 
 // 全データのエクスポート
 export { fishSpecies } from "./fish";
