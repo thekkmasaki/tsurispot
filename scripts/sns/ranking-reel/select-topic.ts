@@ -86,6 +86,10 @@ const SNS_EXCLUDE_SLUGS = new Set([
   // 2026-11-24 サワラ千葉TOP10リールに「片貝漁港は釣り禁止」とコメントが2件。民間サイトで右岸約200m・北堤防・
   // 新堤防先端の立入禁止が複数報告されているが、九十九里町・漁協の公式発表は未確認のため fishingBan は付けない
   "katakai-gyoko", "kujukuri-katakai-shinteibu-a13",
+  // 2026-12-03 アオリイカ福岡TOP10リールに「芥屋は漁港内一部釣り禁止」とコメント。糸島市・糸島漁協の看板
+  // （県 https://www.pref.fukuoka.lg.jp/uploaded/attachment/151427.pdf 「立入禁止区域内は釣り禁止」）は市内漁港全般向けで、
+  // 芥屋漁港のどの区域が禁止かを示す一次情報は見つからないため fishingBan は付けない
+  "itoshima-keya-port", "itoshima-keya-gyokou",
 ]);
 // 2026-11-25 個別調査（掲載候補を1件ずつ WebSearch。二次情報も含む）で禁止・立入禁止の指摘が見つかった所。
 // 一部禁止でも「〇〇港」と載せると全体で釣れるように見えるので除く（禁止が解除済み＝lifted は除かない）
