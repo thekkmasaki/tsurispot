@@ -70,3 +70,6 @@ scripts/instagram/node_modules/
 
 # 管理釣り場スキルの作業キャッシュ
 .managed-cache/
+
+# 釣果週報の表の写し（fetch-weekly-reports.mjs が作る中間ファイル。根拠データ本体は src/lib/data/generated/）
+scripts/catch-evidence/data/
