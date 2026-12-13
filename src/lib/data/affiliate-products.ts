@@ -53,6 +53,7 @@ const HIGH_VALUE_PRODUCT_IDS = new Set([
   "af-tackle-box",        // タックルボックス ¥3,000-5,000
   "af-fishing-bag-large", // バッグ40L ¥3,000-5,000
   "af-heated-vest",       // 電熱ベスト ¥3,000-6,000
+  "af-daiwa-inner-down",  // ダイワ インナーダウン ¥12,000-16,000
   "af-lifejacket",        // ライフジャケット ¥3,000-8,000
   "af-shimano-polarized-wellington", // 偏光グラス ¥5,000-10,000
 ]);
@@ -204,6 +205,28 @@ export const affiliateProducts: AffiliateProduct[] = [
     seasons: ["winter"],
     category: "wear",
     priceRange: "¥1,500〜3,000",
+  },
+  // 2026-12 ダイワの冬ウェア（Amazon）。短縮URLが無い商品は tag=tsurispot-22 付きの直リンク
+  {
+    id: "af-daiwa-inner-down",
+    name: "ダイワ ライトインナーストレッチダウンジャケット DJ-2620",
+    url: "https://www.amazon.co.jp/dp/B08MM9R8Q5?tag=tsurispot-22",
+    description: "ダウン90%の薄手インナーダウン。伸びる生地で竿を振っても突っ張らず、レインウェアや防寒着の下に重ねれば冬の堤防・夜釣りでも芯から暖かい。",
+    methodKeywords: [],
+    seasons: ["winter"],
+    category: "wear",
+    priceRange: "¥12,000〜16,000",
+    isRecommended: true,
+  },
+  {
+    id: "af-daiwa-winter-suit",
+    name: "ダイワ RAINMAX ウインタースーツ DW-3526",
+    url: "https://www.amazon.co.jp/s?k=%E3%83%80%E3%82%A4%E3%83%AF+DW-3526&tag=tsurispot-22",
+    description: "2026年秋冬モデルの上下セットの防寒スーツ。防水のRAINMAX生地に中綿入りで、船釣りや真冬の堤防で波しぶき・雨・風をまとめて防ぐ。ダイワの防寒スーツでは手の届きやすい価格帯。",
+    methodKeywords: [],
+    seasons: ["winter"],
+    category: "wear",
+    priceRange: "¥25,000〜32,000",
   },
   {
     id: "af-heated-vest",
