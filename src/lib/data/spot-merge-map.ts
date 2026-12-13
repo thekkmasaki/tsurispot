@@ -608,6 +608,9 @@ export const spotMergeMap: Readonly<Record<string, string>> = {
   // 2026-11-27 福岡アオリイカのリールに「西浦は福岡市西区ですが？」とコメント。糸島・西浦漁港は
   // 住所「糸島市西浦」・座標とも誤り（実在の西浦漁港は福岡市西区西浦の1港のみ）→ 正しい住所のページへ統合。
   "nishiura-gyokou-itoshima-w6": "nishiura-gyoko-teibo-fukuoka", // 糸島・西浦漁港 → 西浦漁港堤防
+  // 2026-12-03 福岡アオリイカのリールのコメント調査で判明。芥屋漁港は糸島市志摩芥屋の1港（県の漁港資料）で、
+  // 同名ページが2件あった。敗者は座標が港から約1.7km南にずれ、住所に番地なし → 番地・座標が正しい側へ統合。
+  "itoshima-keya-gyokou": "itoshima-keya-port", // 糸島・芥屋漁港 → 糸島・芥屋漁港
 };
 
 // 敗者の釣れる魚を勝者へ引き継がない統合（敗者の魚種に出典が無く、勝者に無い魚を足すと裏付けの無い魚が増えるもの）。
@@ -616,4 +619,5 @@ export const spotMergeNoFishInherit: ReadonlySet<string> = new Set([
   "aki-gyokou-w6", // ハゼ（出典なし）
   "nishiura-gyokou-fukuoka", // 位置が誤り・出典なし（クロダイ・ヒラメ）
   "nishiura-gyokou-itoshima-w6", // 位置が誤り・出典なし（クロダイ・ヒラメ）
+  "itoshima-keya-gyokou", // 位置が誤り・出典なし（サワラ）
 ]);
