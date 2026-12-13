@@ -502,6 +502,35 @@ const AYUKAWA_OVERRIDES: Record<string, SpotBanOverride> = {
   },
 };
 
+// ── 下田港 犬走堤防・犬走島 ──
+// 2026-12-13 メバルのリールに「犬走は釣り禁止ですよ？」とコメント。入口に立入禁止の表示と簡易バリケードがあり、
+// 陸続きの犬走島も立入禁止との報告が複数（2018年ごろから）。下田市・静岡県の公式の公表は未確認 → unofficial / full。
+const INUBASHIRI_BAN: FishingBan = {
+  scope: "full",
+  basis: "unofficial",
+  reason:
+    "下田港の犬走堤防は入口に立入禁止の表示と簡易バリケードがあり、堤防と陸続きの犬走島も立入禁止になっていると、複数の釣りサイトが伝えています（2018年ごろから立入禁止との情報、2026年4月の更新でも釣り禁止の扱い）。下田市・静岡県の公式の公表は確認できていません。",
+  sourceUrls: [
+    "https://tsuricast.jp/shizuoka/higashi-izu/shimoda/shimoda-ko-inubashiri",
+    "https://turidoco.com/home/blog/388",
+    "https://uosoku.com/home/tokai/shizuoka/izu/inu/",
+  ],
+  sourceNote: "現地の立入禁止表示・バリケードを伝える釣りサイト（下田市・静岡県の公式の公表は未確認）",
+  confirmedAt: "2026-12-13",
+};
+const INUBASHIRI_OVERRIDES: Record<string, SpotBanOverride> = {
+  "shimoda-inubashiri-breakwater": {
+    fishingBan: INUBASHIRI_BAN,
+    description:
+      "下田港の東側にある犬走堤防。以前はサビキやエギング、カゴ釣りで人気の釣り場だったが、現在は入口に立入禁止の表示と簡易バリケードがあり、釣り禁止・立入禁止になっているとの情報が多い。陸続きの犬走島も立入禁止とされる。堤防には入らず、下田港の釣りができる場所を選ぶこと。",
+  },
+  "shimoda-inubashiri-e8": {
+    fishingBan: INUBASHIRI_BAN,
+    description:
+      "下田港内にある犬走島。以前は堤防からグレやイシダイ、アオリイカが狙えたが、現在は犬走堤防とあわせて立入禁止になっているとの情報が多い。島と堤防には入らず、下田港の釣りができる場所を選ぶこと。",
+  },
+};
+
 // 本文やルール欄にだけ書かれていた立入禁止・釣り禁止の告知を、同じ警告バナー（fishingBan）にそろえる。
 // 公式で確認できたものは basis 省略（official）、公式未確認で二次情報が具体的なものは basis: "unofficial"
 // （バナーに「未確認情報」と出る）。根拠が見つからなかった坂田港は載せない。調査記録: docs/fishing-ban-unify-2026-11-28.md
@@ -1154,4 +1183,5 @@ export const spotBanOverrides: Record<string, SpotBanOverride> = {
   ...AUDIT_1125_OVERRIDES,
   ...UNIFY_1128_OVERRIDES,
   ...AYUKAWA_OVERRIDES,
+  ...INUBASHIRI_OVERRIDES,
 };
