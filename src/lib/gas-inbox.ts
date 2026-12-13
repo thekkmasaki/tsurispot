@@ -12,13 +12,19 @@ import { redis } from "@/lib/redis";
  * あわせて Redis に控えを残し、GAS 側で取りこぼしても内容が消えないようにする。
  */
 
-export type InboxType = "contact" | "shop_listing" | "paid_inquiry_basic" | "paid_inquiry_pro";
+export type InboxType =
+  | "contact"
+  | "shop_listing"
+  | "paid_inquiry_basic"
+  | "paid_inquiry_pro"
+  | "spot_report";
 
 const LABELS: Record<InboxType, string> = {
   contact: "【お問い合わせ】",
   shop_listing: "【店舗掲載申請】",
   paid_inquiry_basic: "【ベーシック問い合わせ】",
   paid_inquiry_pro: "【プロ問い合わせ】",
+  spot_report: "【スポットの問題報告】",
 };
 
 const INBOX_KEY = "inbox:forms";
