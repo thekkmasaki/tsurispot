@@ -471,6 +471,7 @@ export const additionalSpotsChubu: FishingSpot[] = [
       { fish: fish("haze"), monthStart: 7, monthEnd: 12, peakSeason: true, catchDifficulty: "easy", recommendedTime: "日中", method: "ミャク釣り（足元）" },
       { fish: fish("suzuki"), monthStart: 1, monthEnd: 12, peakSeason: false, catchDifficulty: "medium", recommendedTime: "夕マヅメ", method: "電気ウキ釣り（足元）" },
       { fish: fish("kurodai"), monthStart: 4, monthEnd: 11, peakSeason: false, catchDifficulty: "medium", recommendedTime: "朝マヅメ", method: "ウキフカセ" },
+      { fish: fish("kasago"), monthStart: 1, monthEnd: 12, peakSeason: false, catchDifficulty: "easy", recommendedTime: "夕マヅメ", method: "穴釣り（足元）", source: "イシグロ" },
     ],
     bestTimes: [
       { label: "朝マヅメ", timeRange: "05:20〜07:00", rating: "best" },
@@ -486,6 +487,14 @@ export const additionalSpotsChubu: FishingSpot[] = [
     ],
     safetyLevel: "safe",
     safetyNotes: ["柵付き施設で安全", "駐車場・トイレ完備"],
+    // 公式ページに禁止事項の記載なし。現地掲示として複数の釣りサイトが伝える内容（2026-12 確認）。verifiedAt は付けない
+    rules: {
+      castingAllowed: false,
+      lureAllowed: false,
+      chumAllowed: true,
+      fishingLicenseRequired: false,
+      otherRules: ["ひっかけ（さっかけ）釣り・投網は禁止と現地掲示を伝える情報があります", "エサ釣りで足元を狙う釣り場です。現地の掲示に従ってください"],
+    },
     managementInfo: {
       organizationName: "碧南釣り広場（JERA碧南火力発電所の護岸を無料開放）",
       contactUrl: "https://www.hekinan-kanko.jp/highlight/detail/14/",

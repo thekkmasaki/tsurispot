@@ -616,4 +616,6 @@ export const spotMergeNoFishInherit: ReadonlySet<string> = new Set([
   "aki-gyokou-w6", // ハゼ（出典なし）
   "nishiura-gyokou-fukuoka", // 位置が誤り・出典なし（クロダイ・ヒラメ）
   "nishiura-gyokou-itoshima-w6", // 位置が誤り・出典なし（クロダイ・ヒラメ）
+  "hekinan-umitsuri-park", // 実在しない有料施設の情報。カレイ投げ釣り・エギング・メバリング・タコエギ・カゴ釣りは投げ釣り・ルアー禁止の碧南海釣り広場と矛盾
+  "hekinan-fishing-spot", // キス・ハゼのちょい投げは碧南海釣り広場の投げ釣り禁止と矛盾（カサゴ穴釣りは勝者側に直接記載）
 ]);
