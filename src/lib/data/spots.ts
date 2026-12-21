@@ -1,4 +1,4 @@
-import { FishingSpot, Region, SpotRules } from "@/types";
+import { CatchableFish, FishingSpot, Region, SpotRules } from "@/types";
 import spotRegionOverrides from "./generated/spot-region-overrides.json";
 import { allRawSpots } from "./spots-registry";
 import { spotRulesBatch } from "./spots-rules-batch";
@@ -11,6 +11,8 @@ import { spotTipsAdd } from "./spot-tips-add";
 import { spotBanOverrides } from "./spot-ban-overrides";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
+import { spotWeeklyEvidenceFixes } from "./spot-weekly-evidence-fixes";
+import { getFishBySlug } from "./fish";
 
 // 重複排除で消えたslugから勝者slugへのマップ（自動リダイレクト用）
 export const dedupRedirects = new Map<string, string>();
@@ -284,9 +286,82 @@ function applyFacilityOverrides(spots: FishingSpot[]): FishingSpot[] {
   });
 }
 
+/** 月の集合を、いちばん長い空白を外した連続範囲（年またぎ可）にする。11か月以上なら通年 */
+export function monthsToRange(months: Iterable<number>): { monthStart: number; monthEnd: number } {
+  const set = new Set(months);
+  if (set.size >= 11) return { monthStart: 1, monthEnd: 12 };
+  let bestLen = -1;
+  let bestStart = 1;
+  for (let s = 1; s <= 12; s++) {
+    if (set.has(s)) continue;
+    let len = 0;
+    while (len < 12 && !set.has(((s - 1 + len) % 12) + 1)) len++;
+    if (len > bestLen) {
+      bestLen = len;
+      bestStart = s;
+    }
+  }
+  return { monthStart: ((bestStart - 1 + bestLen) % 12) + 1, monthEnd: ((bestStart - 2 + 12) % 12) + 1 };
+}
+
+function rangeMonths(start: number, end: number): number[] {
+  const out: number[] = [];
+  for (let m = start, i = 0; i < 12; i++, m = (m % 12) + 1) {
+    out.push(m);
+    if (m === end) break;
+  }
+  return out;
+}
+
+const FISH_DIFFICULTY: Record<string, CatchableFish["catchDifficulty"]> = {
+  beginner: "easy",
+  intermediate: "medium",
+  advanced: "hard",
+};
+
+/**
+ * 釣果週報の記録で「釣れる魚」を足す・時期を広げる（spot-weekly-evidence-fixes.ts）。
+ * 既にある魚（ブリとイナダは同じ魚として扱う）は時期を広げるだけで、狭めない。
+ */
+function applyWeeklyEvidenceFixes(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    const fixes = spotWeeklyEvidenceFixes[spot.slug];
+    if (!fixes) return spot;
+    let catchableFish = spot.catchableFish;
+    for (const fix of fixes) {
+      const family = fix.fish === "buri" || fix.fish === "inada" ? ["buri", "inada"] : [fix.fish];
+      const exact = catchableFish.findIndex((cf) => cf.fish.slug === fix.fish);
+      const idx = exact >= 0 ? exact : catchableFish.findIndex((cf) => family.includes(cf.fish.slug));
+      if (idx >= 0) {
+        const cf = catchableFish[idx];
+        const range = monthsToRange([...rangeMonths(cf.monthStart, cf.monthEnd), ...fix.months]);
+        catchableFish = catchableFish.map((c, i) => (i === idx ? { ...c, ...range } : c));
+        continue;
+      }
+      const fish = fix.add ? getFishBySlug(fix.fish) : undefined;
+      if (!fix.add || !fish) continue;
+      catchableFish = [
+        ...catchableFish,
+        {
+          fish,
+          ...monthsToRange(fix.months),
+          peakSeason: false,
+          catchDifficulty: fix.add.catchDifficulty ?? FISH_DIFFICULTY[fish.difficulty] ?? "medium",
+          recommendedTime: "",
+          method: fix.add.method,
+          source: fix.add.source,
+        },
+      ];
+    }
+    return { ...spot, catchableFish };
+  });
+}
+
 export const fishingSpots: FishingSpot[] = applyLocalTips(
   enrichDescriptions(
-    applyFacilityOverrides(applyBatchRules(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+    applyWeeklyEvidenceFixes(
+      applyFacilityOverrides(applyBatchRules(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+    )
   )
 );
 
