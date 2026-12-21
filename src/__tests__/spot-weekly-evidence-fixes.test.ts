@@ -1,0 +1,51 @@
+import { describe, it, expect } from "vitest";
+import { fishingSpots, monthsToRange } from "@/lib/data/spots";
+import { spotWeeklyEvidenceFixes } from "@/lib/data/spot-weekly-evidence-fixes";
+
+describe("monthsToRange", () => {
+  it("連続した月はそのまま", () => {
+    expect(monthsToRange([3, 4, 5])).toEqual({ monthStart: 3, monthEnd: 5 });
+  });
+  it("年またぎはいちばん長い空白を外す", () => {
+    expect(monthsToRange([11, 12, 1, 2])).toEqual({ monthStart: 11, monthEnd: 2 });
+  });
+  it("11か月以上は通年", () => {
+    expect(monthsToRange([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])).toEqual({ monthStart: 1, monthEnd: 12 });
+  });
+});
+
+describe("釣果週報の記録による「釣れる魚」の追加・時期の拡大", () => {
+  const bySlug = new Map(fishingSpots.map((s) => [s.slug, s]));
+
+  it("対象はすべて公開中のスポット", () => {
+    const missing = Object.keys(spotWeeklyEvidenceFixes).filter((slug) => !bySlug.has(slug));
+    expect(missing).toEqual([]);
+  });
+
+  it("週報に出た月は、その魚の掲載時期に入っている", () => {
+    for (const [slug, fixes] of Object.entries(spotWeeklyEvidenceFixes)) {
+      const spot = bySlug.get(slug)!;
+      for (const fix of fixes) {
+        const cf = spot.catchableFish.find((c) => c.fish.slug === fix.fish)
+          ?? spot.catchableFish.find((c) => ["buri", "inada"].includes(fix.fish) && ["buri", "inada"].includes(c.fish.slug));
+        expect(cf, `${slug} ${fix.fish}`).toBeDefined();
+        for (const m of fix.months) {
+          const inRange = cf!.monthStart <= cf!.monthEnd
+            ? m >= cf!.monthStart && m <= cf!.monthEnd
+            : m >= cf!.monthStart || m <= cf!.monthEnd;
+          expect(inRange, `${slug} ${fix.fish} ${m}月`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("追加した魚には出典が付く", () => {
+    for (const [slug, fixes] of Object.entries(spotWeeklyEvidenceFixes)) {
+      for (const fix of fixes.filter((f) => f.add)) {
+        const cf = bySlug.get(slug)!.catchableFish.find((c) => c.fish.slug === fix.fish);
+        // 既に別の出典で載っている魚（例: アジュール舞子のアコウ）は時期を広げるだけなので、出典があればよい
+        expect(cf?.source, `${slug} ${fix.fish}`).toBeTruthy();
+      }
+    }
+  });
+});
