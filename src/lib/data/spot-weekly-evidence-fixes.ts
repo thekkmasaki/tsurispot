@@ -1,4 +1,4 @@
-// 釣果週報（2026-03〜12、近畿4エリア）の記録で「釣れる魚」を足す・時期を広げる（2026-12 近畿の見直し）。
+// 釣果週報（2026-03〜12、全15エリア）の記録で「釣れる魚」を足す・時期を広げる（2026-12 全スポット見直しの第1段）。
 //
 // 根拠: 週報の「釣果速報（一覧）」表でスポットにリンクされた行（PR #777 の weekly-catch-evidence と同じ読み方、
 // 船・沖の行は除く）。2週以上出た魚だけを使う。
@@ -189,5 +189,187 @@ export const spotWeeklyEvidenceFixes: Readonly<Record<string, readonly WeeklyEvi
     { fish: "buri", months: [3, 7, 8, 9, 10, 11] }, // 掲載 9-1月、週報8週
     { fish: "kurodai", months: [11, 12] }, // 掲載 4-11月、週報2週
     { fish: "mejina", months: [7, 10, 11, 12] }, // 掲載 10-5月、週報8週
+  ],
+  // ── 近畿以外（2026-12-21 追加） ──
+  "arari-port": [
+    { fish: "aoriika", months: [4, 7] }, // 掲載 9-12月、週報3週
+    { fish: "mejina", months: [3, 5, 7] }, // 掲載 10-5月、週報3週
+  ],
+  "ashidagawa-kakou-w6": [
+    { fish: "suzuki", months: [5, 12] }, // 掲載 4-11月、週報2週
+  ],
+  "atami-fishing-pier": [
+    { fish: "kawahagi", months: [5, 9] }, // 掲載 8-12月、週報2週
+    { fish: "kurodai", months: [3, 5] }, // 掲載 4-10月、週報2週
+    { fish: "madai", months: [4, 5, 9] }, // 掲載 3-6月、週報4週
+  ],
+  "centrair-tokoname-maejima": [
+    { fish: "magochi", months: [5], add: { method: "ルアー", catchDifficulty: "medium", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-chita-mikawa-2026-05-week4）" } },
+  ],
+  "daikoku-fishing-facility": [
+    { fish: "tachiuo", months: [9, 10], add: { method: "ウキ釣り", catchDifficulty: "medium", source: "ツリスポ釣果週報（3週、最新 chouka-shuho-tokyobay-yokohama-2026-11-week1）" } },
+    { fish: "kisu", months: [4, 6, 7], add: { method: "投げ釣り", catchDifficulty: "easy", source: "ツリスポ釣果週報（6週、最新 chouka-shuho-tokyobay-yokohama-2026-08-week1）" } },
+    { fish: "kurodai", months: [3, 4, 5, 6, 8, 9, 10, 11, 12], add: { method: "落とし込み", catchDifficulty: "medium", source: "ツリスポ釣果週報（17週、最新 chouka-shuho-tokyobay-yokohama-2026-12-week2）" } },
+    { fish: "aji", months: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }, // 掲載 5-11月、週報28週
+    { fish: "madako", months: [3, 5] }, // 掲載 6-9月、週報5週
+  ],
+  "etajima-kirikushi-port": [
+    { fish: "kisu", months: [6, 7], add: { method: "投げ釣り", catchDifficulty: "easy", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-setouchi-hiroshima-2026-07-week4）" } },
+    { fish: "mebaru", months: [5, 6] }, // 掲載 11-5月、週報2週
+  ],
+  "etajima-ogaki-port": [
+    { fish: "kawahagi", months: [11], add: { method: "胴突き仕掛け", catchDifficulty: "medium", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-setouchi-hiroshima-2026-11-week4）" } },
+  ],
+  "fukuoka-umizuri-koen": [
+    { fish: "hedai", months: [7, 11], add: { method: "ウキ釣り", catchDifficulty: "medium", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-fukuoka-kitakyushu-2026-11-week2）" } },
+    { fish: "aji", months: [3, 5, 6, 7, 8, 10, 11, 12] }, // 掲載 4-12月、週報20週
+    { fish: "aoriika", months: [5, 10, 11] }, // 掲載 9-12月、週報6週
+    { fish: "kisu", months: [3, 5, 6, 7, 8, 11] }, // 掲載 6-9月、週報11週
+    { fish: "kurodai", months: [3, 5, 6, 7, 8, 9, 10, 11, 12] }, // 掲載 4-11月、週報19週
+    { fish: "saba", months: [5, 6, 7, 8] }, // 掲載 7-10月、週報9週
+    { fish: "sayori", months: [7, 8, 11, 12] }, // 掲載 9-12月、週報6週
+  ],
+  "handa-kou": [
+    { fish: "haze", months: [7, 12] }, // 掲載 6-11月、週報2週
+  ],
+  "hekinan-fishing-park": [
+    { fish: "kurodai", months: [3, 11, 12] }, // 掲載 4-11月、週報4週
+  ],
+  "higashi-ogishima-nishi-park": [
+    { fish: "aji", months: [3, 5, 7] }, // 掲載 5-11月、週報4週
+  ],
+  "hiratsuka-shinko6": [
+    { fish: "kurodai", months: [3] }, // 掲載 4-11月、週報2週
+  ],
+  "honmoku-fishing": [
+    { fish: "buri", months: [3, 9, 10, 11, 12], add: { method: "のませ釣り", catchDifficulty: "hard", source: "ツリスポ釣果週報（7週、最新 chouka-shuho-tokyobay-yokohama-2026-12-week2）" } },
+    { fish: "kisu", months: [3, 4, 5, 6, 7, 10, 12], add: { method: "投げ釣り", catchDifficulty: "easy", source: "ツリスポ釣果週報（17週、最新 chouka-shuho-tokyobay-yokohama-2026-12-week2）" } },
+    { fish: "kurodai", months: [5, 6, 7, 8, 9, 10, 11, 12], add: { method: "落とし込み", catchDifficulty: "medium", source: "ツリスポ釣果週報（16週、最新 chouka-shuho-tokyobay-yokohama-2026-12-week2）" } },
+    { fish: "kamasu", months: [7, 8], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "ツリスポ釣果週報（3週、最新 chouka-shuho-tokyobay-yokohama-2026-08-week3）" } },
+    { fish: "konoshiro", months: [3, 4, 6, 7, 8], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "ツリスポ釣果週報（8週、最新 chouka-shuho-tokyobay-yokohama-2026-08-week2）" } },
+    { fish: "aji", months: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }, // 掲載 5-11月、週報29週
+    { fish: "iwashi", months: [4, 5, 6, 7, 9, 10, 11, 12] }, // 掲載 5-10月、週報16週
+    { fish: "kasago", months: [7, 9] }, // 掲載 10-4月、週報2週
+  ],
+  "ishikari-east-wharf": [
+    { fish: "karei", months: [3, 4, 7, 8, 9] }, // 掲載 5-10月、週報5週
+    { fish: "kurosoi", months: [3, 8] }, // 掲載 10-5月、週報2週
+  ],
+  "ishikari-shinko": [
+    { fish: "haze", months: [6, 8, 9, 11, 12] }, // 掲載 7-11月、週報6週
+    { fish: "karei", months: [5, 6, 10, 11, 12] }, // 掲載 10-3月、週報10週
+    { fish: "kurosoi", months: [7, 8, 9, 11, 12] }, // 掲載 10-5月、週報6週
+  ],
+  "ishinomaki-gyoko": [
+    { fish: "magochi", months: [4, 6, 8], add: { method: "ルアー", catchDifficulty: "medium", source: "ツリスポ釣果週報（3週、最新 chouka-shuho-sendai-ishinomaki-2026-08-week2）" } },
+    { fish: "ainame", months: [3, 5] }, // 掲載 10-3月、週報2週
+    { fish: "iwashi", months: [5, 7] }, // 掲載 6-10月、週報2週
+    { fish: "saba", months: [5, 7] }, // 掲載 7-10月、週報2週
+  ],
+  "isogo-sea-fishing-facility": [
+    { fish: "konoshiro", months: [6, 7, 8, 9], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "ツリスポ釣果週報（5週、最新 chouka-shuho-tokyobay-yokohama-2026-09-week1）" } },
+    { fish: "iwashi", months: [5, 7], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-tokyobay-yokohama-2026-08-week1）" } },
+    { fish: "kurodai", months: [5, 6, 7, 8, 11, 12], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "ツリスポ釣果週報（9週、最新 chouka-shuho-tokyobay-yokohama-2026-12-week2）" } },
+    { fish: "mejina", months: [5, 6, 7, 8, 9, 10, 11, 12], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "ツリスポ釣果週報（15週、最新 chouka-shuho-tokyobay-yokohama-2026-12-week2）" } },
+    { fish: "magochi", months: [6, 7], add: { method: "ルアー", catchDifficulty: "medium", source: "ツリスポ釣果週報（3週、最新 chouka-shuho-tokyobay-yokohama-2026-07-week4）" } },
+    { fish: "aji", months: [3, 5, 6, 7, 8, 9, 10, 11, 12] }, // 掲載 5-11月、週報21週
+    { fish: "kasago", months: [3, 5, 6, 7, 9, 10] }, // 掲載 10-4月、週報9週
+    { fish: "madako", months: [3, 5, 7, 9, 10, 11, 12] }, // 掲載 6-10月、週報8週
+  ],
+  "kinuura-ko": [
+    { fish: "suzuki", months: [7, 9, 12] }, // 掲載 4-11月、週報3週
+  ],
+  "kure-kurashiki-karouto-kou": [
+    { fish: "kawahagi", months: [7, 10], add: { method: "胴突き仕掛け", catchDifficulty: "medium", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-setouchi-hiroshima-2026-10-week3）" } },
+  ],
+  "morozaki-port": [
+    { fish: "aji", months: [4, 5] }, // 掲載 5-11月、週報2週
+    { fish: "saba", months: [4, 5] }, // 掲載 6-10月、週報2週
+  ],
+  "mukojima-uta-kou-w6": [
+    { fish: "kurodai", months: [3, 4] }, // 掲載 4-11月、週報2週
+  ],
+  "nishina-gyokou": [
+    { fish: "mejina", months: [4, 7] }, // 掲載 10-4月、週報2週
+  ],
+  "numazu-port": [
+    { fish: "aji", months: [4, 5, 6] }, // 掲載 5-11月、週報4週
+  ],
+  "numazu-senbonhama": [
+    { fish: "aoriika", months: [5, 10] }, // 掲載 9-12月、週報2週
+  ],
+  "ogatsu-kou": [
+    { fish: "aji", months: [9, 11] }, // 掲載 7-10月、週報2週
+    { fish: "mebaru", months: [9, 11] }, // 掲載 3-6月、週報2週
+  ],
+  "oigawa-ko-shizuoka": [
+    { fish: "iwashi", months: [7], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-suruga-izu-2026-08-week1）" } },
+  ],
+  "onagawa-port": [
+    { fish: "aji", months: [7, 8], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "ツリスポ釣果週報（3週、最新 chouka-shuho-sendai-ishinomaki-2026-08-week2）" } },
+    { fish: "ainame", months: [3, 6, 7] }, // 掲載 10-4月、週報4週
+    { fish: "kurosoi", months: [6] }, // 掲載 10-5月、週報2週
+    { fish: "mebaru", months: [5, 6] }, // 掲載 11-4月、週報4週
+  ],
+  "otaru-port": [
+    { fish: "hirame", months: [6, 7, 9], add: { method: "ショアジギング", catchDifficulty: "hard", source: "ツリスポ釣果週報（3週、最新 chouka-shuho-otaru-ishikari-2026-09-week5）" } },
+    { fish: "ainame", months: [6, 11, 12] }, // 掲載 10-3月、週報3週
+    { fish: "iwashi", months: [5, 6, 7] }, // 掲載 6-10月、週報4週
+    { fish: "karei", months: [3, 5, 7] }, // 掲載 10-3月、週報6週
+    { fish: "kurosoi", months: [5, 7, 8, 11] }, // 掲載 10-5月、週報6週
+    { fish: "mebaru", months: [5, 7, 12] }, // 掲載 11-4月、週報3週
+    { fish: "saba", months: [6, 8, 9, 10, 11] }, // 掲載 7-10月、週報5週
+  ],
+  "sendai-arahama-surf-a13": [
+    { fish: "magochi", months: [8], add: { method: "ルアー", catchDifficulty: "medium", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-sendai-ishinomaki-2026-08-week3）" } },
+  ],
+  "sendai-shinko": [
+    { fish: "mebaru", months: [5] }, // 掲載 11-4月、週報2週
+  ],
+  "shikanoshima-gyokou-w6": [
+    { fish: "aoriika", months: [4, 5, 6] }, // 掲載 9-11月、週報3週
+  ],
+  "shingu-port-fukuoka": [
+    { fish: "iwashi", months: [4], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-fukuoka-kitakyushu-2026-04-week2）" } },
+    { fish: "aji", months: [4, 12] }, // 掲載 5-11月、週報2週
+  ],
+  "shinmaiko-marine-park": [
+    { fish: "kasago", months: [3, 5] }, // 掲載 10-4月、週報2週
+    { fish: "mebaru", months: [3, 5] }, // 掲載 11-4月、週報2週
+  ],
+  "toi-kou": [
+    { fish: "aoriika", months: [6, 10] }, // 掲載 9-12月、週報2週
+  ],
+  "tomonoura-hiroshima-w6": [
+    { fish: "kasago", months: [7] }, // 掲載 10-3月、週報2週
+  ],
+  "toyohama-fishing-pier": [
+    { fish: "saba", months: [6, 7, 8], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "ツリスポ釣果週報（5週、最新 chouka-shuho-chita-mikawa-2026-08-week3）" } },
+    { fish: "kasago", months: [5, 6, 7, 10, 11] }, // 掲載 10-4月、週報5週
+    { fish: "mebaru", months: [5, 7] }, // 掲載 11-4月、週報4週
+  ],
+  "toyohama-gyokou-add5": [
+    { fish: "aji", months: [3, 6, 9] }, // 掲載 6-10月、週報3週
+    { fish: "mebaru", months: [3, 4, 12] }, // 掲載 1-5月、週報3週
+  ],
+  "tsubaki-gyokou": [
+    { fish: "aoriika", months: [5, 6], add: { method: "ヤエン", catchDifficulty: "medium", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-nanki-shirahama-2026-06-week2）" } },
+  ],
+  "wakamatsu-unga": [
+    { fish: "madai", months: [11, 12], add: { method: "フカセ釣り", catchDifficulty: "hard", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-fukuoka-kitakyushu-2026-12-week2）" } },
+  ],
+  "wakasu-seaside-park": [
+    { fish: "karei", months: [3, 4] }, // 掲載 10-3月、週報2週
+  ],
+  "wakita-fishing-pier": [
+    { fish: "aoriika", months: [4, 5, 6, 10] }, // 掲載 9-12月、週報10週
+    { fish: "kasago", months: [7, 8] }, // 掲載 10-5月、週報4週
+    { fish: "kisu", months: [4, 5, 7] }, // 掲載 6-9月、週報3週
+    { fish: "kurodai", months: [3, 4, 7, 8, 10] }, // 掲載 4-11月、週報7週
+    { fish: "madai", months: [3, 8, 10] }, // 掲載 3-6月、週報3週
+    { fish: "sayori", months: [4] }, // 掲載 9-12月、週報2週
+  ],
+  "yuriage-port": [
+    { fish: "haze", months: [5, 9] }, // 掲載 7-11月、週報3週
   ],
 };
