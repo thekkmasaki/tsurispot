@@ -640,7 +640,7 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   ],
   "kamoike-fishing-park": [ // 鴨池海釣り公園
     { fish: "aji", months: [12], source: "釣果報告（uosoku.com 2026-12-20 ほか1件）" },
-    { fish: "kanpachi", months: [6,7,8,12], add: { method: "泳がせ釣り・ショアジギング", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-12-20 ほか1件）" } },
+    { fish: "kanpachi", months: [6,7,8,12], add: { method: "泳がせ釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-12-20 ほか1件）" } },
     { fish: "madai", months: [1,2,3,4,5,6,7,8,9,10,11,12], add: { method: "", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-12-06 ほか1件）" } },
     { fish: "kasago", months: [1,2,3,4,5,6,7,8,9,10,11,12], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-12-20 ほか1件）" } },
   ],
