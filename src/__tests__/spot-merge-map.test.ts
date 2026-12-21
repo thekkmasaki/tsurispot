@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { fishingSpots, dedupRedirects } from "@/lib/data/spots";
 import { allRawSpots } from "@/lib/data/spots-registry";
 import { spotMergeMap, spotMergeNoFishInherit } from "@/lib/data/spot-merge-map";
+import { spotCastingBanFixes } from "@/lib/data/spot-casting-ban-fixes";
 
 /**
  * 同一施設の重複ページ統合（spot-merge-map.ts / deduplicateSpots Pass5）の回帰テスト。
@@ -37,6 +38,10 @@ describe("spot-merge-map（同一施設の重複統合）", () => {
       const defs = rawDefs.get(loser);
       expect(defs, `${loser} の生データが無い`).toBeDefined();
       const winnerFish = new Set(live.get(winner)!.catchableFish.map((cf) => cf.fish.slug));
+      // 投げ釣り禁止の修正表（spot-casting-ban-fixes.ts）で意図的に外した魚種は引き継ぎ対象外
+      for (const [fishSlug, method] of Object.entries(spotCastingBanFixes[winner]?.methods ?? {})) {
+        if (method === null) winnerFish.add(fishSlug);
+      }
       const missing = defs!.map((d) => d.catchableFish.filter((cf) => !winnerFish.has(cf.fish.slug)).map((cf) => cf.fish.slug));
       expect(
         missing.some((m) => m.length === 0),
