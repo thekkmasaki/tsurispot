@@ -29,6 +29,57 @@ import {
 
 const POSTS_PER_AREA = 3;
 
+/** 週報表のスポット表記が船の釣果か（「（船」「沖（」「〜港発」）。「船橋」などの地名は当たらない */
+export function isBoatCatchLabel(label: string): boolean {
+  return /[（(][^）)]*船|沖[（(]|港発/.test(label);
+}
+
+type SlugPoint = { slug: string; region: { prefecture: string }; latitude: number; longitude: number };
+
+/**
+ * 統合リダイレクトのうち、同じ都道府県で 10km 以内のものだけを返す。
+ * 名前だけで統合された別の港（例: 大阪の田尻漁港 → 茨城の田尻漁港）に他県の釣果を付けないため。
+ */
+export function nearbyRedirects(
+  redirects: ReadonlyMap<string, string>,
+  rawSpots: readonly SlugPoint[],
+  liveSpots: readonly SlugPoint[],
+): Map<string, string> {
+  const raw = new Map(rawSpots.map((s) => [s.slug, s]));
+  const live = new Map(liveSpots.map((s) => [s.slug, s]));
+  const out = new Map<string, string>();
+  for (const [loser, first] of redirects) {
+    let winner = first;
+    for (let i = 0; i < 5 && redirects.has(winner); i++) winner = redirects.get(winner)!;
+    const a = raw.get(loser);
+    const b = live.get(winner);
+    if (!a || !b || a.region.prefecture !== b.region.prefecture) continue;
+    const dLat = (b.latitude - a.latitude) * 111;
+    const dLng = (b.longitude - a.longitude) * 111 * Math.cos((a.latitude * Math.PI) / 180);
+    if (Math.hypot(dLat, dLng) > 10) continue;
+    out.set(loser, winner);
+  }
+  return out;
+}
+
+/**
+ * 週報のリンク先が重複統合で消えた slug（例: hiraiso-umizuri-park-k8 → hiraiso-fishing-park）のとき、
+ * 勝者 slug の行に寄せる。寄せないと勝者のページにも MCP にも出ない。
+ */
+export function mergeRowsToCanonical(
+  bySpot: Record<string, SpotWeeklyCatchRow[]>,
+  redirects: ReadonlyMap<string, string>,
+): Record<string, SpotWeeklyCatchRow[]> {
+  const out: Record<string, SpotWeeklyCatchRow[]> = {};
+  for (const [slug, rows] of Object.entries(bySpot)) {
+    let target = slug;
+    for (let i = 0; i < 5 && redirects.has(target); i++) target = redirects.get(target)!;
+    (out[target] ??= []).push(...rows);
+  }
+  for (const rows of Object.values(out)) rows.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  return out;
+}
+
 const fetchWeeklyCatchesBySpot = unstable_cache(
   async (): Promise<Record<string, SpotWeeklyCatchRow[]>> => {
     const posts = await getAllBlogPosts();
@@ -46,6 +97,8 @@ const fetchWeeklyCatchesBySpot = unstable_cache(
         if (!post) continue;
         for (const row of parseWeeklyCatchRows(post.content)) {
           if (!row.spotHref) continue;
+          // 船の釣果（「小島沖（船・小島漁港発）」など）は陸の釣り場の釣果ではないので紐づけない
+          if (isBoatCatchLabel(row.spot)) continue;
           const slug = row.spotHref.replace(/^\/spots\//, "");
           (out[slug] ??= []).push({
             publishedAt: p.publishedAt.slice(0, 10),
@@ -71,7 +124,13 @@ const fetchWeeklyCatchesBySpot = unstable_cache(
 /** スポット slug → 週報の釣果行（新しい順）。失敗時は空オブジェクト */
 export const getWeeklyCatchesBySpot = cache(async (): Promise<Record<string, SpotWeeklyCatchRow[]>> => {
   try {
-    return await fetchWeeklyCatchesBySpot();
+    const raw = await fetchWeeklyCatchesBySpot();
+    // spots は重いので静的 import しない（このモジュールの依存を増やさない方針）。呼び出し側はどれも spots を読み込み済み
+    const [{ dedupRedirects, fishingSpots }, { allRawSpots }] = await Promise.all([
+      import("./spots"),
+      import("./spots-registry"),
+    ]);
+    return mergeRowsToCanonical(raw, nearbyRedirects(dedupRedirects, allRawSpots, fishingSpots));
   } catch (err) {
     console.error("[spot-weekly-catches] 週報釣果の取得に失敗:", err);
     return {};
