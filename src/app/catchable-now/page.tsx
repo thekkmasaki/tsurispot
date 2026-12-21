@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import { Suspense } from "react";
 import { getFishSpeciesWithSpots } from "@/lib/data";
 import { CatchableNowClient } from "./catchable-now-client";
 import { InArticleAd } from "@/components/ads/ad-unit";
@@ -66,13 +65,12 @@ export default function CatchableNowPage() {
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <InArticleAd className="my-8" />
-      {/* useSearchParams を使う Client Component は Suspense 境界が必須 */}
-      <Suspense>
-        <CatchableNowClient
-          fishSpecies={fishSpecies}
-          initialMonth={currentMonth}
-        />
-      </Suspense>
+      {/* Suspense で包まない: 包むと中身（見出し・魚一覧）がサーバー HTML に出ない。
+          ?month= はクライアント側でマウント後に反映する。 */}
+      <CatchableNowClient
+        fishSpecies={fishSpecies}
+        initialMonth={currentMonth}
+      />
     </>
   );
 }
