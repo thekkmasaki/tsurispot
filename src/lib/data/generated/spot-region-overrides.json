@@ -1106,5 +1106,68 @@
    "slug": "kochi-muroto-aki"
   },
   "note": "奈半利町・奈半利港: 高知市・浦戸湾 → 室戸・安芸（2026-11-26 高知アオリイカ調査）"
+ },
+ "kujukuri-katakai-e8": {
+  "region": {
+   "id": "r1054",
+   "prefecture": "千葉県",
+   "areaName": "九十九里",
+   "slug": "chiba-kujukuri-detail"
+  },
+  "note": "九十九里浜（片貝エリア）: 外房・勝浦 → 九十九里（住所 九十九里町片貝。座標が沖合のため逆ジオコーダの照合から漏れていた。2026-12-21 千葉ヒラメTOP8リールの見直し）"
+ },
+ "shirako-kaigan-surf": {
+  "region": {
+   "id": "r1054",
+   "prefecture": "千葉県",
+   "areaName": "九十九里",
+   "slug": "chiba-kujukuri-detail"
+  },
+  "note": "白子海岸サーフ: 九十九里・銚子 → 九十九里（住所 白子町古所。銚子とは約50km離れている。2026-12-21 千葉ヒラメTOP8リールの見直し）"
+ },
+ "kujukuri-honssuga-kaigan-a12": {
+  "region": {
+   "id": "r1054",
+   "prefecture": "千葉県",
+   "areaName": "九十九里",
+   "slug": "chiba-kujukuri-detail"
+  },
+  "note": "九十九里・本須賀海岸: 鴨川・天津小湊 → 九十九里（住所 山武市本須賀。a12 の一括生成で千葉の全件に同じエリアが付いていた。2026-12-21）"
+ },
+ "kujukuri-katakai-shinteibu-a13": {
+  "region": {
+   "id": "r1054",
+   "prefecture": "千葉県",
+   "areaName": "九十九里",
+   "slug": "chiba-kujukuri-detail"
+  },
+  "note": "九十九里・片貝新堤防: 市原・姉崎 → 九十九里（住所 九十九里町片貝。a13 の一括生成で同じエリアが付いていた。2026-12-21）"
+ },
+ "isumi-ohara-kaigan-teibu-a13": {
+  "region": {
+   "id": "r46",
+   "prefecture": "千葉県",
+   "areaName": "外房",
+   "slug": "chiba-sotobo"
+  },
+  "note": "いすみ・大原海水浴場横堤防: 市原・姉崎 → 外房（住所 いすみ市大原。a13 の一括生成で同じエリアが付いていた。2026-12-21）"
+ },
+ "inbanuma-yachiyo-sakura-a12": {
+  "region": {
+   "id": "rmp-chiba-chiba-inland",
+   "prefecture": "千葉県",
+   "areaName": "千葉市・八千代(内陸)",
+   "slug": "chiba-chiba-inland-mp"
+  },
+  "note": "印旛沼（八千代・佐倉地区）: 鴨川・天津小湊 → 千葉市・八千代(内陸)（住所 佐倉市臼井田。印旛沼の他ページと同じエリア。2026-12-21）"
+ },
+ "kimitsu-kameyamako-a13": {
+  "region": {
+   "id": "rmp-chiba-boso-inland",
+   "prefecture": "千葉県",
+   "areaName": "房総内陸(君津・大多喜・茂原)",
+   "slug": "chiba-boso-inland-mp"
+  },
+  "note": "君津・亀山湖: 市原・姉崎 → 房総内陸(君津・大多喜・茂原)（住所 君津市川俣旧川俣。高滝湖など内陸の湖と同じエリア。2026-12-21）"
  }
 }

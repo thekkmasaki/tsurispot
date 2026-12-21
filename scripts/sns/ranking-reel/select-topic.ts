@@ -447,10 +447,21 @@ const out = {
   totalSpots: pick.count,
   method,
   spots: ranked.map(({ spot, isPeak }) => {
+    // 「一緒に」はその月に釣れる魚だけ（2026-12-21 千葉ヒラメTOP8で、12月の保田港・飯岡港に夏の魚「アジ・イワシ」が出ていた）。
+    // 施設お題は月を問わない（放流魚の一覧のため）
     const others = spot.catchableFish
+      .filter((cf) => pick.kind === "facility" || isMonthInRange(monthNum, cf.monthStart, cf.monthEnd))
       .map((cf) => cf.fish.name)
       .filter((n, i, arr) => n !== pick.name && arr.indexOf(n) === i)
       .slice(0, 2);
+    // 難易度バッジは「釣り場の難易度」と「この魚の釣りやすさ」の難しい方（2026-12-21 漁港のヒラメに「初心者◎」が付いていた）
+    const LEVEL = ["beginner", "intermediate", "advanced"] as const;
+    const FISH_LEVEL: Record<string, (typeof LEVEL)[number]> = { easy: "beginner", medium: "intermediate", hard: "advanced" };
+    const spotLv = LEVEL.indexOf(spot.difficulty as (typeof LEVEL)[number]);
+    const fishLv = pick.kind === "fish"
+      ? Math.max(-1, ...spot.catchableFish.filter((cf) => cf.fish.slug === pick.key).map((cf) => LEVEL.indexOf(FISH_LEVEL[cf.catchDifficulty] ?? "beginner")))
+      : -1;
+    const difficulty = fishLv > spotLv ? LEVEL[fishLv] : spot.difficulty;
     const fee = pick.kind === "facility" ? feeShortText(spot) : undefined;
     const note = pick.kind === "facility"
       ? [others.join("・"), fee && fee.length <= 14 ? fee : ""].filter(Boolean).join("｜")
@@ -460,7 +471,7 @@ const out = {
       slug: spot.slug,
       city: cityOf(spot),
       type: pick.kind === "facility" ? facilityLabel(spot) : SPOT_TYPE_LABELS[spot.spotType] ?? "",
-      difficulty: spot.difficulty,
+      difficulty,
       isPeak,
       others,
       note,
