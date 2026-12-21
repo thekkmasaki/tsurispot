@@ -302,7 +302,7 @@ export const hyogoDetailSpots: FishingSpot[] = [
   // =========================================
   {
     id: "sh006", name: "アジュール舞子", slug: "azure-maiko",
-    description: "アジュール舞子は明石海峡大橋直下の好漁場で、ショアジギングの青物が狙える。東側波止と西側護岸が釣りポイントで潮通し抜群。秋はイナダの青物とエギングのアオリイカ、投げ釣りのキスが好調で、タチウオやアジ・メバルも楽しめる。明石海峡大橋を望む絶景の釣り場。",
+    description: "アジュール舞子は明石海峡大橋直下の好漁場で、ショアジギングの青物が狙える。東側波止と西側護岸が釣りポイントで潮通し抜群。秋から冬はのませ釣りや遠投カゴ釣りでハマチ・メジロ・ブリの青物、遠投カゴ釣りのマダイが好調で、エギングのアオリイカ、タチウオやアジ・メバルも楽しめる。明石海峡大橋を望む絶景の釣り場。",
     latitude: 34.6315, longitude: 135.0310,
     address: "〒655-0036 兵庫県神戸市垂水区海岸通11",
     accessInfo: "JR「舞子」駅・山陽電鉄「舞子公園」駅から徒歩約5分。第二神明道路名谷ICから約15分。",
@@ -311,14 +311,15 @@ export const hyogoDetailSpots: FishingSpot[] = [
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "/images/spots/wikimedia/azure-maiko.webp", imageAttribution: "Photo: そらみみ (Soramimi) / Wikimedia Commons (CC BY-SA 4.0)", images: [], rating: 4.3, reviewCount: 567, googleRating: 4.1, googleReviewCount: 1038,
     catchableFish: [
-      { fish: fish("inada"), monthStart: 9, monthEnd: 12, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝マヅメ", method: "ショアジギング", source: "フィッシングマックス" },
+      { fish: fish("buri"), monthStart: 9, monthEnd: 12, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝マヅメ・夕マヅメ", method: "のませ釣り・遠投カゴ釣り・ショアジギング", source: "フィッシングマックス垂水店（2026-11-18 ハマチ・12-10 メジロ・12-19 ブリ）" },
       { fish: fish("aoriika"), monthStart: 9, monthEnd: 11, peakSeason: true, catchDifficulty: "medium", recommendedTime: "夕マヅメ", method: "エギング", source: "フィッシングマックス" },
       { fish: fish("kisu"), monthStart: 5, monthEnd: 10, peakSeason: false, catchDifficulty: "easy", recommendedTime: "朝マヅメ〜日中", method: "投げ釣り", source: "フィッシングマックス" },
       { fish: fish("tachiuo"), monthStart: 8, monthEnd: 12, peakSeason: false, catchDifficulty: "medium", recommendedTime: "夕マヅメ〜夜", method: "ルアー", source: "フィッシングマックス" },
       { fish: fish("aji"), monthStart: 6, monthEnd: 11, peakSeason: false, catchDifficulty: "easy", recommendedTime: "朝マヅメ", method: "サビキ釣り", source: "フィッシングマックス" },
       { fish: fish("mebaru"), monthStart: 11, monthEnd: 4, peakSeason: false, catchDifficulty: "medium", recommendedTime: "夕マヅメ〜夜", method: "メバリング", source: "フィッシングマックス" },
       { fish: fish("kasago"), monthStart: 10, monthEnd: 4, peakSeason: false, catchDifficulty: "easy", recommendedTime: "夕マヅメ", method: "穴釣り", source: "フィッシングマックス" },
-      { fish: fish("madai"), monthStart: 3, monthEnd: 6, peakSeason: false, catchDifficulty: "hard", recommendedTime: "朝マヅメ", method: "カゴ釣り", source: "フィッシングマックス" },
+      { fish: fish("madai"), monthStart: 10, monthEnd: 6, peakSeason: false, catchDifficulty: "hard", recommendedTime: "朝マヅメ", method: "遠投カゴ釣り", source: "フィッシングマックス垂水店（2026-11〜12 遠投カゴでマダイ連日）" },
+      { fish: fish("hata"), monthStart: 6, monthEnd: 12, peakSeason: false, catchDifficulty: "medium", recommendedTime: "夕マヅメ", method: "エビ撒き釣り・探り釣り", source: "フィッシングマックス垂水店（2026-12 アコウ）" },
       { fish: fish("sayori"), monthStart: 9, monthEnd: 12, peakSeason: false, catchDifficulty: "easy", recommendedTime: "日中", method: "ウキ釣り", source: "フィッシングマックス" },
       { fish: fish("sawara"), monthStart: 8, monthEnd: 12, peakSeason: false, catchDifficulty: "medium", recommendedTime: "朝マヅメ", method: "ショアジギング", source: "フィッシングマックス" },
       { fish: fish("saba"), monthStart: 6, monthEnd: 10, peakSeason: false, catchDifficulty: "easy", recommendedTime: "朝マヅメ", method: "カゴ釣り", source: "フィッシングマックス" },

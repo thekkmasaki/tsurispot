@@ -11,6 +11,7 @@ import { spotTipsAdd } from "./spot-tips-add";
 import { spotBanOverrides } from "./spot-ban-overrides";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
+import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
 
 // 重複排除で消えたslugから勝者slugへのマップ（自動リダイレクト用）
 export const dedupRedirects = new Map<string, string>();
@@ -304,9 +305,33 @@ function applyFacilityOverrides(spots: FishingSpot[]): FishingSpot[] {
   });
 }
 
+/**
+ * 投げ釣り禁止の釣り場に残っていた投げる釣り方を直す（spot-casting-ban-fixes.ts）。
+ *
+ * 2026-12 監査: rules.castingAllowed=false なのに「釣れる魚」にちょい投げ・投げ釣り・
+ * ショアジギングなどが載っていた（統合した重複データから引き継いだものが多い）。
+ * 公式ページで投げ釣り禁止を確認できた釣り場だけ、統合後の slug に対して釣り方を置き換え・削除する。
+ * rules は既存の rules に部分的に重ねる（既存の rules が無いスポットには当てない）。
+ */
+function applyCastingBanFixes(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    const fix = spotCastingBanFixes[spot.slug];
+    if (!fix) return spot;
+    const catchableFish = spot.catchableFish.flatMap((cf) => {
+      if (!Object.hasOwn(fix.methods, cf.fish.slug)) return [cf];
+      const method = fix.methods[cf.fish.slug];
+      return method === null ? [] : [{ ...cf, method }];
+    });
+    const rules = fix.rules && spot.rules ? { ...spot.rules, ...fix.rules } : spot.rules;
+    return { ...spot, catchableFish, rules };
+  });
+}
+
 export const fishingSpots: FishingSpot[] = applyLocalTips(
   enrichDescriptions(
-    applyFacilityOverrides(applyBatchRules(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+    applyCastingBanFixes(
+      applyFacilityOverrides(applyBatchRules(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+    )
   )
 );
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { sendToInbox } from "@/lib/gas-inbox";
+import { isLinkSales, LINK_SALES_CATEGORY } from "@/lib/link-sales";
 
 const GAS_URL = process.env.GAS_CATCH_REPORT_URL;
 
@@ -44,6 +45,10 @@ export async function POST(request: Request) {
       category: (category || "").toString().slice(0, 50).trim(),
       message: message.toString().slice(0, 5000).trim(),
     };
+    // 相互リンク営業は種別に印を付け、通知メールの件名とシートで見分けられるようにする
+    if (isLinkSales(payload.category, payload.message)) {
+      payload.category = LINK_SALES_CATEGORY;
+    }
 
     try {
       await sendToInbox(GAS_URL, {
