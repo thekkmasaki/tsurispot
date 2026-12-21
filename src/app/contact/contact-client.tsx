@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState, useEffect } from "react";
 import {
   Send,
   MapPin,
@@ -54,16 +53,12 @@ const categories = [
   },
 ];
 
+// useSearchParams() は使わない: Suspense 境界の内側でしか呼べず、境界の中身（このページでは
+// 見出し・説明・フォームのすべて）が CSR へバックアウトしてサーバー HTML から消える。
+// 2026-12 の GSC「コンテンツのない状態でページがインデックスに登録されています」の原因候補
+// （全スポット詳細から /contact?category=... へリンクしており、その全URLが本文ゼロの HTML だった）。
+// SSR はプリフィル無しで描画し、マウント後に window.location.search から一度だけ反映する。
 export function ContactClient() {
-  return (
-    <Suspense>
-      <ContactClientInner />
-    </Suspense>
-  );
-}
-
-function ContactClientInner() {
-  const searchParams = useSearchParams();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [category, setCategory] = useState("");
@@ -73,7 +68,9 @@ function ContactClientInner() {
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
     const from = searchParams.get("from");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- URL からの一度きりの復元
     if (from === "partner") setCategory("partner");
     // 釣果投稿(/post)で見つからなかった釣り場の追加リクエスト導線。検索語を本文に引き継ぐ
     if (from === "spot-request") {
@@ -86,7 +83,7 @@ function ContactClientInner() {
         );
       }
     }
-  }, [searchParams]);
+  }, []);
 
   const selectedCategory = categories.find((c) => c.value === category);
 

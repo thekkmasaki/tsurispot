@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { Fish, ChevronLeft, ChevronRight, Lightbulb, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -64,14 +63,18 @@ interface CatchableNowClientProps {
 }
 
 export function CatchableNowClient({ fishSpecies, initialMonth }: CatchableNowClientProps) {
-  // ?month=1..12 があれば初期選択月にする（範囲外・非数値は無視して現在月）
-  const searchParams = useSearchParams();
-  const monthParam = Number(searchParams.get("month"));
-  const startMonth =
-    Number.isInteger(monthParam) && monthParam >= 1 && monthParam <= 12
-      ? monthParam
-      : initialMonth;
-  const [selectedMonth, setSelectedMonth] = useState(startMonth);
+  // useSearchParams() は使わない: Suspense 境界の中身が CSR へバックアウトし、魚一覧・見出しが
+  // サーバー HTML から消える（2026-12 の GSC「コンテンツのない状態でページがインデックスに
+  // 登録されています」の原因候補）。SSR は現在月で描画し、マウント後に ?month=1..12 があれば
+  // その月へ切り替える（範囲外・非数値は無視して現在月のまま）。
+  const [selectedMonth, setSelectedMonth] = useState(initialMonth);
+  useEffect(() => {
+    const monthParam = Number(new URLSearchParams(window.location.search).get("month"));
+    if (Number.isInteger(monthParam) && monthParam >= 1 && monthParam <= 12) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- URL からの一度きりの復元
+      setSelectedMonth(monthParam);
+    }
+  }, []);
   const nextMonth = getNextMonth(selectedMonth);
   const prevMonth = getPrevMonth(selectedMonth);
   const season = getSeason(selectedMonth);
