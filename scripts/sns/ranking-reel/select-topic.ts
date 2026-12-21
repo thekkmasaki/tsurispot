@@ -414,8 +414,14 @@ const ranked = buildRanking(pick);
 
 const cityOf = (s: Spot) => {
   const a = s.region.areaName || "";
-  const m = (s.address || "").match(/(?:都|道|府|県)(.+?[市郡])(.+?[区町村])?/);
-  const city = m ? (m[1].endsWith("郡") ? m[2] ?? m[1] : m[1] + (m[2]?.endsWith("区") ? m[2] : "")) : a;
+  // 郡の付かない町村（千葉県一宮町・白子町・鋸南町など）と東京の区も町村名・区名で出す。
+  // 以前は市・郡が無い住所でエリア名に落ち、白子町が「九十九里・銚子」と出ていた（2026-12-21）
+  const m = (s.address || "").replace(/〒[\d-]+\s*/, "").match(/(?:都|道|府|県)([^町村]+?市(?!市)|.+?郡|[^市郡]+?[区町村])(.+?[区町村])?/);
+  const city = m
+    ? m[1].endsWith("郡") ? m[2] ?? m[1]
+      : m[1].endsWith("市") ? m[1] + (m[2]?.endsWith("区") ? m[2] : "")
+      : m[1]
+    : a;
   // 地方・全国ランキングは県名を付ける
   if (area.scope === "pref") return city;
   const p = prefectures.find((x) => x.name === s.region.prefecture);
@@ -447,10 +453,21 @@ const out = {
   totalSpots: pick.count,
   method,
   spots: ranked.map(({ spot, isPeak }) => {
+    // 「一緒に」はその月に釣れる魚だけ（2026-12-21 千葉ヒラメTOP8で、12月の保田港・飯岡港に夏の魚「アジ・イワシ」が出ていた）。
+    // 施設お題は月を問わない（放流魚の一覧のため）
     const others = spot.catchableFish
+      .filter((cf) => pick.kind === "facility" || isMonthInRange(monthNum, cf.monthStart, cf.monthEnd))
       .map((cf) => cf.fish.name)
       .filter((n, i, arr) => n !== pick.name && arr.indexOf(n) === i)
       .slice(0, 2);
+    // 難易度バッジは「釣り場の難易度」と「この魚の釣りやすさ」の難しい方（2026-12-21 漁港のヒラメに「初心者◎」が付いていた）
+    const LEVEL = ["beginner", "intermediate", "advanced"] as const;
+    const FISH_LEVEL: Record<string, (typeof LEVEL)[number]> = { easy: "beginner", medium: "intermediate", hard: "advanced" };
+    const spotLv = LEVEL.indexOf(spot.difficulty as (typeof LEVEL)[number]);
+    const fishLv = pick.kind === "fish"
+      ? Math.max(-1, ...spot.catchableFish.filter((cf) => cf.fish.slug === pick.key).map((cf) => LEVEL.indexOf(FISH_LEVEL[cf.catchDifficulty] ?? "beginner")))
+      : -1;
+    const difficulty = fishLv > spotLv ? LEVEL[fishLv] : spot.difficulty;
     const fee = pick.kind === "facility" ? feeShortText(spot) : undefined;
     const note = pick.kind === "facility"
       ? [others.join("・"), fee && fee.length <= 14 ? fee : ""].filter(Boolean).join("｜")
@@ -460,7 +477,7 @@ const out = {
       slug: spot.slug,
       city: cityOf(spot),
       type: pick.kind === "facility" ? facilityLabel(spot) : SPOT_TYPE_LABELS[spot.spotType] ?? "",
-      difficulty: spot.difficulty,
+      difficulty,
       isPeak,
       others,
       note,
