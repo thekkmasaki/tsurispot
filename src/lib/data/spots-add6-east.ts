@@ -6340,7 +6340,6 @@ export const eastAdd6Spots: FishingSpot[] = [
       { fish: fish("mejina"), monthStart: 10, monthEnd: 5, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝夕", method: "フカセ釣り" },
       { fish: fish("kurodai"), monthStart: 4, monthEnd: 11, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝夕", method: "フカセ釣り" },
       { fish: fish("inada"), monthStart: 8, monthEnd: 12, peakSeason: false, catchDifficulty: "medium", recommendedTime: "朝マズメ", method: "ルアー" },
-      { fish: fish("hirame"), monthStart: 3, monthEnd: 12, peakSeason: false, catchDifficulty: "hard", recommendedTime: "朝マズメ", method: "ルアー" },
       { fish: fish("kasago"), monthStart: 1, monthEnd: 12, peakSeason: false, catchDifficulty: "easy", recommendedTime: "夜", method: "穴釣り" },
       { fish: fish("aoriika"), monthStart: 3, monthEnd: 6, peakSeason: false, catchDifficulty: "medium", recommendedTime: "朝夕", method: "エギング" },
     ],

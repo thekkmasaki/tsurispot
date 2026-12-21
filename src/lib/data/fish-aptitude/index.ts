@@ -115,6 +115,23 @@ function resolveRegionalLevel(spot: FishingSpot, apt: FishRegionalAptitude): Apt
   return apt.default;
 }
 
+// ── 出典の扱い ──────────────────────────────────────
+/**
+ * 釣具店のチェーン名や「現地釣果情報」だけの出典は、どの店・どの釣果かが分からず、
+ * 一括生成で同じ札がスポットの全魚種に付いていることが多い（例: 保田港は全魚種に「上州屋」）。
+ * 2026-12-21 千葉ヒラメTOP8リールで、こうした札の +8 と地形ゲートの免除で、
+ * 釣果の裏付けがない漁港（保田港）が上位に入った。店舗名・地域・URL の付いた出典だけを出典として数える。
+ */
+export const GENERIC_SOURCE_LABELS: ReadonlySet<string> = new Set([
+  "上州屋", "フィッシングマックス", "ポイント", "イシグロ", "かめや釣具", "キャスティング",
+  "アングラーズ", "釣り広場", "HONDA釣り倶楽部", "カンパリ", "魚速報",
+  "現地釣果情報", "現地情報", "複数サイト", "複数サイト一致", "釣果投稿サイト等の2023〜2026年の報告",
+]);
+export function isSpecificSource(source: string | undefined): boolean {
+  const s = (source ?? "").trim();
+  return s.length > 0 && !GENERIC_SOURCE_LABELS.has(s);
+}
+
 // ── スコアとtier ────────────────────────────────────
 
 const assessmentCache = new Map<string, CatchAssessment | null>();
@@ -132,7 +149,7 @@ function computeAssessment(spot: FishingSpot, fishSlug: string, strict = false):
     if (cf.fish.slug !== fishSlug) continue;
     found = true;
     anyPeak = anyPeak || cf.peakSeason;
-    anySource = anySource || Boolean(cf.source);
+    anySource = anySource || isSpecificSource(cf.source);
   }
   if (!found) return null;
 
