@@ -360,13 +360,10 @@ export const spotWeeklyEvidenceFixes: Readonly<Record<string, readonly WeeklyEvi
   "wakamatsu-unga": [
     { fish: "madai", months: [11, 12], add: { method: "フカセ釣り", catchDifficulty: "hard", source: "ツリスポ釣果週報（2週、最新 chouka-shuho-fukuoka-kitakyushu-2026-12-week2）" } },
   ],
-  "wakasu-seaside-park": [
-    { fish: "karei", months: [3, 4] }, // 掲載 10-3月、週報2週
-  ],
+  // wakasu-seaside-park のカレイは、投げ釣り禁止の直し（spot-casting-ban-fixes）で外しているので当てない
+  // wakita-fishing-pier のアオリイカ・キスは、投げ釣り禁止の直し（spot-casting-ban-fixes）で外しているので当てない
   "wakita-fishing-pier": [
-    { fish: "aoriika", months: [4, 5, 6, 10] }, // 掲載 9-12月、週報10週
     { fish: "kasago", months: [7, 8] }, // 掲載 10-5月、週報4週
-    { fish: "kisu", months: [4, 5, 7] }, // 掲載 6-9月、週報3週
     { fish: "kurodai", months: [3, 4, 7, 8, 10] }, // 掲載 4-11月、週報7週
     { fish: "madai", months: [3, 8, 10] }, // 掲載 3-6月、週報3週
     { fish: "sayori", months: [4] }, // 掲載 9-12月、週報2週
