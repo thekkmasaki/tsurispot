@@ -48,3 +48,24 @@ describe("釣果週報の記録による「釣れる魚」の追加・時期の�
     }
   });
 });
+
+describe("実際の釣果で確かめた結果の反映（spot-catch-verification）", () => {
+  it("対象はすべて公開中のスポットで、確かめた月が掲載時期に入り、追加した魚に出典が付く", async () => {
+    const { spotCatchVerificationFixes } = await import("@/lib/data/spot-catch-verification");
+    const bySlug = new Map(fishingSpots.map((s) => [s.slug, s]));
+    for (const [slug, fixes] of Object.entries(spotCatchVerificationFixes)) {
+      const spot = bySlug.get(slug);
+      expect(spot, slug).toBeDefined();
+      for (const fix of fixes) {
+        const fam = ["buri", "inada"].includes(fix.fish) ? ["buri", "inada"] : [fix.fish];
+        const cf = spot!.catchableFish.find((c) => c.fish.slug === fix.fish) ?? spot!.catchableFish.find((c) => fam.includes(c.fish.slug));
+        expect(cf, `${slug} ${fix.fish}`).toBeDefined();
+        expect(cf!.source, `${slug} ${fix.fish}`).toBeTruthy();
+        for (const m of fix.months) {
+          const inRange = cf!.monthStart <= cf!.monthEnd ? m >= cf!.monthStart && m <= cf!.monthEnd : m >= cf!.monthStart || m <= cf!.monthEnd;
+          expect(inRange, `${slug} ${fix.fish} ${m}月`).toBe(true);
+        }
+      }
+    }
+  });
+});
