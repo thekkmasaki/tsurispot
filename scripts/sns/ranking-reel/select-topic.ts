@@ -414,8 +414,14 @@ const ranked = buildRanking(pick);
 
 const cityOf = (s: Spot) => {
   const a = s.region.areaName || "";
-  const m = (s.address || "").match(/(?:都|道|府|県)(.+?[市郡])(.+?[区町村])?/);
-  const city = m ? (m[1].endsWith("郡") ? m[2] ?? m[1] : m[1] + (m[2]?.endsWith("区") ? m[2] : "")) : a;
+  // 郡の付かない町村（千葉県一宮町・白子町・鋸南町など）と東京の区も町村名・区名で出す。
+  // 以前は市・郡が無い住所でエリア名に落ち、白子町が「九十九里・銚子」と出ていた（2026-12-21）
+  const m = (s.address || "").replace(/〒[\d-]+\s*/, "").match(/(?:都|道|府|県)([^町村]+?市(?!市)|.+?郡|[^市郡]+?[区町村])(.+?[区町村])?/);
+  const city = m
+    ? m[1].endsWith("郡") ? m[2] ?? m[1]
+      : m[1].endsWith("市") ? m[1] + (m[2]?.endsWith("区") ? m[2] : "")
+      : m[1]
+    : a;
   // 地方・全国ランキングは県名を付ける
   if (area.scope === "pref") return city;
   const p = prefectures.find((x) => x.name === s.region.prefecture);

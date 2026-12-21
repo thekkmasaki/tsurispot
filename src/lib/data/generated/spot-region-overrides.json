@@ -1169,5 +1169,113 @@
    "slug": "chiba-boso-inland-mp"
   },
   "note": "君津・亀山湖: 市原・姉崎 → 房総内陸(君津・大多喜・茂原)（住所 君津市川俣旧川俣。高滝湖など内陸の湖と同じエリア。2026-12-21）"
+ },
+ "miura-kaigan6": {
+  "region": {
+   "id": "r8",
+   "prefecture": "神奈川県",
+   "areaName": "三浦半島",
+   "slug": "kanagawa-miura"
+  },
+  "note": "三浦海岸: 湘南・大磯 → 三浦半島（住所 神奈川県三浦市南下浦町上宮田。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "jogashima6": {
+  "region": {
+   "id": "r8",
+   "prefecture": "神奈川県",
+   "areaName": "三浦半島",
+   "slug": "kanagawa-miura"
+  },
+  "note": "城ヶ島: 湘南・大磯 → 三浦半島（住所 神奈川県三浦市三崎町城ヶ島。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "aburatsubo6": {
+  "region": {
+   "id": "r8",
+   "prefecture": "神奈川県",
+   "areaName": "三浦半島",
+   "slug": "kanagawa-miura"
+  },
+  "note": "油壷: 湘南・大磯 → 三浦半島（住所 神奈川県三浦市三崎町小網代。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "kurihama-ko6": {
+  "region": {
+   "id": "r8",
+   "prefecture": "神奈川県",
+   "areaName": "三浦半島",
+   "slug": "kanagawa-miura"
+  },
+  "note": "久里浜港: 湘南・大磯 → 三浦半島（住所 神奈川県横須賀市久里浜。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "sado-ogi-port": {
+  "region": {
+   "id": "r524",
+   "prefecture": "新潟県",
+   "areaName": "佐渡島",
+   "slug": "niigata-sado-wmn"
+  },
+  "note": "佐渡小木港: 柏崎 → 佐渡島（住所 新潟県佐渡市小木町。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "kakizaki-kaigan-joetsu-a12": {
+  "region": {
+   "id": "rc6001",
+   "prefecture": "新潟県",
+   "areaName": "上越・直江津",
+   "slug": "niigata-joetsu-naoetsu"
+  },
+  "note": "柿崎海岸（上越）: 粟島・岩船北部 → 上越・直江津（住所 新潟県上越市柿崎区柿崎。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "yatakawa-itakura-a10": {
+  "region": {
+   "id": "r3150",
+   "prefecture": "群馬県",
+   "areaName": "利根川・渡良瀬",
+   "slug": "gunma-tone-watarase-3"
+  },
+  "note": "谷田川（群馬県板倉町）: 榛名湖・高崎 → 利根川・渡良瀬（住所 群馬県邑楽郡板倉町。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "saku-otsukiko-a13": {
+  "region": {
+   "id": "r3171",
+   "prefecture": "長野県",
+   "areaName": "千曲川・佐久",
+   "slug": "nagano-chikumagawa-saku-3"
+  },
+  "note": "佐久・大月湖（佐久市）: 飯田・天竜 → 千曲川・佐久（住所 長野県佐久市田口。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "shoudoshima-ikeda-w6": {
+  "region": {
+   "id": "r2819",
+   "prefecture": "香川県",
+   "areaName": "小豆島",
+   "slug": "kagawa-shodoshima-add"
+  },
+  "note": "小豆島・池田港: 高松・庵治 → 小豆島（住所 香川県小豆郡小豆島町池田。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "shoudoshima-tonosho-w6": {
+  "region": {
+   "id": "r2819",
+   "prefecture": "香川県",
+   "areaName": "小豆島",
+   "slug": "kagawa-shodoshima-add"
+  },
+  "note": "小豆島・土庄港: 高松・庵治 → 小豆島（住所 香川県小豆郡土庄町。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "heshikiya-gyokou-uruma-w6": {
+  "region": {
+   "id": "r183",
+   "prefecture": "沖縄県",
+   "areaName": "金武・うるま",
+   "slug": "okinawa-kin-uruma"
+  },
+  "note": "うるま・平敷屋漁港: 那覇・南部 → 金武・うるま（住所 沖縄県うるま市勝連平敷屋。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "kondounuma6": {
+  "region": {
+   "id": "r4311",
+   "prefecture": "群馬県",
+   "areaName": "渡良瀬川・桐生",
+   "slug": "gunma-watarase-kiryu"
+  },
+  "note": "近藤沼: 榛名湖・赤城大沼 → 渡良瀬川・桐生（住所 群馬県太田市西本町。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
  }
 }
