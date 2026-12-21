@@ -175,22 +175,43 @@ export function haversineKm(lat1: number, lng1: number, lat2: number, lng2: numb
 // 魚・スポットの解決
 // ---------------------------------------------------------------------------
 
+/**
+ * 同じ魚の成長段階を別 slug で持っている魚種。どちらで探しても両方のスポットを返す。
+ * 例: 「ブリ」で探したとき、若魚を関東名「イナダ」で登録したスポット（262件）が漏れていた。
+ */
+const FISH_FAMILIES: readonly (readonly string[])[] = [["buri", "inada"]];
+
+/**
+ * 別名が別の魚と偶然重なるもの。この魚名で探したときは、ここに挙げた魚だけを返す。
+ * 例: 「メジロ」は関西のブリ（70cm前後）。アナゴの地方名でもあるが、釣り場検索ではブリの意味で使われる。
+ */
+const PREFERRED_ALIAS: ReadonlyMap<string, readonly string[]> = new Map([[norm("メジロ"), ["buri"]]]);
+
+function withFamilies(slugs: Set<string>): Set<string> {
+  for (const fam of FISH_FAMILIES) {
+    if (fam.some((s) => slugs.has(s))) for (const s of fam) slugs.add(s);
+  }
+  return slugs;
+}
+
 /** 魚名（和名・かな・英名・別名）→ 一致する魚種 slug 群 */
 export function resolveFishSlugs(query: string): Set<string> {
   const q = norm(query);
   const out = new Set<string>();
   if (!q) return out;
+  const preferred = PREFERRED_ALIAS.get(q);
+  if (preferred) return withFamilies(new Set(preferred));
   for (const f of fishSpecies) {
     const names = [f.name, f.nameKana, f.nameEnglish, f.slug, ...(f.aliases ?? [])].map(norm);
     if (names.some((n) => n === q)) out.add(f.slug);
   }
-  if (out.size > 0) return out;
+  if (out.size > 0) return withFamilies(out);
   // 完全一致がなければ部分一致（「アジ」→「マアジ」等）
   for (const f of fishSpecies) {
     const names = [f.name, f.nameKana, ...(f.aliases ?? [])].map(norm);
     if (names.some((n) => n.includes(q) || (n.length >= 2 && q.includes(n)))) out.add(f.slug);
   }
-  return out;
+  return withFamilies(out);
 }
 
 export function findSpot(slug: string): FishingSpot | undefined {
