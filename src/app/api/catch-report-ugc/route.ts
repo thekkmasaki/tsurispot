@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { purgeCloudflareUrls } from "@/lib/cloudflare";
-import { dbGet, dbPut, dbUpdateList } from "@/lib/dynamodb";
+import { dbConditionalPut, dbGet, dbPut, dbUpdateList } from "@/lib/dynamodb";
+import { CATCH_DEDUP_WINDOW_SECONDS, catchFingerprint, DUPLICATE_CATCH_ERROR } from "@/lib/catch-dedup";
 import { redis } from "@/lib/redis";
 import { checkNgWords } from "@/lib/moderation";
 import { getRequestUser, unauthorizedResponse } from "@/lib/app-link/request-user";
@@ -52,10 +53,11 @@ interface SpotPioneer {
   at: string;
 }
 
-// 「アジ、サバ」のような複数魚種入力を分割（catch-feedback.ts と同じ区切り文字）
+// 「アジ、サバ」「尺アジ　サバ」のような複数魚種入力を分割（catch-feedback.ts の区切り文字＋空白）。
+// 5月以降の投稿27件のうち4件が全角スペース区切りで、図鑑の新規種・自己ベストの判定から漏れていた
 function splitFishNames(fishName: string): string[] {
   return fishName
-    .split(/[、,・/／]/)
+    .split(/[、,・/／\s]+/)
     .map((s) => s.trim())
     .filter(Boolean);
 }
@@ -196,6 +198,33 @@ export async function POST(request: Request) {
     }
 
     const reportId = `ugc-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+    // 二重投稿防止: 同じ投稿者・釣り場・魚・日付・コメント・サイズ・釣法の投稿は24時間に1回だけ受け付ける。
+    // DynamoDB の条件付き Put で「最初の1件」だけが通る。DB障害時は投稿を止めない（フェイルオープン）。
+    try {
+      const fingerprint = catchFingerprint({
+        tsuriId,
+        userName,
+        spotSlug: slug,
+        fishName,
+        date,
+        comment: commentText,
+        sizeCm: sizeCm || undefined,
+        method: method || undefined,
+      });
+      const isFirst = await dbConditionalPut(
+        `UGCDEDUP#${fingerprint}`,
+        "FP",
+        { reportId, at: new Date().toISOString() },
+        CATCH_DEDUP_WINDOW_SECONDS,
+      );
+      if (!isFirst) {
+        return NextResponse.json({ error: DUPLICATE_CATCH_ERROR, duplicate: true }, { status: 409 });
+      }
+    } catch (err) {
+      console.error("[釣果投稿] 重複チェックエラー:", err);
+    }
+
     const reportData: CatchReport = {
       id: reportId,
       spotSlug: slug,
