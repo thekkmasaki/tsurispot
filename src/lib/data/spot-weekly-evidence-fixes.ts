@@ -15,6 +15,8 @@ export interface WeeklyEvidenceFix {
   months: number[];
   /** add のときだけ使う */
   add?: Pick<CatchableFish, "method" | "catchDifficulty" | "source">;
+  /** 既にある魚の出典が空のときに付ける出典（実際の釣果で確かめたもの） */
+  source?: string;
 }
 
 export const spotWeeklyEvidenceFixes: Readonly<Record<string, readonly WeeklyEvidenceFix[]>> = {

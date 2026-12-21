@@ -11,7 +11,8 @@ import { spotTipsAdd } from "./spot-tips-add";
 import { spotBanOverrides } from "./spot-ban-overrides";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
-import { spotWeeklyEvidenceFixes } from "./spot-weekly-evidence-fixes";
+import { spotWeeklyEvidenceFixes, type WeeklyEvidenceFix } from "./spot-weekly-evidence-fixes";
+import { spotCatchVerificationFixes } from "./spot-catch-verification";
 import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
 
@@ -344,9 +345,12 @@ const FISH_DIFFICULTY: Record<string, CatchableFish["catchDifficulty"]> = {
  * 釣果週報の記録で「釣れる魚」を足す・時期を広げる（spot-weekly-evidence-fixes.ts）。
  * 既にある魚（ブリとイナダは同じ魚として扱う）は時期を広げるだけで、狭めない。
  */
-function applyWeeklyEvidenceFixes(spots: FishingSpot[]): FishingSpot[] {
+function applyWeeklyEvidenceFixes(
+  spots: FishingSpot[],
+  table: Readonly<Record<string, readonly WeeklyEvidenceFix[]>> = spotWeeklyEvidenceFixes,
+): FishingSpot[] {
   return spots.map((spot) => {
-    const fixes = spotWeeklyEvidenceFixes[spot.slug];
+    const fixes = table[spot.slug];
     if (!fixes) return spot;
     let catchableFish = spot.catchableFish;
     for (const fix of fixes) {
@@ -356,7 +360,9 @@ function applyWeeklyEvidenceFixes(spots: FishingSpot[]): FishingSpot[] {
       if (idx >= 0) {
         const cf = catchableFish[idx];
         const range = monthsToRange([...rangeMonths(cf.monthStart, cf.monthEnd), ...fix.months]);
-        catchableFish = catchableFish.map((c, i) => (i === idx ? { ...c, ...range } : c));
+        catchableFish = catchableFish.map((c, i) =>
+          i === idx ? { ...c, ...range, ...(fix.source && !c.source ? { source: fix.source } : {}) } : c,
+        );
         continue;
       }
       const fish = fix.add ? getFishBySlug(fix.fish) : undefined;
@@ -402,10 +408,13 @@ function applyCastingBanFixes(spots: FishingSpot[]): FishingSpot[] {
 
 export const fishingSpots: FishingSpot[] = applyLocalTips(
   enrichDescriptions(
-    // 週報の記録で足した釣り方にも、投げ釣り禁止の直しが当たるように外側で当てる
+    // 週報の記録・実際の釣果で足した釣り方にも、投げ釣り禁止の直しが当たるように外側で当てる
     applyCastingBanFixes(
       applyWeeklyEvidenceFixes(
-        applyFacilityOverrides(applyBatchRules(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+        applyWeeklyEvidenceFixes(
+          applyFacilityOverrides(applyBatchRules(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+        ),
+        spotCatchVerificationFixes,
       )
     )
   )
