@@ -531,6 +531,52 @@ const INUBASHIRI_OVERRIDES: Record<string, SpotBanOverride> = {
   },
 };
 
+// ── 2026-12-21 千葉ヒラメTOP8リールの見直し ──
+// リール「ヒラメが釣れる千葉の釣り場TOP8」に「聞きかじった噂だけで、いい加減な情報流すな」とコメント。
+// 8か所を1件ずつ調べ、港の禁止情報が見つかった3港に付ける。千葉県・市町・漁協の公式の公表は未確認 → unofficial / partial。
+const CHIBA_1221_OVERRIDES: Record<string, SpotBanOverride> = {
+  "taito-port": {
+    fishingBan: {
+      scope: "partial",
+      basis: "unofficial",
+      reason:
+        "太東漁港は、右岸の防波堤・中央突堤・右岸のヘッドランド・左岸の堤防に釣り禁止の看板があり、港の周辺で釣りができる場所はないと、釣りサイトが伝えています。",
+      sourceUrls: ["https://jpcmap.com/fishing/map/chiba/sotobou/taito-port"],
+      sourceNote: "現地の釣り禁止の看板を伝える釣りサイト（いすみ市・千葉県・漁協の公式の公表は未確認、記事の日付は不明）",
+      confirmedAt: "2026-12-21",
+    },
+    // 元の本文が「堤防からのルアーフィッシングやジギングが人気」と釣りを勧めているため本文を差し替える
+    description:
+      "いすみ市岬町、太東埼灯台の下にある漁港。港内の堤防・突堤・ヘッドランドには釣り禁止の看板があるとの情報があり、港の中では釣りができないと考えたほうがよい。周辺の海岸で釣りをする場合も、現地の掲示とサーファー・漁業者の動きに注意すること。",
+  },
+  "hota-port": {
+    fishingBan: {
+      scope: "partial",
+      basis: "unofficial",
+      reason:
+        "保田港は、2008年10月から港内が釣り禁止になり、釣り客の駐車もできないと、釣り場紹介サイトが伝えています（看板の写真あり、2025年9月更新）。",
+      sourceUrls: ["https://tsuriba.info/spot/233"],
+      sourceNote: "現地の看板を伝える釣り場紹介サイト（鋸南町・千葉県・漁協の公式の公表は未確認）",
+      confirmedAt: "2026-12-21",
+    },
+    notice:
+      "※保田港は港内が釣り禁止との情報があります。看板のある場所では釣りをせず、現地の掲示と漁港関係者の指示に従ってください。",
+  },
+  "iioka-port": {
+    fishingBan: {
+      scope: "partial",
+      basis: "unofficial",
+      reason:
+        "飯岡漁港は、刑部岬から延びる大堤防に立入禁止の柵があり、新堤防の白灯のある先端と、そこへ続く旧堤防も立入禁止、船揚場も釣り禁止と考えるよう、釣りサイトが伝えています。",
+      sourceUrls: ["https://jpcmap.com/fishing/map/chiba/sotobou/iioka-fishing-port"],
+      sourceNote: "現地の柵・立入禁止を伝える釣りサイト（旭市・千葉県・漁協の公式の公表は未確認）",
+      confirmedAt: "2026-12-21",
+    },
+    notice:
+      "※飯岡漁港は、大堤防・新堤防の先端・旧堤防が立入禁止との情報があります。ヒラメ・マゴチは港内より隣の飯岡海岸（サーフ）で狙う人が多い釣り場です。",
+  },
+};
+
 // 本文やルール欄にだけ書かれていた立入禁止・釣り禁止の告知を、同じ警告バナー（fishingBan）にそろえる。
 // 公式で確認できたものは basis 省略（official）、公式未確認で二次情報が具体的なものは basis: "unofficial"
 // （バナーに「未確認情報」と出る）。根拠が見つからなかった坂田港は載せない。調査記録: docs/fishing-ban-unify-2026-11-28.md
@@ -1184,4 +1230,5 @@ export const spotBanOverrides: Record<string, SpotBanOverride> = {
   ...UNIFY_1128_OVERRIDES,
   ...AYUKAWA_OVERRIDES,
   ...INUBASHIRI_OVERRIDES,
+  ...CHIBA_1221_OVERRIDES,
 };

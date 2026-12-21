@@ -432,7 +432,7 @@ export const kantoDetailSpots: FishingSpot[] = [
   },
   {
     id: "s814", name: "保田港", slug: "hota-port",
-    description: "鋸山の麓に位置する内房の漁港。堤防からアジ、イワシ、サバのサビキ釣りが盛ん。港の目の前にある「ばんや」は漁師直営の食堂として全国的に有名で、釣りと美食を同時に楽しめる。冬場のヒラメやカレイの実績も高い。",
+    description: "鋸山の麓に位置する内房の漁港。堤防からアジ、イワシ、サバのサビキ釣りが盛ん。港の目の前にある「ばんや」は漁師直営の食堂として全国的に有名で、釣りと美食を同時に楽しめる。",
     latitude: 35.1130, longitude: 139.8386,
     address: "〒299-1908 千葉県鋸南町吉浜99-5",
     accessInfo: "JR内房線保田駅から徒歩約10分。館山自動車道鋸南保田ICから約5分。",
@@ -444,7 +444,6 @@ export const kantoDetailSpots: FishingSpot[] = [
       { fish: fish("aji"), monthStart: 5, monthEnd: 11, peakSeason: true, catchDifficulty: "easy", recommendedTime: "朝マヅメ", method: "サビキ釣り", source: "上州屋" },
       { fish: fish("iwashi"), monthStart: 5, monthEnd: 10, peakSeason: false, catchDifficulty: "easy", recommendedTime: "日中", method: "サビキ釣り", source: "上州屋" },
       { fish: fish("saba"), monthStart: 6, monthEnd: 10, peakSeason: false, catchDifficulty: "easy", recommendedTime: "朝マヅメ", method: "サビキ釣り", source: "上州屋" },
-      { fish: fish("hirame"), monthStart: 10, monthEnd: 3, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝マヅメ", method: "投げ釣り", source: "上州屋" },
       { fish: fish("karei"), monthStart: 11, monthEnd: 3, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝マヅメ", method: "投げ釣り", source: "上州屋" },
       { fish: fish("kasago"), monthStart: 10, monthEnd: 4, peakSeason: false, catchDifficulty: "easy", recommendedTime: "夕マヅメ", method: "穴釣り", source: "上州屋" },
       { fish: fish("mebaru"), monthStart: 11, monthEnd: 4, peakSeason: false, catchDifficulty: "medium", recommendedTime: "夕マヅメ〜夜", method: "メバリング", source: "上州屋" },

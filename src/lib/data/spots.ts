@@ -34,25 +34,45 @@ function spotWins(challenger: FishingSpot, incumbent: FishingSpot): boolean {
   return challenger.catchableFish.length > incumbent.catchableFish.length;
 }
 
+// Pass1 で同名を同一地物とみなす距離の上限。名前だけで統合していたときは、
+// 別の県の同名の港（由良港 新潟/和歌山、勝浦漁港 千葉/和歌山、須崎港 静岡/高知 など81件）が
+// 片方に吸収されてページごと消え、数百km先の港へ 301 していた。
+// 都道府県では判定しない（この段階の region は未補正で、千葉の港が「東京都」のものがある）。
+// 住所の都道府県が同じなら距離に関係なく従来どおり統合する（同じ港で片方の座標が大きくずれている例がある）。
+const SAME_NAME_MAX_KM = 30;
+
+function addressPrefecture(address: string | undefined): string | null {
+  return /(北海道|東京都|京都府|大阪府|[^\s〒0-9-]{2,3}県)/.exec(address ?? "")?.[1] ?? null;
+}
+
+function isSameNamedPlace(a: FishingSpot, b: FishingSpot): boolean {
+  if (haversineKm(a.latitude, a.longitude, b.latitude, b.longitude) <= SAME_NAME_MAX_KM) return true;
+  const pa = addressPrefecture(a.address);
+  return pa !== null && pa === addressPrefecture(b.address);
+}
+
 function deduplicateSpots(spots: FishingSpot[]): FishingSpot[] {
-  const seen = new Map<string, FishingSpot>();
+  const seen = new Map<string, FishingSpot[]>();
   for (const spot of spots) {
     const key = spot.name.trim();
-    const existing = seen.get(key);
+    const group = seen.get(key) ?? [];
+    const idx = group.findIndex((e) => isSameNamedPlace(e, spot));
+    const existing = idx >= 0 ? group[idx] : undefined;
     if (!existing) {
-      seen.set(key, spot);
+      group.push(spot);
+      seen.set(key, group);
     } else {
       if (spotWins(spot, existing)) {
         // 既存のslugは負け → 新しいslugへリダイレクト
         dedupRedirects.set(existing.slug, spot.slug);
-        seen.set(key, spot);
+        group[idx] = spot;
       } else {
         // 新しいslugは負け → 既存のslugへリダイレクト
         dedupRedirects.set(spot.slug, existing.slug);
       }
     }
   }
-  const result = Array.from(seen.values());
+  const result = Array.from(seen.values()).flat();
   const coordKey = (s: FishingSpot) =>
     `${Math.round(s.latitude * 200) / 200}_${Math.round(s.longitude * 200) / 200}`;
   const coordMap = new Map<string, FishingSpot>();
