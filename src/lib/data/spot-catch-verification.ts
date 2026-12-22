@@ -3627,7 +3627,7 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "namazu", months: [7], source: "釣果報告（uosoku.com 2026-07-15）" },
   ],
   "gamagori-takeshima": [ // 蒲郡竹島
-    { fish: "suzuki", months: [11], add: { method: "サビキ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-11-10 ほか1件）" } },
+    { fish: "suzuki", months: [11], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-11-10 ほか1件）" } },
   ],
   "hatsushima-kou": [ // 初島港
     { fish: "mejina", months: [11,8], source: "釣果報告（uosoku.com 2026-11-28 ほか2件）" },
@@ -11850,4 +11850,60 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   // shojiko-kodaki-fuji-a13（精進湖・子抱き富士ポイント）: 報告が確認済みの「精進湖」のスポットと同じもので重なるため見送り
   // fujiyoshida-katsuragawa-oshino-a13（富士吉田・桂川（忍野付近））: 報告が確認済みの「忍野八海付近の桂川」のスポットと同じもので重なるため見送り
   // hokuto-obukawa-a13（北杜・大武川）: 住所の小淵沢町と大武川の流域が合わず、アユの報告は隣の釜無川と混ざるため見送り
+  "nanto-oyabegawa-fukumitsu-a13": [ // 南砺・小矢部川（福光地区）
+    { fish: "ayu", months: [7], source: "釣果報告（uosoku.com 2026-07-21）" },
+  ],
+  // shika-togi-nishi-teibu-a13（志賀・富来漁港西堤防）: 報告が確認済みの「富来漁港」のスポットと同じもので重なるため見送り
+  // azumino-hotakagawa-daiou-a13（安曇野・穂高川（大王わさび農場付近））: 報告が1件で、川のどの区間か書かれていないため見送り
+  // seki-mugigawa-miyama-a13（関・武儀川（関市美山地区））: 名前の美山は山県市で、住所の関市武芸川町と合わないため見送り
+  "takayama-kobachigawa-a13": [ // 高山・小八賀川
+    { fish: "iwana", months: [9], source: "釣果報告（uosoku.com 2025-09-02）" },
+  ],
+  // ogaki-ibigawa-ibibashi-a13（大垣・揖斐川（揖斐大橋付近））: 報告が確認済みの「揖斐川」のスポットと同じもので重なるため見送り
+  "ena-agigawa-damuko-a13": [ // 恵那・阿木川ダム湖
+    { fish: "blackbass", months: [12], source: "釣果報告（uosoku.com 2026-12-04）" },
+    { fish: "ayu", months: [9,10], add: { method: "", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2024-10-23 ほか1件）" } },
+  ],
+  // gero-masudagawa-onsen-a13（下呂・益田川（下呂温泉付近））: 報告が確認済みの「飛騨川（下呂温泉地区）」のスポットと同じもので重なるため見送り
+  "shizuoka-abekawa-kakou-a13": [ // 静岡・安倍川河口
+    { fish: "suzuki", months: [9], source: "釣果報告（uosoku.com 2026-09-06）" },
+    { fish: "kamasu", months: [6,7,8], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-08-22 ほか2件）" } },
+    { fish: "aji", months: [7,9,12], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-12-13 ほか2件）" } },
+    { fish: "saba", months: [7], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-07-20 ほか1件）" } },
+  ],
+  "nishiizu-dougashima-a13": [ // 西伊豆・堂ヶ島
+    { fish: "mejina", months: [11], source: "釣果報告（uosoku.com 2022-11-14）" },
+  ],
+  // izu-nishina-gyokou-a13（伊豆・仁科漁港）: 報告が確認済みの「仁科漁港」のスポットと同じもので重なるため見送り
+  // hamamatsu-magomegawa-kakou-a13（浜松・馬込川河口）: 報告の県名が新潟になっていて、浜松の馬込川か確かめられないため見送り
+  // nagoyakou-shiomi-futou-a13（名古屋港・潮見ふ頭）: 報告が確認済みの「名古屋港潮見埠頭」のスポットと同じもので重なるため見送り
+  // hazu-higashihazu-gyokou-a13（幡豆・東幡豆漁港）: 報告が確認済みの「東幡豆港」のスポットと同じもので重なるため見送り
+  // chita-shinmaiko-marine-a13（知多・新舞子マリンパーク）: 報告が確認済みの「新舞子マリンパーク」のスポットと同じもので重なるため見送り
+  // gamagori-takeshima-kaigan-a13（蒲郡・竹島海岸）: 報告が確認済みの「蒲郡竹島」のスポットと同じもので重なるため見送り
+  "otaru-shukutsu-port-a13": [ // 小樽祝津漁港
+    { fish: "hokke", months: [3,2], source: "釣果報告（uosoku.com 2021-03-26 ほか1件）" },
+  ],
+  "tomakomai-yufutsu-marina-a13": [ // 苫小牧勇払マリーナ周辺
+    { fish: "haze", months: [9], source: "釣果報告（uosoku.com 2025-09-09）" },
+  ],
+  "hakodate-toi-port-a13": [ // 函館戸井漁港
+    { fish: "karei", months: [11,7], source: "釣果報告（uosoku.com 2024-11-03 ほか1件）" },
+    { fish: "ainame", months: [11,7], source: "釣果報告（uosoku.com 2024-11-03 ほか1件）" },
+  ],
+  "hakodate-sumiyoshi-port-a13": [ // 函館住吉漁港
+    { fish: "iwashi", months: [7], source: "釣果報告（uosoku.com 2024-07-04）" },
+  ],
+  "kushiro-konbumori-port-a13": [ // 釧路町昆布森漁港
+    { fish: "kurosoi", months: [11,9], source: "釣果報告（uosoku.com 2024-11-04 ほか1件）" },
+    { fish: "karei", months: [10], source: "釣果報告（uosoku.com 2024-10-17）" },
+    { fish: "ainame", months: [11,7], source: "釣果報告（uosoku.com 2024-11-08 ほか1件）" },
+  ],
+  "hachinohe-same-port-a13": [ // 八戸市鮫漁港
+    { fish: "saba", months: [10,9], source: "釣果報告（uosoku.com 2024-10-29 ほか1件）" },
+    { fish: "inada", months: [11], source: "釣果報告（uosoku.com 2024-11-07）" },
+    { fish: "iwashi", months: [9,10], source: "釣果報告（uosoku.com 2026-09-04 ほか1件）" },
+  ],
+  "rokkasho-obuchinuma-lake-a13": [ // 六ヶ所村尾駮沼
+    { fish: "wakasagi", months: [1], source: "釣果報告（uosoku.com 2022-01-21）" },
+  ],
 };
