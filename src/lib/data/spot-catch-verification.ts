@@ -12808,4 +12808,41 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "yamagata-nagai-bishuen": [ // 美秀苑
     { fish: "herabuna", months: [12,7,4], source: "釣果報告（uosoku.com 2026-12-15 ほか2件）" },
   ],
+  "fukushima-nishigo-nasu-shirakawa-forest-springs": [ // 那須白河フォレストスプリングス
+    { fish: "nijimasu", months: [10,1], source: "釣果報告（uosoku.com 2026-10-17 ほか2件）" },
+    { fish: "brown-trout", months: [1,2,4], source: "釣果報告（uosoku.com 2026-04-09 ほか2件）" },
+  ],
+  "fukushima-kitashiobara-urabandai-forest-springs": [ // 裏磐梯フォレストスプリングス
+    { fish: "nijimasu", months: [4,9,5], source: "釣果報告（uosoku.com 2026-09-27 ほか2件）" },
+    { fish: "brown-trout", months: [4,6], source: "釣果報告（uosoku.com 2026-04-11 ほか1件）" },
+  ],
+  "fukushima-yamatsuri-fishing-area-honobono": [ // フィッシングエリアほのぼの
+    { fish: "nijimasu", months: [10,6,4], source: "釣果報告（uosoku.com 2026-10-30 ほか2件）" },
+    { fish: "brown-trout", months: [3,5,4], source: "釣果報告（uosoku.com 2026-03-03 ほか2件）" },
+    { fish: "itou", months: [2,1], source: "釣果報告（uosoku.com 2025-02-10 ほか1件）" },
+    { fish: "iwana", months: [3], add: { method: "ルアー（スプーン）", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-03-19 ほか3件）" } },
+  ],
+  "fukushima-koriyama-welcome-ohpa": [ // ウェルカムオーパ
+    { fish: "nijimasu", months: [11,2], source: "釣果報告（uosoku.com 2026-11-14 ほか2件）" },
+  ],
+  "fukushima-minamiaizu-lost-lures": [ // ロストルアーズ
+    { fish: "nijimasu", months: [10,11], source: "釣果報告（uosoku.com 2024-11-24 ほか1件）" },
+  ],
+  "fukuoka-munakata-umiing-oshima-kaijo-tsuribori": [ // うみんぐ大島 海上釣堀
+    { fish: "madai", months: [9], source: "釣果報告（uosoku.com 2025-09-04）" },
+    { fish: "shimaaji", months: [9], source: "釣果報告（uosoku.com 2024-09-05）" },
+  ],
+  "saga-tosu-shizen-no-mori-fishing-resort": [ // 自然の森フィッシングリゾート
+    { fish: "koi", months: [4], source: "釣果報告（uosoku.com 2026-04-17）" },
+    { fish: "yamame", months: [3], source: "釣果報告（uosoku.com 2026-03-26）" },
+  ],
+  "hiroshima-akitakata-fishing-lake-takamiya": [ // フィッシングレイクたかみや
+    { fish: "nijimasu", months: [12], source: "釣果報告（uosoku.com 2026-12-08）" },
+  ],
+  "hiroshima-shobara-fisher-resort": [ // フィッシャーリゾート庄原
+    { fish: "nijimasu", months: [11], source: "釣果報告（uosoku.com 2026-11-04）" },
+  ],
+  "hiroshima-hatsukaichi-nanasegawa-keiryu-tsuriba": [ // 七瀬川渓流釣り場(あまご屋)
+    { fish: "nijimasu", months: [3], source: "釣果報告（uosoku.com 2025-03-08）" },
+  ],
 };
