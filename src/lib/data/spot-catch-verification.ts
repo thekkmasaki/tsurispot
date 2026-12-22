@@ -11771,4 +11771,83 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   // kinugawa-mooka-gogyougawa-a13（鬼怒川（真岡・五行川合流付近））: 住所が五行川沿いで、鬼怒川と合わないため見送り
   // nasu-yozasagawa-jouryu-a13（那須・余笹川上流）: 報告が確認済みの「余笹川（那須町）」のスポットと同じもので重なるため見送り
   // tatebayashi-jounuma-tsutsuji-a13（館林・城沼（つつじが岡公園付近））: 報告が確認済みの「城沼」のスポットと同じもので重なるため見送り
+  "midori-kusaki-dam-shimoryuu-a13": [ // みどり・草木ダム下流（渡良瀬川）
+    { fish: "nijimasu", months: [10], source: "釣果報告（kiryu-city.com 2022-10-02）" },
+  ],
+  // numata-usunegawa-kanetsu-a13（沼田・薄根川（関越道沿い））: 報告が確認済みの「薄根川（沼田）」のスポットと同じもので重なるため見送り
+  "satte-nakagawa-gongendo-a13": [ // 幸手・中川（権現堂桜堤付近）
+    { fish: "herabuna", months: [2], source: "釣果報告（syumida.com 2022-02-27）" },
+    { fish: "koi", months: [2], source: "釣果報告（syumida.com 2022-02-27）" },
+  ],
+  // tokorozawa-yanasegawa-kanayama-a13（所沢・柳瀬川（金山緑地公園付近））: 報告が確認済みの「柳瀬川（清瀬・所沢）」のスポットと同じもので重なるため見送り
+  "tateyama-okinoshima-gogan-a13": [ // 館山・沖ノ島護岸
+    { fish: "kurodai", months: [2], source: "釣果報告（uosoku.com 2026-02-27）" },
+    { fish: "mejina", months: [2], source: "釣果報告（uosoku.com 2026-02-27）" },
+    { fish: "kasago", months: [4,7,10], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-10-24 ほか2件）" } },
+    { fish: "aoriika", months: [5], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-05-02 ほか1件）" } },
+  ],
+  // shirahama-nojimacki-iso-a13（白浜・野島崎灯台下磯）: 報告が確認済みの「野島崎」のスポットと同じもので重なるため見送り
+  "ichihara-anesaki-kou-a13": [ // 市原・姉崎港
+    { fish: "suzuki", months: [12], source: "釣果報告（uosoku.com 2024-12-07）" },
+  ],
+  "kimitsu-kameyamako-a13": [ // 君津・亀山湖
+    { fish: "blackbass", months: [12], source: "釣果報告（uosoku.com 2026-12-15）" },
+  ],
+  "narashino-akanehama-ryokuchi-a13": [ // 習志野・茜浜緑地
+    { fish: "suzuki", months: [10], source: "釣果報告（uosoku.com 2024-10-26）" },
+    { fish: "kurodai", months: [6,9], add: { method: "ルアー（フリーリグ）", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-09-02 ほか1件）" } },
+  ],
+  "okutama-shiromaruko-a13": [ // 奥多摩・白丸湖
+    { fish: "nijimasu", months: [11], source: "釣果報告（uosoku.com 2026-11-28）" },
+  ],
+  "yokohama-tsurumigawa-fureeyu-a13": [ // 横浜・鶴見川河口（ふれーゆ裏）
+    { fish: "kurodai", months: [9], source: "釣果報告（uosoku.com 2026-09-22）" },
+    { fish: "aji", months: [6], source: "釣果報告（uosoku.com 2026-06-28）" },
+    { fish: "madako", months: [5,7], add: { method: "エギング", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-07-23 ほか2件）" } },
+    { fish: "tachiuo", months: [9,11], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-11-08 ほか1件）" } },
+    { fish: "anago", months: [9,11], add: { method: "夜釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-11-04 ほか1件）" } },
+  ],
+  // fujisawa-katase-gyokou-a13（藤沢・片瀬漁港）: 報告が確認済みの「江の島片瀬漁港」のスポットと同じもので重なるため見送り
+  // hiratsuka-sagamigawa-sagan-a13（平塚・相模川河口左岸）: 報告が確認済みの「相模川河口」のスポットと同じもので重なるため見送り
+  "niigata-hiyoriyama-hama-a13": [ // 新潟・日和山浜（突堤）
+    { fish: "kurodai", months: [5,8,9], source: "釣果報告（uosoku.com 2026-08-27 ほか2件）" },
+    { fish: "aji", months: [7,6,10], source: "釣果報告（uosoku.com 2026-07-20 ほか2件）" },
+    { fish: "aoriika", months: [9,10], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-10-21 ほか2件）" } },
+    { fish: "saba", months: [6,7,8], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-08-20 ほか2件）" } },
+    { fish: "buri", months: [8,9,10], add: { method: "泳がせ釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-08-13 ほか2件）" } },
+    { fish: "hata", months: [6,7,9], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-07-16 ほか2件）" } },
+    { fish: "iwashi", months: [6], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-06-27 ほか1件）" } },
+  ],
+  "joetsu-tanihama-kaigan-a13": [ // 上越・谷浜海岸
+    { fish: "kisu", months: [5], source: "釣果報告（uosoku.com 2026-05-19 ほか1件）" },
+    { fish: "hirame", months: [6,11], source: "釣果報告（uosoku.com 2026-06-28 ほか1件）" },
+    { fish: "aoriika", months: [8], source: "釣果報告（uosoku.com 2025-08-17）" },
+    { fish: "kurodai", months: [8,9], source: "釣果報告（uosoku.com 2025-08-17 ほか1件）" },
+    { fish: "madai", months: [8,9], source: "釣果報告（uosoku.com 2025-08-17 ほか1件）" },
+    { fish: "magochi", months: [6,8,9,10], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-06-28 ほか2件）" } },
+    { fish: "suzuki", months: [10,11], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-12 ほか2件）" } },
+    { fish: "buri", months: [6,9,10], add: { method: "ルアー", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-06-28 ほか2件）" } },
+    { fish: "aji", months: [7,10], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-10-10 ほか1件）" } },
+    { fish: "sawara", months: [10,11], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-07 ほか1件）" } },
+  ],
+  "niigata-shimami-hama-a13": [ // 新潟・島見浜
+    { fish: "kisu", months: [6], source: "釣果報告（uosoku.com 2026-06-12 ほか1件）" },
+    { fish: "kurodai", months: [5,7,8,9,10,12], add: { method: "前打ち", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-10-18 ほか3件）" } },
+    { fish: "suzuki", months: [9,10], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-10-21 ほか2件）" } },
+    { fish: "aji", months: [5], add: { method: "アジング", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-05-17 ほか1件）" } },
+  ],
+  // takaoka-shogawa-kakou-a13（高岡・庄川河口）: 報告が確認済みの「庄川河口」のスポットと同じもので重なるため見送り
+  // kaga-shibayamagata-a13（加賀・柴山潟）: 報告が確認済みの「片山津温泉 柴山潟」のスポットと同じもので重なるため見送り
+  // mihama-kugushi-ko-a13（美浜・久々子湖）: 報告が確認済みの「三方五湖・久々子湖護岸」のスポットと同じもので重なるため見送り
+  // echizen-kaburagikaigan-a13（越前・甲楽城海岸）: 報告が確認済みの「甲楽城漁港」のスポットと同じもので重なるため見送り
+  // mikata-suigetsuko-a13（三方・水月湖）: 報告が確認済みの「三方五湖・水月湖」のスポットと同じもので重なるため見送り
+  "obama-yashirowan-teibu-a13": [ // 小浜・矢代湾堤防
+    { fish: "kurodai", months: [10], source: "釣果報告（uosoku.com 2026-10-25）" },
+  ],
+  // echizen-misaki-toudai-a13（越前・越前岬灯台下）: 報告が確認済みの「越前岬」のスポットと同じもので重なるため見送り
+  // fukui-kuzuryugawa-eiheiji-a13（福井・九頭竜川中流（永平寺付近））: 報告が確認済みの「九頭竜川中流」のスポットと同じもので重なるため見送り
+  // wakasa-tagarasu-gyokou-a13（若狭・田烏漁港）: 報告が確認済みの「田烏漁港」のスポットと同じもので重なるため見送り
+  // shojiko-kodaki-fuji-a13（精進湖・子抱き富士ポイント）: 報告が確認済みの「精進湖」のスポットと同じもので重なるため見送り
+  // fujiyoshida-katsuragawa-oshino-a13（富士吉田・桂川（忍野付近））: 報告が確認済みの「忍野八海付近の桂川」のスポットと同じもので重なるため見送り
+  // hokuto-obukawa-a13（北杜・大武川）: 住所の小淵沢町と大武川の流域が合わず、アユの報告は隣の釜無川と混ざるため見送り
 };
