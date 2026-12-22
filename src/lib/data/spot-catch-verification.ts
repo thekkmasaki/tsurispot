@@ -4637,7 +4637,7 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   ],
   "kenzaki-iso": [ // 剣崎灯台周辺磯
     { fish: "aoriika", months: [12,11], source: "釣果報告（uosoku.com 2026-12-13 ほか1件）" },
-    { fish: "kawahagi", months: [11,12], add: { method: "陸っぱり(methodnotstated)", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-12-05 ほか1件）" } },
+    { fish: "kawahagi", months: [11,12], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-12-05 ほか1件）" } },
   ],
   "oigawa-ko-teibo": [ // 大井川港堤防
     { fish: "kurodai", months: [12], source: "釣果報告（uosoku.com 2024-12-22）" },
