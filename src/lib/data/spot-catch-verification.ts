@@ -4637,7 +4637,7 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   ],
   "kenzaki-iso": [ // 剣崎灯台周辺磯
     { fish: "aoriika", months: [12,11], source: "釣果報告（uosoku.com 2026-12-13 ほか1件）" },
-    { fish: "kawahagi", months: [11,12], add: { method: "陸っぱり(methodnotstated)", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-12-05 ほか1件）" } },
+    { fish: "kawahagi", months: [11,12], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-12-05 ほか1件）" } },
   ],
   "oigawa-ko-teibo": [ // 大井川港堤防
     { fish: "kurodai", months: [12], source: "釣果報告（uosoku.com 2024-12-22）" },
@@ -10702,5 +10702,203 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "kasumi-satsu-kaigan-k8": [ // 香住・佐津海岸
     { fish: "kisu", months: [5], source: "釣果報告（uosoku.com 2023-05-07）" },
     { fish: "aoriika", months: [9,11], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-11 ほか1件）" } },
+  ],
+  // odaigahara-kitayamagawa-k8（大台ヶ原・北山川）: 根拠が県の遊漁規則のページだけで、日付つきの釣果ではないため見送り
+  "kushimoto-oshima-k8": [ // 串本大島
+    { fish: "kanpachi", months: [9], source: "釣果報告（uosoku.com 2026-09-02）" },
+    { fish: "mejina", months: [1,4], source: "釣果報告（uosoku.com 2026-04-02 ほか1件）" },
+    { fish: "ishidai", months: [4,9], source: "釣果報告（uosoku.com 2025-04-08 ほか1件）" },
+    { fish: "buri", months: [11], source: "釣果報告（uosoku.com 2025-11-24）" },
+    { fish: "madai", months: [11], source: "釣果報告（uosoku.com 2025-11-24）" },
+    { fish: "aoriika", months: [5,10], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-10-18 ほか1件）" } },
+    { fish: "akahata", months: [9,10], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-09-02 ほか2件）" } },
+    { fish: "oomonhata", months: [10], add: { method: "泳がせ釣り（飲ませ）", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-10-19 ほか1件）" } },
+  ],
+  "wakayama-marina-tsuuri-k8": [ // 和歌山マリーナシティ海釣り公園
+    { fish: "madai", months: [4,12], source: "釣果報告（uosoku.com 2026-04-10 ほか1件）" },
+    { fish: "aji", months: [12,10], source: "釣果報告（uosoku.com 2026-12-12 ほか1件）" },
+    { fish: "tachiuo", months: [11,10], source: "釣果報告（uosoku.com 2026-11-10 ほか1件）" },
+    { fish: "kurodai", months: [12,11], source: "釣果報告（uosoku.com 2026-12-18 ほか1件）" },
+    { fish: "mejina", months: [11,12], add: { method: "カゴ釣り・フカセ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-12-12 ほか1件）" } },
+    { fish: "kawahagi", months: [10,11], add: { method: "サビキ・カブセ", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-11-15 ほか2件）" } },
+    { fish: "hata", months: [10,11], add: { method: "エビまき・カブセ・サビキ", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-11-18 ほか1件）" } },
+    { fish: "hedai", months: [10], add: { method: "カゴ釣り・紀州釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-10-25 ほか1件）" } },
+    { fish: "saba", months: [11], add: { method: "サビキ・カゴ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-11-28 ほか1件）" } },
+  ],
+  "shirasaki-kaigan-k8": [ // 白崎海岸
+    { fish: "mejina", months: [5,4], source: "釣果報告（uosoku.com 2025-05-20 ほか1件）" },
+    { fish: "aoriika", months: [9,4,12], source: "釣果報告（uosoku.com 2026-04-27 ほか2件）" },
+    { fish: "ishidai", months: [4,8,11], add: { method: "ブッコミ釣り・フカセ釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-08-21 ほか2件）" } },
+    { fish: "hirame", months: [4,5], add: { method: "泳がせ釣り（フカセの外道）", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2025-05-20 ほか1件）" } },
+    { fish: "kue", months: [2,8], add: { method: "ブッコミ釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-08-21 ほか1件）" } },
+  ],
+  "mirotsu-gyokou-k8": [ // 見老津漁港
+    { fish: "aoriika", months: [3], source: "釣果報告（uosoku.com 2026-03-30）" },
+    { fish: "mejina", months: [6,2], source: "釣果報告（uosoku.com 2026-06-09 ほか1件）" },
+  ],
+  "yuasa-gyokou-k8": [ // 湯浅漁港
+    { fish: "aji", months: [10], source: "釣果報告（uosoku.com 2026-10-28）" },
+    { fish: "kurodai", months: [4,10,7], source: "釣果報告（uosoku.com 2026-10-05 ほか2件）" },
+    { fish: "aoriika", months: [4,5,6,7,8,9,10,11], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-10-23 ほか2件）" } },
+    { fish: "kamasu", months: [3,6], add: { method: "サビキ釣り・ジグサビキ", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-03-21 ほか1件）" } },
+  ],
+  "taiji-kujirahama-k8": [ // 太地くじら浜
+    { fish: "aji", months: [10], source: "釣果報告（uosoku.com 2024-10-30 ほか1件）" },
+    { fish: "aoriika", months: [12], source: "釣果報告（uosoku.com 2024-12-17）" },
+    { fish: "mejina", months: [3], source: "釣果報告（uosoku.com 2025-03-28）" },
+  ],
+  "aridagawa-kakou-k8": [ // 有田川河口
+    { fish: "suzuki", months: [9], source: "釣果報告（uosoku.com 2025-09-20）" },
+    { fish: "kisu", months: [6,7], add: { method: "投げ釣り・ちょい投げ", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-07-26 ほか2件）" } },
+  ],
+  "minabe-sakai-gyokou-k8": [ // 南部堺漁港
+    { fish: "aji", months: [1,4], source: "釣果報告（uosoku.com 2026-01-04 ほか1件）" },
+    { fish: "aoriika", months: [11], source: "釣果報告（uosoku.com 2026-11-16 ほか1件）" },
+    { fish: "kurodai", months: [3,7], source: "釣果報告（uosoku.com 2026-07-24 ほか1件）" },
+    { fish: "suzuki", months: [5,6], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-06-14 ほか2件）" } },
+    { fish: "koshoudai", months: [7,8,9], add: { method: "カゴ釣り・フカセ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-09-06 ほか2件）" } },
+    { fish: "mejina", months: [2,3,6,9], add: { method: "フカセ釣り・紀州釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-06-05 ほか2件）" } },
+    { fish: "tachiuo", months: [10,11], add: { method: "ルアー・ウキ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-04 ほか1件）" } },
+    { fish: "hirame", months: [5,6], add: { method: "泳がせ釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2024-05-27 ほか1件）" } },
+    { fish: "sawara", months: [2,3], add: { method: "ルアー・ショアジギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2023-03-24 ほか1件）" } },
+  ],
+  "shionomisaki-k8": [ // 潮岬
+    { fish: "mejina", months: [2,12], source: "釣果報告（uosoku.com 2026-12-20 ほか1件）" },
+    { fish: "kue", months: [12], add: { method: "", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2025-12-20 ほか1件）" } },
+    { fish: "aoriika", months: [3,10], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-10-04 ほか1件）" } },
+    { fish: "taman", months: [3,11], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-11-01 ほか1件）" } },
+    { fish: "kurodai", months: [12], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-12-20 ほか1件）" } },
+  ],
+  "isonoura-beach-k8": [ // 磯ノ浦海水浴場
+    { fish: "kisu", months: [6,5], source: "釣果報告（uosoku.com 2026-06-16 ほか1件）" },
+    { fish: "aji", months: [8,10], add: { method: "サビキ釣り・アジング", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-08-17 ほか2件）" } },
+  ],
+  "tanabe-ougigahama-k8": [ // 田辺扇ヶ浜
+    { fish: "aoriika", months: [5,6], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-06-01 ほか2件）" } },
+  ],
+  "wakayama-kou-k8": [ // 和歌山港
+    { fish: "aji", months: [12,9,11], source: "釣果報告（uosoku.com 2026-09-23 ほか2件）" },
+    { fish: "tachiuo", months: [9], source: "釣果報告（uosoku.com 2024-09-20 ほか1件）" },
+    { fish: "kurodai", months: [5,11], source: "釣果報告（uosoku.com 2026-05-22 ほか1件）" },
+    { fish: "suzuki", months: [1,2,12], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-02-03 ほか2件）" } },
+    { fish: "mebaru", months: [1,2], add: { method: "メバリング（ルアー）", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-02-03 ほか1件）" } },
+  ],
+  "kumanogawa-kakou-k8": [ // 熊野川河口
+    { fish: "suzuki", months: [1,8], source: "釣果報告（uosoku.com 2025-08-13 ほか1件）" },
+  ],
+  // toyooka-kou-k8（豊岡港）: 報告はすべて津居山港のもので、別の津居山港のスポットと重なるため見送り
+  "mio-gyokou-a12": [ // 三尾漁港
+    { fish: "mejina", months: [12,5], source: "釣果報告（uosoku.com 2024-12-21 ほか1件）" },
+    { fish: "aoriika", months: [9,11], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-01 ほか2件）" } },
+  ],
+  "tajima-moroyose-kou-k8": [ // 但馬海岸・諸寄港
+    { fish: "aji", months: [11,5], source: "釣果報告（uosoku.com 2025-11-24 ほか2件）" },
+    { fish: "aoriika", months: [5,9], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-09-19 ほか2件）" } },
+  ],
+  "kehinohama-k8": [ // 気比の浜
+    { fish: "kisu", months: [7], source: "釣果報告（uosoku.com 2025-07-21）" },
+    { fish: "aji", months: [7,11], add: { method: "アジング", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-11-17 ほか1件）" } },
+  ],
+  // yabu-oyagawa-k8（養父・大屋川）: 報告が1件で解禁期間の外の日付ため見送り
+  "hinomisaki-kou-c8": [ // 日御碕港
+    { fish: "mejina", months: [12], source: "釣果報告（uosoku.com 2026-12-17）" },
+    { fish: "kurodai", months: [4], source: "釣果報告（uosoku.com 2026-04-18）" },
+    { fish: "aoriika", months: [3,4,5,6,7,10,11], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-06-08 ほか2件）" } },
+    { fish: "aji", months: [7,10,11], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-07-29 ほか1件）" } },
+    { fish: "hiramasa", months: [10,12], add: { method: "", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2025-12-26 ほか1件）" } },
+    { fish: "buri", months: [10,11], add: { method: "", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-11-14 ほか1件）" } },
+  ],
+  "tagi-kou-c8": [ // 田儀港
+    { fish: "aoriika", months: [11], source: "釣果報告（uosoku.com 2024-11-02）" },
+    { fish: "madai", months: [10], add: { method: "フカセ釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2024-10-06 ほか1件）" } },
+  ],
+  "yorishima-kou-c8": [ // 寄島港
+    { fish: "iwashi", months: [12], source: "釣果報告（uosoku.com 2021-12-04）" },
+  ],
+  // tomonoura-sensuijima-c8（鞆の浦・仙酔島渡船場）: 報告が鞆の浦一帯のもので、渡船場に絞れないため見送り
+  // tajima-yokoshima-utsumi-c8（田島・横島（内海大橋付近））: 報告の一部に市町村が無く、別の横島の報告と分けられないため見送り
+  "nomijima-nakacho-c8": [ // 能美島・中町港
+    { fish: "kurodai", months: [2], source: "釣果報告（uosoku.com 2020-02-17）" },
+  ],
+  "ube-misaki-koen-c8": [ // 宇部港・岬公園
+    { fish: "kurodai", months: [8,9], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-09-01 ほか1件）" } },
+    { fish: "aoriika", months: [5,6], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-06-20 ほか1件）" } },
+    { fish: "suzuki", months: [10,11], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-10-19 ほか1件）" } },
+  ],
+  "hikari-nijigahama-c8": [ // 光市・虹ヶ浜海岸
+    { fish: "kisu", months: [8,7,6,10], source: "釣果報告（uosoku.com 2026-08-29 ほか3件）" },
+  ],
+  "murotsu-kou-yamaguchi-c8": [ // 室津港
+    { fish: "kasago", months: [11], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-11-13 ほか1件）" } },
+    { fish: "aoriika", months: [9], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-09-25 ほか2件）" } },
+    { fish: "buri", months: [9,11,12], add: { method: "弓角・メタルジグ・泳がせ釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2023-09-29 ほか3件）" } },
+    { fish: "sawara", months: [10,11], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-04 ほか1件）" } },
+    { fish: "kanpachi", months: [9], add: { method: "メタルジグ・弓角", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2024-09-04 ほか1件）" } },
+  ],
+  "suooshima-ihotada-c8": [ // 周防大島・伊保田港
+    { fish: "kurodai", months: [9,8], source: "釣果報告（uosoku.com 2025-09-19 ほか1件）" },
+    { fish: "aji", months: [12], source: "釣果報告（uosoku.com 2025-12-15）" },
+    { fish: "saba", months: [8,12], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-12-27 ほか2件）" } },
+  ],
+  "takamatsu-sunport-c8": [ // 高松港・サンポート
+    { fish: "aji", months: [4], source: "釣果報告（uosoku.com 2025-04-27）" },
+    { fish: "mebaru", months: [1], source: "釣果報告（uosoku.com 2022-01-26）" },
+    { fish: "kawahagi", months: [9,10,11], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-07 ほか3件）" } },
+    { fish: "aoriika", months: [8,9,10], add: { method: "エギング・ヤエン釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-05 ほか2件）" } },
+    { fish: "madai", months: [8], add: { method: "投げ釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2021-08-15 ほか1件）" } },
+    { fish: "suzuki", months: [8,11], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-09 ほか1件）" } },
+  ],
+  "takuma-shonai-c8": [ // 詫間港・荘内半島
+    { fish: "kurodai", months: [8,10,5], source: "釣果報告（uosoku.com 2026-08-11 ほか2件）" },
+    { fish: "aoriika", months: [6,10,11], source: "釣果報告（uosoku.com 2026-06-15 ほか2件）" },
+    { fish: "kisu", months: [4,6,8,11], add: { method: "投げ釣り・チョイ投げ", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-04-14 ほか3件）" } },
+    { fish: "hata", months: [4,8,9,12], add: { method: "ルアー・ワーム", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-08-11 ほか3件）" } },
+    { fish: "mebaru", months: [1,4], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-04-14 ほか1件）" } },
+    { fish: "kasago", months: [1,4], add: { method: "ルアー", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-04-14 ほか1件）" } },
+  ],
+  "mitoyo-awashima-kou-c8": [ // 三豊・粟島港
+    { fish: "kurodai", months: [4], source: "釣果報告（uosoku.com 2020-04-09）" },
+  ],
+  "sadamisaki-misaki-kou-c8": [ // 佐田岬・三崎港
+    { fish: "aoriika", months: [9], source: "釣果報告（uosoku.com 2022-09-29）" },
+  ],
+  "niihama-marine-park-c8": [ // 新居浜・マリンパーク
+    { fish: "kisu", months: [6], source: "釣果報告（uosoku.com 2026-06-10）" },
+  ],
+  "ainan-yura-hanto-c8": [ // 愛南・由良半島
+    { fish: "mejina", months: [2,12,1], source: "釣果報告（uosoku.com 2026-12-10 ほか2件）" },
+    { fish: "madai", months: [10,12], source: "釣果報告（uosoku.com 2025-12-25 ほか1件）" },
+    { fish: "aoriika", months: [2,3,10], add: { method: "エギング・ヤエン釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-03-04 ほか2件）" } },
+  ],
+  "shikokuchuo-mishima-c8": [ // 四国中央市・三島川之江港
+    { fish: "aji", months: [10,11], source: "釣果報告（uosoku.com 2024-11-11 ほか2件）" },
+    { fish: "kurodai", months: [3,5,6,8,9,11], add: { method: "チニング（ルアー）", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-06-04 ほか3件）" } },
+    { fish: "aoriika", months: [8,9,10,11], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-09-04 ほか3件）" } },
+    { fish: "kawahagi", months: [8,9,10], add: { method: "チョイ投げ", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-22 ほか2件）" } },
+    { fish: "kisu", months: [8,10], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-10-20 ほか2件）" } },
+    { fish: "hata", months: [9,10,11], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-11 ほか2件）" } },
+    { fish: "suzuki", months: [4,7,9], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-07-04 ほか2件）" } },
+    { fish: "saba", months: [11], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-11-07 ほか1件）" } },
+    { fish: "kamasu", months: [8,9], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-09-06 ほか1件）" } },
+  ],
+  "moji-retro-ganpeki-s8": [ // 門司港レトロ岸壁
+    { fish: "aji", months: [9,3,11], source: "釣果報告（uosoku.com 2026-09-23 ほか2件）" },
+    { fish: "saba", months: [12,5], source: "釣果報告（uosoku.com 2025-12-09 ほか1件）" },
+    { fish: "kurodai", months: [4,2], source: "釣果報告（uosoku.com 2026-04-22 ほか1件）" },
+    { fish: "suzuki", months: [1,3], source: "釣果報告（uosoku.com 2026-01-18 ほか1件）" },
+    { fish: "madai", months: [9], source: "釣果報告（uosoku.com 2026-09-23）" },
+    { fish: "sawara", months: [10], source: "釣果報告（uosoku.com 2026-10-26）" },
+    { fish: "kasago", months: [9], source: "釣果報告（uosoku.com 2026-09-23）" },
+    { fish: "aoriika", months: [6,5], source: "釣果報告（uosoku.com 2026-06-06 ほか1件）" },
+    { fish: "kouika", months: [3,4,5,9], add: { method: "エギング", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-05-10 ほか2件）" } },
+    { fish: "kisu", months: [6,9], add: { method: "投げ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-06-09 ほか1件）" } },
+    { fish: "mejina", months: [3,4], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-04-12 ほか1件）" } },
+  ],
+  "mekari-kouen-shita-s8": [ // 和布刈公園下
+    { fish: "kurodai", months: [8], source: "釣果報告（uosoku.com 2021-08-22）" },
+    { fish: "kasago", months: [3], source: "釣果報告（uosoku.com 2021-03-22）" },
+    { fish: "buri", months: [1,11], add: { method: "ショアジギング", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-01-01 ほか3件）" } },
+    { fish: "sawara", months: [10,11], add: { method: "ショアジギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-10-18 ほか1件）" } },
+    { fish: "aji", months: [11], add: { method: "アジング・ショアジギング", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-11-30 ほか1件）" } },
   ],
 };
