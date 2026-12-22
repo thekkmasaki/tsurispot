@@ -12417,4 +12417,135 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "blackbass", months: [10,7,6], source: "釣果報告（uosoku.com 2026-10-02 ほか2件）" },
     { fish: "namazu", months: [8,9], source: "釣果報告（uosoku.com 2026-09-17 ほか1件）" },
   ],
+  "gunma-numata-fishing-point-berrys-kashozan": [ // フィッシングポイント ベリーズ迦葉山
+    { fish: "nijimasu", months: [10], source: "釣果報告（uosoku.com 2026-10-22）" },
+  ],
+  "gunma-kawaba-kingdom-fishing": [ // 川場キングダムフィッシング
+    { fish: "nijimasu", months: [11,7], source: "釣果報告（uosoku.com 2026-11-13 ほか1件）" },
+  ],
+  "gunma-numata-nihon-iwana-center": [ // 日本イワナセンター
+    { fish: "nijimasu", months: [10,4], source: "釣果報告（uosoku.com 2026-10-28 ほか1件）" },
+    { fish: "brown-trout", months: [10,6], source: "釣果報告（uosoku.com 2026-10-28 ほか1件）" },
+    { fish: "iwana", months: [3,8], add: { method: "ルアー", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-12-19 ほか5件）" } },
+  ],
+  "gunma-tsumagoi-baragiko-fishing": [ // バラギ湖フィッシング
+    { fish: "nijimasu", months: [6,5,4], source: "釣果報告（uosoku.com 2026-04-28 ほか2件）" },
+    { fish: "wakasagi", months: [1,2,3], add: { method: "氷上の穴釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-01-30 ほか3件）" } },
+  ],
+  "gunma-higashiagatsuma-azuma-yougyojo": [ // あづま養魚場
+    { fish: "nijimasu", months: [2,9], source: "釣果報告（uosoku.com 2025-02-21 ほか1件）" },
+  ],
+  "gunma-takasaki-haruna-kogen-tsuribori-center": [ // 榛名高原つり堀センター
+    { fish: "nijimasu", months: [10], source: "釣果報告（uosoku.com 2026-10-05）" },
+  ],
+  "gunma-midori-shalom-no-mori": [ // シャロムの森
+    { fish: "yamame", months: [8], source: "釣果報告（uosoku.com 2026-11-28 ほか2件）" },
+    { fish: "iwana", months: [8,5], source: "釣果報告（uosoku.com 2026-10-09 ほか2件）" },
+  ],
+  "gunma-ota-ota-fishing-club": [ // 太田フィッシングクラブ
+    { fish: "nijimasu", months: [12,1], source: "釣果報告（uosoku.com 2026-12-16 ほか1件）" },
+  ],
+  "gunma-ota-tosando-koen-fishing-area": [ // 東山道公園フィッシングエリア
+    { fish: "nijimasu", months: [12,2], source: "釣果報告（uosoku.com 2026-12-07 ほか1件）" },
+  ],
+  "gunma-ota-kinzanko-herabuna-center": [ // 金山湖へら鮒センター
+    { fish: "herabuna", months: [10], source: "釣果報告（uosoku.com 2026-10-07）" },
+  ],
+  "uenomura-kannagawa-winter-hakosuchi": [ // 神流川 冬季ハコスチ釣り場
+    { fish: "nijimasu", months: [11,10], source: "釣果報告（uosoku.com 2026-11-05 ほか2件）" },
+  ],
+  "gunma-fujioka-ayukawako": [ // 鮎川湖
+    { fish: "herabuna", months: [4,9], source: "釣果報告（uosoku.com 2025-04-13 ほか1件）" },
+    { fish: "wakasagi", months: [2,10], source: "釣果報告（uosoku.com 2026-02-28 ほか1件）" },
+  ],
+  "gunma-fujioka-sannako": [ // 三名湖
+    { fish: "herabuna", months: [10,12], source: "釣果報告（uosoku.com 2026-12-08 ほか1件）" },
+  ],
+  "gunma-itakura-yagyu-fishing-park": [ // 柳生フィッシングパーク
+    { fish: "herabuna", months: [10,3,9], source: "釣果報告（uosoku.com 2026-10-08 ほか2件）" },
+  ],
+  "gunma-itakura-ebise-fishing-center": [ // 海老瀬フィッシングセンター
+    { fish: "herabuna", months: [11,8], source: "釣果報告（uosoku.com 2026-11-23 ほか1件）" },
+  ],
+  "tokyo-hachioji-asakawa-kokusai-masu-tsuriba": [ // 浅川国際鱒釣場
+    { fish: "nijimasu", months: [2,4], source: "釣果報告（uosoku.com 2026-02-18 ほか1件）" },
+  ],
+  "tokyo-hachioji-kitaasakawa-ongata-masu-tsuriba": [ // 北浅川恩方ます釣場
+    { fish: "nijimasu", months: [5,12], source: "釣果報告（uosoku.com 2025-05-09 ほか1件）" },
+    { fish: "yamame", months: [6], add: { method: "フライ・ルアー（スピナー）", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-10-20 ほか1件）" } },
+  ],
+  "tokyo-hachioji-ongata-kokusai-tsuribori": [ // 恩方国際釣堀場
+    { fish: "blackbass", months: [5,10], source: "釣果報告（uosoku.com 2026-05-15 ほか1件）" },
+    { fish: "nijimasu", months: [4], source: "釣果報告（uosoku.com 2025-04-11）" },
+    { fish: "tanago", months: [4,12], source: "釣果報告（uosoku.com 2026-04-16 ほか1件）" },
+  ],
+  "tokyo-akiruno-akigawa-kokusai-masu-tsuriba": [ // 秋川国際マス釣場
+    { fish: "nijimasu", months: [4], source: "釣果報告（uosoku.com 2026-04-03 ほか1件）" },
+  ],
+  "tokyo-akiruno-yozawa-fishing-land": [ // 養沢フィッシングランド
+    { fish: "nijimasu", months: [7,5], source: "釣果報告（uosoku.com 2026-07-20 ほか1件）" },
+    { fish: "iwana", months: [5,4], source: "釣果報告（uosoku.com 2026-05-18 ほか1件）" },
+    { fish: "yamame", months: [5,4], source: "釣果報告（uosoku.com 2026-05-18 ほか1件）" },
+  ],
+  "tokyo-okutama-ohtaba-kokusai-nijimasu-tsuriba": [ // 大丹波川国際虹ます釣場
+    { fish: "nijimasu", months: [11,3], source: "釣果報告（uosoku.com 2026-11-28 ほか1件）" },
+  ],
+  "tokyo-okutama-hikawa-kokusai-masu-tsuriba": [ // 氷川国際ます釣場
+    { fish: "nijimasu", months: [11,10], source: "釣果報告（uosoku.com 2026-11-29 ほか1件）" },
+  ],
+  "tokyo-okutama-minedanigawa-keiryu-tsuriba": [ // 峰谷川渓流釣場
+    { fish: "nijimasu", months: [5], source: "釣果報告（uosoku.com 2025-05-06）" },
+  ],
+  "tokyo-shinjuku-ichigaya-fish-center": [ // 市ヶ谷フィッシュセンター
+    { fish: "koi", months: [2,12], source: "釣果報告（uosoku.com 2026-02-01 ほか1件）" },
+    { fish: "nijimasu", months: [1,3], source: "釣果報告（uosoku.com 2026-03-24 ほか1件）" },
+    { fish: "iwana", months: [8], source: "釣果報告（uosoku.com 2026-08-25）" },
+  ],
+  "tokyo-suginami-suzukien": [ // 寿々木園
+    { fish: "koi", months: [12,5], source: "釣果報告（uosoku.com 2026-05-02 ほか1件）" },
+  ],
+  "tokyo-fuchu-herabuna-center": [ // 府中へら鮒センター
+    { fish: "herabuna", months: [5,3], source: "釣果報告（uosoku.com 2026-05-16 ほか1件）" },
+    { fish: "koi", months: [5], source: "釣果報告（uosoku.com 2026-05-02）" },
+  ],
+  "tokyo-higashikurume-benten-fishing-center": [ // 弁天フィッシングセンター
+    { fish: "herabuna", months: [1,11,9], source: "釣果報告（uosoku.com 2026-01-20 ほか2件）" },
+  ],
+  "kanagawa-kiyokawa-tsukushi-fishing-center": [ // 清川つくしフィッシングセンター
+    { fish: "herabuna", months: [12], source: "釣果報告（uosoku.com 2025-12-12）" },
+  ],
+  "kanagawa-kiyokawa-yatarogawa-masu": [ // 谷太郎川ます釣場
+    { fish: "nijimasu", months: [1], source: "釣果報告（uosoku.com 2026-01-20）" },
+  ],
+  "kanagawa-sagamihara-uratanzawa-keiryu-tsuriba": [ // うらたんざわ渓流釣場
+    { fish: "yamame", months: [7], source: "釣果報告（uosoku.com 2026-01-16 ほか2件）" },
+    { fish: "iwana", months: [6,4], source: "釣果報告（uosoku.com 2025-12-06 ほか2件）" },
+    { fish: "nijimasu", months: [1,4,5,6,8,9,10,11,12], add: { method: "ルアー（スプーン）・フライ・テンカラ", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-12-03 ほか3件）" } },
+    { fish: "itou", months: [1,3], add: { method: "ルアー", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-03-18 ほか2件）" } },
+  ],
+  "kanagawa-minamiashigara-ashigara-casting-area": [ // 足柄キャスティングエリア
+    { fish: "nijimasu", months: [10,11,4], source: "釣果報告（uosoku.com 2026-11-22 ほか2件）" },
+    { fish: "yamame", months: [4], source: "釣果報告（uosoku.com 2026-01-31 ほか1件）" },
+    { fish: "iwana", months: [4], source: "釣果報告（uosoku.com 2026-01-14 ほか1件）" },
+  ],
+  "kanagawa-kaisei-forest-springs": [ // 開成水辺フォレストスプリングス
+    { fish: "nijimasu", months: [5,12], source: "釣果報告（uosoku.com 2026-12-03 ほか1件）" },
+  ],
+  "kanagawa-odawara-shiraito-masu-center": [ // 白糸マス釣りセンター
+    { fish: "nijimasu", months: [2,8], source: "釣果報告（uosoku.com 2026-08-18 ほか1件）" },
+  ],
+  "kanagawa-atsugi-herabuna-center": [ // 厚木へら鮒センター
+    { fish: "herabuna", months: [6,10,11], source: "釣果報告（uosoku.com 2026-06-17 ほか2件）" },
+  ],
+  "kanagawa-yamato-souyagien-fishing-center": [ // 草柳園フィッシングセンター
+    { fish: "nijimasu", months: [7], source: "釣果報告（uosoku.com 2026-07-15）" },
+  ],
+  // kanagawa-yokohama-jike-kumanoike（寺家ふるさと村 熊の池）: 報告に魚の種類が書かれていないため見送り
+  "kanagawa-yokohama-totsuka-ryokusuien": [ // 緑水園
+    { fish: "koi", months: [2,12], source: "釣果報告（uosoku.com 2026-12-05 ほか1件）" },
+    { fish: "herabuna", months: [8], source: "釣果報告（uosoku.com 2026-08-22）" },
+  ],
+  "kanagawa-yokohama-tsuribori-okoku": [ // 横浜釣り堀王国
+    { fish: "madai", months: [2,8], source: "釣果報告（uosoku.com 2026-08-06 ほか1件）" },
+  ],
 };
