@@ -12548,4 +12548,96 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "kanagawa-yokohama-tsuribori-okoku": [ // 横浜釣り堀王国
     { fish: "madai", months: [2,8], source: "釣果報告（uosoku.com 2026-08-06 ほか1件）" },
   ],
+  "kanagawa-kawasaki-todoroki-tsuriike": [ // 等々力緑地釣池
+    { fish: "herabuna", months: [10], source: "釣果報告（uosoku.com 2025-10-20）" },
+  ],
+  "kanagawa-miura-miura-kaiou": [ // みうら海王
+    { fish: "madai", months: [11,4], source: "釣果報告（uosoku.com 2026-11-28 ほか1件）" },
+    { fish: "shimaaji", months: [11,4], source: "釣果報告（uosoku.com 2026-11-01 ほか1件）" },
+    { fish: "buri", months: [2,3,4,11], add: { method: "エサ釣り（海上釣り堀）", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-11-01 ほか3件）" } },
+  ],
+  "chiba-asahi-nagakuma-tsuribori-center": [ // 長熊釣堀センター
+    { fish: "herabuna", months: [11,5], source: "釣果報告（uosoku.com 2026-11-19 ほか1件）" },
+  ],
+  "chiba-kashiwa-seiyuko": [ // 清遊湖
+    { fish: "herabuna", months: [12], source: "釣果報告（uosoku.com 2026-12-15 ほか1件）" },
+  ],
+  "chiba-noda-satteen": [ // 野田幸手園
+    { fish: "herabuna", months: [12,9], source: "釣果報告（uosoku.com 2026-12-22 ほか1件）" },
+  ],
+  "chiba-kashiwa-zama-yougyojo": [ // 座間養魚場(アメイズトラウトエリア・屋内釣り堀)
+    { fish: "koi", months: [1], source: "釣果報告（uosoku.com 2026-01-02）" },
+    { fish: "nijimasu", months: [1,2,3,5,6,10,11,12], add: { method: "ルアー（スプーン）", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-06-27 ほか3件）" } },
+  ],
+  "chiba-sammu-tsuri-paradise": [ // 釣パラダイス
+    { fish: "koi", months: [12,11], source: "釣果報告（uosoku.com 2026-12-20 ほか1件）" },
+    { fish: "tanago", months: [12], source: "釣果報告（uosoku.com 2026-12-18 ほか1件）" },
+  ],
+  "chiba-kimitsu-isogen-fishing-park": [ // 磯源フィッシングパーク
+    { fish: "iwana", months: [9,6], source: "釣果報告（uosoku.com 2024-09-16 ほか1件）" },
+    { fish: "yamame", months: [9,6], source: "釣果報告（uosoku.com 2024-09-16 ほか1件）" },
+    { fish: "nijimasu", months: [6,9,10], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-09-16 ほか2件）" } },
+  ],
+  "chiba-shiroi-ashidako-suikouen": [ // 芦田湖水光園
+    { fish: "herabuna", months: [3], source: "釣果報告（uosoku.com 2026-03-15）" },
+  ],
+  "chiba-sakae-shogen": [ // 管理釣り場 将監
+    { fish: "herabuna", months: [6,3], source: "釣果報告（uosoku.com 2026-06-30 ほか1件）" },
+  ],
+  "chiba-noda-yagoronuma": [ // 弥五郎沼
+    { fish: "herabuna", months: [9,2,11], source: "釣果報告（uosoku.com 2026-09-26 ほか2件）" },
+  ],
+  "chiba-tomisato-tomisato-no-seki": [ // 富里乃堰
+    { fish: "herabuna", months: [12,2], source: "釣果報告（uosoku.com 2026-12-12 ほか2件）" },
+  ],
+  "chiba-noda-sanrakuen": [ // 三楽園
+    { fish: "herabuna", months: [10,3], source: "釣果報告（uosoku.com 2026-10-09 ほか1件）" },
+  ],
+  "chiba-kashiwa-sakasai-herabuna-center": [ // 逆井へら鮒センター
+    { fish: "herabuna", months: [10,3,8], source: "釣果報告（uosoku.com 2026-10-19 ほか2件）" },
+  ],
+  "chiba-abiko-ogawa-tsuriborien": [ // 小川つり堀園
+    { fish: "herabuna", months: [8,2], source: "釣果報告（uosoku.com 2026-08-04 ほか1件）" },
+  ],
+  "chiba-ichihara-hamano-herabuna-center": [ // 浜野へら鮒センター
+    { fish: "herabuna", months: [12], source: "釣果報告（uosoku.com 2025-12-14）" },
+  ],
+  "chiba-narita-walton-garden": [ // ウォルトンガーデン
+    { fish: "nijimasu", months: [1,12,4], source: "釣果報告（uosoku.com 2026-04-10 ほか2件）" },
+  ],
+  "chiba-kujukuri-umitsuri-center": [ // 九十九里海釣りセンター
+    { fish: "madai", months: [8,3], source: "釣果報告（uosoku.com 2026-08-27 ほか1件）" },
+    { fish: "hirame", months: [5], source: "釣果報告（uosoku.com 2026-05-27）" },
+    { fish: "shimaaji", months: [5,7,8,9,12], add: { method: "ウキ釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-12-19 ほか3件）" } },
+    { fish: "buri", months: [3,4,8], add: { method: "", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-08-28 ほか2件）" } },
+    { fish: "kanpachi", months: [6,12], add: { method: "", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-12-19 ほか1件）" } },
+    { fish: "kurosoi", months: [2,4], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-04-19 ほか2件）" } },
+    { fish: "nijimasu", months: [2,4], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-04-08 ほか1件）" } },
+  ],
+  "chiba-kamogawa-futomi-flower-iso-tsuri-center": [ // 太海フラワー磯釣りセンター
+    { fish: "kasago", months: [2], source: "釣果報告（uosoku.com 2026-02-11）" },
+    { fish: "mejina", months: [2,12], add: { method: "磯釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-12-15 ほか1件）" } },
+  ],
+  "fukui-mihama-fishing-land-hiruga": [ // フィッシングランド日向
+    { fish: "madai", months: [10], source: "釣果報告（uosoku.com 2026-10-20 ほか1件）" },
+    { fish: "buri", months: [1,11], source: "釣果報告（uosoku.com 2026-11-24 ほか1件）" },
+    { fish: "shimaaji", months: [11,10], source: "釣果報告（uosoku.com 2026-11-01 ほか1件）" },
+    { fish: "isaki", months: [10,5], source: "釣果報告（uosoku.com 2026-10-19 ほか1件）" },
+  ],
+  "shizuoka-hamamatsu-hamanako-fishing-resort": [ // 浜名湖フィッシングリゾート
+    { fish: "nijimasu", months: [4,2,12], source: "釣果報告（uosoku.com 2026-04-22 ほか2件）" },
+    { fish: "blackbass", months: [9,10], source: "釣果報告（uosoku.com 2025-10-05 ほか2件）" },
+  ],
+  "shizuoka-yaizu-arcus-pond-yaizu": [ // アルクスポンド焼津
+    { fish: "nijimasu", months: [11,12,2], source: "釣果報告（uosoku.com 2026-12-07 ほか2件）" },
+  ],
+  "shizuoka-numazu-kaijo-tsuribori-maruya": [ // 海上つり堀まるや
+    { fish: "madai", months: [10], source: "釣果報告（uosoku.com 2026-10-30）" },
+  ],
+  "aichi-nagoya-midori-arimatsu-fish-garden": [ // 有松フィッシュガーデン
+    { fish: "koi", months: [3,7,5], source: "釣果報告（uosoku.com 2024-03-17 ほか2件）" },
+  ],
+  "aichi-nagoya-minami-kafuku-fishland": [ // 加福フィッシュランド
+    { fish: "herabuna", months: [12,2,4], source: "釣果報告（uosoku.com 2026-12-22 ほか2件）" },
+  ],
 };
