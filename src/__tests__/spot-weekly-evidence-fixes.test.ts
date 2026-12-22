@@ -69,4 +69,22 @@ describe("実際の釣果で確かめた結果の反映（spot-catch-verificatio
       }
     }
   });
+  it("川魚は海の釣り場に足さず、確かめた月は魚の解禁期間（魚種マスタの時期）に入る", async () => {
+    const { spotCatchVerificationFixes } = await import("@/lib/data/spot-catch-verification");
+    const { getFishBySlug } = await import("@/lib/data/fish");
+    // ヒラメをヤマメの別名（九州の呼び名）と取り違えて海の釣り場にヤマメを足していた（2026-12）
+    const RIVER_FISH = ["ayu", "yamame", "iwana", "amago", "himemasu"];
+    const SEA = ["port", "breakwater", "beach", "pier", "rocky", "surf"];
+    const bySlug = new Map(fishingSpots.map((s) => [s.slug, s]));
+    for (const [slug, fixes] of Object.entries(spotCatchVerificationFixes)) {
+      const spot = bySlug.get(slug)!;
+      for (const fix of fixes) {
+        if (!RIVER_FISH.includes(fix.fish) && fix.fish !== "sakuramasu") continue;
+        if (fix.add && RIVER_FISH.includes(fix.fish)) expect(SEA.includes(spot.spotType), `${slug} ${fix.fish}`).toBe(false);
+        const season = getFishBySlug(fix.fish)?.seasonMonths ?? [];
+        for (const m of fix.months) expect(season.includes(m), `${slug} ${fix.fish} ${m}月`).toBe(true);
+      }
+    }
+  });
 });
+
