@@ -12640,4 +12640,89 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "aichi-nagoya-minami-kafuku-fishland": [ // 加福フィッシュランド
     { fish: "herabuna", months: [12,2,4], source: "釣果報告（uosoku.com 2026-12-22 ほか2件）" },
   ],
+  "aichi-kanie-sayagawa-onsenmae-tsuriba": [ // 佐屋川温泉前釣り場
+    { fish: "herabuna", months: [12,2], source: "釣果報告（uosoku.com 2026-12-01 ほか1件）" },
+  ],
+  "aichi-kanie-sayagawa-nishinomori-tsuriba": [ // 佐屋川西の森釣り場
+    { fish: "herabuna", months: [10,7], source: "釣果報告（uosoku.com 2026-10-18 ほか1件）" },
+  ],
+  "aichi-mihama-bakucho-fishing-park": [ // 爆釣美浜フィッシングパーク
+    { fish: "madai", months: [9,4], source: "釣果報告（uosoku.com 2026-09-16 ほか1件）" },
+    { fish: "shimaaji", months: [12], source: "釣果報告（uosoku.com 2025-12-15）" },
+    { fish: "buri", months: [12], source: "釣果報告（uosoku.com 2025-12-15）" },
+    { fish: "kurosoi", months: [2,3], source: "釣果報告（uosoku.com 2026-03-20 ほか2件）" },
+    { fish: "hirame", months: [1,2], add: { method: "", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2025-02-18 ほか1件）" } },
+  ],
+  "aichi-toyota-kamikoshi-keikoku-masu-tsuriba": [ // 神越渓谷ます釣り場
+    { fish: "nijimasu", months: [3,9,10], source: "釣果報告（uosoku.com 2026-03-12 ほか2件）" },
+    { fish: "kawamutsu", months: [5,9], add: { method: "ルアー", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-05-08 ほか1件）" } },
+  ],
+  "aichi-toyota-mikawa-kogen-asagiri-ike": [ // 三河高原キャンプ村 朝霧池
+    { fish: "nijimasu", months: [4,2], source: "釣果報告（uosoku.com 2026-02-14 ほか2件）" },
+  ],
+  "aichi-toyota-hidaike": [ // ひだ池
+    { fish: "herabuna", months: [12], source: "釣果報告（uosoku.com 2026-12-17 ほか1件）" },
+  ],
+  "aichi-shinshiro-river-base-shioze": [ // リバーベース塩瀬
+    { fish: "nijimasu", months: [12,5], source: "釣果報告（uosoku.com 2026-12-19 ほか1件）" },
+    { fish: "amago", months: [5], source: "釣果報告（uosoku.com 2026-05-25 ほか2件）" },
+  ],
+  "aichi-shitara-togami-no-ike": [ // F&L FISHING AREA 戸神の池
+    { fish: "nijimasu", months: [12,1], source: "釣果報告（uosoku.com 2026-01-26 ほか1件）" },
+  ],
+  "aichi-shitara-dandoko-lure-fly": [ // 段戸湖ルアー・フライ管理釣り場
+    { fish: "nijimasu", months: [11,6], source: "釣果報告（uosoku.com 2026-11-02 ほか1件）" },
+    { fish: "iwana", months: [3], source: "釣果報告（uosoku.com 2022-03-21 ほか1件）" },
+  ],
+  "aichi-okazaki-trout-pond": [ // 岡崎トラウトポンド
+    { fish: "nijimasu", months: [12,11], source: "釣果報告（uosoku.com 2026-12-20 ほか1件）" },
+    { fish: "brown-trout", months: [12,2], source: "釣果報告（uosoku.com 2025-12-25 ほか1件）" },
+    { fish: "amago", months: [3], source: "釣果報告（uosoku.com 2025-12-20 ほか1件）" },
+  ],
+  "gifu-gujo-fishing-motai": [ // フィッシング母袋
+    { fish: "nijimasu", months: [8], source: "釣果報告（uosoku.com 2023-08-23 ほか1件）" },
+    { fish: "brown-trout", months: [4,11], add: { method: "ルアー（スプーン）", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-01 ほか1件）" } },
+    { fish: "itou", months: [5,10], add: { method: "ルアー（ミノー）", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2023-10-17 ほか1件）" } },
+  ],
+  "gifu-mizunami-fishing-camp-area-mizunami": [ // フィッシングキャンプエリア瑞浪
+    { fish: "nijimasu", months: [11,2], source: "釣果報告（uosoku.com 2026-11-20 ほか1件）" },
+    { fish: "sakuramasu", months: [2,3], add: { method: "ルアー（スプーン）", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-02-19 ほか1件）" } },
+  ],
+  "gifu-takayama-masukura": [ // 飛騨高山 釣り＆キャンプ 鱒蔵
+    { fish: "nijimasu", months: [2,1,5], source: "釣果報告（uosoku.com 2026-02-04 ほか2件）" },
+    { fish: "iwana", months: [5], add: { method: "フライ", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-01-03 ほか2件）" } },
+  ],
+  "gifu-mino-tsukimigahara-fishing-center": [ // 月見ヶ原フィッシングセンター
+    { fish: "nijimasu", months: [11,2], source: "釣果報告（uosoku.com 2026-11-19 ほか2件）" },
+  ],
+  "gifu-gujo-akuda-keiryuen": [ // あくだ渓流苑
+    { fish: "iwana", months: [8], source: "釣果報告（uosoku.com 2025-08-24）" },
+    { fish: "amago", months: [8], source: "釣果報告（uosoku.com 2025-08-24）" },
+    { fish: "nijimasu", months: [8,11], add: { method: "ルアー・渓流釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-08-24 ほか1件）" } },
+  ],
+  "gifu-kaizu-tsutsujiike": [ // つつじ池(ヘラブナ釣り管理池)
+    { fish: "herabuna", months: [12,10,1], source: "釣果報告（uosoku.com 2026-12-13 ほか2件）" },
+  ],
+  "gifu-kaizu-sansen-fish-park": [ // 三川フィッシュパーク
+    { fish: "herabuna", months: [11,2], source: "釣果報告（uosoku.com 2026-11-17 ほか2件）" },
+  ],
+  "gifu-kaizu-asahiike": [ // 朝日池
+    { fish: "herabuna", months: [12,5,10], source: "釣果報告（uosoku.com 2026-12-09 ほか2件）" },
+  ],
+  "mie-inabe-daian-trout-lake": [ // 大安トラウトレイク
+    { fish: "nijimasu", months: [1,3], source: "釣果報告（uosoku.com 2026-01-17 ほか2件）" },
+  ],
+  "mie-inabe-daian-herabuna": [ // 大安池へら鮒管理釣り場
+    { fish: "herabuna", months: [8,3,1], source: "釣果報告（uosoku.com 2026-08-16 ほか2件）" },
+  ],
+  "mie-inabe-fujiwara-fishing-sanctuary": [ // フィッシングサンクチュアリ
+    { fish: "nijimasu", months: [1,11,12], source: "釣果報告（uosoku.com 2026-12-22 ほか2件）" },
+  ],
+  "mie-matsusaka-matsunase-fishing-park": [ // 松名瀬フィッシングパーク
+    { fish: "hirame", months: [2,8,11], source: "釣果報告（uosoku.com 2026-11-19 ほか2件）" },
+    { fish: "madai", months: [6], source: "釣果報告（uosoku.com 2026-06-19）" },
+  ],
+  "hokkaido-sapporo-airin": [ // 藍鱗(あいりん)
+    { fish: "iwana", months: [8], source: "釣果報告（uosoku.com 2026-08-12）" },
+  ],
 };
