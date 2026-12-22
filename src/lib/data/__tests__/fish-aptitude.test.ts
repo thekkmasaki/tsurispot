@@ -120,9 +120,10 @@ describe("生息域外の除外", () => {
 describe("地域偏重の是正（アオリイカ）", () => {
   const spots = bySlug.get("aoriika")!.spots;
 
-  it("件数が過剰除外されていない（900〜1,250件の帯）", () => {
+  // 上限は全スポット見直しで出典つきのアオリイカが増えるため 1,500 に広げた（2026-12-22）
+  it("件数が過剰除外されていない（900〜1,500件の帯）", () => {
     expect(spots.length).toBeGreaterThanOrEqual(900);
-    expect(spots.length).toBeLessThanOrEqual(1250);
+    expect(spots.length).toBeLessThanOrEqual(1500);
   });
 
   it("TOP30に日本海側（対馬暖流域含む）が12件以上", () => {
