@@ -11518,4 +11518,37 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "unoshima-kou-a11": [ // 宇島港
     { fish: "kurodai", months: [3], source: "釣果報告（uosoku.com 2024-03-01）" },
   ],
+  // fukushima-gyokou-matsuura-a11（福島漁港）: 報告が確認済みの「松浦・福島港」のスポットと同じもので重なるため見送り
+  // reihoku-tomioka-kou-a11（苓北・富岡港）: 報告が確認済みの「苓北・富岡港」のスポットと同じもので重なるため見送り
+  // hondo-kou-a11（本渡港）: 報告が確認済みの「天草・本渡港」のスポットと同じもので重なるため見送り
+  "ninoura-gyokou-a11": [ // 贄浦漁港
+    { fish: "kurodai", months: [11], source: "釣果報告（uosoku.com 2026-11-29）" },
+  ],
+  // kotoura-kou-a11（琴浦港）: 琴浦港という港が見つからず、赤碕漁港と同じか確かめられないため見送り
+  // akkeshi-port-a12（厚岸漁港）: 報告が確認済みの「厚岸港」のスポットと同じもので重なるため見送り
+  "akkeshi-tokotan-port-a12": [ // 厚岸町床潭漁港
+    { fish: "ainame", months: [10], source: "釣果報告（uosoku.com 2021-10-21）" },
+  ],
+  "betsukai-hashirikotan-port-a12": [ // 別海町走古丹漁港
+    { fish: "wakasagi", months: [9], source: "釣果報告（uosoku.com 2025-09-29）" },
+    { fish: "saba", months: [8,9], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-09-29 ほか1件）" } },
+  ],
+  // sotogahama-kanita-outer-breakwater-a12（外ヶ浜町蟹田港外堤防）: 報告が確認済みの「蟹田漁港」のスポットと同じもので重なるため見送り
+  // oirase-momoishi-north-breakwater-a12（おいらせ町百石漁港北堤防）: 報告が確認済みの「百石漁港」のスポットと同じもので重なるため見送り
+  "tsugaru-dekishima-surf-a12": [ // つがる市出来島海岸サーフ
+    { fish: "hirame", months: [10], source: "釣果報告（uosoku.com 2021-10-12）" },
+  ],
+  "hachinohe-kabushima-breakwater-a12": [ // 八戸市蕪島堤防
+    { fish: "iwashi", months: [9], source: "釣果報告（uosoku.com 2026-09-25）" },
+  ],
+  "higashidori-shiriyazaki-rocky-a12": [ // 東通村尻屋崎
+    { fish: "karei", months: [10], source: "釣果報告（uosoku.com 2022-10-27）" },
+  ],
+  "nakadomari-gongenzaki-rocky-a12": [ // 中泊町権現崎磯
+    { fish: "ainame", months: [4,10], source: "釣果報告（uosoku.com 2025-04-29 ほか1件）" },
+  ],
+  "miyako-omoe-chikei-port-a12": [ // 宮古市重茂半島千鶏漁港
+    { fish: "inada", months: [9,10], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-08 ほか2件）" } },
+  ],
+  // kamaishi-heita-outer-a12（釜石市平田漁港外堤防）: 報告が確認済みの「釜石・平田漁港」のスポットと同じもので重なるため見送り
 };
