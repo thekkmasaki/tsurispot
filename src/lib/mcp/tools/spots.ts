@@ -124,7 +124,7 @@ export function getSpotDetails(args: Record<string, unknown>) {
     facilities: facilityList(spot),
     catchableFish: spot.catchableFish.slice(0, 20).map((cf) => ({
       fish: cf.fish.name,
-      season: `${cf.monthStart}月〜${cf.monthEnd}月`,
+      season: (cf.monthStart === cf.monthEnd ? `${cf.monthStart}月` : `${cf.monthStart}月〜${cf.monthEnd}月`),
       peakSeason: cf.peakSeason,
       method: cf.method,
       bestTime: cf.recommendedTime,

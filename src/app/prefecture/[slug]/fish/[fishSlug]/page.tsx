@@ -702,7 +702,7 @@ export default async function PrefectureFishPage({ params }: PageProps) {
                     )}
                   </td>
                   <td className="px-3 py-2 hidden md:table-cell text-muted-foreground">
-                    {catchInfo ? `${catchInfo.monthStart}月〜${catchInfo.monthEnd}月` : "-"}
+                    {catchInfo ? (catchInfo.monthStart === catchInfo.monthEnd ? `${catchInfo.monthStart}月` : `${catchInfo.monthStart}月〜${catchInfo.monthEnd}月`) : "-"}
                     {catchInfo?.peakSeason && (
                       <Badge className="ml-1 bg-orange-500 text-[10px] hover:bg-orange-500">旬</Badge>
                     )}
