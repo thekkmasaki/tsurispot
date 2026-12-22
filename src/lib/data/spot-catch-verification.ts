@@ -12845,4 +12845,14 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "hiroshima-hatsukaichi-nanasegawa-keiryu-tsuriba": [ // 七瀬川渓流釣り場(あまご屋)
     { fish: "nijimasu", months: [3], source: "釣果報告（uosoku.com 2025-03-08）" },
   ],
+  "kumamoto-takamori-kigodaki-shizen-tsuri-center": [ // 木郷滝自然つりセンター
+    { fish: "yamame", months: [9,6,3,8], source: "釣果報告（uosoku.com 2026-09-16 ほか5件）" },
+    { fish: "nijimasu", months: [6,12,10,8,5], source: "釣果報告（uosoku.com 2026-06-07 ほか5件）" },
+  ],
+  "oita-kokonoe-jizobaru-tsuribori-center": [ // 地蔵原釣り堀センター
+    { fish: "yamame", months: [7,6,5], source: "釣果報告（uosoku.com 2025-11-12 ほか3件）" },
+  ],
+  "oita-kokonoe-fishing-teratoko": [ // フィッシングてらとこ
+    { fish: "nijimasu", months: [5,1], source: "釣果報告（uosoku.com 2024-05-19 ほか2件）" },
+  ],
 };
