@@ -11730,4 +11730,45 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "kiki-gyokou-a12": [ // 木岐漁港
     { fish: "aoriika", months: [10], source: "釣果報告（uosoku.com 2024-10-27）" },
   ],
+  "ariakehama-a12": [ // 有明浜
+    { fish: "kisu", months: [5], source: "釣果報告（uosoku.com 2025-05-24）" },
+  ],
+  // hojo-kou-gogan-a12（北条港護岸）: 報告が確認済みの「松山市・北条港堤防」のスポットと同じもので重なるため見送り
+  "kawanoishi-kou-a12": [ // 川之石港
+    { fish: "aji", months: [10], source: "釣果報告（uosoku.com 2024-10-17 ほか1件）" },
+    { fish: "kasago", months: [10], source: "釣果報告（uosoku.com 2024-10-19）" },
+    { fish: "aoriika", months: [10], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-26 ほか2件）" } },
+    { fish: "kouika", months: [10], add: { method: "エギング", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-10-21 ほか2件）" } },
+    { fish: "tachiuo", months: [10], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-13 ほか1件）" } },
+  ],
+  // hakozaki-futou-a12（箱崎埠頭）: 報告が確認済みの「箱崎ふ頭護岸」のスポットと同じもので重なるため見送り
+  // konominato-gyokou-a12（神湊漁港）: 報告が確認済みの「神湊漁港堤防」のスポットと同じもので重なるため見送り
+  // nijo-gyokou-a12（二丈漁港）: 二丈漁港という港が無く、住所は深江漁港を指しているため見送り
+  // usuka-gyokou-a12（薄香漁港）: 報告が確認済みの「平戸・薄香港」のスポットと同じもので重なるため見送り
+  // kawaura-kou-a12（河浦港）: 報告が確認済みの「天草・崎津漁港」のスポットと同じもので重なるため見送り
+  "sashiki-gyokou-a12": [ // 佐敷漁港
+    { fish: "tachiuo", months: [8], source: "釣果報告（uosoku.com 2024-08-25）" },
+    { fish: "suzuki", months: [8,10,11], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-05 ほか2件）" } },
+  ],
+  "wakimoto-gyokou-a12": [ // 脇本漁港
+    { fish: "kurodai", months: [10], source: "釣果報告（uosoku.com 2020-10-10）" },
+  ],
+  // maiko-kouen-gogan-a12（舞子公園護岸）: 報告が確認済みの「アジュール舞子」のスポットと同じもので重なるため見送り
+  // miike-kou-gogan-a12（三池港護岸）: 報告が確認済みの「大牟田・三池港」のスポットと同じもので重なるため見送り
+  // nakagawa-kakou-hitachinaka-a13（那珂川河口（ひたちなか））: 報告が確認済みの「那珂川河口」のスポットと同じもので重なるため見送り
+  "mito-senbako-a13": [ // 水戸・千波湖
+    { fish: "herabuna", months: [6], source: "釣果報告（uosoku.com 2025-06-06）" },
+    { fish: "koi", months: [11], source: "釣果報告（uosoku.com 2020-11-09）" },
+    { fish: "blackbass", months: [3,4,5,6,9], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-09-05 ほか1件）" } },
+    { fish: "namazu", months: [5], add: { method: "ルアー（スピナーベイト）", catchDifficulty: "medium", source: "釣果報告（castingnet.jp 2023-05-15 ほか1件）" } },
+  ],
+  // tsukuba-ushikunuma-west-a13（つくば・牛久沼西岸）: 報告が確認済みの「牛久沼」のスポットと同じもので重なるため見送り
+  // ibarakikou-hitachi-5futou-a13（茨城港日立港区第5埠頭）: 報告が確認済みの「日立港第5埠頭」のスポットと同じもので重なるため見送り
+  // hokota-otake-south-surf-a13（鉾田・大竹海岸南側サーフ）: 報告が確認済みの「鹿島灘サーフ（大竹海岸）」のスポットと同じもので重なるため見送り
+  "tokai-toyooka-kaigan-a13": [ // 東海村・豊岡海岸
+    { fish: "hirame", months: [12], source: "釣果報告（uosoku.com 2020-12-11）" },
+  ],
+  // kinugawa-mooka-gogyougawa-a13（鬼怒川（真岡・五行川合流付近））: 住所が五行川沿いで、鬼怒川と合わないため見送り
+  // nasu-yozasagawa-jouryu-a13（那須・余笹川上流）: 報告が確認済みの「余笹川（那須町）」のスポットと同じもので重なるため見送り
+  // tatebayashi-jounuma-tsutsuji-a13（館林・城沼（つつじが岡公園付近））: 報告が確認済みの「城沼」のスポットと同じもので重なるため見送り
 };
