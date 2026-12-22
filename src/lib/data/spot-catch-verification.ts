@@ -11906,4 +11906,34 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "rokkasho-obuchinuma-lake-a13": [ // 六ヶ所村尾駮沼
     { fish: "wakasagi", months: [1], source: "釣果報告（uosoku.com 2022-01-21）" },
   ],
+  "kamaishi-oishi-port-a13": [ // 釜石市大石漁港
+    { fish: "kurosoi", months: [7], source: "釣果報告（uosoku.com 2022-07-13）" },
+    { fish: "ainame", months: [7], source: "釣果報告（uosoku.com 2022-07-13）" },
+  ],
+  "ofunato-sakihama-breakwater-a13": [ // 大船渡市崎浜漁港堤防
+    { fish: "ainame", months: [1,5], source: "釣果報告（uosoku.com 2026-05-13 ほか1件）" },
+    { fish: "mebaru", months: [1], source: "釣果報告（uosoku.com 2026-01-09）" },
+  ],
+  "yamada-osawa-port-a13": [ // 山田町大沢漁港
+    { fish: "karei", months: [3,2], source: "釣果報告（uosoku.com 2023-03-09 ほか1件）" },
+  ],
+  // hirono-yagi-breakwater-a13（洋野町八木漁港堤防）: 報告が確認済みの「洋野町八木港」のスポットと同じもので重なるため見送り
+  // kamaishi-kasshi-mid-a13（釜石市甲子川中流域）: 報告が甲子川としか書かれず、中流域に絞れないため見送り
+  // oga-unosaki-rocky-a13（男鹿半島鵜ノ崎磯場）: 報告が確認済みの「男鹿半島鵜ノ崎海岸」のスポットと同じもので重なるため見送り
+  // oga-toga-bay-breakwater-a13（男鹿半島戸賀湾奥堤防）: 報告が確認済みの「男鹿半島戸賀漁港」のスポットと同じもので重なるため見送り
+  // akita-north-breakwater-a13（秋田港北堤防）: 報告が確認済みの「秋田港外港防波堤」のスポットと同じもので重なるため見送り
+  // yurihonjo-michikawa-breakwater-a13（由利本荘市道川港堤防）: 報告が確認済みの「道川漁港」のスポットと同じもので重なるため見送り
+  // akita-omono-right-a13（秋田市雄物川河口右岸）: 報告が確認済みの「秋田市雄物川河口左岸」のスポットと同じもので重なるため見送り
+  // oga-funakawa-south-breakwater-a13（男鹿半島船川港南堤防）: 報告が確認済みの「船川港南防波堤」のスポットと同じもので重なるため見送り
+  // sakata-mogamigawa-left-a13（酒田市最上川河口左岸）: 報告が確認済みの「最上川河口（酒田）」のスポットと同じもので重なるため見送り
+  // yuza-mega-breakwater-a13（遊佐町女鹿漁港堤防）: 報告が確認済みの「遊佐女鹿漁港」のスポットと同じもので重なるため見送り
+  "tsuruoka-oiwagawa-port-a13": [ // 鶴岡市大岩川漁港
+    { fish: "mebaru", months: [11], source: "釣果報告（uosoku.com 2024-11-02）" },
+  ],
+  // sendai-teizanbori-a13（仙台市貞山堀）: 報告が確認済みの「仙台貞山運河」のスポットと同じもので重なるため見送り
+  // ishinomaki-watanoha-outer-a13（石巻市渡波漁港外堤防）: 報告が確認済みの「渡波漁港」のスポットと同じもので重なるため見送り
+  // iwaki-onahama-aquamarine-back-a13（いわき市小名浜港アクアマリン裏堤防）: 報告が確認済みの「小名浜港アクアマリン前」のスポットと同じもので重なるため見送り
+  // iwaki-hisanohama-inner-a13（いわき市久之浜漁港内堤防）: 報告が確認済みの「いわき市久之浜漁港」のスポットと同じもので重なるため見送り
+  // shinchi-tsurushihama-surf-a13（新地町釣師浜海岸サーフ）: 報告が確認済みの「相馬釣師浜海岸」のスポットと同じもので重なるため見送り
+  // iwaki-yotsukura-north-breakwater-a13（いわき市四倉漁港北堤防）: 報告が確認済みの「いわき市四倉漁港」のスポットと同じもので重なるため見送り
 };
