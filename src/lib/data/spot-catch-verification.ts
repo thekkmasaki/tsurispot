@@ -11991,4 +11991,70 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "kanogawa-gyokou-a13": [ // 鹿川漁港
     { fish: "kurodai", months: [6,7,9], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-09-12 ほか2件）" } },
   ],
+  // muromoto-kou-gogan-a13（室本港護岸）: 報告が確認済みの「観音寺市室本港」のスポットと同じもので重なるため見送り
+  "moji-dairi-gogan-a13": [ // 門司港大里護岸
+    { fish: "aji", months: [8,7,5], source: "釣果報告（uosoku.com 2021-08-30 ほか2件）" },
+  ],
+  // konominato-kou-gogan-a13（神湊港護岸）: 報告が確認済みの「神湊漁港堤防」のスポットと同じもので重なるため見送り
+  // hakata-futou-gogan-a13（博多埠頭護岸）: 報告が確認済みの「博多埠頭」のスポットと同じもので重なるため見送り
+  "inado-gyokou-a13": [ // 稲童漁港
+    { fish: "kisu", months: [7], source: "釣果報告（uosoku.com 2026-07-19）" },
+  ],
+  "kaedagawa-kakou-a13": [ // 加江田川河口
+    { fish: "hirame", months: [1,12], source: "釣果報告（uosoku.com 2025-01-04 ほか2件）" },
+  ],
+  "kanoya-kou-gogan-a13": [ // 鹿屋港護岸
+    { fish: "kurodai", months: [1,4,9], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-01-05 ほか2件）" } },
+    { fish: "mejina", months: [3,12], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-03-13 ほか1件）" } },
+  ],
+  // nishizaki-gyokou-a13（西崎漁港）: 報告が確認済みの「糸満漁港（西崎町）」のスポットと同じもので重なるため見送り
+  // tarumi-gyokou-gogan-a13（垂水漁港護岸）: 報告が確認済みの「垂水漁港」のスポットと同じもので重なるため見送り
+  // tawaregaura-gyokou-a13（俵ヶ浦漁港）: 報告が確認済みの「佐世保・俵ヶ浦」のスポットと同じもので重なるため見送り
+  "osaka-chihayaakasaka-chihayagawa-masu": [ // 千早川マス釣り場
+    { fish: "nijimasu", months: [6,1,11], source: "釣果報告（uosoku.com 2026-06-19 ほか2件）" },
+  ],
+  "hyogo-minamiawaji-janohire-fishing-park": [ // 淡路じゃのひれアウトドアリゾート フィッシングパーク
+    { fish: "madai", months: [2,6], source: "釣果報告（uosoku.com 2026-06-11 ほか1件）" },
+    { fish: "shimaaji", months: [12,10], source: "釣果報告（uosoku.com 2026-12-10 ほか1件）" },
+    { fish: "buri", months: [5,4], source: "釣果報告（uosoku.com 2026-05-20 ほか1件）" },
+    { fish: "fugu", months: [2,1], source: "釣果報告（uosoku.com 2026-02-26 ほか1件）" },
+    { fish: "kanpachi", months: [5,7,9], add: { method: "", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-09-21 ほか3件）" } },
+    { fish: "hiramasa", months: [5,8], add: { method: "", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-08-24 ほか1件）" } },
+  ],
+  "hyogo-himeji-ieshima-tsuribori-suiho": [ // 家島 釣り堀 水宝
+    { fish: "madai", months: [4], source: "釣果報告（uosoku.com 2026-04-04）" },
+    { fish: "buri", months: [4], source: "釣果報告（uosoku.com 2026-04-04）" },
+    { fish: "shimaaji", months: [6,1], source: "釣果報告（uosoku.com 2026-06-12 ほか1件）" },
+    { fish: "ishidai", months: [6], source: "釣果報告（uosoku.com 2026-06-12）" },
+    { fish: "isaki", months: [6], source: "釣果報告（uosoku.com 2026-06-12）" },
+  ],
+  "hyogo-kobe-arima-masuike": [ // 有馬ます池
+    { fish: "nijimasu", months: [8], source: "釣果報告（uosoku.com 2026-08-02）" },
+  ],
+  "hyogo-inagawa-kitatawara-masu": [ // 北田原マス釣り場
+    { fish: "nijimasu", months: [1,12], source: "釣果報告（uosoku.com 2026-01-20 ほか1件）" },
+  ],
+  "osaka-takatsuki-akutagawa-masu": [ // 芥川マス釣り場
+    { fish: "nijimasu", months: [3,2], source: "釣果報告（uosoku.com 2026-03-26 ほか1件）" },
+    { fish: "yamame", months: [3], add: { method: "ルアー（スプーン・ミノー）", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-03-22 ほか2件）" } },
+  ],
+  // osaka-shimamoto-minasegawa-keiryu（水無瀬川渓流釣り場）: 報告が他県の釣り場として載っていて、時期も分からないため見送り
+  "osaka-ibaraki-shinike": [ // 茨木新池
+    { fish: "herabuna", months: [5,3], source: "釣果報告（uosoku.com 2026-05-12 ほか1件）" },
+  ],
+  "osaka-hirakata-wani-shinike": [ // 王仁公園新池釣センター
+    { fish: "herabuna", months: [9,7], source: "釣果報告（uosoku.com 2026-09-23 ほか1件）" },
+  ],
+  "osaka-misaki-kojima-yogyojo": [ // 海洋釣り堀 小島養漁場
+    { fish: "madai", months: [8,11], source: "釣果報告（uosoku.com 2026-08-10 ほか1件）" },
+    { fish: "shimaaji", months: [11], source: "釣果報告（uosoku.com 2025-11-29 ほか1件）" },
+    { fish: "buri", months: [1,12], source: "釣果報告（uosoku.com 2026-01-30 ほか1件）" },
+  ],
+  "osaka-kaizuka-mizumo-fishing-center": [ // 水藻フィッシングセンター
+    { fish: "herabuna", months: [10], source: "釣果報告（uosoku.com 2026-10-17 ほか1件）" },
+    { fish: "blackbass", months: [11,9], source: "釣果報告（uosoku.com 2026-11-06 ほか2件）" },
+  ],
+  "hyogo-inagawa-tenjin-tsuriike": [ // 天神釣り池
+    { fish: "herabuna", months: [7,3], source: "釣果報告（uosoku.com 2026-07-15 ほか1件）" },
+  ],
 };
