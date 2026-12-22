@@ -11936,4 +11936,59 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   // iwaki-hisanohama-inner-a13（いわき市久之浜漁港内堤防）: 報告が確認済みの「いわき市久之浜漁港」のスポットと同じもので重なるため見送り
   // shinchi-tsurushihama-surf-a13（新地町釣師浜海岸サーフ）: 報告が確認済みの「相馬釣師浜海岸」のスポットと同じもので重なるため見送り
   // iwaki-yotsukura-north-breakwater-a13（いわき市四倉漁港北堤防）: 報告が確認済みの「いわき市四倉漁港」のスポットと同じもので重なるため見送り
+  // nikaho-kisakata-inner-breakwater-a13（にかほ市象潟港内堤防）: 報告が確認済みの「にかほ市象潟漁港」のスポットと同じもので重なるため見送り
+  // tsuruoka-yura-north-breakwater-a13（鶴岡市由良漁港北堤防）: 報告が確認済みの「鶴岡市由良漁港」のスポットと同じもので重なるため見送り
+  // yuza-gakko-mid-a13（遊佐町月光川中流域）: 報告が確認済みの「鳥海高原月光川」のスポットと同じもので重なるため見送り
+  "yuza-kamaiso-beach-a13": [ // 遊佐町釜磯海岸
+    { fish: "kisu", months: [7,6], source: "釣果報告（uosoku.com 2026-06-27 ほか1件）" },
+  ],
+  // ishinomaki-ayukawa-outer-a13（石巻市鮎川港外堤防）: 報告が確認済みの「牡鹿半島 鮎川港」のスポットと同じもので重なるため見送り
+  "ishinomaki-kitsunezaki-port-a13": [ // 石巻市狐崎漁港
+    { fish: "ainame", months: [5], source: "釣果報告（uosoku.com 2023-05-01）" },
+  ],
+  // onagawa-sanbashi-park-a13（女川港桟橋公園）: 報告が確認済みの「女川港」のスポットと同じもので重なるため見送り
+  "higashimatsushima-murohama-port-a13": [ // 東松島市室浜漁港
+    { fish: "mebaru", months: [9,10], add: { method: "ヘチ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-26 ほか1件）" } },
+  ],
+  // iwaki-nakanosaku-quay-a13（いわき市中之作港岸壁）: 報告が確認済みの「中之作港」のスポットと同じもので重なるため見送り
+  // iwaki-ena-south-breakwater-a13（いわき市江名港南堤防）: 報告が確認済みの「江名港」のスポットと同じもので重なるため見送り
+  "iwaki-natsuigawa-right-a13": [ // いわき市夏井川河口右岸
+    { fish: "suzuki", months: [6,9], source: "釣果報告（uosoku.com 2026-09-17 ほか1件）" },
+    { fish: "haze", months: [10], source: "釣果報告（uosoku.com 2026-10-21）" },
+  ],
+  // soma-matsukawa-oosu-beach-a13（相馬市松川浦大州海岸）: 報告が確認済みの「松川浦」のスポットと同じもので重なるため見送り
+  // urabandai-akimotoko-a13（裏磐梯秋元湖）: 報告が確認済みの「秋元湖」のスポットと同じもので重なるため見送り
+  "goza-gyokou-a13": [ // 御座漁港
+    { fish: "aoriika", months: [9], source: "釣果報告（uosoku.com 2024-09-25）" },
+  ],
+  "konohana-tsuneyoshi-gogan-a13": [ // 此花区常吉護岸
+    { fish: "kurodai", months: [3], source: "釣果報告（uosoku.com 2024-03-01 ほか1件）" },
+    { fish: "suzuki", months: [5], source: "釣果報告（uosoku.com 2023-05-11）" },
+  ],
+  // fukura-kou-gogan-a13（福良港護岸）: 報告が確認済みの「福良港」のスポットと同じもので重なるため見送り
+  "esumi-gyokou-a13": [ // 江住漁港
+    { fish: "aoriika", months: [11,3], source: "釣果報告（uosoku.com 2025-11-08 ほか1件）" },
+    { fish: "aji", months: [5], source: "釣果報告（uosoku.com 2026-05-21）" },
+  ],
+  "suiken-gogan-a13": [ // 水軒護岸
+    { fish: "tachiuo", months: [10,9], source: "釣果報告（uosoku.com 2026-10-05 ほか1件）" },
+    { fish: "aji", months: [12,7], source: "釣果報告（uosoku.com 2026-12-14 ほか1件）" },
+    { fish: "iwashi", months: [9], source: "釣果報告（uosoku.com 2026-09-14）" },
+    { fish: "kurodai", months: [11,12], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-12-14 ほか2件）" } },
+    { fish: "mejina", months: [11,12], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-12-14 ほか2件）" } },
+    { fish: "saba", months: [7,9,10], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-10-14 ほか2件）" } },
+  ],
+  "ojigahama-kaigan-a13": [ // 王子ヶ浜海岸
+    { fish: "sawara", months: [1,3,9,11,12], add: { method: "ショアジギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-03-08 ほか3件）" } },
+    { fish: "buri", months: [7,11], add: { method: "ショアジギング", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2025-11-04 ほか1件）" } },
+    { fish: "tachiuo", months: [9,10,12], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-10-04 ほか2件）" } },
+    { fish: "soudagatuo", months: [7,11], add: { method: "ショアジギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-11-04 ほか1件）" } },
+  ],
+  // kawashimo-gyokou-a13（河下漁港）: 報告が確認済みの「出雲市・河下港堤防」のスポットと同じもので重なるため見送り
+  // misumi-gyokou-hamada-a13（三隅漁港）: 報告が確認済みの「三隅港」のスポットと同じもので重なるため見送り
+  // yunotsu-gyokou-teihou-a13（温泉津漁港堤防）: 報告が確認済みの「温泉津港」のスポットと同じもので重なるため見送り
+  // tamashima-kou-gogan-a13（玉島港護岸）: 報告が確認済みの「玉島港」のスポットと同じもので重なるため見送り
+  "kanogawa-gyokou-a13": [ // 鹿川漁港
+    { fish: "kurodai", months: [6,7,9], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-09-12 ほか2件）" } },
+  ],
 };
