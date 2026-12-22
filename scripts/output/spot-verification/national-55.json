@@ -1,0 +1,2830 @@
+[
+ {
+  "slug": "tenryugawa-iida-kawaji-a12",
+  "name": "天竜川（飯田・川路地区）",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "川路地区に限った日付入りの釣果は見つからず（天竜川の釣果は上流の伊那・下流の水窪川など別地点）。天竜川本流の中流域で渓流ルアーのヤマメは場所として不自然な可能性。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "omachi-nougukawa-a12",
+  "name": "大町・農具川",
+  "listed": [
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "農具川の日付入り釣果は見つからず。釣りビジョンの北安中部漁協ページは釣果0件 https://www.fishing-v.jp/choka/choka_detail.php?s=5274&pageID=1 。観光情報では渓流釣りができるとの記載のみ https://db.go-nagano.net/topics_detail6/id=2858",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "chikumagawa-komoro-mimaki-a12",
+  "name": "千曲川（小諸・御牧ヶ原地区）",
+  "listed": [
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "小諸・御牧ヶ原付近の日付入り釣果は見つからず。魚速の千曲川ページにも小諸の記載なし https://uosoku.com/home/koushinetu/nagano/chikumagawa/ 。中流の本流域でイワナのフライは場所として不自然な可能性。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "utsukushigahara-sanjo-keiryuu-a12",
+  "name": "美ヶ原高原・三城牧場付近の渓流",
+  "listed": [
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "三城付近の日付入り釣果は見つからず。薄川の釣り場ガイド（2018年、中流域が対象でイワナ・ヤマメが生息と記載、釣果報告ではない）https://flyfisher.tsuribito.co.jp/archives/fieldguide_susukigawa",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "waragawa-gujo-wara-a12",
+  "name": "和良川（郡上市和良地区）",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=39429",
+      "date": "2024-06-03",
+      "method": "友釣り",
+      "note": "釣具のイシグロ、和良川でアユ51匹"
+     }
+    ]
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "和良川の渓流魚はアマゴの記事のみ（日付なし https://fishinglover-tokai.com/report030/ ）。長良川水系のためヤマメではなくアマゴの可能性が高い。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "ibigawa-ogaki-sunomata-a12",
+  "name": "揖斐川（大垣・墨俣地区）",
+  "listed": [
+   {
+    "fish": "koi",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "herabuna",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "墨俣付近の日付入り釣果は見つからず（魚速の「墨俣」検索も0件 https://plus.uosoku.com/search?lo=墨俣 ）。揖斐川の釣果情報は河口部が中心。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "nagarakawa-mino-katachi-a12",
+  "name": "長良川（美濃・片知地区）",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "oikawa",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "片知地区の日付入り釣果は見つからず。美濃市内の長良川のアユ釣果は笠神（2026-06-01、友釣り66匹）で別地点 https://www.gamakatsu.co.jp/report/507663/ 。長良川水系の渓流魚は主にアマゴ。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kisogawa-kakamigahara-inuyama-a12",
+  "name": "木曽川（各務原・犬山境）",
+  "listed": [
+   {
+    "fish": "blackbass",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "koi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "鵜沼付近の日付入り釣果は見つからず（魚速の「鵜沼」検索は0件 https://plus.uosoku.com/search?lo=鵜沼 ）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "takaharagawa-hida-tochio-a12",
+  "name": "高原川（飛騨市・栃尾地区）",
+  "listed": [
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "栃尾地区に限った日付入り釣果は見つからず。高原川全体ではイワナ・ヤマメ・アユの釣果が多数あるが地点の記載なし https://plus.uosoku.com/search?lo=高原川&er=20.5 。栃尾は高山市奥飛騨温泉郷の地名で、住所（飛騨市神岡町殿）と食い違うため場所の確認が必要。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "yoshidagawa-gujo-hachiman-a12",
+  "name": "吉田川（郡上八幡地区）",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "unconfirmed",
+    "sources": [
+     {
+      "url": "https://fishing-you.com/fish-staff/20251003id=405685",
+      "date": "2025-09-23",
+      "method": "友釣り（スーパーライト）",
+      "note": "郡上 吉田川でアユ3匹。地区名の記載なし"
+     },
+     {
+      "url": "https://mileage-seve.club/ayu-fishing/ayu-fishing-36rd-2025",
+      "date": "2025-09-28",
+      "method": "友釣り",
+      "note": "郡上の吉田川でアユ29匹。地区名の記載なし"
+     }
+    ]
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "アマゴ",
+    "months": [
+     2
+    ],
+    "method": "エサ釣り（イクラ）、ルアー（スプーン）",
+    "sources": [
+     {
+      "url": "https://www.gujo-fc.or.jp/chouka/20250201-01/",
+      "date": "2025-02-01",
+      "method": "エサ釣り（イクラ）",
+      "note": "郡上漁協の釣果情報。吉田川 八幡町小野・初納で45匹・25匹"
+     },
+     {
+      "url": "https://www.gujo-fc.or.jp/chouka/20260201/",
+      "date": "2026-02-01",
+      "method": "ルアー（スプーン）、エサ釣り",
+      "note": "郡上漁協の釣果情報。吉田川 八幡町有穂・市島・小野"
+     }
+    ],
+    "slug": "amago"
+   }
+  ],
+  "spotNotes": "吉田川の渓流魚はアマゴで、ヤマメの釣果は見つからず（ヤマメはアマゴの誤記の可能性）。アユの2件は郡上の吉田川とだけ書かれ八幡地区かは不明なため未確認扱い（同じ川・同じ地域なので確認済みと見なしてよければ変更可）。アマゴの2件はどちらも郡上漁協の釣果情報ページ。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tsubogawa-seki-mugegawa-upper-a12",
+  "name": "津保川（関市・武芸川上流地区）",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "oikawa",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "指定地区の日付入り釣果は見つからず。津保川のアユ釣果は富之保の桜並木付近（2026年解禁日、記事は2026-06-03）で別地区 https://gyottosai.com/2026/06/03/2606ayu1/ 。釣りビジョンの津保川漁協ページは釣果0件。住所の武芸川町谷口は武儀川（武芸川）沿いの地名で、津保川とは別の川の可能性があり場所の確認が必要。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "oegawa-kaizu-yoro-suiro-a12",
+  "name": "大江川（海津市・養老地区水路群）",
+  "listed": [
+   {
+    "fish": "blackbass",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://fishing-you.com/fish-staff/20261206id=447936",
+      "date": "2026-12-04",
+      "method": "ルアー（シャッド）",
+      "note": "大江川の水門付近でブラックバス。岸か船かの明記なし"
+     }
+    ]
+   },
+   {
+    "fish": "bluegill",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "大江川はバス釣りの釣果多数（魚速 https://plus.uosoku.com/search?er=20.5&lo=大江川 ）。ブルーギルは大江川での釣果を確認できず（イシグロ2026-10-26の投稿は五三川・彦根港で、本文にブルーギルの記載なし https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=50335 ）。大江川は海津市で、名称の「養老地区」は別の町。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "shimoda-sotoura-teirou-a12",
+  "name": "下田港・外浦堤防",
+  "listed": [
+   {
+    "fish": "ishidai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "mejina",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "2015年以降で日付のはっきりした外浦堤防の岸からの釣果は見つからず。釣りビジョンの記事（2022-11-13公開、釣行日の記載なし）ではメジナ・カサゴ・ベラなどを外浦堤防で釣っており、堤防は夜釣り禁止と記載 https://www.fishing-v.jp/premium/574.html 。魚速の「外浦」検索は船からの釣果のみ https://plus.uosoku.com/search?lo=外浦 。下田港の釣果は別地点のため数えていない。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kikugawa-hamaoka-kaigan-surf-a12",
+  "name": "菊川・浜岡海岸サーフ",
+  "listed": [
+   {
+    "fish": "hirame",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://kameya-choka.com/kanto-tokai/archives/f-info/532353",
+      "date": "2026-01-22",
+      "method": "ルアー（ミノー）",
+      "note": "かめや釣具掛川店、浜岡海岸でヒラメ64cm"
+     }
+    ]
+   },
+   {
+    "fish": "suzuki",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kisu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=浜岡",
+      "date": "2025-08-29",
+      "method": "投げ釣り",
+      "note": "魚速の一覧に掲載のかめや釣具の釣果（浜岡海岸でシロギス、投げ釣り）。元記事は未確認"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "マゴチ",
+    "months": [
+     7,
+     11
+    ],
+    "method": "ルアー",
+    "sources": [
+     {
+      "url": "https://kameya-choka.com/kanto-tokai/archives/f-info/522030",
+      "date": "2025-07-05",
+      "method": "",
+      "note": "浜岡サーフでマゴチ58cm（サーフ＝岸）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=浜岡",
+      "date": "2025-11-07",
+      "method": "ルアー",
+      "note": "魚速の一覧に掲載の浜岡釣具の釣果（浜岡サーフでヒラメ・マゴチ・シロギス）。元記事は未確認"
+     }
+    ],
+    "slug": "magochi"
+   }
+  ],
+  "spotNotes": "シーバス（スズキ）は浜岡海岸だけの明確な釣果が見つからず（2025-01-21のX投稿は釣果か不明）。ヒラスズキの投稿は複数エリア併記。ほかにイナダ・ブリ（青物）の岸からの釣果も複数あり（魚速一覧）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kakegawa-daito-kaigan-a12",
+  "name": "掛川・大東海岸",
+  "listed": [
+   {
+    "fish": "kisu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "hirame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "大東海岸と明記された日付入りの釣果は見つからず。イシグロの釣り場ページ（大東海岸）には2026年12月のヒラメ・マゴチ・ワラサのサーフルアー釣果が並ぶ https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=301 が、開いた元記事（2026-12-18）の場所は「遠州灘海岸」で大東海岸の記載なし https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=51304 。魚速の「大東海岸」検索は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "okitsugawa-shimizu-okitsu-a12",
+  "name": "興津川（清水区・興津地区）",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "興津地区（河口近く）に限った日付入り釣果は見つからず。興津川のアユ友釣りは中流の茂野島付近で2026-07-22に35匹の釣果あり（別地区） https://www.gamakatsu.co.jp/report/511220/ 。住所（興津東町）は河口部で、渓流ルアーのヤマメは場所として不自然な可能性。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "yumigahama-kaigan-minamiizu-a12",
+  "name": "弓ヶ浜海岸（南伊豆）",
+  "listed": [
+   {
+    "fish": "kisu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "haze",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "南伊豆の弓ヶ浜の日付入り釣果は見つからず。「キス釣りの聖地 弓ヶ浜」の釣行記は鳥取県の弓ヶ浜（例 https://lets-enjoy-secondlife.com/20230611-kisu ）。魚速の「弓ヶ浜」検索も鳥取のみ。休暇村南伊豆のブログ（2017年）は対岸の青野川河口・手石港での釣りで弓ヶ浜ではない https://www.qkamura.or.jp/sp/izu/blog/detail.asp?id=4618",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "hamanako-yuto-kou-a12",
+  "name": "浜名湖・雄踏港",
+  "listed": [
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "haze",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "suzuki",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "雄踏港と明記された日付入り釣果は見つからず（魚速の「雄踏」検索は0件）。隣接する雄踏総合公園では2026年にハゼ（投げ釣り・ハゼクラ）、シーバス、シロギスの釣果あり https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=348 。同じ岸と見なせるなら確認済みにできる。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "nishiizu-toi-kou-a12",
+  "name": "西伊豆・土肥港",
+  "listed": [
+   {
+    "fish": "aji",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://bunbun-fishing.com/fishing/132005/",
+      "date": "2024-05-23",
+      "method": "サビキ釣り",
+      "note": "土肥港の内側・船揚げ場横から陸っぱりで豆アジなど"
+     }
+    ]
+   },
+   {
+    "fish": "kamasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "http://www.johshuya.co.jp/shop/choka.php?s=96&no=5329702",
+      "date": "2026-10-06",
+      "method": "ルアー",
+      "note": "上州屋、土肥港の堤防でカマス22〜26cm 10匹"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "土肥港は船釣りの出船報告が多く、それらは数えていない。岸からはアオリイカ（エギング、2026-10-06上州屋）、シマアジ・カンパチの幼魚（2024-05-23）も釣れているが、追加に必要な2件はそろわず。魚速一覧 https://plus.uosoku.com/search?lo=土肥港",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "ohama-kaigan-shizuoka-suruga-a12",
+  "name": "大浜海岸（静岡市駿河区）",
+  "listed": [
+   {
+    "fish": "hirame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "suzuki",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "大浜海岸のヒラメ・シーバスの日付入り釣果は見つからず。魚速の大浜海岸ページはワラサ（2026-11-23）とシロギス・イワシ（2026-07-29、サーフ）の各1件のみ https://uosoku.com/home/tokai/shizuoka/suruga/oohamakaigan/",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "chita-utsumi-kou-a12",
+  "name": "知多・内海港",
+  "listed": [
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwashi",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kisu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "南知多町の内海港の日付入り釣果は見つからず。魚速の「内海港」検索とポイントの内海港ページはどちらも宮崎県の内海港 https://www.point-i.jp/fishing_spots/12176 。南知多側でよく釣りに使われるのは内海新港（手前でキス、立入禁止の記載なし https://tsurigood.com/aichi-2024-embankment/ ）で、同じ場所か確認が必要。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gamagori-laguna-beach-a12",
+  "name": "蒲郡・ラグーナビーチ前",
+  "listed": [
+   {
+    "fish": "haze",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kisu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "ラグーナビーチ（大塚海浜緑地）の日付入り釣果は見つからず（魚速の「ラグーナ」検索0件）。公式FAQに釣りの可否の記載なし https://lagunabeach.jp/faq/ 。主に潮干狩り・海水浴の浜で、釣りの可否は管理者への確認が必要。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "chita-yamaumi-kaigan-a12",
+  "name": "知多・山海海岸",
+  "listed": [
+   {
+    "fish": "kisu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://ameblo.jp/yujid51498/entry-12967604136.html",
+      "date": "2026-05-17",
+      "method": "ちょい投げ",
+      "note": "山海海岸大泊の岩場と小さな堤防からシロギス9匹"
+     }
+    ]
+   },
+   {
+    "fish": "kasago",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "カサゴの日付入り釣果は見つからず。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "mikawawan-miya-gyokou-a12",
+  "name": "三河湾・三谷漁港",
+  "listed": [
+   {
+    "fish": "aji",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://uosoku.com/home/tokai/aichi/miya/",
+      "date": "2026-09-07",
+      "method": "サビキ釣り（夜釣り）",
+      "note": "魚速の三谷漁港ページに掲載のYouTube釣果（堤防からアジ・ママカリ・セイゴ）。動画本体は未確認"
+     }
+    ]
+   },
+   {
+    "fish": "karei",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "haze",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "スズキ",
+    "months": [
+     9,
+     12
+    ],
+    "method": "サビキ釣り、ヘチ釣り",
+    "sources": [
+     {
+      "url": "https://uosoku.com/home/tokai/aichi/miya/",
+      "date": "2026-09-07",
+      "method": "サビキ釣り",
+      "note": "堤防からセイゴ（YouTube、すなくじLEE）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=三谷漁港",
+      "date": "2025-12-16",
+      "method": "ヘチ釣り",
+      "note": "堤防からシーバス（YouTube、すなくじLEE）。同じ投稿者の別日の釣行"
+     }
+    ],
+    "slug": "suzuki"
+   }
+  ],
+  "spotNotes": "三谷漁港は船の出船報告も多いが数えていない。カレイ・ハゼの日付入り釣果は見つからず。追加のスズキは2件とも同じYouTube投稿者の別日の動画で、魚速の一覧から確認（動画本体は未確認）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "nagoya-kou-inaei-park-a12",
+  "name": "名古屋港・稲永公園",
+  "listed": [
+   {
+    "fish": "haze",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=49494",
+      "date": "2026-08-25",
+      "method": "投げ釣り",
+      "note": "稲永公園周辺でハゼ20匹（石積みの護岸から）"
+     }
+    ]
+   },
+   {
+    "fish": "suzuki",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=49494",
+      "date": "2026-08-25",
+      "method": "投げ釣り",
+      "note": "同じ釣行でセイゴ（スズキの幼魚）10匹、約10cm"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "ハゼの釣果は2023〜2026年に多数 https://plus.uosoku.com/search?lo=稲永 。シーバスはセイゴ（小型）の釣果が中心で、ルアーでの釣果の確認はできていない。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "irago-misaki-koijigahama-a12",
+  "name": "伊良湖岬・恋路ヶ浜",
+  "listed": [
+   {
+    "fish": "suzuki",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "hirame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "恋路ヶ浜と明記された日付入りの釣果は確認できず。イシグロの釣り場ページ（恋路ヶ浜〜伊良湖灯台周辺）には2026年12月のヒラメ・シーバスのサーフルアー釣果が並ぶ https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=347 が、開いた元記事（2026-12-18）の場所は「田原サーフ」で恋路ヶ浜の記載なし https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=51302 。魚速では2023-06-21に日本釣振興会愛知県支部の投稿でヒラメ・カサゴ・メバルの記載あり（内容未確認） https://plus.uosoku.com/search?lo=恋路ヶ浜",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "nishiura-onsen-maejima-teirou-a12",
+  "name": "西浦温泉・前島堤防",
+  "listed": [
+   {
+    "fish": "kasago",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "karei",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "mebaru",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "西浦温泉付近に「前島堤防」という釣り場は見つからず。魚速の「前島」は西尾市東幡豆沖の前島（潮干狩り）のみ https://plus.uosoku.com/search?lo=前島 、「りんくう前島」は常滑市 https://tsurigood.com/aichi-2024-embankment/ 。名称か場所の誤りの可能性があり確認が必要。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "chita-toyohama-kaigan-a12",
+  "name": "知多半島・豊浜海岸",
+  "listed": [
+   {
+    "fish": "kisu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aoriika",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「豊浜」検索は豊浜釣り桟橋・豊浜港の報告ばかりで、豊浜海岸（砂浜）と特定できる陸っぱり報告はなし。釣り桟橋ではアオリイカのエギング（2026-10-06、2026-10-16 イシグロ）など多数あるが別スポット扱い。https://plus.uosoku.com/search?lo=豊浜",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kinuurawan-takahama-kou-a12",
+  "name": "衣浦湾・高浜港",
+  "listed": [
+   {
+    "fish": "haze",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kisu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「高浜港」検索は福岡・福井・熊本などの別の高浜港ばかり。「衣浦」検索（60件、2026-09〜12）にも高浜の名前が出る報告はなし（衣浦全体ではハゼの報告あり）。https://plus.uosoku.com/search?lo=高浜港 / https://plus.uosoku.com/search?lo=衣浦",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "mikawawan-sakushima-a12",
+  "name": "三河湾・佐久島",
+  "listed": [
+   {
+    "fish": "aji",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2024-11-15",
+      "method": "サビキ釣り",
+      "note": "魚速の佐久島検索、陸っぱり"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2025-11-15",
+      "method": "",
+      "note": "陸っぱり、メゴチ・ハゼ・キスと一緒"
+     }
+    ]
+   },
+   {
+    "fish": "mebaru",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "アオリイカ",
+    "months": [
+     8,
+     9,
+     10
+    ],
+    "method": "エギング",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2025-09-17",
+      "method": "エギング"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2026-10-08",
+      "method": "エギング"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2024-09-22",
+      "method": "エギング"
+     }
+    ],
+    "slug": "aoriika"
+   },
+   {
+    "fishName": "キス",
+    "months": [
+     7,
+     11,
+     12
+    ],
+    "method": "投げ釣り",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2025-07-10",
+      "method": "ちょい投げ・投げ釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2025-12-04",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2025-11-15",
+      "method": ""
+     }
+    ],
+    "slug": "kisu"
+   },
+   {
+    "fishName": "カサゴ",
+    "months": [
+     7,
+     9,
+     10,
+     11
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2025-07-10",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2024-09-26",
+      "method": "サビキ釣りの釣行"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2024-11-13",
+      "method": ""
+     }
+    ],
+    "slug": "kasago"
+   },
+   {
+    "fishName": "カワハギ",
+    "months": [
+     9,
+     10
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2024-10-13",
+      "method": "探り釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2024-10-16",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2024-09-26",
+      "method": ""
+     }
+    ],
+    "slug": "kawahagi"
+   },
+   {
+    "fishName": "メジナ",
+    "months": [
+     11
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2024-11-13",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=佐久島",
+      "date": "2024-11-05",
+      "method": ""
+     }
+    ],
+    "slug": "mejina"
+   }
+  ],
+  "spotNotes": "島全体（佐久島）の陸っぱり報告で判定。メバルはタケノコメバルの報告（2024-10-13、2026-10-04）のみ。船の報告は除外。https://plus.uosoku.com/search?lo=佐久島",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kasumigaura-aso-gyokou-a12",
+  "name": "霞ヶ浦・麻生漁港",
+  "listed": [
+   {
+    "fish": "blackbass",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「麻生」検索は滋賀の麻生川・川崎市麻生区ばかりで、霞ヶ浦の麻生漁港の報告はなし。検索でも日付つきの釣果は見つからず。type が river になっているが霞ヶ浦は湖。https://plus.uosoku.com/search?lo=麻生",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "otawara-hokigawa-kurobane-a12",
+  "name": "大田原・箒川（黒羽橋付近）",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "住所の大田原市黒羽田町と黒羽橋は那珂川沿いで、箒川は黒羽を流れていない可能性が高い（川名か場所の取り違えの疑い）。箒川のアユは県水産試験場の解禁日調査（2026-07-05、塩原のもの語り館付近）があるが、県の資料で場所も違うため根拠にしていない https://www.pref.tochigi.lg.jp/g65/documents/r8ayu12.pdf 。黒羽付近の箒川の釣果報告は見つからず。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "seisho-ninomiya-kaigan-a12",
+  "name": "西湘バイパス下・二宮海岸",
+  "listed": [
+   {
+    "fish": "kisu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=二宮海岸",
+      "date": "2025-06-15",
+      "method": "",
+      "note": "陸っぱり"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=二宮海岸",
+      "date": "2024-08-20",
+      "method": "",
+      "note": "陸っぱり"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=二宮海岸",
+      "date": "2024-09-30",
+      "method": "",
+      "note": "陸っぱり"
+     }
+    ]
+   },
+   {
+    "fish": "kamasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=二宮海岸",
+      "date": "2023-07-11",
+      "method": "",
+      "note": "陸っぱり、コノシロ・ワカシと一緒"
+     }
+    ]
+   },
+   {
+    "fish": "soudagatuo",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "ブリ",
+    "months": [
+     6,
+     7,
+     11
+    ],
+    "method": "ショアジギング",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=二宮海岸",
+      "date": "2023-07-11",
+      "method": "",
+      "note": "ワカシ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=二宮海岸",
+      "date": "2022-06-18",
+      "method": "メタルジグ",
+      "note": "ワカシ"
+     }
+    ],
+    "slug": "buri"
+   },
+   {
+    "fishName": "コノシロ",
+    "months": [
+     7,
+     9,
+     10
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=二宮海岸",
+      "date": "2024-09-08",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=二宮海岸",
+      "date": "2024-10-07",
+      "method": "夜釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=二宮海岸",
+      "date": "2023-07-11",
+      "method": ""
+     }
+    ],
+    "slug": "konoshiro"
+   },
+   {
+    "fishName": "カサゴ",
+    "months": [
+     3,
+     9
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=二宮海岸",
+      "date": "2024-09-12",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=二宮海岸",
+      "date": "2023-03-04",
+      "method": "",
+      "note": "本文は梅沢海岸"
+     }
+    ],
+    "slug": "kasago"
+   }
+  ],
+  "spotNotes": "ソウダガツオは「青物」とだけ書かれた報告のみで特定できず。複数の海岸をまとめた報告（酒匂・国府津と併記）は除外。https://plus.uosoku.com/search?lo=二宮海岸",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "yahagigawa-kakou-hekinan-nishio-a12",
+  "name": "矢作川河口（碧南・西尾境）",
+  "listed": [
+   {
+    "fish": "suzuki",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "haze",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=矢作川",
+      "date": "2025-09-25",
+      "method": "",
+      "note": "矢作川 河口、陸っぱり（マハゼ）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=矢作川",
+      "date": "2025-12-08",
+      "method": "",
+      "note": "矢作川・衣浦湾・漁港、碧南市・西尾市"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "シーバス・チヌは「矢作川」とだけ書かれた報告（2026-08-16、2026-05-05 など）や名港・衣浦と併記の報告はあるが、河口と特定できないため未確認にした。https://plus.uosoku.com/search?lo=矢作川",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "ijika-gyokou-a12",
+  "name": "石鏡漁港",
+  "listed": [
+   {
+    "fish": "aoriika",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kamasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=石鏡",
+      "date": "2023-12-28",
+      "method": "アジング",
+      "note": "石鏡漁港、陸っぱり"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の石鏡の報告はほぼ船（遊漁船・ティップラン）。「陸っぱり」表示の「石鏡港幸徳丸」のブログは釣り船の報告なので除外。アオリイカは船のティップランのみ。https://plus.uosoku.com/search?lo=石鏡",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "daiozaki-iso-a12",
+  "name": "大王埼灯台下磯",
+  "listed": [
+   {
+    "fish": "mejina",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "ishidai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「大王埼」検索は0件、検索でも灯台下の磯と特定できる日付つきの釣果は見つからず。https://plus.uosoku.com/search?lo=大王埼",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "ninoura-teihou-a12",
+  "name": "贄浦漁港堤防",
+  "listed": [
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kisu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=贄浦",
+      "date": "2026-11-29",
+      "method": "フカセ釣り",
+      "note": "贄浦漁港、陸っぱり、グレと一緒。掲載の釣り方はダンゴ釣り"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の贄浦の報告は9件で、渡船（和丸渡船）・沖磯・筏・船の報告は除外。https://plus.uosoku.com/search?lo=贄浦",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "miyama-kou-a12",
+  "name": "海山港",
+  "listed": [
+   {
+    "fish": "kasago",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "mebaru",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「海山」検索は0件、検索でも海山港と特定できる日付つきの陸っぱり釣果は見つからず。https://plus.uosoku.com/search?lo=海山",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "katata-gyokou-shuhen-a12",
+  "name": "堅田漁港周辺",
+  "listed": [
+   {
+    "fish": "blackbass",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "bluegill",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「堅田」検索は堅田内湖のブラックバス（2026-10-11、夜釣り）1件のみで、堅田漁港と特定できる報告はなし。https://plus.uosoku.com/search?lo=堅田",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "maibara-kou-gogan-a12",
+  "name": "米原港護岸",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "koi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「米原」検索24件に米原港の報告はなし（醒井養鱒場や彦根港・琵琶湖の報告のみ）。住所の米原市下多良は米原駅近くの内陸の地区で湖岸ではない可能性があり、「米原港」という釣り場の実在・位置を確認できず。https://plus.uosoku.com/search?lo=米原",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "yasu-yoshikawa-gogan-a12",
+  "name": "野洲市吉川護岸",
+  "listed": [
+   {
+    "fish": "blackbass",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "bluegill",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "koi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「野洲」検索56件に吉川の名前が出る報告はなし（野洲川や「野洲市」とだけ書かれたバスの報告はある）。https://plus.uosoku.com/search?lo=野洲",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "imazu-hama-enchi-a12",
+  "name": "今津浜園地",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "blackbass",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "今津浜の日付つき釣果は見つからず。琵琶湖岸の浜なのにアユの釣り方が友釣り（川の釣り方）になっており、湖岸ならサビキなどの小鮎釣りのはず。掲載内容の見直しが必要そう（根拠になる資料は未確認）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kotobikihama-iso-a12",
+  "name": "琴引浜周辺磯",
+  "listed": [
+   {
+    "fish": "mebaru",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kasago",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "アジ",
+    "months": [
+     6,
+     7,
+     9,
+     10
+    ],
+    "method": "アジング・サビキ釣り",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=琴引浜",
+      "date": "2021-10-19",
+      "method": "アジング・サビキ釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=琴引浜",
+      "date": "2021-09-16",
+      "method": "アジング"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=琴引浜",
+      "date": "2021-07-27",
+      "method": "アジング・サビキ釣り"
+     }
+    ],
+    "slug": "aji"
+   },
+   {
+    "fishName": "キジハタ",
+    "months": [
+     7,
+     8
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=琴引浜",
+      "date": "2021-08-11",
+      "method": "",
+      "note": "アコウ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=琴引浜",
+      "date": "2021-07-27",
+      "method": "",
+      "note": "アコウ"
+     }
+    ],
+    "slug": "hata"
+   },
+   {
+    "fishName": "キス",
+    "months": [
+     5,
+     6
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=琴引浜",
+      "date": "2023-05-10",
+      "method": "",
+      "note": "シロギス。砂浜側の可能性"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=琴引浜",
+      "date": "2024-06-19",
+      "method": "",
+      "note": "シロギス、五色浜と併記"
+     }
+    ],
+    "slug": "kisu"
+   }
+  ],
+  "spotNotes": "琴引浜の陸っぱり報告で判定（地元の宿のブログが中心）。クロダイは天橋立・舞鶴と併記の報告（2024-11-17）のみで除外。琴引浜は鳴き砂の浜で山陰海岸国立公園内だが、釣り禁止の記載は確認できず。https://plus.uosoku.com/search?lo=琴引浜",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "shimakage-gyokou-a12",
+  "name": "島陰漁港",
+  "listed": [
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "mejina",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "アオリイカ",
+    "months": [
+     6,
+     9
+    ],
+    "method": "エギング",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=島陰",
+      "date": "2023-06-27",
+      "method": "エギング"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=島陰",
+      "date": "2024-09-17",
+      "method": ""
+     }
+    ],
+    "slug": "aoriika"
+   }
+  ],
+  "spotNotes": "島陰漁港の報告は3件のみ（ほかにキジハタ 2024-10-01）。https://plus.uosoku.com/search?lo=島陰",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "sukenatsu-futou-gogan-a12",
+  "name": "助松埠頭護岸",
+  "listed": [
+   {
+    "fish": "aji",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=助松",
+      "date": "2026-12-08",
+      "method": "サビキ釣り",
+      "note": "助松埠頭、フィッシングマックス"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=助松",
+      "date": "2026-11-07",
+      "method": "サビキ釣り"
+     }
+    ]
+   },
+   {
+    "fish": "iwashi",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "tachiuo",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=助松",
+      "date": "2026-11-14",
+      "method": "",
+      "note": "助松埠頭、フィッシングマックス"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=助松",
+      "date": "2026-12-07",
+      "method": "ルアー",
+      "note": "泉大津・助松埠頭、カンパリ"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "サバ",
+    "months": [
+     11,
+     12
+    ],
+    "method": "サビキ釣り",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=助松",
+      "date": "2026-11-07",
+      "method": "サビキ釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=助松",
+      "date": "2026-11-16",
+      "method": "ノマセ釣り・サビキ釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=助松",
+      "date": "2026-11-20",
+      "method": "サビキ釣り"
+     }
+    ],
+    "slug": "saba"
+   },
+   {
+    "fishName": "サワラ",
+    "months": [
+     11
+    ],
+    "method": "ショアジギング",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=助松",
+      "date": "2026-11-08",
+      "method": "ショアジギング",
+      "note": "サゴシ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=助松",
+      "date": "2026-11-15",
+      "method": "",
+      "note": "サゴシ"
+     }
+    ],
+    "slug": "sawara"
+   },
+   {
+    "fishName": "スズキ",
+    "months": [
+     11
+    ],
+    "method": "ルアー",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=助松",
+      "date": "2026-11-09",
+      "method": "サビキ・アジング",
+      "note": "セイゴ、泉大津・助松埠頭"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=助松",
+      "date": "2026-11-16",
+      "method": "ルアー",
+      "note": "セイゴ、泉大津・助松埠頭"
+     }
+    ],
+    "slug": "suzuki"
+   }
+  ],
+  "spotNotes": "slug の綴りが sukenatsu（正しくは sukematsu）。https://plus.uosoku.com/search?lo=助松",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tadaoka-takaba-gogan-a12",
+  "name": "忠岡高場護岸",
+  "listed": [
+   {
+    "fish": "tachiuo",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwashi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「忠岡」検索60件に「高場」の名前は出てこない。忠岡の陸っぱり報告は忠岡貯木場・木材コンビナート（タチウオ 2026-11-29、アジ 2026-12-15 など）で、高場護岸と同じ場所か確認できず。釣り場名の確認が必要。https://plus.uosoku.com/search?lo=忠岡",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tanagawa-gyokou-a12",
+  "name": "多奈川漁港",
+  "listed": [
+   {
+    "fish": "tachiuo",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「多奈川」検索は0件。フィッシングマックスの多奈川の投稿は有料の釣り公園「とっとパーク小島」（同じ多奈川小島）の釣果で、漁港の報告ではない https://fishingmax.co.jp/fishingpost/1588161",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "hakozukuri-gyokou-a12",
+  "name": "箱作漁港",
+  "listed": [
+   {
+    "fish": "kawahagi",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kasago",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「箱作」検索は隣の箱作ぴちぴちビーチのガシラ（2025-05-06 穴釣り、2023-11-25）の2件のみで、漁港の報告はなし。https://plus.uosoku.com/search?lo=箱作",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "wakihama-ebisu-gogan-a12",
+  "name": "脇浜戎大黒護岸",
+  "listed": [
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "saba",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwashi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「脇浜」検索は0件、検索でも「戎大黒護岸」という釣り場の釣果・情報は見つからず。釣り場名の確認が必要。https://plus.uosoku.com/search?lo=脇浜",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "ishizu-gyokou-a12",
+  "name": "石津漁港",
+  "listed": [
+   {
+    "fish": "haze",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の石津漁港の報告は6件で、陸っぱりはタチウオ（2024-07-23、メタルジグ）の1件のみ。ほかは遊漁船のブログで除外。https://plus.uosoku.com/search?lo=石津漁港",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "okura-kaigan-gogan-a12",
+  "name": "大蔵海岸護岸",
+  "listed": [
+   {
+    "fish": "tachiuo",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-10-07",
+      "method": "テンヤ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-12-02",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-10-31",
+      "method": ""
+     }
+    ]
+   },
+   {
+    "fish": "sawara",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-12-04",
+      "method": "サビキ釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-11-28",
+      "method": "アジング"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "アオリイカ",
+    "months": [
+     9,
+     10
+    ],
+    "method": "エギング",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-09-27",
+      "method": "エギング"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-10-27",
+      "method": "エギング"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-09-09",
+      "method": "エギング"
+     }
+    ],
+    "slug": "aoriika"
+   },
+   {
+    "fishName": "カワハギ",
+    "months": [
+     10,
+     11
+    ],
+    "method": "探り釣り",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-11-29",
+      "method": "探り釣り・ちょい投げ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-10-05",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-11-02",
+      "method": ""
+     }
+    ],
+    "slug": "kawahagi"
+   },
+   {
+    "fishName": "メジナ",
+    "months": [
+     11,
+     12
+    ],
+    "method": "フカセ釣り",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-12-22",
+      "method": "フカセ釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-11-25",
+      "method": "フカセ釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-12-14",
+      "method": "フカセ釣り"
+     }
+    ],
+    "slug": "mejina"
+   },
+   {
+    "fishName": "サバ",
+    "months": [
+     10,
+     12
+    ],
+    "method": "サビキ釣り",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-12-02",
+      "method": "ウキ釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-10-15",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-12-13",
+      "method": "サビキ釣り"
+     }
+    ],
+    "slug": "saba"
+   },
+   {
+    "fishName": "ブリ",
+    "months": [
+     9,
+     10
+    ],
+    "method": "ショアジギング",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-10-17",
+      "method": "ショアジギング",
+      "note": "ツバス・ハマチ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-09-30",
+      "method": "ショアジギング",
+      "note": "ツバス・ワカシ"
+     }
+    ],
+    "slug": "buri"
+   },
+   {
+    "fishName": "カサゴ",
+    "months": [
+     8,
+     9,
+     11
+    ],
+    "method": "探り釣り",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-11-29",
+      "method": "探り釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-09-08",
+      "method": "ウキ釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大蔵海岸",
+      "date": "2026-08-26",
+      "method": "ウキ釣り"
+     }
+    ],
+    "slug": "kasago"
+   }
+  ],
+  "spotNotes": "陸っぱり報告が多い。サワラ（サゴシ）は見つからず。アジュール舞子・神戸空港と併記の報告は除外。https://plus.uosoku.com/search?lo=大蔵海岸",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "koshienhama-gogan-a12",
+  "name": "甲子園浜護岸",
+  "listed": [
+   {
+    "fish": "haze",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=甲子園浜",
+      "date": "2022-09-08",
+      "method": "フカセ釣り",
+      "note": "甲子園浜海浜公園、掲載の釣り方は落とし込み"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=甲子園浜",
+      "date": "2022-03-20",
+      "method": "フカセ釣り・エビ撒き釣り"
+     }
+    ]
+   },
+   {
+    "fish": "suzuki",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=甲子園浜",
+      "date": "2022-02-09",
+      "method": "ルアー",
+      "note": "甲子園浜"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "甲子園浜は鳥獣保護区だが、西宮市の公園ページの禁止事項に釣りの記載はなし https://www.nishi.or.jp/access/koen/koshienhama.html 。報告は2021〜2022年のみ。https://plus.uosoku.com/search?lo=甲子園浜",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "iwaya-kou-a12",
+  "name": "岩屋港",
+  "listed": [
+   {
+    "fish": "mebaru",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=岩屋港",
+      "date": "2024-01-14",
+      "method": "アジング",
+      "note": "淡路市 岩屋港"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=岩屋港",
+      "date": "2021-11-28",
+      "method": "アジング"
+     }
+    ]
+   },
+   {
+    "fish": "kasago",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=岩屋港",
+      "date": "2024-01-14",
+      "method": "アジング",
+      "note": "ガシラ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=岩屋港",
+      "date": "2024-11-16",
+      "method": "",
+      "note": "ガシラ、明石海峡と併記"
+     }
+    ]
+   },
+   {
+    "fish": "aji",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=岩屋港",
+      "date": "2024-11-15",
+      "method": "サビキ釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=岩屋港",
+      "date": "2022-12-12",
+      "method": "アジング"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "カワハギ",
+    "months": [
+     11
+    ],
+    "method": "投げ釣り",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=岩屋港",
+      "date": "2026-11-18",
+      "method": "投げ釣り"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=岩屋港",
+      "date": "2026-11-07",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=岩屋港",
+      "date": "2025-11-30",
+      "method": ""
+     }
+    ],
+    "slug": "kawahagi"
+   },
+   {
+    "fishName": "タチウオ",
+    "months": [
+     9,
+     11
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=岩屋港",
+      "date": "2022-09-26",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=岩屋港",
+      "date": "2024-11-29",
+      "method": ""
+     }
+    ],
+    "slug": "tachiuo"
+   }
+  ],
+  "spotNotes": "淡路市の岩屋港の陸っぱり報告のみで判定（福岡の岩屋漁港の報告は除外）。https://plus.uosoku.com/search?lo=岩屋港",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "ako-misaki-gogan-a12",
+  "name": "赤穂御崎護岸",
+  "listed": [
+   {
+    "fish": "karei",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "hirame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kasago",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「赤穂御崎」検索は0件、検索でも赤穂御崎の護岸と特定できる日付つき釣果は見つからず。https://plus.uosoku.com/search?lo=赤穂御崎",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "takasago-sone-gogan-a12",
+  "name": "高砂港曽根護岸",
+  "listed": [
+   {
+    "fish": "suzuki",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "haze",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "曽根護岸を明記した釣果は見つからず。魚速に曽根港（高砂市梅井）の陸っぱり投稿（2025-06-21、魚種はタグのみ）があるが釣れた魚が確認できないため未確認扱い。https://plus.uosoku.com/search?lo=高砂",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "nunomegawa-keiryu-a12",
+  "name": "布目川渓流",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "oikawa",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "布目川（柳生町）の日付入り釣果は見つからず（魚速0件）。奈良県の令和7年アユ解禁一覧に布目川の記載なし（https://www.pref.nara.jp/secure/15674/R7ayukaikin.pdf）。アユ友釣りの掲載は要確認。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "takamigawa-higashiyoshino-a12",
+  "name": "高見川東吉野エリア",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "oikawa",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "日付入り釣果は見つからず（魚速0件）。県の令和7年アユ解禁一覧では東吉野村（高見川）の解禁6/8（https://www.pref.nara.jp/secure/15674/R7ayukaikin.pdf）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kitayamagawa-shimokitayama-a12",
+  "name": "北山川下北山エリア",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "oikawa",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "koi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "下北山村区間の日付入り釣果は見つからず（魚速0件）。県の令和7年アユ解禁一覧では北山川は上北山村の項（解禁6/8）、下北山村の項は西の川のみ（https://www.pref.nara.jp/secure/15674/R7ayukaikin.pdf）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "shorenji-soni-a12",
+  "name": "青蓮寺川曽爾エリア",
+  "listed": [
+   {
+    "fish": "ayu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "oikawa",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "日付入り釣果は見つからず。県の令和7年アユ解禁一覧では曽爾村（青蓮寺川）の解禁6/22予定（https://www.pref.nara.jp/secure/15674/R7ayukaikin.pdf）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kushimoto-oshima-iso-a12",
+  "name": "串本大島磯",
+  "listed": [
+   {
+    "fish": "mejina",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "ishidai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "madai",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "見つかった串本大島の釣果は船（大島沖のカセ・船）か渡船の磯のみで、徒歩で入る地磯の報告は見つからず。https://plus.uosoku.com/search?lo=串本大島 。大島周辺の磯は渡船利用が中心。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "ugui-gyokou-a12",
+  "name": "宇久井漁港",
+  "listed": [
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kamasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aoriika",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "カサゴ",
+    "months": [
+     4,
+     8
+    ],
+    "method": "ルアー（ワーム）",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=宇久井",
+      "date": "2026-04-15",
+      "method": "ルアー（ワーム）、陸っぱり（カンパリ投稿）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=宇久井",
+      "date": "2024-08-20",
+      "method": "ルアー、陸っぱり（カンパリ投稿、ガシラ・根魚）"
+     }
+    ],
+    "slug": "kasago"
+   }
+  ],
+  "spotNotes": "掲載3魚種の漁港での日付入り釣果は見つからず。オオモンハタは陸っぱり1件（2024-08-25）のみ。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "shinjo-gyokou-tanabe-a12",
+  "name": "新庄漁港",
+  "listed": [
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kisu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "新庄漁港（田辺市）の日付入り釣果は見つからず（魚速0件）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "koyamaike-gogan-a12",
+  "name": "湖山池護岸",
+  "listed": [
+   {
+    "fish": "suzuki",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=湖山池",
+      "date": "2026-10-10",
+      "method": "ルアー",
+      "note": "陸っぱり（ポイント投稿）。湖山池全体の報告で護岸の地点名はなし。ほか2023〜2026年に多数"
+     }
+    ]
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "haze",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=湖山池",
+      "date": "2026-09-28",
+      "method": "ちょい投げ",
+      "note": "陸っぱり（ポイント投稿）。2025-10にもかめや・ポイントで複数。湖山池全体の報告"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "コイ",
+    "months": [
+     5,
+     10,
+     11
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=湖山池",
+      "date": "2024-10-28",
+      "method": "陸っぱり（ANGLERS投稿）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=湖山池",
+      "date": "2022-05-31",
+      "method": "バイブレーション、陸っぱり（かめや投稿）"
+     }
+    ],
+    "slug": "koi"
+   }
+  ],
+  "spotNotes": "報告は湖山池全体（護岸の地点名なし）。クロダイは湖山池・田後港の併記1件（2025-10-13）のみで未確認。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "takeuchi-kougyou-gogan-a12",
+  "name": "竹内工業団地護岸",
+  "listed": [
+   {
+    "fish": "sawara",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "inada",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "竹内工業団地を含む陸っぱり報告は3件。うち2024-10-14は夢みなと・竹内・中野港のまとめ（チヌ・アジ・アオリイカ・カマス・サゴシ）で地点を特定できず未確認扱い。https://plus.uosoku.com/search?lo=竹内工業団地 。ほか2026-05-15コウイカ・カサゴ、2025-11-07シーバス各1件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tohaku-gyokou-a12",
+  "name": "東伯漁港",
+  "listed": [
+   {
+    "fish": "kisu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "karei",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "東伯漁港（琴浦町赤碕）の日付入り釣果は見つからず（魚速0件）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "shimane-gyokou-a12",
+  "name": "島根漁港",
+  "listed": [
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "saba",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kasago",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "県の漁港一覧に「島根漁港」という名前の漁港はなく（https://www.pref.shimane.lg.jp/industry/suisan/gyokou/shiryo/01gyoko.html）、島根町内の加賀・野波・大芦・多古などどの港を指すか不明。釣果も見つからず（魚速0件）。スポットの名前・位置の見直しが必要。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "orii-gyokou-a12",
+  "name": "折居漁港",
+  "listed": [
+   {
+    "fish": "mejina",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "折居漁港（浜田市）の日付入り釣果は見つからず（魚速0件）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tsuda-gyokou-masuda-a12",
+  "name": "津田漁港",
+  "listed": [
+   {
+    "fish": "suzuki",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "益田市の津田漁港の日付入り釣果は見つからず（魚速の津田漁港はさぬき市のもののみ、海天気の地点ページも釣果なし https://www.umitenki.jp/point/3207）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "chiburijima-kii-a12",
+  "name": "知夫里島来居港",
+  "listed": [
+   {
+    "fish": "mejina",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "madai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "inada",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "来居港そのものの釣果は見つからず。知夫里島の報告はほぼ福友渡船の沖磯・渡船の釣果で対象外（https://plus.uosoku.com/search?lo=知夫）。港内の陸っぱりはカサゴ1件（2026-05-02、堤防）のみ。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "mizushima-kou-gogan-a12",
+  "name": "水島港護岸",
+  "listed": [
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "haze",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "「水島港」全体や玉島E地区の報告のみで護岸を特定できる釣果なし（https://plus.uosoku.com/search?lo=水島）。県の制限区域一覧では水島海岸通の西埠頭1・2号岸壁と周辺水域が立入制限区域（https://www.pref.okayama.lg.jp/page/detail-43514.html、2009年更新）。護岸の正確な位置と立入可否の確認が必要。",
+  "fishingBanSuspected": true
+ },
+ {
+  "slug": "muneage-gyokou-a12",
+  "name": "胸上漁港",
+  "listed": [
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "karei",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kasago",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "胸上漁港の日付入り釣果は見つからず（魚速0件）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "oku-kou-a12",
+  "name": "邑久港",
+  "listed": [
+   {
+    "fish": "haze",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "邑久港（虫明）の日付入り釣果は見つからず（魚速の虫明0件）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "saidaiji-kou-gogan-a12",
+  "name": "西大寺港護岸",
+  "listed": [
+   {
+    "fish": "suzuki",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "haze",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "西大寺港護岸の日付入り釣果は見つからず（魚速0件）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tenno-kou-gogan-a12",
+  "name": "天応港護岸",
+  "listed": [
+   {
+    "fish": "mebaru",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kasago",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "天応港護岸の日付入り釣果は見つからず（魚速0件）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tashima-gyokou-a12",
+  "name": "田島漁港",
+  "listed": [
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "mejina",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "田島漁港を明記した釣果は見つからず。魚速に福山の田島での陸っぱり1件（2026-09-20、サビキでキス・カワハギ・カマス）があるのみ（https://plus.uosoku.com/search?lo=田島）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "setoda-kou-a12",
+  "name": "瀬戸田港",
+  "listed": [
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "mebaru",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "karei",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "瀬戸田港を明記した釣果は見つからず。瀬戸田水道での陸っぱり報告（2026-03-05 かめや：チヌ・メバル・マダイ、ワーム）があるが港を特定できず未確認扱い（https://plus.uosoku.com/search?lo=瀬戸田）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kuba-kou-gogan-a12",
+  "name": "玖波港護岸",
+  "listed": [
+   {
+    "fish": "karei",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "ainame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "カサゴ",
+    "months": [
+     10
+    ],
+    "method": "ライトゲーム（ワーム）",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=玖波",
+      "date": "2023-10-24",
+      "method": "ライトゲーム、陸っぱり（かめや投稿、玖波港）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=玖波",
+      "date": "2024-10-05",
+      "method": "記載なし、陸っぱり（ANGLERS投稿、玖波港）"
+     }
+    ],
+    "slug": "kasago"
+   }
+  ],
+  "spotNotes": "掲載のカレイ・アイナメ・アジの日付入り釣果は見つからず。玖波港ではほかにスズキ（2026-10-09）、ハマチ（2024-10-21）、アオリイカ（2023-10-24）が各1件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kasadojima-oshiromisaki-a12",
+  "name": "笠戸島大城岬",
+  "listed": [
+   {
+    "fish": "mejina",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "madai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kurodai",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "大城岬を明記した釣果は見つからず。笠戸島全体の陸っぱり報告（グレ・マダイ等）は島全体の報告のため確認に使っていない（https://plus.uosoku.com/search?lo=笠戸島）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kameura-gyokou-a12",
+  "name": "亀浦漁港",
+  "listed": [
+   {
+    "fish": "kurodai",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=亀浦",
+      "date": "2024-08-20",
+      "method": "ライトゲーム・フリーリグ・サビキ釣り（どの釣り方かは記載なし）",
+      "note": "亀浦漁港の波止、陸っぱり（チヌ）"
+     }
+    ]
+   },
+   {
+    "fish": "madai",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=亀浦",
+      "date": "2024-08-20",
+      "method": "サビキ釣り・ライトゲーム",
+      "note": "亀浦漁港の波止、陸っぱり。2022-01-31にも漁港でサビキ（イワシ・コノシロ）"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "アオリイカ",
+    "months": [
+     8,
+     10
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=亀浦",
+      "date": "2024-08-20",
+      "method": "陸っぱり（亀浦漁港の波止）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=亀浦",
+      "date": "2024-10-15",
+      "method": "陸っぱり（亀浦漁港、釣り方記載なし）"
+     }
+    ],
+    "slug": "aoriika"
+   },
+   {
+    "fishName": "ヒラメ",
+    "months": [
+     5,
+     12
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=亀浦",
+      "date": "2022-05-17",
+      "method": "陸っぱり（亀浦漁港、釣り方記載なし）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=亀浦",
+      "date": "2021-12-02",
+      "method": "陸っぱり（亀浦漁港、釣り方記載なし）"
+     }
+    ],
+    "slug": "hirame"
+   }
+  ],
+  "spotNotes": "マダイは亀浦漁港発の船釣り（タイラバ等）のみで陸からの報告なし。報告の多くは隣の亀浦観光港（別の港）のもので、ここでは亀浦漁港と明記されたものだけを使った。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tsunomine-gyokou-a12",
+  "name": "津乃峰漁港",
+  "listed": [
+   {
+    "fish": "tachiuo",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kasago",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "津乃峰漁港の日付入り釣果は見つからず（魚速0件）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kiki-gyokou-a12",
+  "name": "木岐漁港",
+  "listed": [
+   {
+    "fish": "aoriika",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=木岐",
+      "date": "2024-10-27",
+      "method": "記載なし",
+      "note": "木岐港（木岐漁港）、陸っぱり（ANGLERS投稿）"
+     }
+    ]
+   },
+   {
+    "fish": "mejina",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "aji",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "メジナ・アジの日付入り釣果は見つからず。",
+  "fishingBanSuspected": false
+ }
+]
