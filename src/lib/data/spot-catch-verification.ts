@@ -11551,4 +11551,64 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "inada", months: [9,10], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-08 ほか2件）" } },
   ],
   // kamaishi-heita-outer-a12（釜石市平田漁港外堤防）: 報告が確認済みの「釜石・平田漁港」のスポットと同じもので重なるため見送り
+  "hirono-yagi-port-a12": [ // 洋野町八木港
+    { fish: "karei", months: [3], source: "釣果報告（uosoku.com 2026-03-23）" },
+    { fish: "ainame", months: [11], source: "釣果報告（uosoku.com 2025-11-30）" },
+  ],
+  // akita-tsuchizaki-wharf-a12（秋田港土崎港湾）: 報告が確認済みの「秋田港」のスポットと同じもので重なるため見送り
+  "nikaho-hirasawa-breakwater-a12": [ // にかほ市平沢漁港堤防
+    { fish: "aji", months: [8], source: "釣果報告（uosoku.com 2026-08-06）" },
+  ],
+  "akita-omonogawa-left-a12": [ // 秋田市雄物川河口左岸
+    { fish: "suzuki", months: [6,5], source: "釣果報告（uosoku.com 2026-06-26 ほか1件）" },
+  ],
+  // happo-iwadate-outer-a12（八峰町岩館港外堤防）: 報告が確認済みの「八峰町岩館漁港」のスポットと同じもので重なるため見送り
+  "oga-unosaki-beach-a12": [ // 男鹿半島鵜ノ崎海岸
+    { fish: "mebaru", months: [6], source: "釣果報告（uosoku.com 2025-06-04）" },
+  ],
+  // nikaho-konoura-outer-a12（にかほ市金浦漁港外堤防）: 報告が確認済みの「金浦漁港」のスポットと同じもので重なるため見送り
+  // tsuruoka-nezugaseki-north-a12（鶴岡市鼠ヶ関港北堤防）: 報告が確認済みの「鼠ヶ関港」のスポットと同じもので重なるため見送り
+  // yuza-fukura-nishihama-surf-a12（遊佐町吹浦西浜サーフ）: 報告が確認済みの「吹浦海岸サーフ」のスポットと同じもので重なるため見送り
+  // sakata-mogamigawa-right-a12（酒田市最上川河口右岸）: 報告が確認済みの「最上川河口（酒田）」のスポットと同じもので重なるため見送り
+  // tsuruoka-kobato-breakwater-a12（鶴岡市小波渡漁港堤防）: 報告が確認済みの「小波渡漁港」のスポットと同じもので重なるため見送り
+  // tsuruoka-kamo-south-breakwater-a12（鶴岡市加茂港南堤防）: 報告が確認済みの「加茂港」のスポットと同じもので重なるため見送り
+  "sakata-akagawa-surf-a12": [ // 酒田市赤川河口サーフ
+    { fish: "hirame", months: [8], source: "釣果報告（uosoku.com 2026-08-14）" },
+  ],
+  // yuza-gakkogawa-surf-a12（遊佐町月光川河口サーフ）: 報告が確認済みの「鳥海高原月光川」のスポットと同じもので重なるため見送り
+  "oshika-ogihama-port-a12": [ // 牡鹿半島荻浜漁港
+    { fish: "karei", months: [12,5], source: "釣果報告（uosoku.com 2026-12-21 ほか1件）" },
+  ],
+  "minamisanriku-yoriki-port-a12": [ // 南三陸町寄木漁港
+    { fish: "mebaru", months: [9], source: "釣果報告（uosoku.com 2024-09-18）" },
+  ],
+  // ishinomaki-ogatsu-breakwater-a12（石巻市雄勝港堤防）: 報告が確認済みの「雄勝港」のスポットと同じもので重なるため見送り
+  // tagajo-teizanunga-a12（多賀城市貞山運河）: 報告が確認済みの「仙台貞山運河」のスポットと同じもので重なるため見送り
+  "ishinomaki-kyubunhama-port-a12": [ // 石巻市牡鹿半島給分浜漁港
+    { fish: "ainame", months: [11], source: "釣果報告（uosoku.com 2021-11-30）" },
+    { fish: "kurosoi", months: [11], source: "釣果報告（uosoku.com 2021-11-30）" },
+    { fish: "mebaru", months: [4,11], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2022-04-06 ほか1件）" } },
+  ],
+  "kesennuma-iwaizaki-rocky-a12": [ // 気仙沼市岩井崎磯
+    { fish: "ainame", months: [6], source: "釣果報告（uosoku.com 2021-06-27）" },
+  ],
+  // ishinomaki-ayukawa-pier-a12（石巻市鮎川港桟橋）: 報告が確認済みの「鮎川港」のスポットと同じもので重なるため見送り
+  // shiogama-chiganoura-a12（塩釜市千賀の浦湾）: 報告がすべて塩釜港全体のもので、千賀の浦に絞れないため見送り
+  // watari-torinoumi-breakwater-a12（亘理町鳥の海堤防）: 報告が確認済みの「鳥の海（荒浜漁港）」のスポットと同じもので重なるため見送り
+  // ishinomaki-kitakamigawa-old-river-a12（石巻市旧北上川河口）: 報告が旧北上川か石巻としか書かれず、河口に絞れないため見送り
+  // onahama-nigo-wharf-a12（いわき市小名浜港2号埠頭）: 報告が確認済みの「小名浜港」のスポットと同じもので重なるため見送り
+  // iwaki-nakoso-breakwater-a12（いわき市勿来港堤防）: 報告が確認済みの「いわき市勿来港」のスポットと同じもので重なるため見送り
+  // iwaki-yotsukura-outer-a12（いわき市四倉港外堤防）: 報告が確認済みの「いわき市四倉漁港」のスポットと同じもので重なるため見送り
+  // iwaki-ena-north-breakwater-a12（いわき市江名港北堤防）: 報告が確認済みの「江名港」のスポットと同じもので重なるため見送り
+  // iwaki-nakanosaku-inner-a12（いわき市中之作港内堤防）: 報告が確認済みの「中之作港」のスポットと同じもので重なるため見送り
+  // iwaki-samegawa-surf-a12（いわき市鮫川河口サーフ）: 報告が確認済みの「鮫川河口」のスポットと同じもので重なるため見送り
+  // iwaki-hisanohama-south-a12（いわき市久之浜港南堤防）: 報告が確認済みの「久之浜港」のスポットと同じもので重なるため見送り
+  // shinchi-tsurushihama-breakwater-a12（新地町釣師浜堤防）: 報告が確認済みの「新地町釣師浜漁港」のスポットと同じもので重なるため見送り
+  // tsuchiura-kou-kasumigaura-a12（土浦港（霞ヶ浦））: 報告が確認済みの「霞ヶ浦土浦港」のスポットと同じもので重なるため見送り
+  "kashimanada-sudahama-a12": [ // 鹿島灘・須田浜海岸
+    { fish: "hirame", months: [11,10], source: "釣果報告（uosoku.com 2024-11-12 ほか1件）" },
+    { fish: "kisu", months: [9], source: "釣果報告（uosoku.com 2024-09-20）" },
+    { fish: "suzuki", months: [10], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-24 ほか1件）" } },
+  ],
+  // nakaminato-osakana-ichiba-a12（那珂湊おさかな市場前堤防）: 報告が確認済みの「那珂湊港おさかな市場前」のスポットと同じもので重なるため見送り
 };
