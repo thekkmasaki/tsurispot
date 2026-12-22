@@ -12725,4 +12725,87 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "hokkaido-sapporo-airin": [ // 藍鱗(あいりん)
     { fish: "iwana", months: [8], source: "釣果報告（uosoku.com 2026-08-12）" },
   ],
+  "hokkaido-shinshinotsu-shinotsuko-wakasagi": [ // しのつ湖 わかさぎ釣り(たっぷ釣場・北釣場)
+    { fish: "wakasagi", months: [2,1], source: "釣果報告（uosoku.com 2025-02-02 ほか1件）" },
+  ],
+  "hokkaido-niseko-salmon-tsuriba": [ // ニセコサーモン釣場
+    { fish: "nijimasu", months: [8], source: "釣果報告（uosoku.com 2025-08-31）" },
+  ],
+  "hokkaido-akaigawa-tomo-fishing-pond": [ // アカイガワTOMOフィッシングポンド
+    { fish: "nijimasu", months: [7], source: "釣果報告（uosoku.com 2026-07-20）" },
+  ],
+  "hokkaido-kamikawa-tsuribori-akashi": [ // パワーフィールド つりぼりあかし
+    { fish: "nijimasu", months: [10], source: "釣果報告（uosoku.com 2026-10-07）" },
+  ],
+  "hokkaido-shihoro-fishing-park": [ // 士幌フィッシングパーク
+    { fish: "nijimasu", months: [5,4], source: "釣果報告（uosoku.com 2025-05-03 ほか1件）" },
+  ],
+  "hokkaido-shikaoi-great-fishing-shikaribetsuko": [ // グレートフィッシング然別湖
+    { fish: "nijimasu", months: [9,5], source: "釣果報告（uosoku.com 2026-09-29 ほか1件）" },
+    { fish: "sakuramasu", months: [6], source: "釣果報告（uosoku.com 2026-06-16）" },
+  ],
+  "hokkaido-ozora-memanbetsu-wakasagi": [ // 女満別湖畔 氷上わかさぎ釣り
+    { fish: "wakasagi", months: [1], source: "釣果報告（uosoku.com 2026-01-11 ほか1件）" },
+  ],
+  "aomori-shingo-ukiukiland": [ // フィッシングエリア ウキウキランド
+    { fish: "nijimasu", months: [4], source: "釣果報告（uosoku.com 2024-04-26 ほか1件）" },
+    { fish: "brown-trout", months: [1], source: "釣果報告（uosoku.com 2023-01-17）" },
+    { fish: "itou", months: [10], source: "釣果報告（uosoku.com 2023-10-15）" },
+  ],
+  "aomori-hirakawa-forest-park-hirakawa": [ // フォレストパークひらかわ
+    { fish: "nijimasu", months: [12,6], source: "釣果報告（uosoku.com 2026-12-17 ほか1件）" },
+    { fish: "itou", months: [10], source: "釣果報告（uosoku.com 2025-10-26 ほか1件）" },
+  ],
+  "aomori-hirosaki-oinosawa-masu-tsuriba": [ // 追の沢マス釣場
+    { fish: "nijimasu", months: [8], source: "釣果報告（uosoku.com 2024-08-05）" },
+  ],
+  "iwate-hachimantai-yuland-shimizugawa": [ // ユーランド清水川
+    { fish: "nijimasu", months: [9,2], source: "釣果報告（uosoku.com 2026-09-19 ほか2件）" },
+  ],
+  "iwate-takizawa-iwahime-fishing": [ // 岩姫フィッシング
+    { fish: "nijimasu", months: [12,6], source: "釣果報告（uosoku.com 2025-12-27 ほか1件）" },
+    { fish: "iwana", months: [4,3], source: "釣果報告（uosoku.com 2026-03-21 ほか1件）" },
+    { fish: "brown-trout", months: [6,12], source: "釣果報告（uosoku.com 2024-12-21 ほか1件）" },
+  ],
+  "iwate-oshu-isawa-fishing-center": [ // 胆沢フィッシングセンター
+    { fish: "nijimasu", months: [11], source: "釣果報告（uosoku.com 2024-11-02）" },
+    { fish: "koi", months: [10], source: "釣果報告（uosoku.com 2026-10-12）" },
+  ],
+  "akita-nikaho-kamihama-tsuribori-center": [ // 上浜つり堀センター
+    { fish: "nijimasu", months: [12,11,2], source: "釣果報告（uosoku.com 2026-12-19 ほか2件）" },
+  ],
+  "miyagi-sendai-akiu-fishing-area": [ // 秋保フィッシングエリア
+    { fish: "nijimasu", months: [12,11,2], source: "釣果報告（uosoku.com 2026-12-04 ほか2件）" },
+  ],
+  "miyagi-zao-forest-springs": [ // 蔵王フォレストスプリングス
+    { fish: "nijimasu", months: [1,11], source: "釣果報告（uosoku.com 2026-01-11 ほか1件）" },
+    { fish: "brown-trout", months: [1,12], source: "釣果報告（uosoku.com 2026-01-11 ほか1件）" },
+  ],
+  "miyagi-tome-kitamiyagi-fishing-area": [ // 北宮城フィッシングエリア(トラウトらんど)
+    { fish: "nijimasu", months: [2,1], source: "釣果報告（uosoku.com 2026-02-01 ほか1件）" },
+    { fish: "iwana", months: [5], add: { method: "ルアー", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-05-15 ほか1件）" } },
+    { fish: "brown-trout", months: [11,12], add: { method: "ルアー（スプーン・クランク）", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-12-15 ほか1件）" } },
+  ],
+  "miyagi-shiroishi-greenpark-fubou": [ // グリーンパーク不忘
+    { fish: "nijimasu", months: [11,8,2], source: "釣果報告（uosoku.com 2026-11-24 ほか2件）" },
+  ],
+  "miyagi-kakuda-fishing-pond-jinjiro": [ // フィッシングポンド神次郎
+    { fish: "blackbass", months: [12,11], source: "釣果報告（uosoku.com 2026-12-08 ほか1件）" },
+  ],
+  "miyagi-kurihara-hanayamako-wakasagi-dome": [ // 花山湖 ワカサギ釣り(花山漁協ドーム船)
+    { fish: "wakasagi", months: [12], source: "釣果報告（uosoku.com 2026-12-22 ほか2件）" },
+  ],
+  "miyagi-ishinomaki-benten-ike": [ // 宮城弁天池
+    { fish: "herabuna", months: [10,9,5], source: "釣果報告（uosoku.com 2026-10-29 ほか2件）" },
+  ],
+  "yamagata-kaneyama-kamuro-fishermans-lodge": [ // 神室フィッシャーマンズロッジ
+    { fish: "nijimasu", months: [12,4], source: "釣果報告（uosoku.com 2026-12-22 ほか1件）" },
+    { fish: "iwana", months: [8,5], source: "釣果報告（uosoku.com 2026-08-18 ほか1件）" },
+    { fish: "yamame", months: [9], source: "釣果報告（uosoku.com 2026-10-31 ほか1件）" },
+    { fish: "sakuramasu", months: [4], source: "釣果報告（uosoku.com 2026-04-28）" },
+  ],
+  // yamagata-nanyo-choja-yashiki（釣宿場 長者屋敷）: 根拠が途中で切れた投稿1件の魚のタグだけのため見送り
+  "yamagata-nagai-bishuen": [ // 美秀苑
+    { fish: "herabuna", months: [12,7,4], source: "釣果報告（uosoku.com 2026-12-15 ほか2件）" },
+  ],
 };
