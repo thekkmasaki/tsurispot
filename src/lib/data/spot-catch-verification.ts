@@ -11057,4 +11057,120 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "gokasegawa-kakou-s8": [ // 五ヶ瀬川河口
     { fish: "suzuki", months: [9], source: "釣果報告（uosoku.com 2024-09-30）" },
   ],
+  "kushikino-terushima-kaigan-s8": [ // いちき串木野・照島海岸
+    { fish: "kisu", months: [5], source: "釣果報告（uosoku.com 2026-05-07）" },
+  ],
+  "oosaki-kashiwabara-kaigan-s8": [ // 大崎町・柏原海岸
+    { fish: "hirame", months: [4], source: "釣果報告（uosoku.com 2020-04-20）" },
+  ],
+  "onna-maeda-misaki-s8": [ // 恩納村・真栄田岬
+    { fish: "taman", months: [6,9], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2023-06-23 ほか1件）" } },
+  ],
+  "fishing-park-hirano": [ // フィッシングパークひらの
+    { fish: "nijimasu", months: [11], source: "釣果報告（daiwa.com 2026-11-14）" },
+  ],
+  "omoe-gyokou-a9": [ // 重茂漁港
+    { fish: "kurosoi", months: [10], source: "釣果報告（uosoku.com 2024-10-08）" },
+    { fish: "karei", months: [5], source: "釣果報告（uosoku.com 2025-05-04）" },
+  ],
+  // nezugaseki-minami-a9（鼠ヶ関漁港・南堤防）: 報告は港全体のもので、確認済みの同じ港の別スポットと重なるため見送り
+  // nakoso-gyokou-minami-a9（勿来漁港・南側）: 報告は港全体のもので、確認済みの同じ港の別スポットと重なるため見送り
+  "nakagawa-karasuyama-a9": [ // 那珂川・烏山付近
+    { fish: "ayu", months: [8], source: "釣果報告（uosoku.com 2021-08-19）" },
+  ],
+  // watarasegawa-ashikaga-a9（渡良瀬川・足利市）: 根拠が県や漁協の規則ページだけで、日付つきの釣果ではないため見送り
+  "houkigawa-nasushiobara-a9": [ // 箒川・那須塩原市
+    { fish: "yamame", months: [4,3], source: "釣果報告（uosoku.com 2026-04-08 ほか1件）" },
+    { fish: "ayu", months: [6,7,8,9], add: { method: "友釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-09-04 ほか2件）" } },
+    { fish: "nijimasu", months: [3,4,8,10,11,12], add: { method: "ルアー・フライ", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-12-09 ほか2件）" } },
+  ],
+  "oashigawa-kanuma-a9": [ // 大芦川・鹿沼市
+    { fish: "iwana", months: [6], source: "釣果報告（uosoku.com 2026-06-18）" },
+    { fish: "ayu", months: [6,7,8,10], add: { method: "友釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-10-05 ほか3件）" } },
+  ],
+  "usuigawa-annaka-a9": [ // 碓氷川・安中市
+    { fish: "ayu", months: [7], source: "釣果報告（uosoku.com 2026-07-04）" },
+    { fish: "yamame", months: [3], source: "釣果報告（uosoku.com 2022-03-07）" },
+    { fish: "namazu", months: [9,10], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-20 ほか1件）" } },
+  ],
+  "karasugawa-takasaki-a9": [ // 烏川・高崎市
+    { fish: "koi", months: [10], source: "釣果報告（uosoku.com 2024-10-26）" },
+    { fish: "nijimasu", months: [10,11], add: { method: "ルアー", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-11-13 ほか2件）" } },
+    { fish: "oikawa", months: [11], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-11-15 ほか1件）" } },
+    { fish: "kawamutsu", months: [11], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-11-06 ほか1件）" } },
+    { fish: "namazu", months: [10,11], add: { method: "ルアー（バイブレーション）", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-04 ほか1件）" } },
+  ],
+  "kiryugawa-kiryu-a9": [ // 桐生川・桐生市
+    { fish: "yamame", months: [3], source: "釣果報告（uosoku.com 2026-03-15）" },
+    { fish: "iwana", months: [7], source: "釣果報告（uosoku.com 2023-07-12）" },
+  ],
+  // hachijojima-kaminato-a9（八丈島・神湊漁港）: 報告が1件で、場所が神湊港かどうか確かめられないため見送り
+  "hamakanaya-minami-a9": [ // 浜金谷港・南側
+    { fish: "aji", months: [7], source: "釣果報告（uosoku.com 2026-07-20）" },
+    { fish: "kasago", months: [5], source: "釣果報告（uosoku.com 2025-05-29）" },
+    { fish: "mejina", months: [1,3], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-03-10 ほか1件）" } },
+    { fish: "kurodai", months: [1,3], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-03-10 ほか1件）" } },
+  ],
+  "katsuragawa-otsuki-a9": [ // 桂川中流域・大月市
+    { fish: "yamame", months: [8], source: "釣果報告（uosoku.com 2026-08-11）" },
+    { fish: "ayu", months: [6,8], add: { method: "友釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-06-22 ほか2件）" } },
+  ],
+  "doshigawa-doshimura-a9": [ // 道志川・道志村
+    { fish: "yamame", months: [4], source: "釣果報告（uosoku.com 2026-04-21）" },
+    { fish: "iwana", months: [4], source: "釣果報告（uosoku.com 2026-04-21）" },
+    { fish: "ayu", months: [6,8,9], add: { method: "友釣り", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-09-07 ほか2件）" } },
+    { fish: "nijimasu", months: [4,8], add: { method: "渓流釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-08-26 ほか2件）" } },
+  ],
+  "naraigawa-shiojiri-a9": [ // 奈良井川・塩尻市
+    { fish: "iwana", months: [6], source: "釣果報告（uosoku.com 2026-06-24）" },
+    { fish: "yamame", months: [9], source: "釣果報告（uosoku.com 2023-09-18）" },
+    { fish: "nijimasu", months: [3,9], add: { method: "ルアー・渓流釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-03-12 ほか2件）" } },
+  ],
+  "ikuji-gyokou-a9": [ // 生地漁港
+    { fish: "aji", months: [10], source: "釣果報告（uosoku.com 2020-10-16）" },
+  ],
+  // taki-kou-a9（滝港）: 住所の志賀町と、報告の羽咋市の滝港が合わないため見送り
+  "mazegawa-gero-a9": [ // 馬瀬川・下呂市
+    { fish: "iwana", months: [9], source: "釣果報告（uosoku.com 2026-09-29）" },
+    { fish: "ayu", months: [7], source: "釣果報告（uosoku.com 2026-07-06）" },
+  ],
+  // hidagawa-kanayama-a9（飛騨川・金山付近）: 根拠が県や漁協の規則ページだけで、日付つきの釣果ではないため見送り
+  "itadorigawa-horado-a9": [ // 板取川・洞戸付近
+    { fish: "ayu", months: [9], source: "釣果報告（uosoku.com 2025-09-25 ほか1件）" },
+  ],
+  "ibigawa-ibigawa-town-a9": [ // 揖斐川・揖斐川町上流
+    { fish: "amago", months: [5,4,3], source: "釣果報告（uosoku.com 2026-05-06 ほか2件）" },
+    { fish: "iwana", months: [5], source: "釣果報告（uosoku.com 2026-11-09 ほか1件）" },
+    { fish: "ayu", months: [7,6], source: "釣果報告（uosoku.com 2026-07-31 ほか2件）" },
+  ],
+  "neogawa-motosu-a9": [ // 根尾川・本巣市
+    { fish: "ayu", months: [8], source: "釣果報告（uosoku.com 2026-08-30 ほか2件）" },
+    { fish: "ugui", months: [12,1], source: "釣果報告（uosoku.com 2026-12-13 ほか1件）" },
+  ],
+  // omaezaki-shin-teihou-a9（御前崎港・新堤防）: 報告は港全体のもので、確認済みの同じ港の別スポットと重なるため見送り
+  // maisaka-gyokou-hamamatsu-a9（舞阪漁港）: 報告は港全体のもので、確認済みの同じ港の別スポットと重なるため見送り
+  // morozaki-soto-teihou-a9（師崎港・外側堤防）: 報告は港全体のもので、確認済みの同じ港の別スポットと重なるため見送り
+  // higashihazu-gyokou-nishio-a9（東幡豆漁港）: 報告は港全体のもので、確認済みの同じ港の別スポットと重なるため見送り
+  "nayaura-gyokou-minamiise-a9": [ // 奈屋浦漁港
+    { fish: "mejina", months: [8,9,1], source: "釣果報告（uosoku.com 2025-01-04 ほか2件）" },
+    { fish: "kurodai", months: [8], source: "釣果報告（uosoku.com 2024-08-09）" },
+    { fish: "aji", months: [10,12,9], source: "釣果報告（uosoku.com 2024-09-22 ほか2件）" },
+    { fish: "kamasu", months: [8,10,11], add: { method: "ルアー（アジング・ショアジギング）", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-10-22 ほか2件）" } },
+  ],
+  "arajima-gyokou-toba-a9": [ // 安楽島漁港
+    { fish: "aji", months: [11,2], source: "釣果報告（uosoku.com 2024-11-04 ほか1件）" },
+    { fish: "mebaru", months: [7,2], source: "釣果報告（uosoku.com 2023-02-23 ほか1件）" },
+    { fish: "karei", months: [7,8,9,11], add: { method: "投げ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-11-21 ほか3件）" } },
+  ],
+  "biwako-chomeijigawa-kakou-a9": [ // 琵琶湖・長命寺川河口
+    { fish: "blackbass", months: [11,9,8], source: "釣果報告（uosoku.com 2024-11-06 ほか2件）" },
+    { fish: "mabuna", months: [4], source: "釣果報告（uosoku.com 2026-04-06 ほか1件）" },
+    { fish: "herabuna", months: [1,3,4], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-04-21 ほか2件）" } },
+  ],
+  // katsuragawa-arashiyama-matsuo-a9（桂川・嵐山〜松尾橋）: 根拠が県や漁協の規則ページだけで、日付つきの釣果ではないため見送り
+  // kitayamagawa-jouryuuiki-a9（北山川上流域）: 根拠が県や漁協の規則ページだけで、日付つきの釣果ではないため見送り
+  // yoshinogawa-gojo-kasenshiki-a9（吉野川・五條河川敷）: 根拠が県や漁協の規則ページだけで、日付つきの釣果ではないため見送り
+  "nabarigawa-tsukigase-baikei-a9": [ // 名張川・月ヶ瀬梅渓付近
+    { fish: "blackbass", months: [8,9,10,11], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-11-07 ほか2件）" } },
+  ],
 };
