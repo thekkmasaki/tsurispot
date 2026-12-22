@@ -86,5 +86,18 @@ describe("実際の釣果で確かめた結果の反映（spot-catch-verificatio
       }
     }
   });
+  it("釣り場の規則で禁止されている魚（例: 本牧のタコ釣り禁止）を足していない", async () => {
+    const { spotCatchVerificationFixes } = await import("@/lib/data/spot-catch-verification");
+    const { getFishBySlug } = await import("@/lib/data/fish");
+    const bySlug = new Map(fishingSpots.map((s) => [s.slug, s]));
+    for (const [slug, fixes] of Object.entries(spotCatchVerificationFixes)) {
+      const rules = (bySlug.get(slug)!.rules?.otherRules ?? []).filter((r) => /禁止|不可/.test(r));
+      for (const fix of fixes.filter((f) => f.add)) {
+        const fish = getFishBySlug(fix.fish);
+        const names = [fish?.name, ...(fish?.aliases ?? []), ...(["madako", "iidako", "mizudako"].includes(fix.fish) ? ["タコ"] : [])].filter(Boolean) as string[];
+        for (const r of rules) expect(names.some((n) => r.includes(n)), `${slug} ${fix.fish}: ${r}`).toBe(false);
+      }
+    }
+  });
 });
 
