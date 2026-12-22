@@ -11611,4 +11611,70 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "suzuki", months: [10], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-24 ほか1件）" } },
   ],
   // nakaminato-osakana-ichiba-a12（那珂湊おさかな市場前堤防）: 報告が確認済みの「那珂湊港おさかな市場前」のスポットと同じもので重なるため見送り
+  // otake-kaigan-hokota-a12（大竹海岸・鉾田エリア）: 報告が確認済みの「鹿島灘サーフ（大竹海岸）」のスポットと同じもので重なるため見送り
+  // daiyagawa-nikko-kirifuri-a12（大谷川（日光・霧降地区））: 報告が確認済みの「大谷川（日光）」のスポットと同じもので重なるため見送り
+  // ojikagawa-yunishigawa-kawaji-a12（男鹿川（湯西川・川治地区））: 報告が確認済みの「男鹿川（日光市）」のスポットと同じもので重なるため見送り
+  "ikari-lake-a12": [ // 五十里湖
+    { fish: "nijimasu", months: [9], source: "釣果報告（uosoku.com 2020-09-14）" },
+    { fish: "herabuna", months: [6,8,9,11], add: { method: "ヘラブナ釣り（ウキ釣り）", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-09-05 ほか2件）" } },
+    { fish: "koi", months: [8,9,10], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2020-10-19 ほか1件）" } },
+  ],
+  "yozasagawa-nasu-iouno-a12": [ // 余笹川（那須町・伊王野地区）
+    { fish: "ayu", months: [9,7], source: "釣果報告（uosoku.com 2024-09-19 ほか1件）" },
+    { fish: "yamame", months: [6,3], source: "釣果報告（uosoku.com 2022-06-28 ほか1件）" },
+  ],
+  // kannagawa-fujioka-onishi-a12（神流川（藤岡・鬼石地区））: 住所が上流の神流町で、名前の藤岡・鬼石と合わないため見送り
+  "watarasegawa-omama-a12": [ // 渡良瀬川（大間々地区）
+    { fish: "yamame", months: [4], source: "釣果報告（uosoku.com 2026-04-21）" },
+  ],
+  "arakawa-yorii-tamayodo-a12": [ // 荒川（寄居・玉淀地区）
+    { fish: "ayu", months: [7], source: "釣果報告（uosoku.com 2025-07-30 ほか1件）" },
+    { fish: "yamame", months: [3], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-03-30 ほか1件）" } },
+  ],
+  // irumagawa-sayama-hirose-a12（入間川（狭山・広瀬河原地区））: 報告が確認済みの「入間川（狭山市周辺）」のスポットと同じもので重なるため見送り
+  "gongendo-chouseichi-satte-a12": [ // 権現堂調節池（幸手市）
+    { fish: "blackbass", months: [1,4,5,7,11,12], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-06-18 ほか1件）" } },
+    { fish: "wakasagi", months: [11,12,1], add: { method: "ワカサギ釣り（延べ竿・ウキ）", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2022-11-30 ほか1件）" } },
+    { fish: "bluegill", months: [6,7,10], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-06-18 ほか1件）" } },
+    { fish: "tenagaebi", months: [5,6,7,10], add: { method: "", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2023-07-05 ほか1件）" } },
+  ],
+  // kakkaku-dam-chichibu-yoshida-a12（合角ダム湖（秩父・吉田地区））: 報告が確認済みの「合角ダム」のスポットと同じもので重なるため見送り
+  "shingashigawa-kawagoe-tojo-a12": [ // 新河岸川（川越・東上地区）
+    { fish: "koi", months: [3,7], source: "釣果報告（uosoku.com 2024-07-28 ほか1件）" },
+  ],
+  // inbanuma-yachiyo-sakura-a12（印旛沼（八千代・佐倉地区））: 報告が確認済みの「印旛沼」のスポットと同じもので重なるため見送り
+  // kyu-edogawa-edogawaku-myoden-a12（旧江戸川（江戸川区・妙典地区））: 名前の妙典は市川市で住所の江戸川区と合わず、報告も川全体のものため見送り
+  // nipparagawa-okutama-nippara-a12（日原川（奥多摩・日原地区））: 報告が確認済みの「奥多摩・日原川」のスポットと同じもので重なるため見送り
+  // sagamigawa-kakou-hiratsuka-a12（相模川河口（平塚・茅ヶ崎境））: 報告が確認済みの「相模川河口」のスポットと同じもので重なるため見送り
+  // shonan-kou-enoshima-yacht-a12（湘南港（江の島ヨットハーバー））: 報告が確認済みの「江の島」のスポットと同じもので重なるため見送り
+  "niigata-nishikou-yamanoshita-a12": [ // 新潟西港・山の下埠頭
+    { fish: "kurosoi", months: [6], add: { method: "穴釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2020-06-25 ほか1件）" } },
+  ],
+  "shiiya-gyokou-kashiwazaki-a12": [ // 椎谷漁港（柏崎）
+    { fish: "aoriika", months: [9,10], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2021-09-20 ほか1件）" } },
+  ],
+  // nezugaseki-kou-murakami-a12（鼠ヶ関港（村上））: 報告が確認済みの「鼠ヶ関港」のスポットと同じもので重なるため見送り
+  "kakizaki-kaigan-joetsu-a12": [ // 柿崎海岸（上越）
+    { fish: "kisu", months: [9,6,5], source: "釣果報告（uosoku.com 2025-05-26 ほか2件）" },
+    { fish: "aoriika", months: [9,10], source: "釣果報告（uosoku.com 2025-09-26 ほか1件）" },
+    { fish: "buri", months: [5,6,12], add: { method: "ショアジギング", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2023-12-25 ほか2件）" } },
+    { fish: "sawara", months: [12,2], add: { method: "ショアジギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-02-14 ほか1件）" } },
+    { fish: "magochi", months: [6,7,10], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-13 ほか2件）" } },
+    { fish: "suzuki", months: [5,12], add: { method: "ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-05-18 ほか1件）" } },
+  ],
+  "kaiomaru-park-gogan-imizu-a12": [ // 海王丸パーク護岸（射水）
+    { fish: "aji", months: [9], source: "釣果報告（uosoku.com 2021-09-21）" },
+  ],
+  // shogawa-kakou-imizu-a12（庄川河口（射水））: 報告が確認済みの「庄川河口」のスポットと同じもので重なるため見送り
+  // himi-ao-gyokou-a12（氷見・阿尾漁港）: 報告の県名が和歌山になっていて、氷見の港か確かめられないため見送り
+  // hakui-chirihama-nagisa-a12（羽咋・千里浜なぎさドライブウェイ先）: 報告が確認済みの「千里浜海岸」のスポットと同じもので重なるため見送り
+  "kanazawa-kanaiwa-kou-a12": [ // 金沢・金石港
+    { fish: "kisu", months: [6,10], add: { method: "投げ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2024-10-14 ほか1件）" } },
+  ],
+  "echizen-shirahama-gyokou-a12": [ // 越前海岸・白浜漁港
+    { fish: "aoriika", months: [8], source: "釣果報告（uosoku.com 2023-08-27）" },
+  ],
+  "tateshinako-fishing-a12": [ // 蓼科湖
+    { fish: "herabuna", months: [7], source: "釣果報告（uosoku.com 2024-07-20）" },
+  ],
 };
