@@ -581,6 +581,19 @@ const CHIBA_1221_OVERRIDES: Record<string, SpotBanOverride> = {
 // 公式で確認できたものは basis 省略（official）、公式未確認で二次情報が具体的なものは basis: "unofficial"
 // （バナーに「未確認情報」と出る）。根拠が見つからなかった坂田港は載せない。調査記録: docs/fishing-ban-unify-2026-11-28.md
 const UNIFY_1128_OVERRIDES: Record<string, SpotBanOverride> = {
+  // 2026-12-23 リール「メバルが釣れる神奈川の釣り場TOP10」（9位）に「秋谷は釣り禁止だし」とコメント
+  // → 横須賀市の指定管理者のサイトで、漁港内すべての場所で釣りができないことを確認（official / full）
+  "akiya-gyokou": {
+    fishingBan: {
+      scope: "full",
+      reason:
+        "秋谷漁港の船舶保管施設などを管理する横須賀市の指定管理者は、漁港内のすべての場所で釣りはできないと案内しています。西側の防波堤も釣り禁止、小さな堤防も立入禁止になっていると、釣りサイトが伝えています（2026年7月更新）。",
+      sourceUrls: ["https://www.yokosuka.or.jp/akiya/"],
+      confirmedAt: "2026-12-24",
+    },
+    description:
+      "横須賀市秋谷、立石公園の近くにある相模湾側の小さな漁港。現在は港内のすべての場所で釣りが禁止されている（横須賀市の指定管理者の案内）。かつてはカサゴやメバルなどを狙う釣り人が訪れたが、今は堤防も岸壁も釣りはできない。釣りをするなら、別の釣り場を選んでほしい。",
+  },
   // 2026-12-06 釣果投稿に「立ち禁の場所で釣りをさせてもらっている」と本人が書き込み（ガシラ・穴釣り）→ 堤防の一部が立入禁止との報告多数
   "tsu-karashu-gyokou": {
     fishingBan: {
