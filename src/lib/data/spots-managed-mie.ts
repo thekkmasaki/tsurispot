@@ -994,7 +994,7 @@ export const managedMieSpots: FishingSpot[] = [
     accessInfo: "いなべ市大安町門前。管理事務所(安全管理小屋)で受付。",
     region: R_HOKUSEI,
     spotType: "pond",
-    difficulty: "beginner",
+    difficulty: "intermediate",
     isFree: false,
     feeDetail: "1日券 男性1,500円・女性1,300円・中学生1,000円・小学生800円。半日券(11:00〜17:00)男性1,000円・女性800円・中学生700円・小学生500円。回数券(1日券12回分)男性15,000円・女性13,000円(税込)",
     hasParking: false,

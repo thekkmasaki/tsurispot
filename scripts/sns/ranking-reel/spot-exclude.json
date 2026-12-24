@@ -1,5 +1,5 @@
 {
- "_comment": "2026-11-25 冬のSNSリール候補（管理釣り場・釣り堀・海上釣り堀・ワカサギ）の個別調査（WebSearch）。閉業・名称変更・実在不明（施設のunknown）は常に除外、冬季休業・禁漁/不漁/氷上中止は months の月だけ除外。サイト表示には影響しない。 2026-12-21: 同日の個別調査で「実在・住所の確認が必要」とされた105件も、確認が済むまで常に除外する（千葉ヒラメTOP8リールに実在しない「新官海水浴場前サーフ」が載ったため）。",
+ "_comment": "2026-11-25 冬のSNSリール候補（管理釣り場・釣り堀・海上釣り堀・ワカサギ）の個別調査（WebSearch）。閉業・名称変更・実在不明（施設のunknown）は常に除外、冬季休業・禁漁/不漁/氷上中止は months の月だけ除外。サイト表示には影響しない。 2026-12-21: 同日の個別調査で「実在・住所の確認が必要」とされた105件も、確認が済むまで常に除外する（千葉ヒラメTOP8リールに実在しない「新官海水浴場前サーフ」が載ったため）。 2026-12-25: 掲載データに冬季休業と書いてあるのに候補に残っていた12施設を追加し、営業を確認できた喜水園を外した。",
  "entries": {
   "aichi-chita-okada-shinike-fpct": {
    "name": "F・P・C・T 岡田新池",
@@ -737,13 +737,6 @@
    "kind": "釣り堀",
    "status": "unknown",
    "summary": "検索で海津市のつつじ池（ヘラブナ管理池）の情報が見つからない（実在・営業要確認）。"
-  },
-  "gifu-kakamigahara-tsuribori-kisuien": {
-   "name": "つりぼり喜水園",
-   "pref": "岐阜県",
-   "kind": "釣り堀",
-   "status": "unknown",
-   "summary": "Wanderlogに口コミはあるが日付不明で、2024年以降の営業情報は見つからず（mapfanでは各務原市の釣り堀ゼロ表示）。"
   },
   "gifu-mino-tsukimigahara-fishing-center": {
    "name": "月見ヶ原フィッシングセンター",
@@ -3772,6 +3765,150 @@
    "kind": "実在・住所要確認",
    "status": "unverified",
    "summary": "2026-11-25 個別調査で実在・住所の確認が必要とされたまま未対応（docs/sns-spot-audit-2026-11-25.md）。実在要確認：鹿屋市古江町の漁港は「古江漁港」等で、「大隅漁港」という名称は検索で確認できず。周辺はカンパチ養殖が盛ん（養殖イケス周辺の釣りは配慮要）"
+  },
+  "gifu-gujo-nagaragawa-ayu-park": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "清流長良川あゆパーク",
+   "pref": "岐阜県",
+   "kind": "管理釣り場",
+   "status": "seasonal_closed_winter",
+   "summary": "営業は4月下旬〜10月下旬。2026年は11月1日で終了、2027年4月末に再開予定（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "gunma-katashina-shirane-gyoen": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "白根魚苑",
+   "pref": "群馬県",
+   "kind": "管理釣り場",
+   "status": "seasonal_closed_winter",
+   "summary": "営業は4月下旬〜11月中旬。冬季は営業なし（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "gunma-shibukawa-kawazakana-gurumekan-kuruma": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "川魚グルメ館くるま",
+   "pref": "群馬県",
+   "kind": "管理釣り場",
+   "status": "seasonal_closed_winter",
+   "summary": "2026年は3月末〜10月末頃の営業（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "hiroshima-akiota-keiryu-chaen": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "渓流茶園",
+   "pref": "広島県",
+   "kind": "管理釣り場",
+   "status": "seasonal_closed_winter",
+   "summary": "営業は4月中旬〜11月下旬。2026年は11月23日が今季最終営業（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "kanagawa-kiyokawa-riverland-tsuribori": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "清川リバーランド(釣り堀)",
+   "pref": "神奈川県",
+   "kind": "管理釣り場",
+   "status": "seasonal_closed_winter",
+   "summary": "営業は3月上旬〜11月。12〜2月は休業（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "saitama-kamikawa-yanou-fishing-park": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "矢納フィッシングパーク",
+   "pref": "埼玉県",
+   "kind": "管理釣り場",
+   "status": "seasonal_closed_winter",
+   "summary": "2026年は3月15日〜11月29日の営業。12〜3月は冬季休業（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "shimane-unnan-ashidanikyo-yamame-no-sato": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "芦谷峡やまめの里",
+   "pref": "島根県",
+   "kind": "管理釣り場",
+   "status": "seasonal_closed_winter",
+   "summary": "営業は4月〜11月。2026年度の営業は終了（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "yamanashi-hokuto-kawamatagawa-keiryu": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "八ヶ岳川俣川渓流釣場(峡北漁協)",
+   "pref": "山梨県",
+   "kind": "管理釣り場",
+   "status": "seasonal_closed_winter",
+   "summary": "営業は4月中旬〜10月中旬頃。2026年は10月23日に冬季休業（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "yamanashi-hokuto-tsugane-fishing-land": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "津金フィッシングランド",
+   "pref": "山梨県",
+   "kind": "管理釣り場",
+   "status": "seasonal_closed_winter",
+   "summary": "営業は4月〜11月（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "yamanashi-tabayama-sonei-tsuriba": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "丹波山村営つり場",
+   "pref": "山梨県",
+   "kind": "管理釣り場",
+   "status": "seasonal_closed_winter",
+   "summary": "営業は3月15日〜11月30日（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "tochigi-sano-yomogiyama-fishing-center": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "蓬山フィッシングセンター",
+   "pref": "栃木県",
+   "kind": "釣り堀",
+   "status": "seasonal_closed_winter",
+   "summary": "営業は4月第2土曜〜10月末（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "fukui-mihama-hiruga-kaijo-tsuribori": {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "name": "ひるが海上釣堀",
+   "pref": "福井県",
+   "kind": "海上釣り堀",
+   "status": "seasonal_closed_winter",
+   "summary": "2026年は12月21日以降が冬季休業（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
   }
  }
 }
