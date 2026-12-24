@@ -1,0 +1,39 @@
+name: SNS インスタのコメント収集
+
+# 投稿に付いた新しいコメントを集めて、Discord とメールで知らせる（読み取りだけ。返信・削除はしない）。
+# 詳細: scripts/sns/comments/README.md
+#
+# GitHub の定時実行は抜けや遅れが多いため、Cloudflare Worker が毎日2回（7:30・19:55）確実に起動する
+# ランキング投稿の終了に相乗りし、その間を定時実行で補う。同じコメントは1回しか知らせないので、何度動いてもよい。
+on:
+  workflow_run:
+    workflows: ['SNS ランキング投稿（Instagramリール / Threads）']
+    types: [completed]
+  schedule:
+    - cron: '47 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sns-ig-comments
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+      UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      ADMIN_RECONCILE_TOKEN: ${{ secrets.ADMIN_RECONCILE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/sns/comments/run.mjs
