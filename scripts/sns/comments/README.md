@@ -23,8 +23,8 @@
 
 投稿と同じトークンを使う。読むには `instagram_business_basic` と `instagram_business_manage_comments` の許可が要る。
 
-1. [Meta for Developers](https://developers.facebook.com/apps/) → TsuriSpot → Instagram →「Instagram ログインによる API 設定」を開く
-2. 「アクセストークンを生成する」で tsurispotjapan のトークンを作り直す。許可の画面ではコメントの管理もオンのままにする
+1. [Meta for Developers](https://developers.facebook.com/apps/) → TsuriSpot → Instagram → API setup with Instagram login（日本語表示では名前が少し違うことがある）を開く
+2. Generate access tokens の欄で tsurispotjapan のトークンを作り直す。許可の画面ではコメントの管理もオンのままにする
 3. GitHub の Settings → Secrets and variables → Actions で `INSTAGRAM_ACCESS_TOKEN` を新しい値に更新する
 4. Upstash の Data Browser で `sns:token:instagram` を消す（Redis の値が Secret より優先されるため）。次の月曜の延長で新しい値が入り直す
 
