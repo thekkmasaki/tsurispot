@@ -114,6 +114,7 @@ export default async function SpotTypePrefecturePage({ params }: PageProps) {
     intermediate: 0,
     advanced: 0,
     all: 0,
+    banned: 0,
   };
   for (const spot of spots) {
     difficultyCount[spot.difficulty]++;

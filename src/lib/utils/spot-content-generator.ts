@@ -13,6 +13,8 @@ import type { FishingSpot, CatchableFish } from "../../types";
 import { getAdvisableCatchableFish } from "./spot-rule-consistency";
 import { SPOT_TYPE_LABELS } from "../../types";
 import { buildManagedSummary, buildManagedFaqs } from "../managed-pond";
+import { isFullyBanned } from "../full-ban";
+import { isUnofficialBan } from "../fishing-ban-label";
 
 // ── 型定義 ────────────────────────────────────
 type SpotType = FishingSpot["spotType"];
@@ -147,6 +149,8 @@ const DIFFICULTY_SUMMARIES: Record<Difficulty, (name: string, topFish: string) =
     `${name}は経験豊富な釣り人向けの釣り場です。${topFish}など大物や難易度の高いターゲットに挑戦できます`,
   all: (name, topFish) =>
     `${name}は初心者から熟練者まで楽しめる釣り場です。${topFish}など幅広いレベルに対応したターゲットが揃っており、誰でも自分のスタイルで釣りを楽しめます`,
+  // 全面釣り禁止は generateSpotSummary の専用文を使うが、型の都合と保険で事実だけの文を置く
+  banned: (name) => `${name}には釣り禁止の情報があります`,
 };
 
 // ── 魚種別の狙い方ヒント ──────────────────────
@@ -463,6 +467,8 @@ export function generateSpotIntro(spot: FishingSpot): string {
  * 釣り場のポイント（箇条書き用、3-5個）
  */
 export function generateSpotTips(spot: FishingSpot): string[] {
+  // 全面釣り禁止の釣り場に「狙い目」「手軽に楽しめる」などのコツは出さない
+  if (isFullyBanned(spot)) return [];
   const tips: string[] = [];
   const typeFeatures = getSpotTypeFeatures(spot);
   const typeLabel = SPOT_TYPE_LABELS[spot.spotType];
@@ -885,9 +891,34 @@ export function generateContextMethodBrief(method: string, spot: FishingSpot): s
 }
 
 /**
+ * 全面釣り禁止の釣り場のFAQ。禁止の事実と根拠（fishingBan.reason）だけで答える。
+ * 公式で確認できていないもの（unofficial）は「禁止されています」と言い切らない。
+ */
+function generateFullBanFAQs(spot: FishingSpot): { question: string; answer: string }[] {
+  const ban = spot.fishingBan!;
+  const [y, m, d] = ban.confirmedAt.split("-").map(Number);
+  const asOf = `${y}年${m}月${d}日時点`;
+  const lead = isUnofficialBan(ban)
+    ? `${spot.name}には、釣り禁止との情報があります（公式の公表は未確認）。現地の掲示やフェンスに従い、立ち入らないでください。`
+    : `いいえ、${spot.name}では釣りが禁止されています。`;
+  return [
+    {
+      question: `${spot.name}で釣りはできますか？`,
+      answer: `${lead}${ban.reason}（${asOf}の情報）`,
+    },
+    {
+      question: `${spot.name}の近くで釣りができる場所はありますか？`,
+      answer: `${spot.region.prefecture}の釣り場はツリスポの都道府県ページで探せます。釣りに行く前に、現地の看板と管理者の案内を必ず確認してください。`,
+    },
+  ];
+}
+
+/**
  * 改善されたFAQ生成（6問、spotType/difficulty別に実用的アドバイス付き）
  */
 export function generateImprovedFAQs(spot: FishingSpot): { question: string; answer: string }[] {
+  // 全面釣り禁止は「釣りはできるか」だけに答える（初心者・時期・釣り方の質問は出さない）
+  if (isFullyBanned(spot)) return generateFullBanFAQs(spot);
   // 管理釣り場・釣り堀は料金・営業時間・レンタル等、データにある事実だけで答える専用FAQ
   if (spot.isManagedPond) return buildManagedFaqs(spot);
   const faqs: { question: string; answer: string }[] = [];

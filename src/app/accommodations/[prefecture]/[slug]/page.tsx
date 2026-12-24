@@ -9,7 +9,7 @@ import {
   getPublishableAccommodations,
 } from "@/lib/data/accommodations";
 import { getPrefectureBySlug } from "@/lib/data/prefectures";
-import { fishingSpots } from "@/lib/data/spots";
+import { recommendableSpots } from "@/lib/data/spots";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { HeaderBannerAd, InArticleAd, NativeAdBreak } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
@@ -69,8 +69,8 @@ export default async function AccommodationDetailPage({
 
   // この宿に紐づく近くの釣りスポット (slug 指定があればそれを優先)
   const linkedSpots = (acc.nearbySpotSlugs ?? [])
-    .map((s) => fishingSpots.find((sp) => sp.slug === s))
-    .filter(Boolean) as typeof fishingSpots;
+    .map((s) => recommendableSpots.find((sp) => sp.slug === s))
+    .filter(Boolean) as typeof recommendableSpots;
 
   // affiliate link が未設定なら publish しない (UX 劣化防止)
   const hasRakuten = acc.rakutenUrl && acc.rakutenUrl !== "#";

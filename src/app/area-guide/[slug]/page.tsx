@@ -16,7 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { areaGuides, getAreaGuideBySlug, getRelatedAreaGuides } from "@/lib/data/area-guides";
-import { fishingSpots } from "@/lib/data/spots";
+import { fishingSpots, recommendableSpots } from "@/lib/data/spots";
 import { fishSpecies } from "@/lib/data/fish";
 import { getPrefectureByName } from "@/lib/data/prefectures";
 import { DIFFICULTY_LABELS } from "@/types";
@@ -89,7 +89,7 @@ export async function generateMetadata({
 }
 
 function getAreaSpots(prefectures: string[]) {
-  return fishingSpots
+  return recommendableSpots
     .filter((s) => prefectures.includes(s.region.prefecture))
     .sort((a, b) => b.rating - a.rating);
 }

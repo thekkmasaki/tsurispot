@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MascotBand } from "@/components/fun/mascot-band";
 import { Suspense } from "react";
 import { PlusCircle, ArrowRight } from "lucide-react";
-import { fishingSpots } from "@/lib/data/spots";
+import { fishingSpots, recommendableSpots } from "@/lib/data/spots";
 import { SpotListClient } from "@/components/spots/spot-list-client";
 import { SpotListFallback } from "@/components/spots/spot-list-fallback";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -77,7 +77,7 @@ const spotsItemListJsonLd = {
   "@type": "ItemList",
   name: "全国の釣りスポット一覧",
   numberOfItems: fishingSpots.length,
-  itemListElement: fishingSpots
+  itemListElement: [...recommendableSpots]
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 20)
     .map((s, i) => ({

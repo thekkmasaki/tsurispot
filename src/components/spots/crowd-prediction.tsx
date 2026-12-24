@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect } from "react";
+import type { FishingSpot } from "@/types";
 import { isClosedOn, isJapaneseHoliday, ymdJst } from "@/lib/spot-closed-days";
 import { Users, Clock, Sun, CloudRain, Wind } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -13,7 +14,7 @@ import {
 interface CrowdPredictionProps {
   rating: number;
   isFree: boolean;
-  difficulty: "beginner" | "intermediate" | "advanced" | "all";
+  difficulty: FishingSpot["difficulty"];
   prefecture?: string;
   hasParking?: boolean;
   reviewCount?: number;

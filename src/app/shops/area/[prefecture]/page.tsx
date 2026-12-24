@@ -15,7 +15,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { tackleShops } from "@/lib/data/shops";
 import { prefectures, getPrefectureBySlug } from "@/lib/data/prefectures";
 import { adjacentPrefectures } from "@/lib/data/prefecture-info";
-import { fishingSpots } from "@/lib/data/spots";
+import { recommendableSpots } from "@/lib/data/spots";
 import { getEffectivePlanMap } from "@/lib/shop-plan";
 import { getShopHoursTraits, shopHoursLabels } from "@/lib/shop-hours";
 import { AreaShopList, type AreaShopItem } from "@/components/shops/area-shop-list";
@@ -175,7 +175,7 @@ export default async function PrefectureShopsPage({
   const lead = buildShopAreaLead({ prefName: pref.name, shops: baseShops });
 
   // この都道府県の人気スポット（上位6件）
-  const prefSpots = fishingSpots
+  const prefSpots = recommendableSpots
     .filter((s) => s.region.prefecture === pref.name)
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 6);

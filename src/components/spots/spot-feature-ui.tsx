@@ -143,6 +143,7 @@ const DIFFICULTY_SHORT: Record<FishingSpot["difficulty"], string> = {
   intermediate: "中級",
   advanced: "上級",
   all: "全レベル",
+  banned: "釣り禁止",
 };
 
 function SpecCell({ label, ok, value }: { label: string; ok?: boolean; value?: string }) {

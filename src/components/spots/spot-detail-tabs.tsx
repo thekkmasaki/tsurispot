@@ -11,6 +11,8 @@ interface SpotDetailTabsProps {
   accessTab: ReactNode;
   /** タブ見出しに出す件数（サウナイキタイ式「サ活(820)」のように中身の量を見せる） */
   fishCount?: number;
+  /** 全面釣り禁止: 「釣れる魚」「装備・仕掛け」のタブを出さない */
+  fullBan?: boolean;
 }
 
 const TAB_ITEMS = [
@@ -28,7 +30,9 @@ export function SpotDetailTabs({
   gearTab,
   accessTab,
   fishCount,
+  fullBan = false,
 }: SpotDetailTabsProps) {
+  const tabItems = fullBan ? TAB_ITEMS.filter((t) => t.value !== "fish" && t.value !== "gear") : TAB_ITEMS;
   // useSearchParams() は使わない: Suspense 境界なしで呼ぶとページ全体が CSR へ
   // バックアウトし、スポット詳細の SSR HTML から本文・広告が丸ごと消える
   // （2026-07 判明: h1 なし・広告 ins が pre_footer のみの本番 HTML の原因）。
@@ -39,11 +43,12 @@ export function SpotDetailTabs({
   // マウント後: URL の tab パラメータを復元 (share/back/reload で復元)
   useEffect(() => {
     const urlTab = new URLSearchParams(window.location.search).get("tab") ?? "";
-    if (VALID_TAB_VALUES.has(urlTab as typeof TAB_ITEMS[number]["value"])) {
+    const hidden = fullBan && (urlTab === "fish" || urlTab === "gear");
+    if (!hidden && VALID_TAB_VALUES.has(urlTab as typeof TAB_ITEMS[number]["value"])) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- URL からの一度きりの復元
       setActiveTab(urlTab);
     }
-  }, []);
+  }, [fullBan]);
 
   // tab 変更 → URL 更新（初回実行はスキップ: 復元前に ?tab= を消さないため）。
   // router.replace は同一ルートでも RSC ペイロード（数百KB）を取りに行くため、
@@ -67,7 +72,7 @@ export function SpotDetailTabs({
     <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-6">
       {/* サウナイキタイ式: 下線タブ＋件数。影・角丸の塗りタブはやめて線で区切る */}
       <TabsList className="sticky top-14 z-20 h-auto w-full justify-start gap-0 overflow-x-auto rounded-none border-b bg-background/95 p-0 scrollbar-hide backdrop-blur-sm">
-        {TAB_ITEMS.map(({ value, label, icon: Icon }) => (
+        {tabItems.map(({ value, label, icon: Icon }) => (
           <TabsTrigger
             key={value}
             value={value}
@@ -89,12 +94,16 @@ export function SpotDetailTabs({
       <TabsContent forceMount value="overview" className="mt-4 space-y-6 data-[state=inactive]:hidden sm:space-y-8">
         {overviewTab}
       </TabsContent>
-      <TabsContent forceMount value="fish" className="mt-4 space-y-6 data-[state=inactive]:hidden sm:space-y-8">
-        {fishTab}
-      </TabsContent>
-      <TabsContent forceMount value="gear" className="mt-4 space-y-6 data-[state=inactive]:hidden sm:space-y-8">
-        {gearTab}
-      </TabsContent>
+      {!fullBan && (
+        <TabsContent forceMount value="fish" className="mt-4 space-y-6 data-[state=inactive]:hidden sm:space-y-8">
+          {fishTab}
+        </TabsContent>
+      )}
+      {!fullBan && (
+        <TabsContent forceMount value="gear" className="mt-4 space-y-6 data-[state=inactive]:hidden sm:space-y-8">
+          {gearTab}
+        </TabsContent>
+      )}
       <TabsContent forceMount value="access" className="mt-4 space-y-6 data-[state=inactive]:hidden sm:space-y-8">
         {accessTab}
       </TabsContent>

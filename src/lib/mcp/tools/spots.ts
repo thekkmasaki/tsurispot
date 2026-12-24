@@ -2,6 +2,7 @@
 import type { FishingSpot } from "@/types";
 import { fishingSpots, getNearbySpots } from "@/lib/data/spots";
 import { prefectures } from "@/lib/data/prefectures";
+import { isFullyBanned } from "@/lib/full-ban";
 import {
   type ToolDef,
   ToolInputError,
@@ -68,7 +69,7 @@ export function searchSpots(args: Record<string, unknown>) {
 
   const scored: { spot: FishingSpot; score: number }[] = [];
   for (const spot of fishingSpots) {
-    if (spot.fishingBan?.scope === "full") continue; // 全面禁止は推薦しない
+    if (isFullyBanned(spot)) continue; // 全面禁止は推薦しない
     if (prefNorm && !spot.region.prefecture.startsWith(prefNorm)) continue;
     if (spotType && spot.spotType !== spotType) continue;
     if (beginnerOnly && spot.difficulty !== "beginner" && spot.difficulty !== "all") continue;
@@ -116,7 +117,8 @@ export function getSpotDetails(args: Record<string, unknown>) {
     latitude: spot.latitude,
     longitude: spot.longitude,
     type: SPOT_TYPE_LABELS[spot.spotType],
-    difficulty: DIFFICULTY_LABELS[spot.difficulty],
+    // 全面禁止は難易度・個別ルール（投げ釣り可など）を返さない。AI が「釣りができる」と読み違えるため
+    difficulty: isFullyBanned(spot) ? undefined : DIFFICULTY_LABELS[spot.difficulty],
     description: truncate(spot.description, 500),
     access: truncate(spot.accessInfo, 300),
     fee: spot.isFree ? "無料" : spot.feeDetail ?? "有料",
@@ -131,7 +133,7 @@ export function getSpotDetails(args: Record<string, unknown>) {
       difficulty: cf.catchDifficulty,
     })),
     bestTimes: spot.bestTimes.slice(0, 10).map((b) => `${b.label}（${b.timeRange}）`),
-    rules: spot.rules
+    rules: spot.rules && !isFullyBanned(spot)
       ? {
           castingAllowed: spot.rules.castingAllowed,
           lureAllowed: spot.rules.lureAllowed,
@@ -170,7 +172,7 @@ export function findNearbySpots(args: Record<string, unknown>) {
 
   const hits = getNearbySpots(lat, lng, NEARBY_POOL).filter((s) => {
     if (s.distanceKm > NEARBY_MAX_KM) return false;
-    if (s.fishingBan?.scope === "full") return false; // 全面禁止は推薦しない
+    if (isFullyBanned(s)) return false; // 全面禁止は推薦しない
     if (!fishSlugs) return true;
     return s.catchableFish.some(
       (cf) => fishSlugs.has(cf.fish.slug) && (m === undefined || isMonthInRange(m, cf.monthStart, cf.monthEnd)),

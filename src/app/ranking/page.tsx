@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Trophy } from "lucide-react";
-import { fishingSpots } from "@/lib/data/spots";
+import { recommendableSpots } from "@/lib/data/spots";
 import { monthSlugs } from "@/lib/data/monthly-guides";
 import { RankingClient, type RankingSpot } from "./ranking-client";
 import { buildRankingSpots } from "@/lib/data/ranking-spots";
@@ -66,7 +66,7 @@ const itemListJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "釣りスポット人気ランキング",
-  itemListElement: fishingSpots
+  itemListElement: [...recommendableSpots]
     .sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount)
     .slice(0, 10)
     .map((s, i) => ({

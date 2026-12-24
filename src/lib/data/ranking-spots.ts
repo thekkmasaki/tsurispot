@@ -1,4 +1,4 @@
-import { fishingSpots } from "@/lib/data/spots";
+import { recommendableSpots } from "@/lib/data/spots";
 import { calcRankScore } from "@/lib/ranking-score";
 import type { RankingSpot } from "@/app/ranking/ranking-client";
 
@@ -7,7 +7,8 @@ import type { RankingSpot } from "@/app/ranking/ranking-client";
  * /ranking ページ（初期表示のTOP10）と /api/ranking/spots（絞り込み・現在地用の全件）で共用する。
  */
 export function buildRankingSpots(): RankingSpot[] {
-  return fishingSpots.map((s) => {
+  // 全面釣り禁止の釣り場はランキングに入れない
+  return recommendableSpots.map((s) => {
     const fishCount = s.catchableFish.length;
     return {
       id: s.id,

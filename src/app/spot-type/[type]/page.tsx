@@ -8,6 +8,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { SpotCard } from "@/components/spots/spot-card";
 import { toListSpot } from "@/lib/data/list-spot";
 import { fishingSpots } from "@/lib/data/spots";
+import { isFullyBanned } from "@/lib/full-ban";
 import { prefectures } from "@/lib/data/prefectures";
 import { regionGroupOrder } from "@/lib/data/prefectures";
 import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
@@ -125,6 +126,7 @@ export default async function SpotTypePage({ params }: PageProps) {
     intermediate: 0,
     advanced: 0,
     all: 0,
+    banned: 0,
   };
   const freeCount = spots.filter((s) => s.isFree).length;
   for (const spot of spots) {
@@ -348,6 +350,7 @@ export default async function SpotTypePage({ params }: PageProps) {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {spots
             .sort((a, b) => b.rating - a.rating)
+            .filter((s) => !isFullyBanned(s))
             .slice(0, 6)
             .map((spot, index) => (
               <SpotCard key={spot.id} spot={toListSpot(spot)} priority={index < 2} />
