@@ -381,11 +381,13 @@ let lastPool: Ranked[] = [];
 function buildRanking(c: Candidate): Ranked[] {
   let ordered: Ranked[];
   if (c.kind === "facility" && isFacilityKey(c.key)) {
-    // 施設: 評価 → 料金・営業時間の情報がそろっている順（比較表として役立つ順）
+    // 施設: 料金・営業時間の情報がそろっている順（比較表として役立つ順）→ 評価 → 名前。
+    // 施設の評価は大半が初期値の3.5（口コミ0件）で差が無く、「評価順」と見せると根拠のない順位になる
+    // （2026-12-25 中部の釣り堀TOP9。9件とも3.5で、実際は料金の有無と名前順だった）
     const info = (s: Spot) => (feeShortText(s) ? 2 : 0) + (openingHoursText(s) ? 1 : 0);
     ordered = facilitySpots(c.key)
       .filter((s) => c.area.prefNames.has(s.region.prefecture))
-      .sort((a, b) => b.rating - a.rating || info(b) - info(a) || a.name.localeCompare(b.name, "ja"))
+      .sort((a, b) => info(b) - info(a) || b.rating - a.rating || a.name.localeCompare(b.name, "ja"))
       .map((spot) => ({ spot, isPeak: false }));
   } else {
     ordered = matchingSpots(c.area, c.key);
@@ -466,9 +468,14 @@ const out = {
     const spotLv = LEVEL.indexOf(spot.difficulty as (typeof LEVEL)[number]);
     const fishLv = pick.kind === "fish"
       ? Math.max(-1, ...spot.catchableFish.filter((cf) => cf.fish.slug === pick.key).map((cf) => LEVEL.indexOf(FISH_LEVEL[cf.catchDifficulty] ?? "beginner")))
-      : -1;
+      // 施設: へら鮒が主で、ほかにやさしい魚がいない所は「初心者◎」にしない。専用の竿・エサ作り・繊細なウキのアタリが要るため
+      // （2026-12-25 中部の釣り堀TOP9に「ヘラは敷居が高いよ」とコメント）
+      : spot.catchableFish.some((cf) => cf.fish.slug === "herabuna") && !spot.catchableFish.some((cf) => cf.catchDifficulty === "easy")
+        ? LEVEL.indexOf("intermediate")
+        : -1;
     const difficulty = fishLv > spotLv ? LEVEL[fishLv] : spot.difficulty;
-    const fee = pick.kind === "facility" ? feeShortText(spot) : undefined;
+    // 「(二次情報)」は社内向けの注記なので画像に出さない
+    const fee = pick.kind === "facility" ? feeShortText(spot)?.replace(/[（(]二次情報[）)]/g, "").trim() : undefined;
     const note = pick.kind === "facility"
       ? [others.join("・"), fee && fee.length <= 14 ? fee : ""].filter(Boolean).join("｜")
       : others.length ? "一緒に: " + others.join("・") : "";
