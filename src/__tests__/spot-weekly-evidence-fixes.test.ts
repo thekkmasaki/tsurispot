@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { fishingSpots, monthsToRange } from "@/lib/data/spots";
+// 全面釣り禁止の釣り場も、外す前の元データで確かめる（禁止が解けたときに正しい魚が戻るように）
+import { spotsBeforeFullBanFilter as fishingSpots, monthsToRange } from "@/lib/data/spots";
 import { spotWeeklyEvidenceFixes } from "@/lib/data/spot-weekly-evidence-fixes";
 
 describe("monthsToRange", () => {

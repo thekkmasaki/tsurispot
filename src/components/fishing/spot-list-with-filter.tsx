@@ -4,7 +4,7 @@ import { useState, useCallback } from "react";
 import { Navigation } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { DIFFICULTY_LABELS } from "@/types";
+import { DIFFICULTY_LABELS, type FishingSpot } from "@/types";
 import { SpotCardCompact } from "@/components/spots/spot-card";
 
 /** クライアントに渡すシリアライズ済みスポットデータ */
@@ -14,7 +14,7 @@ export interface SpotForFilter {
   address: string;
   prefecture: string;
   spotType: "port" | "beach" | "rocky" | "river" | "pier" | "breakwater" | "surf" | "lake" | "pond";
-  difficulty: "beginner" | "intermediate" | "advanced" | "all";
+  difficulty: FishingSpot["difficulty"];
   rating: number;
   latitude: number;
   longitude: number;

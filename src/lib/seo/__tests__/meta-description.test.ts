@@ -233,7 +233,8 @@ describe("buildPrefFishDescription（県×魚種）", () => {
 });
 
 describe("buildSpotMetaDescription（スポット詳細）", () => {
-  const spots = sample(fishingSpots);
+  // 全面釣り禁止は「釣果・釣れる魚」を書かない専用文（full-ban.test.ts で検証）
+  const spots = sample(fishingSpots.filter((s) => s.fishingBan?.scope !== "full"));
   const descriptions = spots.map((s) => buildSpotMetaDescription(s));
 
   it("先頭文に釣果意図語（釣果情報・釣れる魚・釣り方）を含む", () => {

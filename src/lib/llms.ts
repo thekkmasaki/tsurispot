@@ -7,6 +7,7 @@
  * - 内部実装（JSON-LD の種類等）の説明は載せない。
  */
 import { banScopeText } from "@/lib/fishing-ban-label";
+import { isFullyBanned } from "@/lib/full-ban";
 import { fishingSpots } from "@/lib/data/spots";
 import { fishSpecies } from "@/lib/data/fish";
 import { prefectures } from "@/lib/data/prefectures";
@@ -185,7 +186,7 @@ export function spotLine(spot: FishingSpot): string {
     `主な魚: ${fish.length > 0 ? fish.join("・") : "—"}`,
     `ベストシーズン: ${season || "—"}`,
     facilities,
-    `難易度: ${DIFFICULTY_LABELS[spot.difficulty]}`,
+    `難易度: ${isFullyBanned(spot) ? "—" : DIFFICULTY_LABELS[spot.difficulty]}`,
     `禁止・制限: ${spotRestrictions(spot)}`,
     `${SITE_URL}/spots/${spot.slug}`,
   ];

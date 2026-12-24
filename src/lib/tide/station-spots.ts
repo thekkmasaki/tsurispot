@@ -2,7 +2,7 @@
 //
 // サーバー専用（fishingSpots 全件を走査するため）。初回呼び出しで全対象スポットを
 // 1パスで逆引きMap化し、以後はモジュールキャッシュを返す。
-import { fishingSpots } from "@/lib/data/spots";
+import { recommendableSpots } from "@/lib/data/spots";
 import { getTideDisplayMode, getTideStationForSpot } from "./nearest-station";
 import { TIDE_STATIONS } from "./stations";
 
@@ -18,7 +18,7 @@ let _cache: Map<string, StationSpotLink[]> | null = null;
 
 function buildMap(): Map<string, StationSpotLink[]> {
   const map = new Map<string, StationSpotLink[]>();
-  for (const spot of fishingSpots) {
+  for (const spot of recommendableSpots) {
     // 満干時刻をフル表示するスポットのみ（潮見表ページからの導線として自然な対象）
     if (getTideDisplayMode(spot) !== "full") continue;
     const st = getTideStationForSpot(spot);

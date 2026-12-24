@@ -15,6 +15,7 @@ import { spotWeeklyEvidenceFixes, type WeeklyEvidenceFix } from "./spot-weekly-e
 import { spotCatchVerificationFixes } from "./spot-catch-verification";
 import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
+import { isFullyBanned, withoutFishingAdvice } from "../full-ban";
 
 // 重複排除で消えたslugから勝者slugへのマップ（自動リダイレクト用）
 export const dedupRedirects = new Map<string, string>();
@@ -406,7 +407,11 @@ function applyCastingBanFixes(spots: FishingSpot[]): FishingSpot[] {
   });
 }
 
-export const fishingSpots: FishingSpot[] = applyLocalTips(
+/**
+ * 全面釣り禁止の釣り場の「釣れる魚」なども残したままの統合データ。データの整合性テスト専用。
+ * 画面・API・投稿には使わないこと（禁止の場所を勧めてしまう）。
+ */
+export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
   enrichDescriptions(
     // 週報の記録・実際の釣果で足した釣り方にも、投げ釣り禁止の直しが当たるように外側で当てる
     applyCastingBanFixes(
@@ -419,6 +424,16 @@ export const fishingSpots: FishingSpot[] = applyLocalTips(
     )
   )
 );
+
+// 全面釣り禁止の釣り場から、難易度・釣れる魚などの勧める情報を外す。
+// あとから魚や釣り方を足す処理に戻されないよう、必ず最後に通す。
+export const fishingSpots: FishingSpot[] = spotsBeforeFullBanFilter.map(withoutFishingAdvice);
+
+/**
+ * 人に勧めてよい釣り場（全面釣り禁止を除く）。
+ * 「おすすめ」「人気」「ランキング」「近くの釣り場」は fishingSpots ではなくこちらから選ぶこと。
+ */
+export const recommendableSpots: FishingSpot[] = fishingSpots.filter((s) => !isFullyBanned(s));
 
 export function getSpotBySlug(slug: string): FishingSpot | undefined {
   return fishingSpots.find((s) => s.slug === slug);
@@ -448,12 +463,12 @@ export function getNearbySpots(lat: number, lng: number, limit = 5): NearbySpot[
   const lngMin = lng - margin;
   const lngMax = lng + margin;
 
-  const candidates = fishingSpots.filter(
+  const candidates = recommendableSpots.filter(
     (s) => s.latitude >= latMin && s.latitude <= latMax && s.longitude >= lngMin && s.longitude <= lngMax
   );
 
   // Fallback: if bounding box yields fewer results than limit, use all spots
-  const source = candidates.length >= limit ? candidates : fishingSpots;
+  const source = candidates.length >= limit ? candidates : recommendableSpots;
 
   return source
     .map((spot) => ({
@@ -468,7 +483,7 @@ export function getNearbySpots(lat: number, lng: number, limit = 5): NearbySpot[
 // 各モジュールが rating 降順で同じ顔ぶれを返し、1ページに同一スポットが
 // 最大6回重複表示されていた）。
 export function getSpotsByPrefecture(prefecture: string, excludeSlug: string, limit = 6, excludeSlugs?: ReadonlySet<string>): FishingSpot[] {
-  return fishingSpots
+  return recommendableSpots
     .filter((s) => s.region.prefecture === prefecture && s.slug !== excludeSlug && !excludeSlugs?.has(s.slug))
     .sort((a, b) => b.rating - a.rating)
     .slice(0, limit);
@@ -492,7 +507,7 @@ export function getSpotsByFish(fishSlugs: string[], excludeSlug: string, limit =
   // distanceKm=0 で全件が同一リングに入るため、従来の一致数→評価順へ縮退する。
   const origin = getSpotBySlug(excludeSlug);
   const matched: { spot: FishingSpot; matchCount: number; distanceKm: number }[] = [];
-  for (const s of fishingSpots) {
+  for (const s of recommendableSpots) {
     if (s.slug === excludeSlug || excludeSlugs?.has(s.slug)) continue;
     let count = 0;
     for (const cf of s.catchableFish) {
@@ -519,7 +534,7 @@ export function getSpotsByMethod(methods: string[], excludeSlug: string, limit =
   const methodSet = new Set(methods);
   const origin = getSpotBySlug(excludeSlug);
   const matched: { spot: FishingSpot; matchCount: number; distanceKm: number }[] = [];
-  for (const s of fishingSpots) {
+  for (const s of recommendableSpots) {
     if (s.slug === excludeSlug || excludeSlugs?.has(s.slug)) continue;
     const seen = new Set<string>();
     let count = 0;
@@ -555,7 +570,7 @@ export function getSpotsBySpotType(
   limit = 6,
   excludeSlugs?: ReadonlySet<string>
 ): FishingSpot[] {
-  return fishingSpots
+  return recommendableSpots
     .filter((s) => s.spotType === spotType && s.region.prefecture === prefecture && s.slug !== excludeSlug && !excludeSlugs?.has(s.slug))
     .sort((a, b) => b.rating - a.rating)
     .slice(0, limit);
@@ -570,7 +585,7 @@ export function getSpotsByDifficulty(
   limit = 6,
   excludeSlugs?: ReadonlySet<string>
 ): FishingSpot[] {
-  return fishingSpots
+  return recommendableSpots
     .filter((s) => s.difficulty === difficulty && s.region.prefecture === prefecture && s.slug !== excludeSlug && !excludeSlugs?.has(s.slug))
     .sort((a, b) => b.rating - a.rating)
     .slice(0, limit);

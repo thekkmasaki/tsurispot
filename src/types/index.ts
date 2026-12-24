@@ -60,7 +60,8 @@ export interface FishingSpot {
   accessInfo: string;
   region: Region;
   spotType: "port" | "beach" | "rocky" | "river" | "pier" | "breakwater" | "surf" | "lake" | "pond";
-  difficulty: "beginner" | "intermediate" | "advanced" | "all";
+  /** "banned" は全面釣り禁止。元データには書かず、fishingBan から自動で付く（lib/full-ban.ts） */
+  difficulty: "beginner" | "intermediate" | "advanced" | "all" | "banned";
   isFree: boolean;
   feeDetail?: string;
   hasParking: boolean;
@@ -502,7 +503,14 @@ export const DIFFICULTY_LABELS = {
   intermediate: "中級者向け",
   advanced: "上級者向け",
   all: "初心者〜上級者向け",
+  banned: "釣り禁止情報あり",
 } as const;
+
+/** 絞り込み・入力フォームで選ばせる難易度（釣り禁止は難易度ではないので選択肢に出さない） */
+export const DIFFICULTY_OPTIONS = Object.entries(DIFFICULTY_LABELS).filter(([key]) => key !== "banned") as [
+  "beginner" | "intermediate" | "advanced" | "all",
+  string,
+][];
 
 export const CATCH_RATING_LABELS = {
   excellent: "◎",

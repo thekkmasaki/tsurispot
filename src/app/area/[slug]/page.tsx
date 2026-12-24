@@ -5,6 +5,7 @@ import { MapPin, ChevronLeft, HelpCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { regions } from "@/lib/data/regions";
 import { fishingSpots } from "@/lib/data/spots";
+import { isFullyBanned } from "@/lib/full-ban";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getPrefectureByName } from "@/lib/data/prefectures";
 import { AreaSpotList } from "@/components/area/area-spot-list";
@@ -112,7 +113,7 @@ function generateAreaDescription(
   const fishNames = topFish.map(f => f.name).join("・");
   const parkingCount = spots.filter(s => s.hasParking).length;
   const freeCount = spots.filter(s => s.isFree).length;
-  const topSpots = [...spots].sort((a, b) => b.rating - a.rating).slice(0, 3);
+  const topSpots = spots.filter((s) => !isFullyBanned(s)).sort((a, b) => b.rating - a.rating).slice(0, 3);
   const topSpotNames = topSpots.map(s => s.name).join("、");
 
   const methods = new Map<string, number>();
@@ -178,7 +179,8 @@ export async function generateMetadata({
 
   const title = `${region.areaName}（${region.prefecture}）の釣り場おすすめ${spots.length}選｜${titleSuffix}`;
   // 実績スポット名（rating 上位）を追記して一意性・情報量を高め、120-158 字を担保する。
-  const topSpotNames = [...spots]
+  const topSpotNames = spots
+    .filter((s) => !isFullyBanned(s))
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 3)
     .map((s) => s.name);
@@ -352,7 +354,7 @@ export default async function AreaDetailPage({ params }: PageProps) {
     {
       question: `${region.areaName}のおすすめ釣りスポットは？`,
       answer: spots.length > 0
-        ? `${region.areaName}（${region.prefecture}）のおすすめスポットは${spots.sort((a, b) => b.rating - a.rating).slice(0, 3).map((s) => s.name).join("、")}です。${spots.length}件のスポットを掲載しています。`
+        ? `${region.areaName}（${region.prefecture}）のおすすめスポットは${spots.sort((a, b) => b.rating - a.rating).filter((s) => !isFullyBanned(s)).slice(0, 3).map((s) => s.name).join("、")}です。${spots.length}件のスポットを掲載しています。`
         : `${region.areaName}の釣りスポット情報は現在準備中です。`,
     },
     {
@@ -378,7 +380,7 @@ export default async function AreaDetailPage({ params }: PageProps) {
       answer:
         freeCount > 0
           ? `${region.areaName}には無料で釣りができるスポットが${freeCount}件あります。${spots
-              .filter((s) => s.isFree)
+              .filter((s) => s.isFree && !isFullyBanned(s))
               .sort((a, b) => b.rating - a.rating)
               .slice(0, 3)
               .map((s) => s.name)

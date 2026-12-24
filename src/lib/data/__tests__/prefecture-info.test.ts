@@ -40,6 +40,17 @@ describe("prefectureInfoList", () => {
       }
     });
 
+    it("解説で、全面釣り禁止のスポットを名指しで勧めていない", () => {
+      // 2026-12-24: 「小名浜港防波堤」「広島観音マリーナ護岸」を釣り場として紹介していた
+      const bannedNames = new Set(fishingSpots.filter((s) => s.fishingBan?.scope === "full").map((s) => s.name));
+      for (const p of withOverviews) {
+        const texts = [...p.areaOverviews!.map((o) => o.text), p.editorComment ?? ""].join("");
+        for (const q of texts.match(/「([^」]+)」/g) ?? []) {
+          expect(bannedNames.has(q.slice(1, -1)), `${p.slug}: ${q} は全面釣り禁止`).toBe(false);
+        }
+      }
+    });
+
     it("解説内の「」で囲まれたスポット名が実データに存在する", () => {
       const spotNames = new Set(fishingSpots.map((s) => s.name));
       for (const p of withOverviews) {

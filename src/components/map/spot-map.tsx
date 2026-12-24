@@ -364,7 +364,8 @@ function ClusteredSpotMarkers({ spots, hidden }: { spots: MapSpot[]; hidden: boo
     const favs = new Set(getFavorites());
     spots.forEach((spot) => {
       // 管理釣り場は営業時間ベースで混雑予想が無意味なので出さない。
-      const crowd = spot.isManagedPond
+      // 全面釣り禁止の場所に「空いています」と出さない。
+      const crowd = spot.isManagedPond || spot.difficulty === "banned"
         ? null
         : getCurrentCrowdBadge({
             rating: spot.rating,

@@ -15,14 +15,14 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
+import { SPOT_TYPE_LABELS, DIFFICULTY_OPTIONS } from "@/types";
 import {
   validateSpotLocation,
   type LocationValidation,
 } from "@/lib/validate-spot-location";
 
 const spotTypes = Object.entries(SPOT_TYPE_LABELS) as [string, string][];
-const difficulties = Object.entries(DIFFICULTY_LABELS) as [string, string][];
+const difficulties: [string, string][] = DIFFICULTY_OPTIONS;
 
 const facilities = [
   { key: "parking", label: "駐車場" },

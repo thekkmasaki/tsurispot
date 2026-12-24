@@ -42,8 +42,10 @@ describe("spots data", () => {
     });
   });
 
-  it("all spots should have at least one catchable fish", () => {
+  it("all spots should have at least one catchable fish（全面釣り禁止を除く）", () => {
     fishingSpots.forEach((s) => {
+      // 全面釣り禁止は釣れる魚を載せない（lib/full-ban.ts。full-ban.test.ts で検証）
+      if (s.fishingBan?.scope === "full") return;
       expect(s.catchableFish.length).toBeGreaterThan(0);
     });
   });
@@ -74,8 +76,9 @@ describe("spots data", () => {
       expect(s.region).toBeDefined();
       expect(s.region.prefecture).toBeTruthy();
       expect(s.spotType).toMatch(/^(port|beach|rocky|river|pier|breakwater|surf|lake|pond)$/);
-      expect(s.difficulty).toMatch(/^(beginner|intermediate|advanced|all)$/);
-      expect(s.bestTimes.length).toBeGreaterThan(0);
+      expect(s.difficulty).toMatch(/^(beginner|intermediate|advanced|all|banned)$/);
+      // 全面釣り禁止は時間帯のおすすめを載せない（lib/full-ban.ts）
+      if (s.difficulty !== "banned") expect(s.bestTimes.length).toBeGreaterThan(0);
     });
   });
 

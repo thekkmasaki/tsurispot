@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MascotBand } from "@/components/fun/mascot-band";
 import Image from "next/image";
 import { Star, Car, MapPin, Fish, Anchor } from "lucide-react";
-import { fishingSpots } from "@/lib/data/spots";
+import { fishingSpots, recommendableSpots } from "@/lib/data/spots";
 import { fishSpecies, getCatchableNow } from "@/lib/data/fish";
 import { REGION_GROUPS } from "@/lib/data/regions-group";
 import { regionGroupOrder, getPrefecturesByRegionGroup } from "@/lib/data/prefectures";
@@ -50,7 +50,7 @@ const nearCities = getIndexableCities();
 
 /* ---------- 地域別TOP5ランキング ---------- */
 function getRegionTopSpots(regionPrefectures: string[], limit = 5) {
-  return fishingSpots
+  return recommendableSpots
     .filter((s) => regionPrefectures.includes(s.region.prefecture))
     .sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount)
     .slice(0, limit);
@@ -104,7 +104,7 @@ const spotTypeInfo: {
 function getSpotsByType(type: string, limit = 3) {
   // port と breakwater は堤防・漁港としてまとめる
   const types = type === "breakwater" ? ["port", "breakwater", "pier"] : [type];
-  return fishingSpots
+  return recommendableSpots
     .filter((s) => types.includes(s.spotType))
     .sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount)
     .slice(0, limit);
@@ -269,7 +269,7 @@ const webPageJsonLd = {
 /* ---------- Component ---------- */
 export default function NearMePage() {
   // 初期 HTML は人気順の先頭30件だけ（全件はクライアントが /api/spots/list から必要時に取得）
-  const spotData = [...fishingSpots]
+  const spotData = [...recommendableSpots]
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 30)
     .map((s) => ({

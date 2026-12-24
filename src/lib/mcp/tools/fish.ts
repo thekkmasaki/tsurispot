@@ -15,6 +15,7 @@ import {
   currentMonthJST,
   resolveFishSlugs,
   requireSpot,
+  banInfo,
   fishInMonth,
   truncate,
   MAX_LIST,
@@ -33,6 +34,8 @@ export function getCatchableFish(args: Record<string, unknown>) {
     return {
       spot: spot.name,
       month: m,
+      // 全面釣り禁止なら fish は空になる。理由が分かるように禁止情報を添える
+      fishingBan: banInfo(spot),
       fish: fishInMonth(spot, m).slice(0, MAX_LIST).map((cf) => ({
         fish: cf.fish.name,
         peakSeason: cf.peakSeason,

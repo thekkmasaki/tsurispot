@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { fishingSpots, dedupRedirects } from "@/lib/data/spots";
+// 魚種の引き継ぎは、全面釣り禁止で外す前の元データで確かめる
+import { spotsBeforeFullBanFilter as fishingSpots, dedupRedirects } from "@/lib/data/spots";
 import { allRawSpots } from "@/lib/data/spots-registry";
 import { spotMergeMap, spotMergeNoFishInherit } from "@/lib/data/spot-merge-map";
 import { spotCastingBanFixes } from "@/lib/data/spot-casting-ban-fixes";

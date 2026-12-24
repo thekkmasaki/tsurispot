@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { prefectures, getPrefectureBySlug } from "@/lib/data/prefectures";
 import { fishingSpots } from "@/lib/data/spots";
+import { isFullyBanned } from "@/lib/full-ban";
 import { fishSpecies, getFishSeasons } from "@/lib/data/fish";
 import { REGION_NAME_TO_SLUG } from "@/lib/data/fish-regional-seasons";
 import type { RegionSlug } from "@/types";
@@ -162,7 +163,8 @@ function getTopSeasionalSpots(prefectureName: string, currentMonth: number, regi
  */
 function getTop10SpotsByRating(prefectureName: string) {
   const prefSpots = getSpotsForPrefecture(prefectureName);
-  return [...prefSpots]
+  return prefSpots
+    .filter((s) => !isFullyBanned(s))
     .sort((a, b) => b.rating - a.rating || b.catchableFish.length - a.catchableFish.length)
     .slice(0, 10);
 }
@@ -587,7 +589,7 @@ export default async function PrefecturePage({ params }: PageProps) {
     {
       question: `${pref.name}のおすすめ釣りスポットは？`,
       answer: spots.length > 0
-        ? `${pref.name}のおすすめ釣りスポットは${spots.sort((a, b) => b.rating - a.rating).slice(0, 3).map((s) => s.name).join("、")}です。${spots.length}件のスポットを掲載中で、初心者向けから上級者向けまで幅広くご紹介しています。`
+        ? `${pref.name}のおすすめ釣りスポットは${spots.sort((a, b) => b.rating - a.rating).filter((s) => !isFullyBanned(s)).slice(0, 3).map((s) => s.name).join("、")}です。${spots.length}件のスポットを掲載中で、初心者向けから上級者向けまで幅広くご紹介しています。`
         : `${pref.name}の釣りスポット情報は現在準備中です。`,
     },
     {
@@ -640,7 +642,7 @@ export default async function PrefecturePage({ params }: PageProps) {
   const breakwaterCount = spots.filter((s) => s.spotType === "breakwater").length;
   const portCount = spots.filter((s) => s.spotType === "port").length;
   const topShoreSpots = spots
-    .filter((s) => s.spotType === "breakwater" || s.spotType === "port")
+    .filter((s) => (s.spotType === "breakwater" || s.spotType === "port") && !isFullyBanned(s))
     .slice()
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 3);

@@ -61,6 +61,7 @@ import { GearGuideList } from "@/components/spots/gear-guide";
 import { SafetyWarning } from "@/components/spots/safety-warning";
 import { FishingBanNotice } from "@/components/spots/fishing-ban-notice";
 import { banShortLabel } from "@/lib/fishing-ban-label";
+import { isFullyBanned } from "@/lib/full-ban";
 import { ChumRegulationNotice } from "@/components/spots/chum-regulation-notice";
 import { YouTubeVideoList } from "@/components/youtube-video-card";
 import {
@@ -199,20 +200,21 @@ export async function generateMetadata({
   // 実在する最新釣果（UGC・釣果週報のスポット行）があるスポットだけ日付・件数・魚を title/description に出す。
   const latestCatch = await getSpotCatchSummary(slug);
   // 管理釣り場・釣り堀は「料金・営業時間」が主な検索意図。実釣果がある場合だけ従来の釣果型 title を使う。
-  const title = spot.isManagedPond && !latestCatch ? buildManagedTitle(spot) : buildSpotTitle(spot, latestCatch);
+  const fullBan = isFullyBanned(spot);
+  const title = spot.isManagedPond && !latestCatch && !fullBan ? buildManagedTitle(spot) : buildSpotTitle(spot, latestCatch);
   // description: 実データ（釣れる魚上位・魚種数・定番釣法・設備・固有の導入文）を織り込み 120-158 字化。
   // 従来の属性列挙（93字）だと Bing「description 短すぎ」に該当したため実データ駆動へ組み立て直す。
   // 週報エリアに属し最新週報が新鮮なスポットだけ「最新釣果週報も掲載」を足す（実在する場合のみ）。
   // 週報一覧は getAllBlogPosts の 1 時間キャッシュ共有で microCMS への追加リクエストは無い。
   const weekly = await getLatestWeeklyReportForSpot(spot);
-  const description = spot.isManagedPond
+  const description = spot.isManagedPond && !fullBan
     ? buildManagedMetaDescription(spot, {
         latestSentence: latestCatch
           ? `${spot.name}の最新釣果は${latestCatch.latestDate.replace(/^\d+-0?(\d+)-0?(\d+)$/, "$1月$2日")}（直近${latestCatch.count}件）。`
           : false,
       })
     : buildSpotMetaDescription(spot, { weeklyAreaLabel: weekly?.areaLabel, latestCatch });
-  const ogDescription = `${spot.name}（${spot.region.prefecture}${spot.region.areaName}）で${fishNames}が狙えます。${spot.description}`;
+  const ogDescription = fullBan ? description : `${spot.name}（${spot.region.prefecture}${spot.region.areaName}）で${fishNames}が狙えます。${spot.description}`;
 
   // 本当に薄いページのみnoindex（判定基準は src/lib/seo-quality.ts に一元化）
   const isLowQuality = isLowQualitySpot(spot);
@@ -226,7 +228,7 @@ export async function generateMetadata({
       robots: { index: false, follow: true },
     }),
     openGraph: {
-      title: `${spot.name}の釣り情報・釣果・アクセス`,
+      title: fullBan ? title : `${spot.name}の釣り情報・釣果・アクセス`,
       description: trimDescription(ogDescription, 120),
       type: "article",
       url: `https://tsurispot.com/spots/${spot.slug}`,
@@ -241,7 +243,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${spot.name}の釣り情報`,
+      title: fullBan ? title : `${spot.name}の釣り情報`,
       description: trimDescription(ogDescription, 120),
     },
     alternates: {
@@ -310,11 +312,14 @@ export default async function SpotDetailPage({ params }: PageProps) {
   const rawSpot = getSpotBySlug(slug);
   if (!rawSpot) notFound();
   const spot = enrichSpotWithStructures(rawSpot);
+  // 全面釣り禁止: 難易度・釣れる魚などのデータは spots.ts で外れている（lib/full-ban.ts）。
+  // ここでは、データが無くても出てしまう「今日行く」「釣果を投稿」「ボウズ確率」などの枠を出さない。
+  const fullBan = isFullyBanned(spot);
   // ルールで禁止されている釣り方の装備ガイドは出さない
   const advisableGearGuides = getAdvisableGearGuides(spot);
   const prefectureRule = getFishingRuleByPrefName(spot.region.prefecture);
   // rules未設定スポット向け: 県レベルの公的釣りルールをフォールバック表示する
-  const prefRule = spot.rules ? undefined : prefectureRule;
+  const prefRule = spot.rules && !fullBan ? undefined : prefectureRule;
   // 河川・湖（管理釣り場を除く）は管轄漁協の遊漁規則を出す。未確認なら未確認と書く
   const isInlandWater = (spot.spotType === "river" || spot.spotType === "lake") && !spot.isManagedPond;
   const inlandFishery = isInlandWater ? getSpotInlandFishery(spot.slug) : undefined;
@@ -323,6 +328,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
   // 座標整合ガード: 解析座標がスポット実座標と乖離している場合は表示しない（虚偽表示防止）
   const rawAnalysisResult = getAnalysisResult(slug);
   const guardedAnalysisResult =
+    !fullBan &&
     rawAnalysisResult &&
     isAnalysisLocationConsistent(rawAnalysisResult, spot.latitude, spot.longitude)
       ? rawAnalysisResult
@@ -345,11 +351,16 @@ export default async function SpotDetailPage({ params }: PageProps) {
   const latestWeekly = await getLatestWeeklyReportForSpot(spot);
   //  (d) このスポット自体の最新釣果（UGC＋釣果週報の表でこのスポットにリンクされた行）。title と同じ判定。
   //      無ければ近くの釣り場（直線40km以内）の直近釣果へ誘導する。
-  const [latestCatch, weeklyCatchesBySpot] = await Promise.all([getSpotCatchSummary(slug), getWeeklyCatchesBySpot()]);
+  const [spotLatestCatch, weeklyCatchesBySpot] = await Promise.all([getSpotCatchSummary(slug), getWeeklyCatchesBySpot()]);
+  // 全面釣り禁止のスポットでは、過去の釣果を「最新釣果」として出さない
+  const latestCatch = fullBan ? null : spotLatestCatch;
   const spotWeeklyCatches = (weeklyCatchesBySpot[slug] ?? []).slice(0, 6);
   const nearbyRecentCatches = latestCatch
     ? []
-    : pickNearbyRecentCatches(spot, weeklyCatchesBySpot, (s) => getSpotBySlug(s), haversineKm);
+    : pickNearbyRecentCatches(spot, weeklyCatchesBySpot, (s) => {
+        const near = getSpotBySlug(s);
+        return near && !isFullyBanned(near) ? near : undefined;
+      }, haversineKm);
   const jstMonth = getJstMonth();
   const monthTargets = getCurrentMonthTargets(
     spot.catchableFish,
@@ -431,7 +442,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
     },
     hasMap: `https://www.google.com/maps?q=${spot.latitude},${spot.longitude}`,
     isAccessibleForFree: spot.isFree,
-    publicAccess: true,
+    ...(!fullBan && { publicAccess: true }),
     image: jsonLdImage,
     amenityFeature: [
       ...(spot.hasParking ? [{ "@type": "LocationFeatureSpecification", name: "駐車場", value: true, description: getParkingAmenityDescription(spot.hasParking, spot.parkingDetail, spot.parkingGuide) }] : []),
@@ -439,7 +450,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
       ...(spot.hasRentalRod ? [{ "@type": "LocationFeatureSpecification", name: "レンタル竿", value: true }] : []),
       ...(spot.hasFishingShop ? [{ "@type": "LocationFeatureSpecification", name: "釣具店", value: true }] : []),
     ],
-    touristType: spot.difficulty === "beginner" ? "初心者" : spot.difficulty === "intermediate" ? "中級者" : "上級者",
+    ...(!fullBan && { touristType: spot.difficulty === "beginner" ? "初心者" : spot.difficulty === "intermediate" ? "中級者" : "上級者" }),
     ...(spot.officialUrl ? { sameAs: spot.officialUrl } : {}),
     ...(spot.isManagedPond ? managedJsonLdExtras(spot) : {}),
   };
@@ -483,12 +494,6 @@ export default async function SpotDetailPage({ params }: PageProps) {
   };
 
   const fishNames = spot.catchableFish.map((cf) => cf.fish.name).join("、");
-  const difficultyAnswer =
-    spot.difficulty === "beginner"
-      ? `${spot.name}は初心者向けの釣り場です。足場が安定しており、安心して釣りを楽しめます。`
-      : spot.difficulty === "intermediate"
-        ? `${spot.name}は中級者向けの釣り場です。基本的な釣りの経験がある方におすすめです。`
-        : `${spot.name}は上級者向けの釣り場です。十分な経験と装備が必要です。`;
 
   // 改善版FAQ（スポット固有の実用的アドバイス付き）
   const improvedFaqs = generateImprovedFAQs(spot);
@@ -598,7 +603,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           <div className="flex gap-4"><dt className="w-20 shrink-0 font-medium text-muted-foreground sm:w-24">住所</dt><dd><span className="font-medium">{spot.address}</span><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.name)}`} target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center gap-1 text-xs text-blue-600 hover:underline"><MapPin className="size-3" />地図</a></dd></div>
           {spot.feeDetail && (<div className="flex gap-4"><dt className="w-20 shrink-0 font-medium text-muted-foreground sm:w-24">料金</dt><dd>{spot.feeDetail}</dd></div>)}
           {spot.isFree && (<div className="flex gap-4"><dt className="w-20 shrink-0 font-medium text-muted-foreground sm:w-24">料金</dt><dd className="font-medium text-orange-600">無料</dd></div>)}
-          <div className="flex gap-4"><dt className="w-20 shrink-0 font-medium text-muted-foreground sm:w-24">難易度</dt><dd>{DIFFICULTY_LABELS[spot.difficulty]}</dd></div>
+          {!fullBan && (<div className="flex gap-4"><dt className="w-20 shrink-0 font-medium text-muted-foreground sm:w-24">難易度</dt><dd>{DIFFICULTY_LABELS[spot.difficulty]}</dd></div>)}
           <div className="flex gap-4"><dt className="w-20 shrink-0 font-medium text-muted-foreground sm:w-24">タイプ</dt><dd>{SPOT_TYPE_LABELS[spot.spotType]}</dd></div>
           {spot.rentalDetail && (<div className="flex gap-4"><dt className="w-20 shrink-0 font-medium text-muted-foreground sm:w-24">レンタル</dt><dd>{spot.rentalDetail}</dd></div>)}
           {spot.officialUrl && (<div className="flex gap-4"><dt className="w-20 shrink-0 font-medium text-muted-foreground sm:w-24">公式サイト</dt><dd><a href={spot.officialUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-blue-600 hover:underline"><ExternalLink className="size-3" />公式サイトを見る</a></dd></div>)}
@@ -637,7 +642,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
     </section>
   );
 
-  const satelliteSection = spot.structureTypes && spot.structureTypes.length > 0 ? (
+  const satelliteSection = !fullBan && spot.structureTypes && spot.structureTypes.length > 0 ? (
     <div className="mt-6">
       <SatelliteAnalysisSection
         structureTypes={spot.structureTypes}
@@ -776,7 +781,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
         {/* 2大アクション: 行きたい ／ 釣果を投稿（旧: ページ上部の投稿CTAバナー） */}
         {/* B: 行きたい／ここに行った を1段に並べ、3段→2段に詰める。
             「ここに行った」を開くと記録フォーム(div)になるので、その時だけ全幅にする */}
-        <div className={layoutB ? "mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center [&>div]:col-span-2" : "mt-3 flex flex-wrap items-center gap-2"}>
+        {!fullBan && <div className={layoutB ? "mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center [&>div]:col-span-2" : "mt-3 flex flex-wrap items-center gap-2"}>
           <WishlistButton slug={spot.slug} className={layoutB ? "min-h-[44px] justify-center px-3 text-base" : "min-h-[44px] px-5 text-base"} />
           {layoutB && <CheckinButton slug={spot.slug} className="justify-center" />}
           <a
@@ -787,7 +792,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
             <span className="text-xs font-normal opacity-80">(ログイン不要)</span>
           </a>
           {!layoutB && <CheckinButton slug={spot.slug} />}
-        </div>
+        </div>}
 
         {/* 評価 + エリア情報 */}
         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
@@ -867,13 +872,13 @@ export default async function SpotDetailPage({ params }: PageProps) {
               手ぶらOK
             </Badge>
           )}
-          {spot.isFree && (
+          {spot.isFree && !fullBan && (
             <Badge variant="outline" className="border-primary/40 text-xs text-primary">無料</Badge>
           )}
           <Badge variant="outline" className="text-xs">
             {SPOT_TYPE_LABELS[spot.spotType]}
           </Badge>
-          {umigyoMatch && (
+          {umigyoMatch && !fullBan && (
             <UmigyoBadge
               isModelDistrict={umigyoMatch.isModelDistrict}
               portName={umigyoMatch.portName}
@@ -907,10 +912,12 @@ export default async function SpotDetailPage({ params }: PageProps) {
             <li><span className="text-muted-foreground">料金 </span><span className="font-medium">{spot.isFree ? "無料" : spot.feeDetail ? "有料" : "要確認"}</span></li>
             <li><span className="text-muted-foreground">駐車場 </span><span className={spot.hasParking ? "font-bold text-primary" : "text-muted-foreground"}>{spot.hasParking ? "○" : "−"}</span></li>
             <li><span className="text-muted-foreground">トイレ </span><span className={spot.hasToilet ? "font-bold text-primary" : "text-muted-foreground"}>{spot.hasToilet ? "○" : "−"}</span></li>
-            <li><span className="text-muted-foreground">難易度 </span><span className="font-medium">{DIFFICULTY_LABELS[spot.difficulty]}</span></li>
-            <li><span className="text-muted-foreground">釣れる魚 </span><span className="font-medium">{spot.catchableFish.length}種</span></li>
+            {!fullBan && (<>
+              <li><span className="text-muted-foreground">難易度 </span><span className="font-medium">{DIFFICULTY_LABELS[spot.difficulty]}</span></li>
+              <li><span className="text-muted-foreground">釣れる魚 </span><span className="font-medium">{spot.catchableFish.length}種</span></li>
+            </>)}
           </ul>
-        ) : (
+        ) : fullBan ? null : (
           /* データ信頼性指標（枠を外して1行に） */
           <p className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">
             <Fish className="size-3.5 text-primary" aria-hidden="true" />
@@ -919,7 +926,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
         )}
 
         {/* 「今日行く」ボタン + ナビゲーション */}
-        <div className="mt-4 rounded-xl border bg-muted/30 p-3 sm:p-4">
+        {!fullBan && <div className="mt-4 rounded-xl border bg-muted/30 p-3 sm:p-4">
           <GoTodayButton slug={spot.slug} spotName={spot.name} />
           <div className="mt-3 flex gap-2">
             <a
@@ -944,7 +951,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           <p className="mt-2 text-center text-[11px] text-muted-foreground">
             GPS座標で案内するので確実にたどり着けます
           </p>
-        </div>
+        </div>}
 
         {/* シェアボタン（B: 概要の後ろへ移す） */}
         {!layoutB && <div className="mt-3">
@@ -1090,8 +1097,8 @@ export default async function SpotDetailPage({ params }: PageProps) {
         );
       })()}
 
-      {/* 天気・潮汐情報（常時表示） */}
-      <section className="mb-6">
+      {/* 天気・潮汐情報（全面釣り禁止の釣り場では「釣り日和」を出さないため枠ごと省く） */}
+      {!fullBan && <section className="mb-6">
         <SpotWeatherTide
           lat={spot.latitude}
           lng={spot.longitude}
@@ -1100,10 +1107,10 @@ export default async function SpotDetailPage({ params }: PageProps) {
           tideStation={getTideStationForSpot(spot)}
           closedDays={spot.managementInfo?.closedDays}
         />
-      </section>
+      </section>}
 
       {/* 釣果・最近の様子（タブ外＝SSR本文に必ず入る。「[地名] 釣果」クエリの意図に先頭で答える） */}
-      <SpotRecentCatch
+      {!fullBan && <SpotRecentCatch
         spotName={spot.name}
         recentCatches={recentCatches}
         ugcTotal={ugcCatchReports.length}
@@ -1113,11 +1120,12 @@ export default async function SpotDetailPage({ params }: PageProps) {
         nearbyRecentCatches={nearbyRecentCatches}
         monthTargets={monthTargets}
         month={jstMonth}
-        allowPosting={spot.fishingBan?.scope !== "full"}
-      />
+        allowPosting
+      />}
 
       {/* タブレイアウト */}
       <SpotDetailTabs
+        fullBan={fullBan}
         fishCount={new Set(spot.catchableFish.map((cf) => cf.fish.slug)).size}
         overviewTab={<>
           <h2 className="sr-only">{layoutB ? `${spot.name}の管理・ルール情報` : `${spot.name}の基本情報・設備`}</h2>
@@ -1200,7 +1208,8 @@ export default async function SpotDetailPage({ params }: PageProps) {
               ) : isInlandWater ? (
                 <SpotInlandFisheryUnknown prefecture={spot.region.prefecture} />
               ) : null}
-              {spot.rules ? (
+              {/* 全面釣り禁止なら「ルアーOK」等の個別ルールは矛盾するので出さない（県のルールは出す） */}
+              {spot.rules && !fullBan ? (
                 <SpotRulesCard rules={spot.rules} spotType={spot.spotType} spotName={spot.name} isFree={spot.isFree} feeDetail={spot.feeDetail} isManagedPond={spot.isManagedPond} />
               ) : prefRule ? (
                 <SpotRulesPrefectureFallback rule={prefRule} />
@@ -1218,16 +1227,14 @@ export default async function SpotDetailPage({ params }: PageProps) {
             <LazyAd><DisplayAd media={AD_MEDIA_MOBILE} /></LazyAd>
           </div>
           {/* みんなが教える釣り場情報（共同編集UGC・追記型・実体験でE-E-A-Tを底上げ） */}
-          <section id="spot-tips">
+          {!fullBan && <section id="spot-tips">
             <h3 className="mb-1 flex items-center gap-2 text-lg font-bold"><Lightbulb className="size-5 text-amber-500" />みんなが教える釣り場情報</h3>
             <p className="mb-3 text-xs text-muted-foreground">実際に訪れた釣り人が共有する、{spot.name}のコツ・足場・駐車・狙い目など。</p>
             <SpotContributionList initialContributions={await getSpotContributionsAsync(slug)} />
-            {spot.fishingBan?.scope !== "full" && (
-              <div className="mt-3">
-                <SpotContributionForm spotSlug={slug} spotName={spot.name} />
-              </div>
-            )}
-          </section>
+            <div className="mt-3">
+              <SpotContributionForm spotSlug={slug} spotName={spot.name} />
+            </div>
+          </section>}
           <section id="catch-report">
             <h3 className="mb-3 flex items-center gap-2 text-lg font-bold"><MessageSquare className="size-5" />みんなの釣果報告</h3>
             <CatchReportList
@@ -1255,7 +1262,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
               </>
             )}
             {/* エリアの釣果傾向（釣果報告の補完情報） */}
-            {(() => {
+            {!fullBan && (() => {
               const areaTrend = generateAreaSeasonTrend(spot, fishingSpots);
               if (areaTrend.length === 0) return null;
               const currentMonthName = new Date().toLocaleDateString("ja-JP", { month: "long" });
@@ -1287,7 +1294,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           {/* 管理釣り場 (isManagedPond) は営業時間ベースで混雑予想が無意味なので非表示。
               データの isManagedPond が build cache 問題で評価されない可能性に備え、
               ひらの は slug でも明示的に非表示にする保険を入れる。 */}
-          {!(spot.isManagedPond || spot.slug === "fishing-park-hirano") && (
+          {!(spot.isManagedPond || spot.slug === "fishing-park-hirano" || fullBan) && (
           <section>
             <h3 className="mb-3 text-lg font-bold">混雑予想</h3>
             <CrowdPredictionCard rating={spot.rating} isFree={spot.isFree} difficulty={spot.difficulty} prefecture={spot.region.prefecture} hasParking={spot.hasParking} reviewCount={spot.reviewCount} nightFishingAllowed={spot.rules?.nightFishing === false ? false : undefined} closedNote={spot.managementInfo?.closedDays} />
@@ -1319,13 +1326,13 @@ export default async function SpotDetailPage({ params }: PageProps) {
             </svg>
           </a>
           {/* ボウズ確率: フィッシングパークひらの は確実に釣れるため非表示 (施設様要望) */}
-          {spot.slug !== "fishing-park-hirano" && (
+          {spot.slug !== "fishing-park-hirano" && !fullBan && (
           <section>
             <h3 className="mb-3 text-lg font-bold">ボウズ確率</h3>
             <SpotBouzuCard spotType={spot.spotType} difficulty={spot.difficulty} rating={spot.rating} reviewCount={spot.reviewCount} prefecture={spot.region.prefecture} areaName={spot.region.areaName} isFree={spot.isFree} hasRentalRod={spot.hasRentalRod} catchableFishCount={spot.catchableFish.length} catchableFishDetails={spot.catchableFish.map((cf) => ({ fishSlug: cf.fish.slug, fishName: cf.fish.name, method: cf.method, catchDifficulty: cf.catchDifficulty, monthStart: cf.monthStart, monthEnd: cf.monthEnd, peakSeason: cf.peakSeason }))} />
           </section>
           )}
-          <section>
+          {!fullBan && <section>
             <h3 className="mb-3 flex items-center gap-2 text-lg font-bold"><Play className="size-5" />{spot.name}の釣り動画</h3>
             <p className="mb-4 text-sm text-muted-foreground">YouTubeで{spot.name}の実際の釣り動画を探せます。</p>
             {spot.youtubeLinks && spot.youtubeLinks.length > 0 && (
@@ -1343,7 +1350,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
               「{spot.name} 釣り」でYouTube検索
               <ExternalLink className="size-3.5" />
             </a>
-          </section>
+          </section>}
         </>}
         fishTab={<>
           <h2 className="sr-only">{spot.name}の釣り情報</h2>
@@ -1493,7 +1500,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
                 <Separator />
                 <ParkingGuideCard parkingGuide={spot.parkingGuide} hasParking={spot.hasParking} parkingDetail={spot.parkingDetail} spotName={spot.name} spotLatitude={spot.latitude} spotLongitude={spot.longitude} />
                 <Separator />
-                <div className="rounded-lg border border-sky-200 bg-sky-50 p-3">
+                {!fullBan && <div className="rounded-lg border border-sky-200 bg-sky-50 p-3">
                   <h4 className="mb-1 text-sm font-semibold text-sky-800"><Car className="mr-1 inline size-4" />レンタカーで行く</h4>
                   <p className="mb-2 text-xs text-sky-700">{spot.name}は車でのアクセスが便利です。周辺のレンタカーを比較・予約できます。</p>
                   <a
@@ -1506,19 +1513,19 @@ export default async function SpotDetailPage({ params }: PageProps) {
                     楽天レンタカーで探す
                     <ExternalLink className="size-3" />
                   </a>
-                </div>
+                </div>}
               </CardContent>
             </Card>
           </section>
           {/* 近くの釣具店（B2B送客・GA4計測） */}
           <NearbyShops spotName={spot.name} shops={nearbyShops} />
-          <NearbyAccommodation
+          {!fullBan && <NearbyAccommodation
             spotName={spot.name}
             latitude={spot.latitude}
             longitude={spot.longitude}
             prefecture={spot.region.prefecture}
             areaName={spot.region.areaName}
-          />
+          />}
         </>}
       />
 
@@ -2246,14 +2253,14 @@ export default async function SpotDetailPage({ params }: PageProps) {
       })()}
 
       {/* 近くの釣り宿 (Phase 2: 旅行 affiliate 取り込み。 affiliate link 未設定なら自動 skip) */}
-      <SpotAccommodations
+      {!fullBan && <SpotAccommodations
         spotPrefecture={spot.region.prefecture}
         spotLat={spot.latitude}
         spotLng={spot.longitude}
-      />
+      />}
 
       {/* まとめ（GEO最適化：AI引用しやすい要約 — スポット固有サマリー） */}
-      {(() => {
+      {!fullBan && (() => {
         const summary = generateSpotSummary(spot);
         return (
           <section className="mt-8 sm:mt-12 spot-description">
@@ -2340,7 +2347,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
       })()}
 
       {/* 遠征釣り宿泊CTA（楽天トラベルアフィリエイト） */}
-      <RakutenTravelCta spotName={spot.name} latitude={spot.latitude} longitude={spot.longitude} areaName={spot.region.areaName} />
+      {!fullBan && <RakutenTravelCta spotName={spot.name} latitude={spot.latitude} longitude={spot.longitude} areaName={spot.region.areaName} />}
 
       {/* 最近見たスポット */}
       <RecentlyViewedSpots />
@@ -2358,7 +2365,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           <li>・釣り場情報: ツリスポ編集部調べ（{new Date().getFullYear()}年{new Date().getMonth() + 1}月時点）</li>
           <li>・座標情報: Google Maps（緯度{spot.latitude.toFixed(4)}、経度{spot.longitude.toFixed(4)}）</li>
           {spot.googleRating && <li>・レビュー評価: Google マップのクチコミ（{spot.googleReviewCount}件）に基づく</li>}
-          <li>・釣れる魚情報: 公開情報および編集部調べに基づく（{spot.catchableFish.length}魚種確認）</li>
+          {!fullBan && <li>・釣れる魚情報: 公開情報および編集部調べに基づく（{spot.catchableFish.length}魚種確認）</li>}
         </ul>
       </section>
       </div>{/* メインコンテンツ閉じ */}
@@ -2382,7 +2389,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
                 {spot.difficulty === "beginner" && (
                   <Badge className="bg-forest-green/15 text-forest-green border-forest-green/25 text-xs">初心者OK</Badge>
                 )}
-                {spot.isFree && (
+                {spot.isFree && !fullBan && (
                   <Badge className="bg-sunset-coral/15 text-sunset-coral border-sunset-coral/25 text-xs">無料</Badge>
                 )}
                 <Badge variant="outline" className="text-xs">{SPOT_TYPE_LABELS[spot.spotType]}</Badge>
@@ -2391,7 +2398,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           </Card>
 
           {/* GoTodayボタン */}
-          <Card className="gap-0 py-0">
+          {!fullBan && <Card className="gap-0 py-0">
             <CardContent className="p-4">
               <GoTodayButton slug={spot.slug} spotName={spot.name} />
               <a
@@ -2404,7 +2411,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
                 ナビで行く
               </a>
             </CardContent>
-          </Card>
+          </Card>}
 
           {/* シーズンカレンダーミニ */}
           {spot.catchableFish.length > 0 && (

@@ -6,6 +6,9 @@
  * 句点（。）または英文ピリオド（.）境界で切ることで自然な締まり方になる。
  */
 
+import type { FishingBan } from "../../types";
+import { banShortLabel } from "../fishing-ban-label";
+
 /** description の最大長（半角換算 158 で SERP 切り詰めの安全圏）。 */
 export const DESCRIPTION_MAX = 158;
 
@@ -43,6 +46,7 @@ export function buildSpotTitle(
   spot: {
     name: string;
     catchableFish: { fish: { name: string }; method?: string }[];
+    fishingBan?: Pick<FishingBan, "scope" | "basis">;
   },
   /**
    * 実在する最新釣果（UGC・釣果週報。src/lib/spot-catch-summary.ts）。
@@ -51,6 +55,12 @@ export function buildSpotTitle(
    */
   latestCatch?: { latestDate: string; count: number; fishNames: string[] } | null,
 ): string {
+  // 全面釣り禁止: 「釣果」「釣れる魚」を出さず、釣りができないことを先に書く
+  if (spot.fishingBan?.scope === "full") {
+    const label = banShortLabel(spot.fishingBan);
+    const full = `${spot.name}は${label}｜規制の内容と近くの釣り場`;
+    return full.length <= TITLE_MAX ? full : `${spot.name}は${label}`;
+  }
   if (latestCatch) {
     const p = latestCatch.latestDate.split("-");
     const md = p.length === 3 ? `${Number(p[1])}/${Number(p[2])}` : latestCatch.latestDate;

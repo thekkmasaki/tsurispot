@@ -14,6 +14,8 @@
  *    途中でぶつ切りにしないので SERP で不自然な切れ方をしない。データが薄い場合は fallbackTail で
  *    最低長を担保する。
  */
+import type { FishingBan } from "../../types";
+import { isUnofficialBan } from "../fishing-ban-label";
 import { DESCRIPTION_MAX, trimDescription } from "../utils/seo";
 
 /** description の最小長（Bing 警告回避の安全圏。コードポイント基準）。 */
@@ -161,12 +163,32 @@ export function buildSpotMetaDescription(spot: {
   hasParking?: boolean;
   hasToilet?: boolean;
   catchableFish: { fish: { name: string }; method?: string }[];
+  fishingBan?: Pick<FishingBan, "scope" | "basis" | "reason">;
 }, opts: {
   /** 最新の釣果週報が実在するエリアのラベル（例「明石・神戸」）。無ければ週報文は出さない */
   weeklyAreaLabel?: string;
   /** 実在する最新釣果（UGC・釣果週報）。ある場合だけ先頭に日付・件数・魚を出す */
   latestCatch?: { latestDate: string; count: number; fishNames: string[] } | null;
 } = {}): string {
+  // 全面釣り禁止: 釣果・釣れる魚・「楽しめます」を出さず、禁止の事実と根拠だけを書く
+  if (spot.fishingBan?.scope === "full") {
+    return composeMetaDescription(
+      [
+        isUnofficialBan(spot.fishingBan)
+          ? `${spot.name}（${spot.region.prefecture}${spot.region.areaName}）には、釣り禁止との情報があります（公式の公表は未確認）。`
+          : `${spot.name}（${spot.region.prefecture}${spot.region.areaName}）は、釣り禁止です。`,
+        firstSentence(spot.fishingBan.reason, 90) || false,
+      ],
+      {
+        fallbackTail: [
+          `禁止の範囲と出典、確認した日、近くの釣り場を掲載しています。`,
+          `規制は変わることがあるため、現地の看板と管理者の案内を必ず確認してください。`,
+          `${spot.region.prefecture}の釣りルールへのリンクもあります。`,
+          `情報に誤りがあるときは、お問い合わせからお知らせください。`,
+        ],
+      },
+    );
+  }
   const lc = opts.latestCatch;
   const latestSentence = lc
     ? (() => {
