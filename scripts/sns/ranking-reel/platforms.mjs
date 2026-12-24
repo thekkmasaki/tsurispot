@@ -2,13 +2,14 @@
 import { sleep } from "./lib.mjs";
 
 // Instagram Login API のトークン(IGAA...)は graph.instagram.com、Facebook Login 経由は graph.facebook.com
-const igHost = (token) => (token.startsWith("IG") ? "https://graph.instagram.com/v21.0" : "https://graph.facebook.com/v21.0");
+export const igHost = (token) => (token.startsWith("IG") ? "https://graph.instagram.com/v21.0" : "https://graph.facebook.com/v21.0");
 
-async function call(url, params, method = "POST") {
+export async function call(url, params, method = "POST") {
   const body = new URLSearchParams(params);
   const res = await fetch(method === "GET" ? `${url}?${body}` : url, method === "GET" ? {} : { method, body });
   const json = await res.json().catch(() => ({}));
-  if (!res.ok || json.error) throw new Error(json.error?.message ?? `HTTP ${res.status}`);
+  // code は権限不足(10・200番台)とトークン失効(190)の見分けに使う
+  if (!res.ok || json.error) throw Object.assign(new Error(json.error?.message ?? `HTTP ${res.status}`), { code: json.error?.code });
   return json;
 }
 
