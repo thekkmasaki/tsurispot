@@ -14,7 +14,7 @@ import { getAdvisableCatchableFish } from "./spot-rule-consistency";
 import { SPOT_TYPE_LABELS } from "../../types";
 import { buildManagedSummary, buildManagedFaqs } from "../managed-pond";
 import { isFullyBanned } from "../full-ban";
-import { withoutPrefectureChumText } from "../data/prefecture-chum-ban";
+import { isPrefectureChumBanned, withoutPrefectureChumText } from "../data/prefecture-chum-ban";
 import { isUnofficialBan } from "../fishing-ban-label";
 
 // ── 型定義 ────────────────────────────────────
@@ -615,7 +615,7 @@ export function generateSeasonDetail(spot: FishingSpot): { season: string; fish:
       season: "秋（9〜11月）",
       fish,
       advice: spot.spotType === "port" || spot.spotType === "breakwater"
-        ? "最も魚種が豊富な時期。サビキ釣りの数釣りから青物まで多彩な釣りが楽しめる"
+        ? portAutumnAdvice(spot)
         : "年間で最も釣れる時期。気候も穏やかで一日中快適に楽しめる",
     });
   }
@@ -694,6 +694,13 @@ function isFreshwaterSpot(spot: FishingSpot): boolean {
   );
 }
 
+/** 港・堤防の秋の一言。まき餌が県全体で原則禁止の釣り場では、サビキ釣りに触れない */
+function portAutumnAdvice(spot: FishingSpot): string {
+  return isPrefectureChumBanned(spot)
+    ? "最も魚種が豊富な時期。小物の数釣りから青物まで多彩な釣りが楽しめる"
+    : "最も魚種が豊富な時期。サビキ釣りの数釣りから青物まで多彩な釣りが楽しめる";
+}
+
 /** 季節別の一言アドバイス（generateSeasonDetail と同方針。魚の有無で分岐） */
 function seasonAdvice(spot: FishingSpot, slug: SeasonSlug, hasFish: boolean): string {
   const region = getRegionGroup(spot.region.prefecture);
@@ -724,7 +731,7 @@ function seasonAdvice(spot: FishingSpot, slug: SeasonSlug, hasFish: boolean): st
           : "青物の回遊が活発化。早朝の涼しい時間帯が特におすすめ。熱中症対策は必須";
     case "autumn":
       return spot.spotType === "port" || spot.spotType === "breakwater"
-        ? "最も魚種が豊富な時期。サビキ釣りの数釣りから青物まで多彩な釣りが楽しめる"
+        ? portAutumnAdvice(spot)
         : "年間で最も釣れる時期。気候も穏やかで一日中快適に楽しめる";
     case "winter":
       if (isFreshwaterSpot(spot)) {
