@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { fishingSpots } from "@/lib/data/spots";
 import { isPrefectureChumBanned, usesChum, withoutPrefectureChumText } from "@/lib/data/prefecture-chum-ban";
-import { generateImprovedFAQs, generateSpotTips, generateTimeAdvice } from "@/lib/utils/spot-content-generator";
+import {
+  buildSeasonTable,
+  generateImprovedFAQs,
+  generateSeasonDetail,
+  generateSpotSummary,
+  generateSpotTips,
+  generateTimeAdvice,
+} from "@/lib/utils/spot-content-generator";
 
 // 2026-12-25 点検: 波崎新港などで、県の「まき餌は原則禁止」の警告と並んでサビキ釣りを勧めていた件の再発防止
 const banned = fishingSpots.filter((s) => isPrefectureChumBanned(s) && s.fishingBan?.scope !== "full");
@@ -35,10 +42,11 @@ describe("県のまき餌規制と釣り方", () => {
     expect(method("サバ")).toBe("ルアー");
   });
 
-  it("本文・FAQ・コツ・時間帯の文が、まき餌を使う釣りを勧めない", () => {
+  it("本文・FAQ・コツ・時間帯・季節・まとめの文が、まき餌を使う釣りを勧めない", () => {
     const RECOMMENDS = /サビキ|フカセ|カゴ釣り|コマセ|アミエビ/;
     const offenders = banned.flatMap((s) =>
-      [s.description, ...generateImprovedFAQs(s).map((f) => f.answer), ...generateSpotTips(s), generateTimeAdvice(s)]
+      [s.description, ...generateImprovedFAQs(s).map((f) => f.answer), ...generateSpotTips(s), generateTimeAdvice(s),
+        ...buildSeasonTable(s).map((r) => r.advice), ...generateSeasonDetail(s).map((d) => d.advice), ...Object.values(generateSpotSummary(s))]
         .flatMap((text) => text.split("。"))
         .filter((t) => RECOMMENDS.test(t) && !/ジグサビキ|禁止|できません|行えません/.test(t))
         .map((t) => `${s.slug}: ${t}`),
