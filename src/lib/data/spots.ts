@@ -13,6 +13,7 @@ import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
 import { spotWeeklyEvidenceFixes, type WeeklyEvidenceFix } from "./spot-weekly-evidence-fixes";
 import { spotCatchVerificationFixes } from "./spot-catch-verification";
+import { applyGuideVerification } from "./spot-guide-verification";
 import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
 import { isFullyBanned, withoutFishingAdvice } from "../full-ban";
@@ -425,12 +426,12 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
   enrichWithRuleFixes(
     // 週報の記録・実際の釣果で足した釣り方にも、投げ釣り禁止の直しが当たるように外側で当てる
     applyCastingBanFixes(
-      applyWeeklyEvidenceFixes(
+      applyGuideVerification(applyWeeklyEvidenceFixes(
         applyWeeklyEvidenceFixes(
           applyFacilityOverrides(applyBatchRules(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
         ),
         spotCatchVerificationFixes,
-      )
+      ))
     )
   )
 );

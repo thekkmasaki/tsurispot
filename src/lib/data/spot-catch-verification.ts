@@ -12855,4 +12855,79 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "oita-kokonoe-fishing-teratoko": [ // フィッシングてらとこ
     { fish: "nijimasu", months: [5,1], source: "釣果報告（uosoku.com 2024-05-19 ほか2件）" },
   ],
+  // ── ここから 2026-12-25「裏付けのない魚」の1回目（出典0件の海の釣り場30か所。記録は guide-01.json）──
+  "niigata-higashikou-dai2-bouhatei": [ // 新潟東港第2防波堤
+    { fish: "inada", months: [7,9,11], source: "釣果報告（happyfishing.jp 2026-11-12 ほか2件）" },
+    { fish: "aji", months: [4,7,10,11], source: "釣果報告（happyfishing.jp 2026-11-12 ほか3件）" },
+    { fish: "madai", months: [4,8], source: "釣果報告（happyfishing.jp 2023-04-28 ほか1件）" },
+    { fish: "kurodai", months: [4,9,11], source: "釣果報告（happyfishing.jp 2026-11-12 ほか3件）" },
+    { fish: "saba", months: [4,7,9,10,11], add: { method: "遠投サビキ", catchDifficulty: "easy", source: "釣果報告（happyfishing.jp 2026-11-12 ほか5件）" } },
+    { fish: "sawara", months: [11], add: { method: "メタルジグ", catchDifficulty: "medium", source: "釣果報告（happyfishing.jp 2026-11-12 ほか3件）" } },
+    { fish: "mejina", months: [9,10,11], add: { method: "フカセ釣り", catchDifficulty: "medium", source: "釣果報告（happyfishing.jp 2026-11-12 ほか2件）" } },
+    { fish: "aoriika", months: [8,9,10], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（happyfishing.jp 2026-10-19 ほか2件）" } },
+    { fish: "kisu", months: [4,8,11], add: { method: "投げ釣り", catchDifficulty: "easy", source: "釣果報告（happyfishing.jp 2026-11-14 ほか3件）" } },
+    { fish: "kasago", months: [11], add: { method: "ブラクリ", catchDifficulty: "easy", source: "釣果報告（happyfishing.jp 2026-11-14 ほか1件）" } },
+    { fish: "madako", months: [11], add: { method: "タコエギ", catchDifficulty: "medium", source: "釣果報告（happyfishing.jp 2026-11-15 ほか2件）" } },
+    { fish: "hata", months: [7,11], add: { method: "ルアー（メタルジグ・ワーム）", catchDifficulty: "medium", source: "釣果報告（happyfishing.jp 2026-11-12 ほか1件）" } },
+  ],
+  "tannowa-gyoko": [ // 淡輪漁港
+    { fish: "aji", months: [7,9,11], source: "釣果報告（fishingcookeat.com 2022-11 ほか2件）" },
+    { fish: "kasago", months: [1,7,9,11], source: "釣果報告（fishingcookeat.com 2022-11 ほか3件）" },
+    { fish: "kurodai", months: [1], source: "釣果報告（anglinginvestor.com 2019-01）" },
+    { fish: "madai", months: [], source: "釣果報告（fishingcookeat.com 2022-11 ほか1件）" }, // 小型だけなので時期は広げない
+    { fish: "mebaru", months: [1,9,11], source: "釣果報告（fishingcookeat.com 2022-11 ほか2件）" },
+    { fish: "mejina", months: [7], source: "釣果報告（fishingmax.co.jp 2023-07-21）" },
+    { fish: "saba", months: [1,7,9,11], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（fishingcookeat.com 2022-11 ほか3件）" } },
+  ],
+  "shonan-ko-kita-ryokuchi": [ // 湘南港北緑地広場
+    { fish: "kisu", months: [9], source: "釣果報告（fishing49.hatenablog.com 2018-09-22）" },
+    { fish: "mejina", months: [9], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（fishing49.hatenablog.com 2018-09-29 ほか1件）" } },
+    { fish: "umitanago", months: [9], add: { method: "ウキ釣り", catchDifficulty: "easy", source: "釣果報告（fishing49.hatenablog.com 2018-09-29 ほか1件）" } },
+  ],
+  "suo-oshima-katazoe": [ // 周防大島・片添ヶ浜
+    { fish: "aji", months: [5,9], source: "釣果報告（turihiroba.com 2019-05-17 ほか2件）" },
+    { fish: "mebaru", months: [2,9], source: "釣果報告（tomo-momdiary.work 2021-02-22 ほか1件）" },
+  ],
+  "shirahama-seto-gyoko": [ // 白浜・瀬戸漁港
+    { fish: "aoriika", months: [7], source: "釣果報告（tsuttarou.net 2025-07-05）" },
+  ],
+  "amami-naze-port": [ // 奄美大島名瀬港
+    { fish: "aoriika", months: [4], source: "釣果報告（eging-hub.com 2025-04-25）" },
+  ],
+  "ishigaki-port": [ // 石垣港
+    { fish: "taman", months: [8,9], source: "釣果報告（ryukyushimpo.jp 2016-09-17 ほか1件）" },
+  ],
+  "tahara-kou": [ // 田原港
+    { fish: "suzuki", months: [10], source: "釣果報告（tsuriba.info 2015-10-03 ほか1件）" },
+  ],
+  "izumisano-gyoko": [ // 泉佐野漁港
+    { fish: "aji", months: [4,8,9], source: "釣果報告（tsurisoku.com 2025-08-20 ほか2件）" },
+    { fish: "saba", months: [9], source: "釣果報告（anglers.jp 2024-09-11）" },
+    { fish: "kasago", months: [9,11], add: { method: "ウキ釣り", catchDifficulty: "easy", source: "釣果報告（anglers.jp 2024-09-11 ほか1件）" } },
+  ],
+  "hachinohe-tatehana-ganpeki": [ // 八戸港館鼻岸壁
+    { fish: "iwashi", months: [10], source: "釣果報告（uosoku.com 2026-10-10）" },
+    { fish: "saba", months: [6,10], source: "釣果報告（johshuya.co.jp 2025-10-03 ほか2件）" },
+    { fish: "aji", months: [10], source: "釣果報告（johshuya.co.jp 2025-10-03）" },
+    { fish: "kurosoi", months: [10], source: "釣果報告（johshuya.co.jp 2025-10-03）" },
+    { fish: "mebaru", months: [10], source: "釣果報告（johshuya.co.jp 2025-10-03）" },
+  ],
+  "hachinohe-ferry-futo": [ // 八戸港フェリーふ頭
+    { fish: "mebaru", months: [7], source: "釣果報告（uosoku.com 2018-07-22）" },
+    { fish: "karei", months: [7], source: "釣果報告（uosoku.com 2018-07-22）" },
+  ],
+  "wakasa-oshima-tsuri-koen": [ // 若狭大島海釣り公園
+    { fish: "aji", months: [12], source: "釣果報告（hama-angler.com 2025-12）" },
+    { fish: "kurodai", months: [3,6,11,12], source: "釣果報告（hama-angler.com 2026-06-12 ほか3件）" },
+    { fish: "aoriika", months: [9,10], source: "釣果報告（hama-angler.com 2024-10-18 ほか1件）" },
+  ],
+  "matsuyama-gaiko": [ // 松山外港
+    { fish: "aji", months: [2,6,10,11], source: "釣果報告（ehimefishing.com 2019-10-22 ほか4件）" },
+    { fish: "iwashi", months: [5,9,10], source: "釣果報告（ehimefishing.com 2019-10-22 ほか2件）" },
+    { fish: "tachiuo", months: [9], source: "釣果報告（ehimefishing.com 2015-09-27）" },
+    { fish: "madai", months: [], source: "釣果報告（ehimefishing.com 2017-11-12 ほか1件）" }, // 小型だけなので時期は広げない
+    { fish: "mebaru", months: [1,2,7], source: "釣果報告（ehimefishing.com 2018-07-01 ほか2件）" },
+    { fish: "buri", months: [10], source: "釣果報告（ehimefishing.com 2016-10-20）" },
+    { fish: "saba", months: [6,7,10], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（ehimefishing.com 2019-10-22 ほか2件）" } },
+  ],
 };
