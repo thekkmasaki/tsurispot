@@ -4,6 +4,7 @@
  * キャリアデータは高額（月15万円〜）＆田舎の精度が低いため、
  * 相関因子を使った予測モデルを採用。
  */
+import type { FishingSpot } from "@/types";
 
 export type CrowdLevel = "empty" | "low" | "moderate" | "busy" | "very_busy";
 
@@ -33,7 +34,7 @@ interface PredictionInput {
   temperature?: number; // Celsius
   spotPopularity?: number; // 1-5 rating as popularity proxy
   isFree?: boolean;
-  difficulty?: "beginner" | "intermediate" | "advanced" | "all";
+  difficulty?: FishingSpot["difficulty"];
   prefecture?: string; // 都道府県（都市度推定に使用）
   hasParking?: boolean; // 駐車場の有無（アクセス性）
   reviewCount?: number; // レビュー数（人気の直接指標）
@@ -352,7 +353,7 @@ export function getWeeklyPredictions(
 export interface CrowdBadgeInput {
   rating: number;
   isFree: boolean;
-  difficulty: "beginner" | "intermediate" | "advanced" | "all";
+  difficulty: FishingSpot["difficulty"];
   prefecture: string;
   hasParking: boolean;
   reviewCount: number;

@@ -38,6 +38,8 @@ export type SpotQualityInput = {
   isManagedPond?: boolean;
   feeDetail?: string;
   managementInfo?: { openingHours?: string; fishingFee?: string };
+  /** 全面釣り禁止。釣れる魚を載せない（lib/full-ban.ts）ので、魚種数の代わりに禁止情報の本文で判定する */
+  fishingBan?: { scope: string };
 };
 
 /**
@@ -47,6 +49,7 @@ export type SpotQualityInput = {
 export function isLowQualitySpot(spot: SpotQualityInput): boolean {
   const descLength = (spot.description || "").length;
   const fishCount = spot.catchableFish.length;
+  if (spot.fishingBan?.scope === "full") return false;
   return descLength < 50 && fishCount <= 1;
 }
 
@@ -58,6 +61,8 @@ export function isSitemapEligible(spot: SpotQualityInput): boolean {
   const descLength = (spot.description || "").length;
   const fishCount = spot.catchableFish.length;
   if (descLength >= 100 && fishCount >= 2) return true;
+  // 全面釣り禁止のページは「釣りができるか」を調べる人に役立つので、魚種を外しても sitemap に残す
+  if (spot.fishingBan?.scope === "full") return descLength >= 100;
   // 管理釣り場・釣り堀は対象魚が1種（ニジマスのみ・コイのみ等）でも実在する施設ページ。
   // 料金か営業時間の裏取り済みデータがあるものは、需要の高い「料金・営業時間」クエリ向けに掲載する。
   if (spot.isManagedPond && descLength >= 100 && fishCount >= 1) {

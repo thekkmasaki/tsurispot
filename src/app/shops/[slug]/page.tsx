@@ -23,7 +23,8 @@ import { getShopHoursTraits, shopHoursLabels } from "@/lib/shop-hours";
 import { buildShopDetailDescription, buildShopDetailTitle } from "@/lib/seo/shop-meta";
 import { getMonthlyGuideByMonth, monthSlugs } from "@/lib/data/monthly-guides";
 import { fishSpecies } from "@/lib/data/fish";
-import { getSpotBySlug, fishingSpots } from "@/lib/data/spots";
+import { getSpotBySlug, recommendableSpots } from "@/lib/data/spots";
+import { isFullyBanned } from "@/lib/full-ban";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { LiveBaitStock } from "@/components/shops/live-bait-stock";
 import { ShopInfoLive } from "@/components/shops/shop-info-live";
@@ -162,8 +163,8 @@ export default async function ShopDetailPage({ params }: { params: Params }) {
   const nearbySpotEntries = (shop.nearbySpotSlugs.length > 0
     ? shop.nearbySpotSlugs
         .map((s) => getSpotBySlug(s))
-        .filter((s): s is NonNullable<typeof s> => Boolean(s))
-    : fishingSpots.filter((s) => s.latitude && s.longitude)
+        .filter((s): s is NonNullable<typeof s> => s !== undefined && !isFullyBanned(s))
+    : recommendableSpots.filter((s) => s.latitude && s.longitude)
   )
     .map((s) => ({
       spot: s,

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { fishingSpots } from "@/lib/data/spots";
+import { recommendableSpots } from "@/lib/data/spots";
 import { isFishListedAtSpot } from "@/lib/data/fish-aptitude";
 import { fishSpecies } from "@/lib/data/fish";
 import {
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 // クライアントへは必要フィールドだけの軽量オブジェクトに絞って渡す（RSCペイロード/ハイドレーション削減）。
 // 特に cf.fish の完全 FishSpecies を {slug,name} に削減するのが効く。
-const recoSpots: RecoSpot[] = fishingSpots.map((s) => ({
+const recoSpots: RecoSpot[] = recommendableSpots.map((s) => ({
   id: s.id,
   slug: s.slug,
   name: s.name,

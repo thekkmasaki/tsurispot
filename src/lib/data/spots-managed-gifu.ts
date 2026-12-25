@@ -874,8 +874,9 @@ export const managedGifuSpots: FishingSpot[] = [
       organizationName: "大滝鍾乳洞",
       contactPhone: "0575-67-1331",
       contactUrl: "http://www.ootakicave.com",
-      openingHours: "観光施設は8:30開場(釣った魚を調理する人は15時までに来場)",
-      notes: ["確認日 2026-11-17(公式サイト。利用者の Instagram 2026-07-24・YouTube 2026-06-25 で直近の営業を確認)", "営業期間は未確認", "貸し竿の料金は未確認", "糸の付け替えなどの不正な釣りは禁止", "番地は地図表示の住所(公式トップでは未確認)", "トイレ・駐車場の有無は未確認"],
+      openingHours: "観光施設は8:30〜17:00(釣った魚を調理する人は15時までに来場)",
+      closedDays: "10〜3月は火曜、年末年始、1・2月の平日(大滝鍾乳洞の休業日)",
+      notes: ["確認日 2026-12-25(岐阜県観光公式サイトの休業日)・2026-11-17(公式サイト。利用者の Instagram 2026-07-24・YouTube 2026-06-25 で直近の営業を確認)", "釣り堀だけの冬の休みは未確認", "貸し竿の料金は未確認", "糸の付け替えなどの不正な釣りは禁止", "番地は地図表示の住所(公式トップでは未確認)", "トイレ・駐車場の有無は未確認"],
     },
   },
 
@@ -1092,8 +1093,8 @@ export const managedGifuSpots: FishingSpot[] = [
     isManagedPond: true,
     facilityKind: "tsuribori",
     description:
-      "下呂市小坂町大洞で小坂町淡水魚養殖業協同組合が営む、池釣り・渓流釣り・つかみ取りの施設(旧 小坂なリバーベース)。アマゴとイワナが対象で、釣った魚は1匹ごとに買い取り、調理も頼める。" +
-      "道具は池釣り用と渓流釣り用のセットがあり、事前予約(オンライン可)で利用する。水曜定休で冬は休業。",
+      "下呂市小坂町大洞で小坂町淡水魚養殖業協同組合が営む、池釣り・渓流釣り・つかみ取りの施設(旧 小坂なリバーベース)。アマゴ・イワナ・ニジマスが対象で、釣った魚は1匹ごとに買い取り、調理も頼める。" +
+      "道具は池釣り用と渓流釣り用のセットがあり、事前予約(オンライン可)で利用する。定休は水曜と年末年始で、冬も予約を受け付けている。",
     latitude: 35.866154,
     longitude: 137.308289,
     address: "岐阜県下呂市小坂町大洞2340-5",
@@ -1116,6 +1117,7 @@ export const managedGifuSpots: FishingSpot[] = [
     officialUrl: "https://www.suzu-osaka.com",
     catchableFish: [
       { fish: fish("amago"), monthStart: 1, monthEnd: 12, peakSeason: true, catchDifficulty: "easy", recommendedTime: "午前", method: "池釣り・渓流釣り(エサ)", source: "https://www.city.gero.lg.jp/site/kanko/1179.html (下呂市)" },
+      { fish: fish("nijimasu"), monthStart: 1, monthEnd: 12, peakSeason: false, catchDifficulty: "easy", recommendedTime: "午前", method: "池釣り(エサ)", source: "https://www.jalan.net/kankou/spt_21582cb3530080771/ (じゃらん 予約プラン)" },
       { fish: fish("iwana"), monthStart: 1, monthEnd: 12, peakSeason: true, catchDifficulty: "easy", recommendedTime: "午前", method: "池釣り・渓流釣り(エサ)", source: "https://www.city.gero.lg.jp/site/kanko/1179.html (下呂市)" },
     ],
     bestTimes: [
@@ -1130,9 +1132,9 @@ export const managedGifuSpots: FishingSpot[] = [
       contactPhone: "0576-62-3045",
       contactUrl: "https://www.instagram.com/river_house_osaka/",
       openingHours: "10:00〜17:00(釣り受付15:30、調理受付16:30まで)",
-      closedDays: "水曜、冬季休業",
+      closedDays: "水曜、年末年始",
       fishingFee: "入場500円+道具セット+魚1匹300円(2021年時点)",
-      notes: ["確認日 2026-11-17(公式Instagram 2026-08-31・08-04・07-09、下呂市観光ページ)", "営業期間は未確認(冬季休業の月は未確認)", "料金は2021年の下呂市の案内の値(公式サイトに料金表なし)", "事前予約(オンライン予約あり)", "トイレ・駐車場の有無は未確認"],
+      notes: ["確認日 2026-12-25(じゃらんの予約カレンダー、岐阜県観光公式サイト。前回確認は2026-11-17の公式Instagram)", "下呂市の案内(2021年)には冬季休業とあるが、2026-12-25時点でじゃらんは12月25〜27日と1月7日以降の予約を受付中。冬に行くときは予約時に確認", "料金は2021年の下呂市の案内の値(公式サイトに料金表なし)", "事前予約(オンライン予約あり)", "トイレ・駐車場の有無は未確認"],
     },
   },
 
@@ -1306,7 +1308,7 @@ export const managedGifuSpots: FishingSpot[] = [
     facilityKind: "tsuribori",
     description:
       "各務原市大野町にある鯉の釣り堀。屋外の大池は60cmを超える大鯉が泳ぐ上級者向け、小池はひさし屋根のある初心者向けで、ほかにエアコンの効いた室内の金魚釣りもある。" +
-      "釣った魚は持ち帰れない。火曜定休(12〜2月は火・水曜)で、祝日は営業。混雑時は竿1本につき2名までの決まりがある。支払いは現金のみ。",
+      "釣った魚は持ち帰れない。火曜定休(12〜2月は火・水曜)で、祝日は営業。屋外の池は1時間単位で、料金に貸し竿とエサが含まれる。混雑時は竿1本につき2名までの決まりがある。支払いは現金のみ。",
     latitude: 35.388252,
     longitude: 136.826569,
     address: "岐阜県各務原市大野町5-26",
@@ -1315,11 +1317,14 @@ export const managedGifuSpots: FishingSpot[] = [
     spotType: "pond",
     difficulty: "beginner",
     isFree: false,
-    hasParking: false,
+    feeDetail: "小池 1時間1,300円、大池 1時間1,600円(貸し竿・エサ込み)、室内 30分600円(2025年6月時点の紹介サイトの値)",
+    hasParking: true,
+    parkingDetail: "30台(各務原市の観光案内)",
     hasToilet: false,
     hasConvenienceStore: false,
     hasFishingShop: false,
-    hasRentalRod: false,
+    hasRentalRod: true,
+    rentalDetail: "料金に貸し竿1本とエサを含む",
     mainImageUrl: "",
     images: [],
     rating: 3.5,
@@ -1340,8 +1345,9 @@ export const managedGifuSpots: FishingSpot[] = [
       contactPhone: "058-382-6255",
       contactUrl: "http://www.kisuien.info",
       openingHours: "9:00〜19:00(6〜10月)、11〜5月は18:00閉店(閉店1時間前まで受付)",
-      closedDays: "火曜(12〜2月は火・水曜)。祝日は営業",
-      notes: ["確認日 2026-11-17(公式サイト、公式X 2026-09-20・08-14、公式Instagram 2026-05-18)", "料金は未確認(各コースのページ)", "魚の持ち帰りなし", "混雑時は竿1本につき2名まで", "支払いは現金のみ", "室内の金魚釣りあり(魚種一覧に金魚の項目が無いので未掲載)", "トイレ・駐車場の有無は未確認"],
+      closedDays: "火曜(12〜2月は火・水曜)。祝日は営業。年末年始 12/29〜1/1",
+      fishingFee: "小池 1時間1,300円、大池 1時間1,600円、室内 30分600円(2025年6月時点)",
+      notes: ["確認日 2026-12-25(公式X: 2026年12月の営業日のお知らせ、12-05の釣果。前回確認は2026-11-17の公式サイト)", "料金は管理釣り場ドットコム(2025年6月調査)とつりぼりネット(2024-10-15更新)で一致。公式の料金ページでは未確認", "魚の持ち帰りなし", "混雑時は竿1本につき2名まで", "支払いは現金のみ", "室内の金魚釣りあり(魚種一覧に金魚の項目が無いので未掲載)", "トイレの有無は未確認"],
     },
   },
 

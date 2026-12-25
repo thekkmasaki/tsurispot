@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { fishingSpots } from "@/lib/data/spots";
+import { recommendableSpots } from "@/lib/data/spots";
 import { AreaFilteredSpotList, type SpotCardData } from "@/components/spots/area-filter";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { safeJsonLd } from "@/lib/safe-json-ld";
@@ -103,7 +103,7 @@ const faqJsonLd = {
 
 export default function BestSaltwaterPage() {
   const saltwaterTypes = ["port", "beach", "rocky", "pier", "breakwater"] as const;
-  const spots: SpotCardData[] = fishingSpots
+  const spots: SpotCardData[] = recommendableSpots
     .filter((s) => (saltwaterTypes as readonly string[]).includes(s.spotType))
     .sort((a, b) => b.rating - a.rating)
     .map((s) => ({

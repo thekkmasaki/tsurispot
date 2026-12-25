@@ -1,6 +1,7 @@
 import { CheckSquare, AlertTriangle, Info, ExternalLink } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import type { FishingSpot } from "@/types";
 
 interface PackingChecklistProps {
   spotType: "port" | "beach" | "rocky" | "river" | "pier" | "breakwater" | "surf" | "lake" | "pond";
@@ -8,7 +9,7 @@ interface PackingChecklistProps {
   hasToilet: boolean;
   hasFishingShop: boolean;
   hasRentalRod: boolean;
-  difficulty: "beginner" | "intermediate" | "advanced" | "all";
+  difficulty: FishingSpot["difficulty"];
   safetyLevel?: "safe" | "caution" | "danger";
   isNightFishing: boolean;
 }

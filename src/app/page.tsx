@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { fishingSpots } from "@/lib/data/spots";
+import { fishingSpots, recommendableSpots } from "@/lib/data/spots";
 import { isFishListedAtSpot } from "@/lib/data/fish-aptitude";
 import { fishSpecies, getCatchableNow } from "@/lib/data/fish";
 import { getLatestBlogPostsAsync } from "@/lib/data/blog";
@@ -250,7 +250,7 @@ const homeFaqJsonLd = {
 
 export default async function Home() {
   // 評価順にトップ30件を軽量データ化してクライアントへ（200→30に削減でHTMLサイズ大幅縮小）
-  const popularSpotsData = fishingSpots
+  const popularSpotsData = recommendableSpots
     .slice()
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 30)
@@ -530,7 +530,7 @@ export default async function Home() {
 
       {/* 人気スポットTOP10（近い順ソート対応） */}
       <HomeTop10Client
-        spots={fishingSpots
+        spots={recommendableSpots
           .slice()
           .sort((a, b) => b.rating * b.reviewCount - a.rating * a.reviewCount)
           // 近い順10件表示の候補。上位30人気スポットで主要エリアを網羅しつつ SSR ペイロードを削減
@@ -580,7 +580,7 @@ export default async function Home() {
       {/* 今月おすすめの釣り場 */}
       {(() => {
         const currentMonth = new Date().getMonth() + 1;
-        const seasonalSpots = fishingSpots
+        const seasonalSpots = recommendableSpots
           .filter((spot) =>
             spot.catchableFish.some((cf) => {
               if (!isFishListedAtSpot(spot, cf.fish.slug)) return false; // 釣れる度ゲート

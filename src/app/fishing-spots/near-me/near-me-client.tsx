@@ -183,7 +183,7 @@ export function NearMeClient({
     setAllLoading(true);
     fetch("/api/spots/list")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((list: ListSpot[]) => setAllSpots(list.map(toSpotData)))
+      .then((list: ListSpot[]) => setAllSpots(list.filter((s) => s.difficulty !== "banned").map(toSpotData)))
       .catch(() => setLoadFailed(true))
       .finally(() => setAllLoading(false));
   }, [allSpots, allLoading]);

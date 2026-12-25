@@ -36,6 +36,7 @@ export const DIFFICULTY_LABELS: Record<FishingSpot["difficulty"], string> = {
   intermediate: "中級者向け",
   advanced: "上級者向け",
   all: "誰でも",
+  banned: "対象外（釣り禁止の情報あり）",
 };
 
 export const LEVEL_LABELS: Record<"beginner" | "intermediate" | "advanced", string> = {

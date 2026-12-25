@@ -5,6 +5,7 @@
  */
 import type { FishingSpot } from "@/types";
 import { isDisplayableSpotImage } from "@/lib/data/spot-image-resolver";
+import { isFullyBanned } from "@/lib/full-ban";
 
 export interface WantedSpot {
   slug: string;
@@ -19,6 +20,8 @@ export interface WantedSpot {
 }
 
 export function isPhotoWanted(spot: FishingSpot): boolean {
+  // 全面釣り禁止・立入禁止の場所へ写真を撮りに行かせない
+  if (isFullyBanned(spot)) return false;
   if (isDisplayableSpotImage(spot.mainImageUrl)) return false;
   return !(spot.spotPhotos ?? []).some((p) => isDisplayableSpotImage(p.url));
 }

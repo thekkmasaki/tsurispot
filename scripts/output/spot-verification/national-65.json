@@ -1,0 +1,2385 @@
+[
+ {
+  "slug": "gunma-maebashi-tonegawa-winter-nijimasu-tsuriba",
+  "name": "利根川 冬季ニジマス釣場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-shibukawa-kawazakana-gurumekan-kuruma",
+  "name": "川魚グルメ館くるま",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-numata-fishing-point-berrys-kashozan",
+  "name": "フィッシングポイント ベリーズ迦葉山",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%83%99%E3%83%AA%E3%83%BC%E3%82%BA%E8%BF%A6%E8%91%89%E5%B1%B1",
+      "date": "2026-10-22",
+      "method": "ルアー",
+      "note": "キャスティングの釣果投稿（魚速掲載）：ニジマス25〜50cm 合計50匹"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に2026年の釣果投稿多数（大半は魚種「トラウト」「頂鱒」表記）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-kawaba-kingdom-fishing",
+  "name": "川場キングダムフィッシング",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E5%B7%9D%E5%A0%B4%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%80%E3%83%A0%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0",
+      "date": "2026-11-13",
+      "method": "ルアー",
+      "note": "上州屋の釣果投稿：ニジマス30〜52cm 合計12匹（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E5%B7%9D%E5%A0%B4%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%80%E3%83%A0%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0",
+      "date": "2026-07-06",
+      "method": "ルアー",
+      "note": "上州屋の釣果投稿：ニジマス25〜29cm 合計3匹（魚速掲載）"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "サクラマス",
+    "months": [
+     8,
+     9
+    ],
+    "method": "",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E5%B7%9D%E5%A0%B4%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%80%E3%83%A0%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0",
+      "date": "2026-08-20",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E5%B7%9D%E5%A0%B4%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%80%E3%83%A0%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0",
+      "date": "2026-09-02",
+      "method": ""
+     }
+    ],
+    "slug": "sakuramasu"
+   }
+  ],
+  "spotNotes": "魚速に釣果多数。施設のInstagram投稿（放流情報・お客様写真）にイワナ・ヤマメ等の記載があるが施設投稿のため追加根拠にしていない。サクラマスは魚速の魚種タグによる。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-numata-nihon-iwana-center",
+  "name": "日本イワナセンター",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%97%A5%E6%9C%AC%E3%82%A4%E3%83%AF%E3%83%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2026-10-28",
+      "method": "",
+      "note": "キャスティングの釣果投稿：ニジマス45cm 合計1匹（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%97%A5%E6%9C%AC%E3%82%A4%E3%83%AF%E3%83%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2025-04-11",
+      "method": "",
+      "note": "キャスティングの釣果投稿：ニジマス15〜25cm 合計3匹（魚速掲載）"
+     }
+    ]
+   },
+   {
+    "fish": "brown-trout",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%97%A5%E6%9C%AC%E3%82%A4%E3%83%AF%E3%83%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2026-10-28",
+      "method": "",
+      "note": "キャスティングの釣果投稿、魚種タグにブラウントラウト（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%97%A5%E6%9C%AC%E3%82%A4%E3%83%AF%E3%83%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2026-06-07",
+      "method": "",
+      "note": "@おざわぱんちゃん（Twitter）の釣果投稿、魚種タグにハコスチ・ブラウントラウト（魚速掲載）"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "イワナ",
+    "months": [
+     1,
+     3,
+     8,
+     10,
+     12
+    ],
+    "method": "ルアー",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%97%A5%E6%9C%AC%E3%82%A4%E3%83%AF%E3%83%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2026-12-05",
+      "method": "ルアー"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%97%A5%E6%9C%AC%E3%82%A4%E3%83%AF%E3%83%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2026-12-19",
+      "method": "ルアー"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%97%A5%E6%9C%AC%E3%82%A4%E3%83%AF%E3%83%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2026-01-11",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%97%A5%E6%9C%AC%E3%82%A4%E3%83%AF%E3%83%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2025-03-23",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%97%A5%E6%9C%AC%E3%82%A4%E3%83%AF%E3%83%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2025-08-24",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%97%A5%E6%9C%AC%E3%82%A4%E3%83%AF%E3%83%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2025-10-11",
+      "method": ""
+     }
+    ],
+    "slug": "iwana"
+   }
+  ],
+  "spotNotes": "魚速に2025〜2026年の釣果多数。施設名どおりイワナの釣果が多いが未掲載。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-numata-hotchi-keiryu-tsuri-center",
+  "name": "発知渓流つりセンター",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-minakami-koigoshi-shinsui-koen-tsuri",
+  "name": "恋越親水公園 釣り体験",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-numata-katashinagawa-kokusai-masu-tsuriba",
+  "name": "片品川国際マス釣場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "brown-trout",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-katashina-shirane-gyoen",
+  "name": "白根魚苑",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に1件のみ（2026-09-25、ルアー、魚種は「トラウト」表記）。エサ釣りの掲載に対しルアーの釣果がある。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-tsumagoi-baragiko-fishing",
+  "name": "バラギ湖フィッシング",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%83%90%E3%83%A9%E3%82%AE%E6%B9%96",
+      "date": "2024-06-28",
+      "method": "ルアー",
+      "note": "キャスティングの釣果投稿：ニジマス35〜55cm 合計5匹（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%83%90%E3%83%A9%E3%82%AE%E6%B9%96",
+      "date": "2022-05-05",
+      "method": "スプーン",
+      "note": "上州屋の釣果投稿：ニジマス40cm 合計1匹（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%83%90%E3%83%A9%E3%82%AE%E6%B9%96",
+      "date": "2026-04-28",
+      "method": "スプーン",
+      "note": "Instagramの釣果投稿、魚種タグにニジマス・ハコスチ（魚速掲載）"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "ワカサギ",
+    "months": [
+     1,
+     2,
+     3
+    ],
+    "method": "氷上の穴釣り",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%83%90%E3%83%A9%E3%82%AE%E6%B9%96",
+      "date": "2026-01-30",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%83%90%E3%83%A9%E3%82%AE%E6%B9%96",
+      "date": "2022-02-08",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%83%90%E3%83%A9%E3%82%AE%E6%B9%96",
+      "date": "2022-02-28",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%83%90%E3%83%A9%E3%82%AE%E6%B9%96",
+      "date": "2024-03-02",
+      "method": ""
+     }
+    ],
+    "slug": "wakasagi"
+   }
+  ],
+  "spotNotes": "冬は氷上ワカサギ釣り（例年1月下旬〜3月頃）が行われ、釣果報告が多数。嬬恋村観光協会の告知は根拠に含めていない。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-kusatsu-seirakuen-tsuribori",
+  "name": "西楽園 釣り堀",
+  "listed": [
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-naganohara-kitakaruizawa-ningen-bokujo-genryu",
+  "name": "北軽井沢 人間牧場 源流釣り",
+  "listed": [
+   {
+    "fish": "himemasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。ヒメマスは通常湖に棲む魚で、渓流でのエサ釣りの掲載は要確認。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-higashiagatsuma-azuma-yougyojo",
+  "name": "あづま養魚場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%81%82%E3%81%A5%E3%81%BE%E9%A4%8A%E9%AD%9A%E5%A0%B4",
+      "date": "2025-02-21",
+      "method": "",
+      "note": "キャスティングの釣果投稿：ヤマメ20〜30cm 合計4匹、魚種タグにイワナ・ヤマメ・ニジマス（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%81%82%E3%81%A5%E3%81%BE%E9%A4%8A%E9%AD%9A%E5%A0%B4",
+      "date": "2024-09-19",
+      "method": "",
+      "note": "ブログ「釣爺の日常」の釣行記、魚種タグにニジマス（魚速掲載）"
+     }
+    ]
+   },
+   {
+    "fish": "yamame",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%81%82%E3%81%A5%E3%81%BE%E9%A4%8A%E9%AD%9A%E5%A0%B4",
+      "date": "2025-02-21",
+      "method": "",
+      "note": "キャスティングの釣果投稿：ヤマメ20〜30cm 合計4匹、魚種タグにイワナ・ヤマメ・ニジマス（魚速掲載）"
+     }
+    ]
+   },
+   {
+    "fish": "iwana",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%81%82%E3%81%A5%E3%81%BE%E9%A4%8A%E9%AD%9A%E5%A0%B4",
+      "date": "2025-02-21",
+      "method": "",
+      "note": "キャスティングの釣果投稿：ヤマメ20〜30cm 合計4匹、魚種タグにイワナ・ヤマメ・ニジマス（魚速掲載）"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に3件（2024〜2025年）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-shibukawa-bando-komochi-toki-tsuriba",
+  "name": "阪東・子持冬期釣り場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-takasaki-tsurikichi-kenta",
+  "name": "釣りキチけん太",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "brown-trout",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に2025〜2026年の釣行投稿19件あるが、魚種は「トラウト」か記載なしで個別魚種は確認できず。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-takasaki-haruna-kogen-tsuribori-center",
+  "name": "榛名高原つり堀センター",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%A6%9B%E5%90%8D%E9%AB%98%E5%8E%9F%E3%81%A4%E3%82%8A%E5%A0%80%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2026-10-05",
+      "method": "",
+      "note": "高崎おもろ（YouTube）「初心者なのにあっという間にニジマス釣れた」（魚速掲載）"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に7件。ルアーでの釣行投稿もある（2026-02-13、2026-06-14）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-takasaki-krbc-fishing-and-camping",
+  "name": "KRBC Fishing and Camping",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-takasaki-warabidaira-shinrin-koen-tsuriike",
+  "name": "わらび平森林公園キャンプ場 釣り池",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-tomioka-shimonita-fishing-park",
+  "name": "下仁田フィッシングパーク",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "koi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に6件。魚種はトラウト（2024-10-07）、ブラックバス・ブルーギル（2025-08-14、1件のみ）で、掲載魚種は個別に確認できず。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-annaka-kokusai-masu-tsuri-center",
+  "name": "国際ます釣りセンター",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-kiryu-kurohone-fishing",
+  "name": "黒保根フィッシング",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-kiryu-tsuriba-ebisu",
+  "name": "釣り場 恵比寿",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に2025〜2026年の投稿50件。釣り人・釣具店の投稿の魚種は「頂鱒」「トラウト」表記のみ（例：上州屋 2026-10-29 スプーン）。ヤマメ・イワナは施設自身の放流告知（2026-05-28、2026-06-11）にのみ出てくるため確認扱いにしていない。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-midori-shalom-no-mori",
+  "name": "シャロムの森",
+  "listed": [
+   {
+    "fish": "yamame",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%82%B7%E3%83%A3%E3%83%AD%E3%83%A0%E3%81%AE%E6%A3%AE",
+      "date": "2026-08-10",
+      "method": "毛鉤（フライ）",
+      "note": "@西洋毛鉤人。（Twitter）「釣果17匹 山女魚12 岩魚5 シャロムの森」（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%82%B7%E3%83%A3%E3%83%AD%E3%83%A0%E3%81%AE%E6%A3%AE",
+      "date": "2026-10-09",
+      "method": "フライフィッシング",
+      "note": "@埴丸（Twitter）「釣果は、ヤマメ3 イワナ5」（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%82%B7%E3%83%A3%E3%83%AD%E3%83%A0%E3%81%AE%E6%A3%AE",
+      "date": "2026-11-28",
+      "method": "フライフィッシング",
+      "note": "つり吉なお（YouTube）シャロムの森フライフィッシング、魚種タグにヤマメ（魚速掲載）"
+     }
+    ]
+   },
+   {
+    "fish": "iwana",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%82%B7%E3%83%A3%E3%83%AD%E3%83%A0%E3%81%AE%E6%A3%AE",
+      "date": "2026-08-10",
+      "method": "毛鉤（フライ）",
+      "note": "@西洋毛鉤人。（Twitter）「釣果17匹 山女魚12 岩魚5 シャロムの森」（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%82%B7%E3%83%A3%E3%83%AD%E3%83%A0%E3%81%AE%E6%A3%AE",
+      "date": "2026-10-09",
+      "method": "フライフィッシング",
+      "note": "@埴丸（Twitter）「釣果は、ヤマメ3 イワナ5」（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E3%82%B7%E3%83%A3%E3%83%AD%E3%83%A0%E3%81%AE%E6%A3%AE",
+      "date": "2026-05-15",
+      "method": "毛鉤（フライ）",
+      "note": "@西洋毛鉤人。（Twitter）「釣果7匹 山女魚1 岩魚6 シャロムの森」（魚速掲載）"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に2025〜2026年のフライ・テンカラの釣果多数（3月〜11月）。ニジマスは1件のみ。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-ota-ota-fishing-club",
+  "name": "太田フィッシングクラブ",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E5%A4%AA%E7%94%B0%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0%E3%82%AF%E3%83%A9%E3%83%96",
+      "date": "2026-12-16",
+      "method": "",
+      "note": "上州屋の釣果投稿：ニジマス18〜30cm（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E5%A4%AA%E7%94%B0%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0%E3%82%AF%E3%83%A9%E3%83%96",
+      "date": "2026-01-24",
+      "method": "ルアー",
+      "note": "上州屋の釣果投稿：ニジマス20〜45cm 合計100匹（魚速掲載）"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "サクラマス",
+    "months": [
+     1
+    ],
+    "method": "ルアー（スプーン）",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E5%A4%AA%E7%94%B0%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0%E3%82%AF%E3%83%A9%E3%83%96",
+      "date": "2026-01-26",
+      "method": "スプーン"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E5%A4%AA%E7%94%B0%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0%E3%82%AF%E3%83%A9%E3%83%96",
+      "date": "2026-01-21",
+      "method": "スプーン・ルアー"
+     }
+    ],
+    "slug": "sakuramasu"
+   }
+  ],
+  "spotNotes": "魚速に釣果多数（主に10月〜4月）。サクラマスの2件はどちらも2026年1月21日の上州屋の釣行会によるもの。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-ota-tosando-koen-fishing-area",
+  "name": "東山道公園フィッシングエリア",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%9D%B1%E5%B1%B1%E9%81%93%E5%85%AC%E5%9C%92",
+      "date": "2026-12-07",
+      "method": "ルアー",
+      "note": "上州屋の釣果投稿：ニジマス30〜35cm 合計10匹（魚速掲載）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E6%9D%B1%E5%B1%B1%E9%81%93%E5%85%AC%E5%9C%92",
+      "date": "2025-02-08",
+      "method": "ポッパー・スプーン",
+      "note": "上州屋の釣果投稿：ニジマス20〜40cm 合計34匹（魚速掲載）"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に2024〜2026年の釣果37件（主に10月〜4月）。フナ・コイの記載は各1件のみ。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-ota-kinzanko-herabuna-center",
+  "name": "金山湖へら鮒センター",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=%E9%87%91%E5%B1%B1%E6%B9%96%E3%81%B8%E3%82%89%E9%AE%92%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "date": "2026-10-07",
+      "method": "",
+      "note": "上州屋の釣果投稿：ヘラブナ21〜33cm 合計40匹（魚速掲載）"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に2件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-kiryu-tsuribori-kiyotaki",
+  "name": "つり堀 清滝",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索で該当釣果0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "uenomura-kannagawa-winter-hakosuchi",
+  "name": "神流川 冬季ハコスチ釣り場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=神流川",
+      "date": "2026-11-05",
+      "method": "フライ",
+      "note": "魚速の一覧（YouTube）。上野村の神流川冬季釣り場でハコスチ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=神流川",
+      "date": "2026-10-24",
+      "method": "ルアー",
+      "note": "魚速の一覧（ブログ）。上野村の冬季専用区でハコスチ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=神流川",
+      "date": "2025-11-06",
+      "method": "スプーン",
+      "note": "魚速の一覧（Instagram）。冬季釣り場でハコスチ"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「神流川」検索は川全体（鮎・ヤマメ等、下流の埼玉側含む）の報告が中心で、冬季釣り場に限った報告はハコスチのみ。川全体の報告は追加の根拠にしていない。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-fujioka-ayukawako",
+  "name": "鮎川湖",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=鮎川湖",
+      "date": "2025-04-13",
+      "method": "",
+      "note": "魚速の一覧に掲載された上州屋の店舗釣果。ヘラブナ25〜32cm 13枚（岸）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=鮎川湖",
+      "date": "2024-09-27",
+      "method": "",
+      "note": "魚速の一覧に掲載された上州屋の店舗釣果。ヘラブナ27〜35cm（岸）"
+     }
+    ]
+   },
+   {
+    "fish": "wakasagi",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=鮎川湖",
+      "date": "2026-02-28",
+      "method": "",
+      "note": "魚速の一覧（Twitter）。岸からのワカサギ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=鮎川湖",
+      "date": "2025-10-13",
+      "method": "",
+      "note": "魚速の一覧（Twitter）。岸からのワカサギ"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "ワカサギはボート釣行の報告も多い。2025-09-03にワカサギ解禁の報告があり、掲載の11-3月より早く始まる可能性。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-fujioka-sannako",
+  "name": "三名湖",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=三名湖",
+      "date": "2026-10-29",
+      "method": "",
+      "note": "魚速の一覧に掲載された上州屋の店舗釣果。ヘラブナ21〜33cm 34枚（岸）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=三名湖",
+      "date": "2026-12-08",
+      "method": "",
+      "note": "魚速の一覧に掲載されたへら鮒天国の釣果"
+     }
+    ]
+   },
+   {
+    "fish": "wakasagi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の60件（2025-01〜2026-12）はほぼヘラブナで、ワカサギの報告は見当たらなかった。マブナ・ブルーギルの記載はボート扱いの報告のみ。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-fujioka-ayukawa-gyoen",
+  "name": "鮎川魚苑",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索結果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-kanna-keiryu-tsuriba-youraku",
+  "name": "渓流釣り場ようらく",
+  "listed": [
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "brown-trout",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「ようらく」検索では釣り場と無関係なブログ記事（花・桜）のみで、釣果は見つからなかった。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-itakura-yagyu-fishing-park",
+  "name": "柳生フィッシングパーク",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=柳生フィッシングパーク",
+      "date": "2026-10-08",
+      "method": "",
+      "note": "魚速の一覧（YouTube）。ヘラブナ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=柳生フィッシングパーク",
+      "date": "2026-03-26",
+      "method": "",
+      "note": "魚速の一覧（Twitter）。大型のヘラブナ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=柳生フィッシングパーク",
+      "date": "2025-09-26",
+      "method": "底釣り",
+      "note": "魚速の一覧（Twitter）。ヘラブナ"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に2025-05〜2026-11の利用者投稿約30件。2026-11-03に工事の告知とみられる投稿があるが内容は未確認。ブラックバスは1件のみのため追加しない。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-chiyoda-tsuri-center-taikouen",
+  "name": "釣りセンター太公苑",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "koi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索結果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "gunma-itakura-ebise-fishing-center",
+  "name": "海老瀬フィッシングセンター",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=海老瀬フィッシングセンター",
+      "date": "2026-11-23",
+      "method": "",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。ヘラブナ25〜40cm 7〜16枚"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=海老瀬フィッシングセンター",
+      "date": "2026-08-04",
+      "method": "",
+      "note": "魚速の一覧に掲載されたへら鮒天国の釣果（掲載日2026-08-08）"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-hachioji-asakawa-kokusai-masu-tsuriba",
+  "name": "浅川国際鱒釣場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=浅川国際鱒釣場",
+      "date": "2026-02-18",
+      "method": "",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。ニジマス25〜30cm 11匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=浅川国際鱒釣場",
+      "date": "2023-04-29",
+      "method": "スプーン",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。ニジマス20〜25cm 10匹"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の12件には他の管理釣り場と併記されたものや、海のマダイ（船）など誤タグとみられるものが混じる。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-hachioji-kitaasakawa-ongata-masu-tsuriba",
+  "name": "北浅川恩方ます釣場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=恩方ます釣場",
+      "date": "2025-05-09",
+      "method": "ルアー",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。ニジマス20〜25cm 10匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=恩方ます釣場",
+      "date": "2024-12-07",
+      "method": "テンカラ（毛ばり）",
+      "note": "魚速の一覧に掲載された上州屋の店舗釣果。ニジマス20〜30cm 6匹"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "ヤマメ",
+    "months": [
+     6,
+     10
+    ],
+    "method": "フライ・ルアー（スピナー）",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=恩方ます釣場",
+      "date": "2026-10-20",
+      "method": "フライ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=恩方ます釣場",
+      "date": "2025-06-03",
+      "method": "スピナー"
+     }
+    ],
+    "slug": "yamame"
+   }
+  ],
+  "spotNotes": "ヤマメは利用者のYouTube投稿2件（場内、施設の投稿ではない）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-hachioji-moriyaso-tsuribori",
+  "name": "森屋荘(鯉と金魚の釣り堀)",
+  "listed": [
+   {
+    "fish": "koi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索結果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-hachioji-ongata-kokusai-tsuribori",
+  "name": "恩方国際釣堀場",
+  "listed": [
+   {
+    "fish": "blackbass",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=恩方国際釣堀場",
+      "date": "2026-05-15",
+      "method": "ワーム・スピナーベイト",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。ブラックバス20〜30cm 10匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=恩方国際釣堀場",
+      "date": "2025-10-26",
+      "method": "",
+      "note": "魚速の一覧（Twitter）。ブラックバス"
+     }
+    ]
+   },
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=恩方国際釣堀場",
+      "date": "2025-04-11",
+      "method": "",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。ニジマス23〜25cm 4匹"
+     }
+    ]
+   },
+   {
+    "fish": "tanago",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=恩方国際釣堀場",
+      "date": "2026-04-16",
+      "method": "",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。タナゴ3〜6cm 33匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=恩方国際釣堀場",
+      "date": "2025-12-08",
+      "method": "",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。タナゴ2〜5cm 53匹"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "ニジマスの報告は1件のみ。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-akiruno-akigawa-kokusai-masu-tsuriba",
+  "name": "秋川国際マス釣場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=秋川国際マス釣場",
+      "date": "2026-04-03",
+      "method": "ルアー・スプーン",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。ニジマス15〜25cm 30匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=秋川国際マス釣場",
+      "date": "2025-04-07",
+      "method": "ルアー",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。ニジマス20〜30cm 15匹"
+     }
+    ]
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "ヤマメのタグは2026-01-21の1件のみで、投稿者名が「山女魚工房」のためタグの根拠が不明。確認扱いにしていない。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-akiruno-yozawa-fishing-land",
+  "name": "養沢フィッシングランド",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=養沢フィッシングランド",
+      "date": "2026-07-20",
+      "method": "",
+      "note": "魚速の一覧（Twitter利用者）。ニジマス・イワナ・ヤマメ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=養沢フィッシングランド",
+      "date": "2026-05-18",
+      "method": "",
+      "note": "魚速の一覧（Twitter利用者）。池の釣り堀でイワナ・ヤマメ・ニジマス"
+     }
+    ]
+   },
+   {
+    "fish": "iwana",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=養沢フィッシングランド",
+      "date": "2026-05-18",
+      "method": "",
+      "note": "魚速の一覧（Twitter利用者）。池の釣り堀"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=養沢フィッシングランド",
+      "date": "2025-04-01",
+      "method": "",
+      "note": "魚速の一覧（Twitter利用者）。池の釣り堀でヤマメ・イワナ"
+     }
+    ]
+   },
+   {
+    "fish": "yamame",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=養沢フィッシングランド",
+      "date": "2026-05-18",
+      "method": "",
+      "note": "魚速の一覧（Twitter利用者）。池の釣り堀"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=養沢フィッシングランド",
+      "date": "2025-04-01",
+      "method": "",
+      "note": "魚速の一覧（Twitter利用者）。池の釣り堀"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "施設自身の投稿3件は根拠に含めていない。利用者投稿は本文が途中で切れており、魚種は魚速のタグによる。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-hinode-shizen-kyuyomura-sakanaen",
+  "name": "日の出町自然休養村 さかな園",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索結果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-ome-mitake-yamame-no-bokujo",
+  "name": "御岳やまめの牧場",
+  "listed": [
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索結果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-ome-takamizusan-genryu-tsuribori",
+  "name": "高水山源流の釣り堀",
+  "listed": [
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「高水山」検索結果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-okutama-ohtaba-kokusai-nijimasu-tsuriba",
+  "name": "大丹波川国際虹ます釣場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=大丹波",
+      "date": "2026-11-28",
+      "method": "",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。大丹波川国際虹ます釣り場でニジマス23〜30cm 15匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=大丹波",
+      "date": "2026-03-28",
+      "method": "ルアー",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。ニジマス25〜30cm 20匹"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "ヤマメ・イワナの報告は大丹波川の渓流（百軒茶屋など釣場の外）のもので、釣場内の報告ではないため追加しない。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-okutama-hikawa-kokusai-masu-tsuriba",
+  "name": "氷川国際ます釣場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=氷川国際ます釣場",
+      "date": "2026-11-29",
+      "method": "",
+      "note": "魚速の一覧に掲載された上州屋の店舗釣果。ニジマス24〜25cm 26匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=氷川国際ます釣場",
+      "date": "2024-10-23",
+      "method": "",
+      "note": "魚速の一覧（Twitter利用者）。ニジマス"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の23件のうち施設自身の投稿が多く、魚種の記載がないものが多い。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-okutama-minedanigawa-keiryu-tsuriba",
+  "name": "峰谷川渓流釣場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=峰谷川",
+      "date": "2025-05-06",
+      "method": "",
+      "note": "魚速の一覧（Instagram）。峰谷川渓流釣場でニジマス"
+     }
+    ]
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の報告は2件のみ（2026-05-17はマスとだけ記載）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-shinjuku-ichigaya-fish-center",
+  "name": "市ヶ谷フィッシュセンター",
+  "listed": [
+   {
+    "fish": "koi",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=市ヶ谷フィッシュセンター",
+      "date": "2026-02-01",
+      "method": "",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。コイ20〜35cm 4匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=市ヶ谷フィッシュセンター",
+      "date": "2025-12-29",
+      "method": "",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。コイ30〜40cm 2匹"
+     }
+    ]
+   },
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=市ヶ谷フィッシュセンター",
+      "date": "2026-01-13",
+      "method": "",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。ニジマス15〜25cm 4匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=市ヶ谷フィッシュセンター",
+      "date": "2026-03-24",
+      "method": "",
+      "note": "魚速の一覧（Twitter利用者）。ニジマス"
+     }
+    ]
+   },
+   {
+    "fish": "iwana",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=市ヶ谷フィッシュセンター",
+      "date": "2026-08-25",
+      "method": "",
+      "note": "魚速の一覧（Twitter利用者）。イワナ・コイ・ニジマスのタグ。本文は途中で切れており、タグのみの根拠"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "イワナは1件・タグのみで根拠が弱い。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-suginami-suzukien",
+  "name": "寿々木園",
+  "listed": [
+   {
+    "fish": "koi",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=寿々木園",
+      "date": "2025-12-26",
+      "method": "",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。コイ35〜40cm 2匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=寿々木園",
+      "date": "2026-05-02",
+      "method": "",
+      "note": "魚速の一覧（Twitter利用者）。コイ"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "金魚（らんちゅう）を釣った利用者投稿が2件（同じ投稿者の別日）。施設自身の投稿は根拠に含めていない。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-suginami-tsuribori-musashinoen",
+  "name": "つり堀武蔵野園",
+  "listed": [
+   {
+    "fish": "koi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の「武蔵野園」検索結果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-nerima-catch-and-eat-nerima",
+  "name": "釣り堀カフェ キャッチ&イート 練馬店",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "amago",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "brown-trout",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索語が「&」で途切れたためか結果0件。1スポット1回の取得制限のため再取得していない。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-shinagawa-hatanodai-tsuribori",
+  "name": "旗の台つりぼり店",
+  "listed": [
+   {
+    "fish": "koi",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索結果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-fuchu-herabuna-center",
+  "name": "府中へら鮒センター",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=府中へら鮒センター",
+      "date": "2026-05-16",
+      "method": "",
+      "note": "魚速の一覧に掲載されたキャスティングの店舗釣果。ヘラブナ20〜30cm 60枚（手法タグ「ルアー」は誤りとみられる）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=府中へら鮒センター",
+      "date": "2026-03-15",
+      "method": "",
+      "note": "魚速の一覧に掲載されたへら鮒天国の釣果（掲載日2026-03-18）"
+     }
+    ]
+   },
+   {
+    "fish": "koi",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=府中へら鮒センター",
+      "date": "2026-05-02",
+      "method": "",
+      "note": "魚速の一覧（Twitter利用者）。府中へら鮒センターで鯉釣り"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-chofu-herabuna-en",
+  "name": "調布へら鮒園",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速の検索結果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "tokyo-higashikurume-benten-fishing-center",
+  "name": "弁天フィッシングセンター",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=弁天フィッシングセンター",
+      "date": "2026-01-20",
+      "method": "",
+      "note": "魚速掲載。へら鮒天国（ブログ）が弁天フィッシングセンターでヘラブナ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=弁天フィッシングセンター",
+      "date": "2025-11-16",
+      "method": "",
+      "note": "魚速掲載。個人（Twitter）が弁天フィッシングセンターでヘラブナ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=弁天フィッシングセンター",
+      "date": "2025-09-18",
+      "method": "",
+      "note": "魚速掲載。個人（YouTube）が弁天フィッシングセンターでヘラブナ"
+     }
+    ]
+   },
+   {
+    "fish": "koi",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=弁天フィッシングセンター",
+      "date": "2025-02-08",
+      "method": "",
+      "note": "魚速掲載。キャスティング（釣具店）の釣果でコイ・ヘラブナ（同じ投稿にアマダイのタグもあり、タグの精度は低い）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=弁天フィッシングセンター",
+      "date": "2025-04-19",
+      "method": "",
+      "note": "魚速掲載。Instagram投稿。本文にコイ釣りの記述（魚種タグはなし）"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に弁天フィッシングセンターの釣果17件（2024-01〜2026-03）。釣り方の表示はなし。キャスティングの1件にアマダイのタグがあるが池の釣り堀なので誤タグとみられる。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-aikawa-nakatsugawa-masu-tsuriba",
+  "name": "中津川マス釣場",
+  "listed": [
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「中津川マス釣場」の釣果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-aikawa-nakatsugawa-herabuna-tsuriba",
+  "name": "中津川漁協ヘラブナ釣場",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「中津川漁協ヘラブナ釣場」の釣果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-kiyokawa-tsukushi-fishing-center",
+  "name": "清川つくしフィッシングセンター",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=清川つくしフィッシングセンター",
+      "date": "2025-12-12",
+      "method": "",
+      "note": "魚速掲載。Instagram投稿で清川つくしフィッシングセンターのヘラブナ"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に清川つくしフィッシングセンターの釣果6件（2025-08〜2026-11）、魚種が書かれているのは1件だけ。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-kiyokawa-yatarogawa-masu",
+  "name": "谷太郎川ます釣場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=谷太郎川ます釣場",
+      "date": "2026-01-20",
+      "method": "ルアー",
+      "note": "魚速掲載。キャスティング（釣具店）の釣果でニジマス20〜30cm 7匹（所在地の表示は横浜市）"
+     }
+    ]
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に谷太郎川ます釣場の釣果4件（2026-01〜2026-09）。ニジマス以外は「トラウト」表記のみで、イワナ・ヤマメと明記された釣果はなし。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-kiyokawa-riverland-tsuribori",
+  "name": "清川リバーランド(釣り堀)",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「清川リバーランド」の釣果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-kiyokawa-tanzawa-home-fudakake",
+  "name": "丹沢ホーム札掛 管理釣り場",
+  "listed": [
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「丹沢ホーム」の釣果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-sagamihara-uratanzawa-keiryu-tsuriba",
+  "name": "うらたんざわ渓流釣場",
+  "listed": [
+   {
+    "fish": "yamame",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2026-01-16",
+      "method": "スプーン",
+      "note": "魚速掲載。上州屋（釣具店）の釣果でヤマメ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2025-10-28",
+      "method": "フライ",
+      "note": "魚速掲載。上州屋（釣具店）の釣果でヤマメ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2025-07-21",
+      "method": "ルアー・フライ",
+      "note": "魚速掲載。個人（YouTube）がヤマメ"
+     }
+    ]
+   },
+   {
+    "fish": "iwana",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2025-06-06",
+      "method": "",
+      "note": "魚速掲載。上州屋（釣具店）の釣果でイワナ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2025-04-15",
+      "method": "フライ（毛鉤）",
+      "note": "魚速掲載。個人ブログでヤマメ・イワナ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2025-12-06",
+      "method": "ミノー・ルアー",
+      "note": "魚速掲載。つり具のブンブン（釣具店）の釣果でヤマメ・イワナ・ニジマス"
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "fishName": "ニジマス",
+    "months": [
+     1,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "method": "ルアー（スプーン）・フライ・テンカラ",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2026-12-03",
+      "method": "ルアー"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2026-11-27",
+      "method": ""
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2026-10-06",
+      "method": "テンカラ・ミノー"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2025-11-20",
+      "method": "フライ"
+     }
+    ],
+    "slug": "nijimasu"
+   },
+   {
+    "fishName": "イトウ",
+    "months": [
+     1,
+     3
+    ],
+    "method": "ルアー",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2026-01-31",
+      "method": "ルアー"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2026-01-10",
+      "method": "ルアー（ミノー・スプーン）"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=うらたんざわ渓流釣場",
+      "date": "2026-03-18",
+      "method": ""
+     }
+    ],
+    "slug": "itou"
+   }
+  ],
+  "spotNotes": "魚速にうらたんざわ渓流釣場の釣果60件（2025-04〜2026-12、主に釣具店の投稿）。サクラマス（2026-10-14）とブルックトラウトは1件ずつのみで追加せず。タグが合わない投稿（ジギング・マダイ）は除外。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-sagamihara-kannogawa-camp-masu",
+  "name": "神之川キャンプ・マス釣り場",
+  "listed": [
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「神之川キャンプ」の釣果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-hadano-minoge-masu-center",
+  "name": "みのげマス釣りセンター",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「みのげマス釣りセンター」の釣果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-isehara-hinata-keikoku-masu",
+  "name": "日向渓谷マス釣り場(クアハウス山小屋)",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「日向渓谷マス釣り場」の釣果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-isehara-hinata-sansou-masu",
+  "name": "日向山荘(マス釣り場)",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「日向山荘」の釣果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-isehara-masu-tsuriba",
+  "name": "伊勢原マス釣場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「伊勢原マス釣場」の釣果は0件。掲載の釣り方が「日向地区全体として」となっており、この釣り場単独の情報ではない可能性。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-matsuda-yadoriki-seiryu-masu",
+  "name": "寄自然休養村 清流マス釣り場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "sakuramasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「寄自然休養村」の釣果は0件。「丹沢ヤドリキY.G.L.スポーツフィッシングエリア」と住所（松田町寄5573）が同じで、重複か同じ施設内の別エリアの可能性。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-matsuda-tanzawa-yadoriki-ygl",
+  "name": "丹沢ヤドリキY.G.L.スポーツフィッシングエリア",
+  "listed": [
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "sakuramasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「丹沢ヤドリキ」の釣果は0件。「寄自然休養村 清流マス釣り場」と住所が同じで、重複か同じ施設内の別エリアの可能性。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-minamiashigara-ashigara-casting-area",
+  "name": "足柄キャスティングエリア",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=足柄キャスティングエリア",
+      "date": "2026-10-12",
+      "method": "スプーン",
+      "note": "魚速掲載。上州屋（釣具店）の釣果でニジマス"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=足柄キャスティングエリア",
+      "date": "2026-11-22",
+      "method": "スプーン",
+      "note": "魚速掲載。上州屋（釣具店）の釣果でニジマスほか"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=足柄キャスティングエリア",
+      "date": "2025-04-30",
+      "method": "ルアー",
+      "note": "魚速掲載。ポイント（釣具店）の釣果でニジマス"
+     }
+    ]
+   },
+   {
+    "fish": "yamame",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=足柄キャスティングエリア",
+      "date": "2026-01-31",
+      "method": "ルアー",
+      "note": "魚速掲載。上州屋（釣具店）の釣果でヤマメ"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=足柄キャスティングエリア",
+      "date": "2025-04-26",
+      "method": "ミノー",
+      "note": "魚速掲載。上州屋（釣具店）の釣果でイワナ・ヤマメほか"
+     }
+    ]
+   },
+   {
+    "fish": "iwana",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=足柄キャスティングエリア",
+      "date": "2026-01-14",
+      "method": "ルアー",
+      "note": "魚速掲載。上州屋（釣具店）の釣果でイワナほか"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=足柄キャスティングエリア",
+      "date": "2025-04-26",
+      "method": "ミノー",
+      "note": "魚速掲載。上州屋（釣具店）の釣果でイワナほか"
+     }
+    ]
+   },
+   {
+    "fish": "sakuramasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に足柄キャスティングエリアの釣果60件（2024-12〜2026-12、主に釣具店）。サクラマスと明記された釣果はなし。頂鱒・甲斐サーモン・ロックトラウトなどの銘柄名や、ブラウントラウト（1件のみ）は追加せず。施設アカウントの投稿は追加の根拠に使っていない。「狩川渓谷ます釣り場」と住所（矢倉沢1682）が同じで、重複か同じ施設の可能性。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-minamiashigara-karikawa-keikoku-masu",
+  "name": "狩川渓谷ます釣り場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「狩川渓谷」の釣果は0件。「足柄キャスティングエリア」と住所（矢倉沢1682）が同じで、重複か同じ施設の別エリアの可能性。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-minamiashigara-kintaro-shizenen",
+  "name": "金太郎自然園",
+  "listed": [
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「金太郎自然園」の釣果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-yamakita-nishitanzawa-keiryu",
+  "name": "西丹沢渓流釣場",
+  "listed": [
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「西丹沢渓流釣場」の釣果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-kaisei-forest-springs",
+  "name": "開成水辺フォレストスプリングス",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=フォレストスプリングス",
+      "date": "2026-05-11",
+      "method": "ルアー・フライ",
+      "note": "魚速掲載。キャスティング（釣具店）の釣果でニジマス25〜35cm 13匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=フォレストスプリングス",
+      "date": "2026-12-03",
+      "method": "ルアー",
+      "note": "魚速掲載。キャスティング（釣具店）の釣果でニジマス25〜40cm 25匹（関連ポイントに早戸川も含む）"
+     }
+    ]
+   },
+   {
+    "fish": "brown-trout",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "iwana",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "yamame",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で開成水辺フォレストスプリングスの釣果8件（2026-04〜2026-12）。ニジマス以外は「トラウト」表記のみ。アオリイカのタグが付いた投稿は誤タグとみられる。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-hakone-miyagino-kokusai-masu",
+  "name": "はこね宮城野国際ます釣場",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速で「宮城野国際ます釣場」の釣果は0件。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-odawara-shiraito-masu-center",
+  "name": "白糸マス釣りセンター",
+  "listed": [
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=白糸マス釣りセンター",
+      "date": "2026-02-18",
+      "method": "",
+      "note": "魚速掲載。キャスティング（釣具店）の釣果でニジマス20〜30cm 8匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=白糸マス釣りセンター",
+      "date": "2026-08-18",
+      "method": "",
+      "note": "魚速掲載。個人（Twitter）が白糸マス釣りセンターでニジマス"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に白糸マス釣りセンターの釣果2件（2026）。個人の投稿は「湯河原の白糸マス釣りセンター」と書いており、掲載住所（小田原市根府川）とずれがあるので所在地の確認が必要。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-atsugi-herabuna-center",
+  "name": "厚木へら鮒センター",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=厚木へら鮒センター",
+      "date": "2026-06-17",
+      "method": "",
+      "note": "魚速掲載。上州屋（釣具店）の釣果でヘラブナ25〜35cm 40匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=厚木へら鮒センター",
+      "date": "2025-10-19",
+      "method": "",
+      "note": "魚速掲載。上州屋（釣具店）の釣果でヘラブナ25〜35cm 52匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=厚木へら鮒センター",
+      "date": "2025-11-29",
+      "method": "両ダンゴ",
+      "note": "魚速掲載。個人ブログでヘラブナ100枚"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に厚木へら鮒センターの釣果50件（2025-06〜2026-12）、ほぼすべてヘラブナ。ほかの魚種（ブラックバス・コイ）は1件ずつで追加せず。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-yamato-souyagien-fishing-center",
+  "name": "草柳園フィッシングセンター",
+  "listed": [
+   {
+    "fish": "koi",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "nijimasu",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=草柳園",
+      "date": "2026-07-15",
+      "method": "",
+      "note": "魚速掲載。個人（Twitter）の投稿で草柳園・ニジマスのタグ（本文は泉の森の話から始まり、詳細は読めず）"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に草柳園の釣果1件（2026-07）のみ。コイの釣果は見つからず。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-yokohama-jike-kumanoike",
+  "name": "寺家ふるさと村 熊の池",
+  "listed": [
+   {
+    "fish": "herabuna",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=熊の池",
+      "date": "2026-05-03",
+      "method": "カッツケ両ダンゴ",
+      "note": "魚速掲載。個人（Twitter）が熊の池でカッツケ両ダンゴで「釣れて」と投稿。魚種欄はないが、へら釣り専用の釣り方"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に熊の池の釣果5件（2026-01〜2026-09、すべて個人のTwitter）。魚種欄はなく、へら釣りの釣り方（両ダンゴ・チョーチン）から判断。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-yokohama-totsuka-ryokusuien",
+  "name": "緑水園",
+  "listed": [
+   {
+    "fish": "koi",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=緑水園",
+      "date": "2026-02-12",
+      "method": "ウキ釣り",
+      "note": "魚速掲載。キャスティング（釣具店）の釣果でコイ30〜35cm 4匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=緑水園",
+      "date": "2026-12-05",
+      "method": "",
+      "note": "魚速掲載。キャスティング（釣具店）の釣果でコイ30〜34cm 2匹"
+     }
+    ]
+   },
+   {
+    "fish": "herabuna",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=緑水園",
+      "date": "2026-08-22",
+      "method": "",
+      "note": "魚速掲載。Twitter投稿でヘラブナ・コイ"
+     }
+    ]
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に緑水園の釣果3件（2026）。",
+  "fishingBanSuspected": false
+ },
+ {
+  "slug": "kanagawa-yokohama-tsuribori-okoku",
+  "name": "横浜釣り堀王国",
+  "listed": [
+   {
+    "fish": "madai",
+    "status": "confirmed",
+    "sources": [
+     {
+      "url": "https://plus.uosoku.com/search?lo=横浜釣り堀王国",
+      "date": "2026-02-01",
+      "method": "",
+      "note": "魚速掲載。キャスティング（釣具店）の釣果でタイ20〜30cm 2匹"
+     },
+     {
+      "url": "https://plus.uosoku.com/search?lo=横浜釣り堀王国",
+      "date": "2026-08-06",
+      "method": "",
+      "note": "魚速掲載。個人（Twitter）が釣り堀の夏のイベントでマダイ"
+     }
+    ]
+   },
+   {
+    "fish": "shimaaji",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "isaki",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "kasago",
+    "status": "unconfirmed",
+    "sources": []
+   },
+   {
+    "fish": "nijimasu",
+    "status": "unconfirmed",
+    "sources": []
+   }
+  ],
+  "missing": [],
+  "spotNotes": "魚速に横浜釣り堀王国の釣果7件（2026）。カサゴのタグ付き投稿が1件（2026-02-09）あるが、施設内の釣果か書かれていないので確認扱いにしていない。キジハタの1件は「オフショア」扱いで除外。",
+  "fishingBanSuspected": false
+ }
+]

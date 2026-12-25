@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { InFeedAd } from "@/components/ads/ad-unit";
-import { ListSpot, SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
+import { ListSpot, SPOT_TYPE_LABELS, DIFFICULTY_OPTIONS } from "@/types";
 import { regions } from "@/lib/data/regions";
 import { spotSearchMatch } from "@/lib/search/spot-match";
 import { DEPTH_TERRAIN_KINDS, DEPTH_TERRAIN_SHORT_LABELS, isDepthTerrainKind, type DepthTerrainKind } from "@/lib/depth-terrain";
@@ -57,7 +57,7 @@ function haversineDistance(
 const ITEMS_PER_PAGE = 20;
 
 const spotTypes = Object.entries(SPOT_TYPE_LABELS) as [ListSpot["spotType"], string][];
-const difficulties = Object.entries(DIFFICULTY_LABELS) as [ListSpot["difficulty"], string][];
+const difficulties: [ListSpot["difficulty"], string][] = DIFFICULTY_OPTIONS;
 
 // Build unique prefecture list from regions
 const prefectures = Array.from(new Set(regions.map((r) => r.prefecture)));

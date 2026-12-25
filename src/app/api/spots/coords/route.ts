@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { fishingSpots } from "@/lib/data/spots";
+import { recommendableSpots } from "@/lib/data/spots";
 
 /**
- * 全スポットの軽量座標データ。
+ * 全スポットの軽量座標データ（「近くの釣り場」の案内用。全面釣り禁止の釣り場は入れない）。
  *
  * ホームの「近くの釣り場」バンドが、ユーザーが「現在地を許可して探す」を押した時に
  * 1 回だけ取得し、クライアント側で現在地からの近い順（Haversine）を計算するために使う。
@@ -18,7 +18,7 @@ export const dynamic = "force-static";
 export const revalidate = 604800; // 1週間ごとに再生成
 
 export function GET() {
-  const coords = fishingSpots.map((s) => ({
+  const coords = recommendableSpots.map((s) => ({
     s: s.slug,
     n: s.name,
     la: s.latitude,

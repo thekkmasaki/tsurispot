@@ -4,7 +4,7 @@ import { useState, useMemo, Fragment } from "react";
 import { Search, CalendarCheck, Fish as FishIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { FishCard } from "@/components/fish/fish-card";
-import { DIFFICULTY_LABELS } from "@/types";
+import { DIFFICULTY_OPTIONS } from "@/types";
 import type { FishSpecies } from "@/types";
 import { InFeedAd } from "@/components/ads/ad-unit";
 
@@ -427,7 +427,7 @@ export function FishListClient({
           {/* 難易度フィルター + 旬フィルター */}
           <div className="flex flex-wrap gap-2">
             {(
-              Object.entries(DIFFICULTY_LABELS) as [
+              DIFFICULTY_OPTIONS as [
                 Difficulty,
                 string,
               ][]

@@ -4,6 +4,7 @@ import type { FishingSpot } from "@/types";
 import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
 import { getPrefectureByName } from "@/lib/data/prefectures";
 import { getFishingRuleByPrefName } from "@/lib/data/fishing-rules-data";
+import { isFullyBanned } from "@/lib/full-ban";
 import { getCatchTier } from "@/lib/data/fish-aptitude";
 import { getTideStationForSpot } from "@/lib/tide/nearest-station";
 import { getStationSlug } from "@/lib/tide/station-slugs";
@@ -67,7 +68,9 @@ export function SpotBasicDataTable({ spot }: { spot: FishingSpot }) {
     });
   }
 
-  rows.push({ label: "難易度", value: DIFFICULTY_LABELS[spot.difficulty] });
+  // 全面釣り禁止: 難易度・夜釣りの可否・潮見表は「釣りができる」と読めるので出さない
+  const fullBan = isFullyBanned(spot);
+  if (!fullBan) rows.push({ label: "難易度", value: DIFFICULTY_LABELS[spot.difficulty] });
 
   if (spot.isFree) rows.push({ label: "料金", value: "無料" });
   else if (spot.feeDetail) rows.push({ label: "料金", value: spot.feeDetail });
@@ -94,7 +97,9 @@ export function SpotBasicDataTable({ spot }: { spot: FishingSpot }) {
   }
   if (spot.hasToilet) rows.push({ label: "トイレ", value: "あり" });
 
-  if (spot.rules?.nightFishing === true) rows.push({ label: "夜釣り", value: "可" });
+  if (fullBan) {
+    // 夜釣りの行は出さない（釣り禁止の行だけにする）
+  } else if (spot.rules?.nightFishing === true) rows.push({ label: "夜釣り", value: "可" });
   else if (spot.rules?.nightFishing === false) rows.push({ label: "夜釣り", value: "不可" });
 
   // 釣り禁止・ルール
@@ -184,7 +189,7 @@ export function SpotBasicDataTable({ spot }: { spot: FishingSpot }) {
   // 最寄りの潮見表
   const station = getTideStationForSpot(spot);
   const stationSlug = station ? getStationSlug(station.code) : null;
-  if (station && stationSlug) {
+  if (station && stationSlug && !fullBan) {
     rows.push({
       label: "最寄りの潮見表",
       value: (

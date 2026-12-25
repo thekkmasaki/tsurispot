@@ -27,7 +27,7 @@ import {
   getFishingRuleByPrefSlug,
   COMMON_RULES,
 } from "@/lib/data/fishing-rules-data";
-import { fishingSpots } from "@/lib/data/spots";
+import { fishingSpots, recommendableSpots } from "@/lib/data/spots";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { getPrefectureRestrictedSpots } from "@/lib/data/prefecture-restricted-spots";
@@ -162,7 +162,7 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
   const restrictedSpots = getPrefectureRestrictedSpots(pref.name);
 
   // この都道府県のスポット取得
-  const prefSpots = fishingSpots
+  const prefSpots = recommendableSpots
     .filter((s) => s.region.prefecture === pref.name)
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 10);

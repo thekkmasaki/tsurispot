@@ -1,6 +1,7 @@
 // 釣りのルール・規制（スポット個別ルール＋都道府県の漁業調整規則の要点）
 import type { FishingSpot } from "@/types";
 import { getSpotRestrictionSummary } from "@/lib/spot-restrictions";
+import { isFullyBanned } from "@/lib/full-ban";
 import {
   COMMON_RULES,
   prefectureFishingRules,
@@ -91,7 +92,8 @@ export function checkFishingRules(args: Record<string, unknown>) {
     const restriction = getSpotRestrictionSummary(spot);
     const freshwater = FRESHWATER_TYPES.has(spot.spotType);
     const rule = findPrefRule(spot.region.prefecture);
-    const r = spot.rules;
+    // 全面禁止は restriction で答える。投げ釣り可・ルアー可などの個別ルールは矛盾するので返さない
+    const r = isFullyBanned(spot) ? undefined : spot.rules;
     return {
       spot: spot.name,
       prefecture: spot.region.prefecture,
