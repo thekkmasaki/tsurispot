@@ -21,6 +21,7 @@ import {
 import { SpotImage } from "@/components/ui/spot-image";
 import { resolveSpotImageSrc } from "@/lib/data/spot-image-resolver";
 import { SPOT_TYPE_LABELS, type FishingSpot } from "@/types";
+import { feeShortLabel } from "@/lib/fee-label";
 import type { Prefecture } from "@/lib/data/prefectures";
 import type { SpotFeature, SpotFeatureIcon } from "@/lib/data/spot-features";
 import { cn } from "@/lib/utils";
@@ -195,7 +196,7 @@ export function SpotSpecCard({ spot }: { spot: FishingSpot }) {
         <div className="mt-2 grid grid-cols-4 divide-x rounded-lg border bg-muted/30">
           <SpecCell label="トイレ" ok={spot.hasToilet} />
           <SpecCell label="駐車場" ok={spot.hasParking} />
-          <SpecCell label="料金" value={spot.isFree ? "無料" : "有料"} />
+          <SpecCell label="料金" value={feeShortLabel(spot)} />
           <SpecCell label="難易度" value={DIFFICULTY_SHORT[spot.difficulty]} />
         </div>
         {fish.length > 0 && (
