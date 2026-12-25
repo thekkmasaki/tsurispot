@@ -1,6 +1,7 @@
 // 釣りのルール・規制（スポット個別ルール＋都道府県の漁業調整規則の要点）
 import type { FishingSpot } from "@/types";
 import { getSpotRestrictionSummary } from "@/lib/spot-restrictions";
+import { getUnverifiedAccessNotes } from "@/lib/spot-access-notes";
 import { isFullyBanned } from "@/lib/full-ban";
 import {
   COMMON_RULES,
@@ -90,6 +91,8 @@ export function checkFishingRules(args: Record<string, unknown>) {
       throw new ToolInputError(`スポット "${slug}" が見つかりません。search_spots で検索してから指定してください`);
     }
     const restriction = getSpotRestrictionSummary(spot);
+    // 公式の出典がないメモ。登録済みの禁止情報（restriction）とは分けて返す
+    const accessNotes = getUnverifiedAccessNotes(spot);
     const freshwater = FRESHWATER_TYPES.has(spot.spotType);
     const rule = findPrefRule(spot.region.prefecture);
     // 全面禁止は restriction で答える。投げ釣り可・ルアー可などの個別ルールは矛盾するので返さない
@@ -104,7 +107,10 @@ export function checkFishingRules(args: Record<string, unknown>) {
             sources: restriction.sourceUrls.slice(0, 3),
             confirmedAt: restriction.confirmedAt,
           }
-        : { summary: "ツリスポに登録された禁止・制限情報はありません（規制が無いことの保証ではありません）" },
+        : accessNotes.length > 0
+          ? { summary: "公式に確認できた禁止・制限情報はありませんが、禁止・立入制限についてのメモがあります（unverifiedAccessNotes）。現地の看板で確認してください" }
+          : { summary: "ツリスポに登録された禁止・制限情報はありません（規制が無いことの保証ではありません）" },
+      unverifiedAccessNotes: accessNotes.length > 0 ? accessNotes : undefined,
       spotRules: r
         ? {
             castingAllowed: r.castingAllowed,

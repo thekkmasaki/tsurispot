@@ -43,6 +43,7 @@ export function toListSpot(spot: FishingSpot): ListSpot {
     categoryDetail: getSpotCategoryDetail(spot),
     difficulty: spot.difficulty,
     isFree: spot.isFree,
+    fishingTicket: spot.fishingTicket,
     hasParking: spot.hasParking,
     hasToilet: spot.hasToilet,
     hasConvenienceStore: spot.hasConvenienceStore,
