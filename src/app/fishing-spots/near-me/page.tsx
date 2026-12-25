@@ -287,6 +287,7 @@ export default function NearMePage() {
       hasParking: s.hasParking,
       hasToilet: s.hasToilet,
       isFree: s.isFree,
+      fishingTicket: s.fishingTicket,
       hasRentalRod: s.hasRentalRod,
       mainImageUrl: s.mainImageUrl,
       isQuiet: isQuietSpot(s),
