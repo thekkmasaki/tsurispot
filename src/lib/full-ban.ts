@@ -11,15 +11,20 @@ import type { FishingSpot } from "../types";
  *
  * - 元データ（spots-*.ts）は変えない。禁止が解けたら fishingBan を外すだけで元の表示に戻る。
  * - 名前・住所・座標・設備・ルール・本文（禁止の事実を書いたもの）は残す。
+ * - 安全メモは「初心者向き」「子供連れでも安心」などが混ざるため、死亡事故・禁止・代わりの釣り場に触れたものだけ残す（2026-12-25）。
  * - 一部禁止（partial）は対象外。
  */
 export function isFullyBanned(spot: Pick<FishingSpot, "fishingBan">): boolean {
   return spot.fishingBan?.scope === "full";
 }
 
+/** 全面禁止でも残す安全メモ（死亡事故・禁止の理由・代わりの釣り場）。足場や装備の案内は釣りに来る前提なので外す */
+const KEEP_SAFETY_NOTE = /死亡事故|禁止しています|利用すること/;
+
 /** 全面禁止なら勧める情報を外した複製を、それ以外は同じ参照を返す */
 export function withoutFishingAdvice(spot: FishingSpot): FishingSpot {
   if (!isFullyBanned(spot)) return spot;
+  const safetyNotes = spot.safetyNotes?.filter((note) => KEEP_SAFETY_NOTE.test(note));
   return {
     ...spot,
     difficulty: "banned",
@@ -32,6 +37,9 @@ export function withoutFishingAdvice(spot: FishingSpot): FishingSpot {
     localTips: undefined,
     youtubeLinks: undefined,
     familyInfo: undefined,
+    // 「安全」のバッジは釣りに来てよいように見えるため外す（注意・危険は残す）
+    safetyLevel: spot.safetyLevel === "safe" ? undefined : spot.safetyLevel,
+    safetyNotes: safetyNotes?.length ? safetyNotes : undefined,
     hasRentalRod: false,
     rentalDetail: undefined,
   };
