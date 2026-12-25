@@ -6,6 +6,7 @@ import { resolveSpotImageSrc } from "@/lib/data/spot-image-resolver";
 import { FavoriteButton } from "@/components/spots/favorite-button";
 import { CompareToggleButton } from "@/components/spots/compare-bar";
 import { cn } from "@/lib/utils";
+import { feeShortLabel } from "@/lib/fee-label";
 import { SpotCategoryBadge } from "@/components/spots/spot-category-badge";
 import { getSpotCategory, getSpotCategoryDetail } from "@/lib/spot-category";
 
@@ -119,7 +120,7 @@ export function SpotCard({
         <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-muted px-2.5 py-1.5 text-xs">
           <Spec ok={spot.hasParking} icon={<Car className="size-3.5" aria-hidden="true" />} label="駐車場" />
           <Spec ok={spot.hasToilet} icon={<Toilet className="size-3.5" aria-hidden="true" />} label="トイレ" />
-          <span className="font-bold">{spot.isFree ? "無料" : "有料"}</span>
+          <span className="font-bold">{feeShortLabel(spot)}</span>
           <span className={spot.difficulty === "beginner" ? "font-bold text-primary" : "text-muted-foreground"}>
             {spot.difficulty === "beginner" ? "初心者OK" : DIFFICULTY_LABELS[spot.difficulty]}
           </span>

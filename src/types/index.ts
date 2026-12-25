@@ -63,6 +63,11 @@ export interface FishingSpot {
   /** "banned" は全面釣り禁止。元データには書かず、fishingBan から自動で付く（lib/full-ban.ts） */
   difficulty: "beginner" | "intermediate" | "advanced" | "all" | "banned";
   isFree: boolean;
+  /**
+   * 川・湖で遊漁券の案内が要る場所（lib/data/fishing-ticket.ts が付ける。元データには書かない）。
+   * 付いている釣り場は isFree=false になる。"required"=必要と確認済み、"check"=要確認
+   */
+  fishingTicket?: "required" | "check";
   feeDetail?: string;
   hasParking: boolean;
   parkingDetail?: string;
@@ -136,6 +141,7 @@ export interface ListSpot {
   categoryDetail: string | null;
   difficulty: FishingSpot["difficulty"];
   isFree: boolean;
+  fishingTicket?: FishingSpot["fishingTicket"];
   hasParking: boolean;
   hasToilet: boolean;
   hasConvenienceStore: boolean;

@@ -17,6 +17,8 @@ import { spotCatchVerificationFixes } from "./spot-catch-verification";
 import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
 import { isFullyBanned, withoutFishingAdvice } from "../full-ban";
+import { applyFishingTickets } from "./fishing-ticket";
+import { applyPrefectureChumBan } from "./prefecture-chum-ban";
 
 // 重複排除で消えたslugから勝者slugへのマップ（自動リダイレクト用）
 export const dedupRedirects = new Map<string, string>();
@@ -417,11 +419,19 @@ function applyCastingBanFixes(spots: FishingSpot[]): FishingSpot[] {
 }
 
 /**
+ * 県のまき餌規制・遊漁券と食い違う案内を直してから、本文を補う。
+ * 本文は「釣れる魚」の釣り方から組み立てるので、必ず釣り方を直した後に通す。
+ */
+function enrichWithRuleFixes(spots: FishingSpot[]): FishingSpot[] {
+  return enrichDescriptions(applyFishingTickets(applyPrefectureChumBan(spots)));
+}
+
+/**
  * 全面釣り禁止の釣り場の「釣れる魚」なども残したままの統合データ。データの整合性テスト専用。
  * 画面・API・投稿には使わないこと（禁止の場所を勧めてしまう）。
  */
 export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
-  enrichDescriptions(
+  enrichWithRuleFixes(
     // 週報の記録・実際の釣果で足した釣り方にも、投げ釣り禁止の直しが当たるように外側で当てる
     applyCastingBanFixes(
       applyWeeklyEvidenceFixes(

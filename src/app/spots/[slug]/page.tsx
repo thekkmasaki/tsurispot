@@ -59,6 +59,7 @@ import { CheckinButton } from "@/components/spots/checkin-button";
 import { GoTodayButton } from "@/components/spots/go-today-button";
 import { GearGuideList } from "@/components/spots/gear-guide";
 import { SafetyWarning } from "@/components/spots/safety-warning";
+import { AccessNotesNotice } from "@/components/spots/access-notes-notice";
 import { FishingBanNotice } from "@/components/spots/fishing-ban-notice";
 import { FishingLimitNotice } from "@/components/spots/fishing-limit-notice";
 import { banShortLabel } from "@/lib/fishing-ban-label";
@@ -159,6 +160,9 @@ import {
 } from "@/lib/utils/spot-rule-consistency";
 import { METHOD_GUIDES, guidesForMethods } from "@/lib/data/method-guides";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { feeShortLabel } from "@/lib/fee-label";
+import { getHiddenAccessNotes } from "@/lib/spot-access-notes";
+import { withoutPrefectureChumText } from "@/lib/data/prefecture-chum-ban";
 import { getManagedByPrefecture, MIN_MANAGED_PER_PREF } from "@/lib/managed-pond-hub";
 import {
   buildManagedTitle,
@@ -325,6 +329,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
   // 河川・湖（管理釣り場を除く）は管轄漁協の遊漁規則を出す。未確認なら未確認と書く
   const isInlandWater = (spot.spotType === "river" || spot.spotType === "lake") && !spot.isManagedPond;
   const inlandFishery = isInlandWater ? getSpotInlandFishery(spot.slug) : undefined;
+  const accessNotes = getHiddenAccessNotes(spot);
   const initialCommunityPhotos = await getInitialCommunityPhotos(slug);
   // 特許パイプライン: 自動生成ダイアグラム優先、なければ手動データにフォールバック
   // 座標整合ガード: 解析座標がスポット実座標と乖離している場合は表示しない（虚偽表示防止）
@@ -443,7 +448,8 @@ export default async function SpotDetailPage({ params }: PageProps) {
       },
     },
     hasMap: `https://www.google.com/maps?q=${spot.latitude},${spot.longitude}`,
-    isAccessibleForFree: spot.isFree,
+    // 遊漁券の案内が要る川・湖は、無料とも有料とも言い切らない
+    ...(spot.fishingTicket ? {} : { isAccessibleForFree: spot.isFree }),
     ...(!fullBan && { publicAccess: true }),
     image: jsonLdImage,
     amenityFeature: [
@@ -911,7 +917,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
             {spot.fishingBan && (
               <li className="font-bold text-destructive">{banShortLabel(spot.fishingBan)}</li>
             )}
-            <li><span className="text-muted-foreground">料金 </span><span className="font-medium">{spot.isFree ? "無料" : spot.feeDetail ? "有料" : "要確認"}</span></li>
+            <li><span className="text-muted-foreground">料金 </span><span className="font-medium">{spot.isFree || spot.fishingTicket ? feeShortLabel(spot) : spot.feeDetail ? "有料" : "要確認"}</span></li>
             <li><span className="text-muted-foreground">駐車場 </span><span className={spot.hasParking ? "font-bold text-primary" : "text-muted-foreground"}>{spot.hasParking ? "○" : "−"}</span></li>
             <li><span className="text-muted-foreground">トイレ </span><span className={spot.hasToilet ? "font-bold text-primary" : "text-muted-foreground"}>{spot.hasToilet ? "○" : "−"}</span></li>
             {!fullBan && (<>
@@ -1051,6 +1057,10 @@ export default async function SpotDetailPage({ params }: PageProps) {
       )}
       {spot.isKuchikomiSpot && spot.safetyLevel === "safe" && (
         <div className="mb-4"><SafetyWarning level="safe" notes={spot.safetyNotes} isKuchikomi={true} /></div>
+      )}
+      {/* 安全レベルが「安全」だと上の欄が出ないため、釣り禁止・立入禁止に触れたメモはここで必ず見せる */}
+      {accessNotes.length > 0 && (
+        <div className="mb-4"><AccessNotesNotice notes={accessNotes} /></div>
       )}
 
       {/* モバイル広告A: ギャラリー・安全警告後 */}
@@ -1825,7 +1835,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
                   <div className="space-y-2">
                     {topMethods.map((cf, idx) => {
                       const guideHref = METHOD_GUIDES[cf.method]?.href;
-                      const brief = generateContextMethodBrief(cf.method, spot);
+                      const brief = withoutPrefectureChumText(spot, generateContextMethodBrief(cf.method, spot));
                       const targetFish = spot.catchableFish.filter(f => f.method === cf.method).slice(0, 3).map(f => f.fish.name).join("・");
                       return (
                         <div key={cf.fish.id + cf.method} className="rounded-lg border bg-muted/30 p-3">
