@@ -3,7 +3,8 @@
 // 返す URL には utm を付け、GA4 で AI アシスタント経由の流入を計測できるようにする
 // （canonical はページ側で固定されているため SEO への影響はない）。
 import type { FishingSpot } from "@/types";
-import { banScopeText } from "@/lib/fishing-ban-label";
+import { banScopeText, limitLabel } from "@/lib/fishing-ban-label";
+import { isFullyBanned } from "@/lib/full-ban";
 import { fishingSpots, dedupRedirects } from "@/lib/data/spots";
 import { fishSpecies } from "@/lib/data/fish";
 import { katakanaToHiragana } from "@/lib/search/spot-match";
@@ -240,6 +241,24 @@ export function banInfo(spot: FishingSpot) {
   };
 }
 
+/** 釣りはできるが釣り方・時間・魚種に制限がある場合の案内 */
+export function limitInfo(spot: FishingSpot) {
+  if (!spot.fishingLimit || isFullyBanned(spot)) return undefined;
+  return {
+    summary: limitLabel(spot.fishingLimit),
+    reason: spot.fishingLimit.reason,
+    sources: spot.fishingLimit.sourceUrls,
+    confirmedAt: spot.fishingLimit.confirmedAt,
+  };
+}
+
+/** 一覧に付ける注意（釣り禁止 → 釣り方などの制限の順） */
+function spotWarning(spot: FishingSpot): string | undefined {
+  if (spot.fishingBan) return `${banScopeText(spot.fishingBan)}: ${spot.fishingBan.reason}`;
+  if (spot.fishingLimit) return `${limitLabel(spot.fishingLimit)}: ${spot.fishingLimit.reason}`;
+  return undefined;
+}
+
 export function fishInMonth(spot: FishingSpot, m: number) {
   return spot.catchableFish
     .filter((cf) => isMonthInRange(m, cf.monthStart, cf.monthEnd))
@@ -270,7 +289,7 @@ export function spotSummary(spot: FishingSpot, m: number) {
       .slice(0, 6)
       .map((cf) => cf.fish.name + (cf.peakSeason ? "（最盛期）" : "")),
     facilities: facilityList(spot),
-    warning: spot.fishingBan ? `${banScopeText(spot.fishingBan)}: ${spot.fishingBan.reason}` : undefined,
+    warning: spotWarning(spot),
     url: siteUrl(`/spots/${spot.slug}`),
   };
 }

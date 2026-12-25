@@ -10,7 +10,7 @@
 // @/ エイリアスではなく相対パスで参照する。
 import type { FishingSpot, CatchableFish } from "../../types";
 // next.config.ts（→ spots.ts）から読まれるため @/ エイリアスは使えない。相対パスで書く。
-import { getAdvisableCatchableFish } from "./spot-rule-consistency";
+import { getAdvisableCatchableFish, isNightFishingBanned } from "./spot-rule-consistency";
 import { SPOT_TYPE_LABELS } from "../../types";
 import { buildManagedSummary, buildManagedFaqs } from "../managed-pond";
 import { isFullyBanned } from "../full-ban";
@@ -526,7 +526,7 @@ export function generateTimeAdvice(spot: FishingSpot): string {
   const topFishName = topFish?.fish.name || "";
   // ルールで夜釣り禁止のスポットでは、夜を推す文言を一切生成しない
   // （「夜釣りNG」表示と攻略法「夕方〜夜が活性UP」が同居していた実バグの対策）
-  const nightBanned = spot.rules?.nightFishing === false;
+  const nightBanned = isNightFishingBanned(spot);
   const hasNight = !nightBanned && spot.catchableFish.some(cf =>
     typeof cf.recommendedTime === "string" ? cf.recommendedTime.includes("夜") : false
   );
