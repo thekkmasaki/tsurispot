@@ -49,6 +49,21 @@ describe("全面釣り禁止の釣り場から勧める情報が外れている"
     }
   });
 
+  it("安全メモと本文に、足場の良さや初心者向けなど釣行を勧める言葉が残っていない", () => {
+    for (const s of banned) {
+      expect(s.safetyLevel, s.slug).not.toBe("safe");
+      for (const note of s.safetyNotes ?? []) {
+        expect(note, s.slug).toMatch(/死亡事故|禁止しています|利用すること/);
+        expect(note, s.slug).not.toMatch(/初心者|安心|良好|安全/);
+      }
+      // 過去の実績に触れるのは「かつては〜」のような過去形だけ
+      if (/狙える|人気/.test(s.description)) {
+        expect(s.description, s.slug).toMatch(/かつては|以前は/);
+        expect(s.description, s.slug).not.toMatch(/実績が高い|人気が高い|好釣り場。/);
+      }
+    }
+  });
+
   it("一部禁止と禁止情報なしの釣り場は変えない", () => {
     expect(partial.length).toBeGreaterThan(0);
     for (const s of partial) {
