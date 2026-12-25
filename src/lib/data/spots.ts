@@ -290,7 +290,16 @@ function applyBanOverrides(spots: FishingSpot[]): FishingSpot[] {
 function applyFishingLimits(spots: FishingSpot[]): FishingSpot[] {
   return spots.map((spot) => {
     const limit = spotFishingLimits[spot.slug];
-    return limit ? { ...spot, fishingLimit: limit } : spot;
+    if (!limit) return spot;
+    if (!limit.forbidden?.includes("night")) return { ...spot, fishingLimit: limit };
+    // 夜に入れない場所で「夜 20:00〜23:00」や夜釣りの心得を出さない
+    const safetyNotes = spot.safetyNotes?.filter((note) => !note.includes("夜釣り"));
+    return {
+      ...spot,
+      fishingLimit: limit,
+      bestTimes: spot.bestTimes.filter((b) => !b.label.includes("夜")),
+      safetyNotes: safetyNotes?.length ? safetyNotes : undefined,
+    };
   });
 }
 

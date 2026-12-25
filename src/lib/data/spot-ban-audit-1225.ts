@@ -148,7 +148,7 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
       sourceUrls: ["https://web.pref.hyogo.lg.jp/org/amagasakikokanri/documents/keiisaisyuu.pdf", "https://www.city.ashiya.lg.jp/gairoju/minamniryokuchi.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※南芦屋浜の南護岸で釣りができるのは東側の約550mだけで、西側の約650mは釣りができません。南護岸は20時から翌8時まで閉鎖されるため、夜釣りはできません。",
+    description: "※南芦屋浜の南護岸で釣りができるのは東側の約550mだけで、西側の約650mは釣りができません。南護岸は20時から翌8時まで閉鎖されるため、夜釣りはできません。芦屋市海洋町の人工島に面した護岸です。4月から12月はルアーでシーバス、6月から11月は夕マヅメのアジが狙えます。閉鎖前の20時までに退出してください。トイレがあり、コンビニも近く、周辺に有料駐車場があります。JR芦屋駅からバスで約15分です。",
   },
   // 須磨海岸
   "suma-kaigan-k8": {
@@ -360,7 +360,7 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
       sourceUrls: ["https://www.city.osaka.lg.jp/seisakukikakushitsu/page/0000666979.html", "https://www.city.osaka.lg.jp/hodoshiryo/cmsfiles/contents/0000629/629455/06-6.pdf", "https://summer.walkerplus.com/odekake/detail/ar0727s77161/"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※釣りができるのは、看板や路面の表示で示された緑地東端の開放区域だけです。投げ釣りとまき餌は禁止とされています。",
+    description: "※釣りができるのは、看板や路面の表示で示された緑地東端の開放区域だけです。投げ釣りとまき餌は禁止とされています。大阪南港のATCの前に広がる、柵のある護岸の釣り場です。まき餌を使わない釣り方で、ルアーのシーバスやタチウオなどが狙えます。トイレとコンビニはATCの中にあります。",
   },
   // 南港フェリーターミナル
   "nankou-ferry-terminal-k8": {
@@ -596,7 +596,7 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
       sourceUrls: ["https://www.pref.hiroshima.lg.jp/soshiki/221/park-park03.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※観音マリーナ海浜公園、マリーナ側、No.1浮防波堤は釣り禁止です。釣りができるのは東端の観音東防波堤だけで、開放日と時間が決まっています。",
+    description: "※観音マリーナ海浜公園、マリーナ側、No.1浮防波堤は釣り禁止です。釣りができるのは東端の観音東防波堤だけで、開放日と時間が決まっています。広島市西区にあり、市街地から近い場所です。観音東防波堤ではチヌやシーバスが狙えますが、投げ釣り、撒き餌釣り、だんご釣りは禁止で、開放は日中だけです。出かける前に広島県の案内で開放日を確かめてください。",
   },
 
   // 徳島県
@@ -994,7 +994,7 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
       sourceUrls: ["https://www.city.hiratsuka.kanagawa.jp/nosui/page-c_00725.html", "https://www.city.hiratsuka.kanagawa.jp/nosui/page-c_00573.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※中央桟橋と荷捌き所前は釣り禁止、防波堤と消波ブロックは立入禁止です。東岸壁と南岸壁では、7時から17時まで釣りができます。",
+    description: "※中央桟橋と荷捌き所前は釣り禁止、防波堤と消波ブロックは立入禁止です。東岸壁と南岸壁では、7時から17時まで釣りができます。平塚市の漁港で、8月から12月はタチウオ、春から秋はアジやサバのサビキ釣り、キスの投げ釣りが楽しめます。17時までに釣りを終えて退出してください。駐車場とトイレがあり、近くに釣具店もあります。",
   },
   // 湘南江の島堤防
   "shonan-enoshima-breakwater": {
@@ -1090,7 +1090,7 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
       sourceUrls: ["https://www.pref.fukuoka.lg.jp/contents/ashiyaboatpark.html", "https://www.town.ashiya.lg.jp/uploaded/attachment/8170.pdf", "https://www.town.ashiya.lg.jp/uploaded/attachment/5935.pdf"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※芦屋港は、町の2018年の報告書で全域が釣り禁止とされていました。釣りは、2026年11月22日開設と案内されている波除堤の魚釣施設（無料、午前9時から午後5時、火曜と年末年始休み）を利用してください。",
+    description: "※芦屋港は、町の2018年の報告書で全域が釣り禁止とされていました。釣りは、2026年11月22日開設と案内されている波除堤の魚釣施設（無料、午前9時から午後5時、火曜と年末年始休み）を利用してください。遠賀郡芦屋町の漁港で、遠賀川の河口に位置します。シーバスやヒラメ、秋はサゴシも回る海域ですが、漁港の堤防ではなく魚釣施設を使ってください。漁協が使うエリアや船揚場には入らないでください。",
   },
   // 芦屋漁港
   "ashiya-gyokou-fukuoka-w6": {
@@ -1100,7 +1100,7 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
       sourceUrls: ["https://www.pref.fukuoka.lg.jp/contents/ashiyaboatpark.html", "https://www.town.ashiya.lg.jp/uploaded/attachment/8170.pdf", "https://www.town.ashiya.lg.jp/uploaded/attachment/5935.pdf"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※芦屋港は、町の2018年の報告書で全域が釣り禁止とされていました。釣りは、2026年11月22日開設と案内されている波除堤の魚釣施設（無料、午前9時から午後5時、火曜と年末年始休み）を利用してください。",
+    description: "※芦屋港は、町の2018年の報告書で全域が釣り禁止とされていました。釣りは、2026年11月22日開設と案内されている波除堤の魚釣施設（無料、午前9時から午後5時、火曜と年末年始休み）を利用してください。遠賀郡芦屋町の、響灘と遠賀川に挟まれた漁港です。秋は回遊魚も回る海域ですが、漁港の岸壁ではなく魚釣施設を使ってください。漁協が使うエリアや船揚場には入らないでください。",
   },
   // 小倉北区日明港
   "hiagari-kou-s8": {
@@ -1156,7 +1156,7 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
       sourceUrls: ["https://www.pref.fukuoka.lg.jp/contents/ashiyaboatpark.html", "https://www.town.ashiya.lg.jp/uploaded/attachment/8170.pdf", "https://www.town.ashiya.lg.jp/uploaded/attachment/5935.pdf"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※芦屋港は、町の2018年の報告書で全域が釣り禁止とされていました。釣りは、2026年11月22日開設と案内されている波除堤の魚釣施設（無料、午前9時から午後5時、火曜と年末年始休み）を利用してください。",
+    description: "※芦屋港は、町の2018年の報告書で全域が釣り禁止とされていました。釣りは、2026年11月22日開設と案内されている波除堤の魚釣施設（無料、午前9時から午後5時、火曜と年末年始休み）を利用してください。遠賀郡芦屋町の、遠賀川の河口に近い港です。シーバス、クロダイ、ハゼ、ヒラメなどがいる水域ですが、竿を出せるのは魚釣施設の開いている日中だけです。漁協が使うエリアや船揚場には入らないでください。JR遠賀川駅から車で約15分です。",
   },
 
   // 福島県
@@ -1198,7 +1198,7 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
       sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/41400a/turieriamap.html", "https://www.pref.fukushima.lg.jp/sec/41400a/facilities-tsurugi.html", "https://www.pref.fukushima.lg.jp/sec/41400a/port-rule.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※サンマリーナ周辺で釣りができるのは釣り桟橋だけで、それ以外の堤防などでは禁止です。開放は8時30分からで、終わりは季節により16時30分から18時30分です。20m以上の投げ釣りも禁止されています。",
+    description: "※サンマリーナ周辺で釣りができるのは釣り桟橋だけで、それ以外の堤防などでは禁止です。開放は8時30分からで、終わりは季節により16時30分から18時30分です。20m以上の投げ釣りも禁止されています。いわき市のマリーナのそばにある釣り桟橋です。サビキ釣りでアジやイワシ、近くへの投げ釣りでキスやカレイが狙えます。駐車場とトイレがあります。",
   },
   // 夏井川河口
   "natsuigawa-kakou-e8": {

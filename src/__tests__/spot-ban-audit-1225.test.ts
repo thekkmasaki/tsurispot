@@ -62,6 +62,23 @@ describe("釣り方・魚種の制限（fishingLimit）", () => {
     expect(isNightFishingAdvisable(bySlug.get("hiratsuka-shinko")!)).toBe(false);
   });
 
+  it("夜に入れない場所で、夜の時間帯や夜釣りを勧めない", () => {
+    for (const [slug, limit] of Object.entries(spotFishingLimits)) {
+      if (!limit.forbidden?.includes("night")) continue;
+      const spot = bySlug.get(slug)!;
+      expect(spot.bestTimes.some((b) => b.label.includes("夜")), slug).toBe(false);
+      expect((spot.safetyNotes ?? []).some((n) => n.includes("夜釣り")), slug).toBe(false);
+      expect(spot.description, slug).not.toMatch(/夜のルアー|ナイトゲーム|夜釣りでも安心|電気ウキ/);
+    }
+  });
+
+  it("まき餌が禁止の場所の本文が、サビキ釣りやカゴ釣りを勧めない", () => {
+    for (const [slug, limit] of Object.entries(spotFishingLimits)) {
+      if (!limit.forbidden?.includes("chum")) continue;
+      expect(bySlug.get(slug)!.description, slug).not.toMatch(/(サビキ|カゴ釣り|フカセ)[^。]*(楽しめ|狙|釣れ|人気)/);
+    }
+  });
+
   it("区域・期間が限られる制限では、おすすめの釣り方を消さない", () => {
     expect(getForbiddenMethods(bySlug.get("takehara-tadanoumi-port")!).size).toBe(0);
   });
