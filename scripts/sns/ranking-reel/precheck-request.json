@@ -1,0 +1,106 @@
+{
+ "mode": "apply",
+ "decisions": [
+  {
+   "date": "2026-12-26",
+   "slot": "pm",
+   "skip": true,
+   "note": "兵庫メバルは確認できた所が6件に届かない"
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "am",
+   "pref": "kanagawa",
+   "fish": "kasago",
+   "excludeSpots": [
+    "kannonzaki",
+    "yokosuka-sarushima-a13",
+    "miyagawa-ko",
+    "nadagasaki",
+    "manazuru-iwa-gyokou-a9",
+    "hashirimizu-ko",
+    "maguchi-ko",
+    "inamuragasaki",
+    "chigasaki-port",
+    "aburatsubo-kou",
+    "sajima-gyokou",
+    "iwa-kou-manazuru",
+    "daikoku-fishing-facility"
+   ],
+   "note": "毘沙門港・城ヶ島岸壁などを除外"
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "pm",
+   "pref": "saitama",
+   "fish": "wakasagi",
+   "excludeSpots": [
+    "naguriko-arima-dam",
+    "naguri-ko"
+   ],
+   "note": "名栗湖は12/28〜1/3が年末休業のため除外"
+  },
+  {
+   "date": "2026-12-28",
+   "slot": "am",
+   "pref": "shizuoka",
+   "fish": "suzuki",
+   "excludeSpots": [
+    "hamanako-murakushi",
+    "atami-fishing-pier",
+    "yaizu-ko-shinko",
+    "mochimune-ko-shizuoka"
+   ],
+   "note": "今切口・舞阪・巴川河口などを除外"
+  },
+  {
+   "date": "2026-12-28",
+   "slot": "pm",
+   "pref": "ibaraki",
+   "fish": "tsuribori",
+   "excludeSpots": [],
+   "note": "7件とも営業を確認"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "am",
+   "pref": "chiba",
+   "fish": "managed",
+   "excludeSpots": [
+    "chiba-kashiwa-teganuma-fishing-center"
+   ],
+   "note": "手賀沼は12/28〜1/5休み、紅小町の郷は季節終了のため除外"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "pm",
+   "skip": true,
+   "note": "福島アイナメは県の立入禁止マップの防波堤が多く、残らない"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "am",
+   "skip": true,
+   "note": "大阪クロダイは確認できた所が6件に届かない"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "pm",
+   "pref": "kanagawa",
+   "fish": "mejina",
+   "excludeSpots": [
+    "nadagasaki",
+    "inamuragasaki",
+    "zushi-kaigan-kotsubo-a11",
+    "manazuru-iwa-gyokou-a9",
+    "sajima-gyokou",
+    "odawara-ishibashi-gyokou-a13",
+    "isogo-sea-fishing-facility",
+    "higashi-ogishima-nishi-park",
+    "miyagawa-ko",
+    "yugawara-kaihin-park"
+   ],
+   "note": "毘沙門港・観音崎などを除外"
+  }
+ ]
+}
