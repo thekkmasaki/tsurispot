@@ -6,6 +6,8 @@ import { AUDIT_1225_OVERRIDES } from "@/lib/data/spot-ban-audit-1225";
 import { spotFishingLimits } from "@/lib/data/spot-fishing-limits";
 import { getSpotRestrictionSummary } from "@/lib/spot-restrictions";
 import { getAdvisableCatchableFish, getForbiddenMethods, isNightFishingAdvisable } from "@/lib/utils/spot-rule-consistency";
+import { generateImprovedFAQs, generateSpotTips, generateTimeAdvice } from "@/lib/utils/spot-content-generator";
+import { usesChum } from "@/lib/data/prefecture-chum-ban";
 import { limitLabel } from "@/lib/fishing-ban-label";
 import { checkFishingRules } from "@/lib/mcp/tools/rules";
 
@@ -76,6 +78,25 @@ describe("釣り方・魚種の制限（fishingLimit）", () => {
     for (const [slug, limit] of Object.entries(spotFishingLimits)) {
       if (!limit.forbidden?.includes("chum")) continue;
       expect(bySlug.get(slug)!.description, slug).not.toMatch(/(サビキ|カゴ釣り|フカセ)[^。]*(楽しめ|狙|釣れ|人気)/);
+    }
+  });
+
+  it("釣れる魚の欄とFAQ・コツも、禁止の釣り方や夜の時間帯を勧めない", () => {
+    // 2026-12-26 本番の確認: 今別漁港のホッケが「サビキ釣り」、芦屋浜のシーバスが「夜」のままだった
+    for (const [slug, limit] of Object.entries(spotFishingLimits)) {
+      const spot = bySlug.get(slug)!;
+      const text = [...generateImprovedFAQs(spot).map((f) => f.answer), ...generateSpotTips(spot), generateTimeAdvice(spot)].join("。");
+      if (limit.forbidden?.includes("chum")) {
+        expect(spot.catchableFish.filter((cf) => usesChum(cf.method)).map((cf) => cf.fish.name), slug).toEqual([]);
+        expect(text.split("。").filter((t) => /サビキ|カゴ釣り|フカセ|コマセ/.test(t) && !/禁止|できない|できません/.test(t)), slug).toEqual([]);
+      }
+      if (limit.forbidden?.includes("night")) {
+        expect(spot.catchableFish.filter((cf) => cf.recommendedTime.includes("夜")).map((cf) => cf.fish.name), slug).toEqual([]);
+        expect(text.split("。").filter((t) => /夜/.test(t) && !/禁止|できない|できません|不可|閉鎖/.test(t)), slug).toEqual([]);
+      }
+      if (limit.forbidden?.includes("casting")) {
+        expect(spot.catchableFish.filter((cf) => /投げ/.test(cf.method)).map((cf) => cf.fish.name), slug).toEqual([]);
+      }
     }
   });
 

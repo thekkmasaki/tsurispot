@@ -30,6 +30,13 @@ const TPTC_CASTING_RULE = "投げ釣り（振りかぶって投げる、横か�
 const TPTC_LURE_RULE = "ルアー釣り（振りかぶって投げる、横から投げる釣り）は禁止（東京港埠頭）";
 
 export const spotCastingBanFixes: Record<string, CastingBanFix> = {
+  // 大井ふ頭中央海浜公園: 公園の案内で投げ釣りとまき餌が禁止（spot-fishing-limits.ts）
+  "ooi-futo-chuo6": {
+    methods: { haze: "ミャク釣り（足元）", karei: null },
+    sourceUrls: ["https://seaside-park.jp/park_nagisa/"],
+    confirmedAt: "2026-12-25",
+  },
+
   // 若洲海浜公園: 防波堤・人工磯・護岸のすべてで投げ釣り・ルアー釣りは禁止。
   // 旧データの「投げ釣りは人工磯エリアのみ可能」は公式と食い違う。
   "wakasu-seaside-park": {

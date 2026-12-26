@@ -13,6 +13,9 @@ import { prefectureFishingRules } from "./fishing-rules-data";
  * - 判定は fishing-rules-data.ts の chumFromShore（"prohibited"）を使う。区域ごとの規制（"area-limited"）は対象外
  * - 県が例外として認めた場所（鹿島港魚釣園など）は rules.chumAllowed=true で登録されているので対象外
  * - 川・湖・河口は海の規制の範囲か場所ごとに違うため対象外
+ *
+ * 2026-12-26: 場所全体でまき餌が禁止の釣り場（spot-fishing-limits.ts の forbidden: "chum"。今別漁港など）も同じ扱いにした。
+ * 「まき餌釣り禁止」と出しながら、釣れる魚の欄やFAQがサビキ釣り・カゴ釣りを勧めていたため。
  */
 const PROHIBITED_PREFECTURES = new Set(
   prefectureFishingRules.filter((r) => r.seaRules?.chumFromShore === "prohibited").map((r) => r.prefName),
@@ -26,7 +29,8 @@ export function usesChum(method: string): boolean {
   return /サビキ|フカセ|カゴ|コマセ/.test(method);
 }
 
-export function isPrefectureChumBanned(spot: Pick<FishingSpot, "region" | "spotType" | "rules" | "isManagedPond">): boolean {
+export function isPrefectureChumBanned(spot: Pick<FishingSpot, "region" | "spotType" | "rules" | "isManagedPond" | "fishingLimit">): boolean {
+  if (spot.fishingLimit?.forbidden?.includes("chum")) return true;
   if (!PROHIBITED_PREFECTURES.has(spot.region.prefecture)) return false;
   if (FRESHWATER.has(spot.spotType) || spot.isManagedPond) return false;
   return spot.rules?.chumAllowed !== true;
@@ -50,7 +54,8 @@ function withoutChum(cf: CatchableFish): CatchableFish {
  * 定型文から、まき餌を使う釣り方を勧める文を外す（文は「。」区切り。禁止を伝える文は残す）。
  * 魚種・釣り方ごとの定型文は全国共通で「コマセは少量ずつ撒いて」などと書かれているため。
  */
-export function withoutPrefectureChumText(spot: Parameters<typeof isPrefectureChumBanned>[0], text: string): string {
+export function withoutPrefectureChumText(spot: Parameters<typeof isPrefectureChumBanned>[0], input: string): string {
+  const text = withoutNightText(spot, input);
   if (!isPrefectureChumBanned(spot)) return text;
   const recommendsChum = (t: string) =>
     /サビキ|フカセ|カゴ釣り|コマセ|まき餌|撒き餌|アミエビ/.test(t) && !/ジグサビキ|禁止|できません|行えません/.test(t);
@@ -58,6 +63,31 @@ export function withoutPrefectureChumText(spot: Parameters<typeof isPrefectureCh
   const kept = text.split("。").filter((t) => t.trim().length > 0 && !recommendsChum(t));
   if (kept.length === 0) return "";
   return kept.join("。") + (text.endsWith("。") ? "。" : "");
+}
+
+/** 夜に入れない釣り場（fishingLimit の forbidden: "night"）の定型文から、夜の釣りに触れる文を外す（禁止を伝える文は残す） */
+function withoutNightText(spot: Pick<FishingSpot, "fishingLimit">, text: string): string {
+  if (!spot.fishingLimit?.forbidden?.includes("night") || !/夜|ナイト/.test(text)) return text;
+  const kept = text
+    .split("。")
+    .filter((t) => t.trim().length > 0 && (!/夜|ナイト/.test(t) || /禁止|できません|不可|閉鎖/.test(t)));
+  if (kept.length === 0) return "";
+  return kept.join("。") + (text.endsWith("。") ? "。" : "");
+}
+
+/** 夜に入れない釣り場の「釣れる魚」から、夜の時間帯を外す（「夕マヅメ〜夜」は「夕マヅメ」にする） */
+export function applyNightBan(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    if (!spot.fishingLimit?.forbidden?.includes("night")) return spot;
+    return {
+      ...spot,
+      catchableFish: spot.catchableFish.map((cf) =>
+        cf.recommendedTime.includes("夜")
+          ? { ...cf, recommendedTime: cf.recommendedTime.split(/[〜・、]/).filter((t) => !t.includes("夜")).join("・") }
+          : cf,
+      ),
+    };
+  });
 }
 
 export function applyPrefectureChumBan(spots: FishingSpot[]): FishingSpot[] {

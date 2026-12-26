@@ -11,7 +11,8 @@ describe("県のまき餌規制と釣り方", () => {
     const slugs = banned.map((s) => s.slug);
     expect(slugs).toContain("hasaki-shinkou");
     expect(slugs).toContain("itsura-kaigan-iso-a11");
-    expect(banned.every((s) => s.region.prefecture === "茨城県")).toBe(true);
+    // 県全体の規制で対象になるのは茨城県だけ。ほかは場所全体でまき餌禁止と登録した釣り場
+    expect(banned.filter((s) => !s.fishingLimit?.forbidden?.includes("chum")).every((s) => s.region.prefecture === "茨城県")).toBe(true);
   });
 
   it("県が認めた鹿島港魚釣園と、川・湖は対象にしない", () => {
