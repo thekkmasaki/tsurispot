@@ -17,7 +17,9 @@ describe("投げ釣り禁止の釣り場の釣り方（spot-casting-ban-fixes）
   it("投げ釣り禁止のままで、投げる釣り方が残っていない", () => {
     for (const slug of Object.keys(spotCastingBanFixes)) {
       const spot = bySlug.get(slug)!;
-      expect(spot.rules?.castingAllowed, `${slug}: castingAllowed`).toBe(false);
+      // 禁止の登録は rules か、出典つきの制限（spot-fishing-limits.ts）のどちらか
+      const banned = spot.rules?.castingAllowed === false || spot.fishingLimit?.forbidden?.includes("casting") === true;
+      expect(banned, `${slug}: 投げ釣り禁止の登録`).toBe(true);
       for (const cf of spot.catchableFish) {
         expect(cf.method, `${slug}: ${cf.fish.name}`).not.toMatch(CASTING_PATTERN);
       }
