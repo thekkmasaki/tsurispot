@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { SpotCardCompact } from "@/components/spots/spot-card";
 import { cn } from "@/lib/utils";
+import { feeShortLabel } from "@/lib/fee-label";
 import { DIFFICULTY_LABELS, SPOT_TYPE_LABELS } from "@/types";
 import type { FishingSpot, ListSpot } from "@/types";
 
@@ -31,6 +32,7 @@ interface SpotData {
   hasParking: boolean;
   hasToilet: boolean;
   isFree: boolean;
+  fishingTicket?: FishingSpot["fishingTicket"];
   hasRentalRod: boolean;
   mainImageUrl: string;
   /** 穴場（口コミが少なく混みにくい釣り場。サーバーで判定: lib/quiet-spot.ts） */
@@ -92,7 +94,7 @@ function SpotItem({
         ) : (
           <span className="text-muted-foreground">{DIFFICULTY_LABELS[spot.difficulty]}</span>
         )}
-        <span className="font-bold">{spot.isFree ? "無料" : "有料"}</span>
+        <span className="font-bold">{feeShortLabel(spot)}</span>
         {spot.hasParking && (
           <span className="inline-flex items-center gap-1">
             <Car className="size-3.5" aria-hidden="true" />
@@ -147,6 +149,7 @@ function toSpotData(s: ListSpot): SpotData {
     hasParking: s.hasParking,
     hasToilet: s.hasToilet,
     isFree: s.isFree,
+    fishingTicket: s.fishingTicket,
     hasRentalRod: s.hasRentalRod,
     isQuiet: Boolean(s.isQuietSpot),
     mainImageUrl: s.mainImageUrl,

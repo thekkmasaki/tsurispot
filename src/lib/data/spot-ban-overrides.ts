@@ -1,4 +1,5 @@
 import type { FishingBan } from "@/types";
+import { AUDIT_1225_OVERRIDES } from "./spot-ban-audit-1225";
 
 /**
  * 釣り禁止の監査結果（2026-11）。重複統合後の slug → 禁止情報。spots.ts の applyBanOverrides で適用する。
@@ -574,6 +575,29 @@ const CHIBA_1221_OVERRIDES: Record<string, SpotBanOverride> = {
     },
     notice:
       "※飯岡漁港は、大堤防・新堤防の先端・旧堤防が立入禁止との情報があります。ヒラメ・マゴチは港内より隣の飯岡海岸（サーフ）で狙う人が多い釣り場です。",
+  },
+  // ── 2026-12-22 カサゴ千葉TOP10リール（1位）に「岩和田は釣り禁止になりました」とコメント ──
+  // 港全体の釣り禁止は、御宿町・千葉県・漁協の公表でも釣りサイト・SNSでも確認できなかった。
+  // 確認できたのは、釣り禁止・立入禁止の区域があること（2025-04更新）、西防波堤の立入規制の情報（2026-10更新）、
+  // 港内の撒き餌禁止・堤防から先の車両進入禁止。→ unofficial / partial。全面禁止は断定しない。
+  "onjuku-iwawada-kou-e8": {
+    fishingBan: {
+      scope: "partial",
+      basis: "unofficial",
+      reason:
+        "岩和田漁港には釣り禁止エリアと立入禁止エリアがあると、釣り場解説サイトが伝えています（2025年4月更新）。西防波堤は立ち入りが規制されているとの情報もあります（2026年10月更新）。港内は撒き餌（コマセ）禁止、堤防から先は漁業関係者以外の車両進入禁止とされています。2026年12月には「港全体が釣り禁止になった」という利用者の声もありますが、御宿町・千葉県・漁協の公式の発表は確認できていません。",
+      sourceUrls: [
+        "https://www.tokioanglers.com/fishing-spot/chiba/iwawada-fishing-port/",
+        "https://uosoku.com/home/kanto/chiba/soto/iwawada/",
+        "https://jpcmap.com/fishing/map/chiba/sotobou/onjuku-iwawada-fishing-port",
+        "https://tsuriba.info/spot/303",
+      ],
+      sourceNote:
+        "釣り場解説サイト（2025年4月〜2026年10月更新）と、2026年12月のツリスポのSNS投稿への利用者のコメント（御宿町・千葉県・漁協の公式の公表は未確認）",
+      confirmedAt: "2026-12-22",
+    },
+    notice:
+      "※岩和田漁港は、釣り禁止・立入禁止の区域があり（西防波堤は立ち入り規制の情報あり）、港内は撒き餌禁止との情報があります。2026年12月には「釣り禁止になった」との声も寄せられています。行く前に御宿町役場などで最新の状況を確かめ、看板・柵のある場所には入らず、現地の掲示と漁港関係者の指示に従ってください。",
   },
 };
 
@@ -1244,4 +1268,5 @@ export const spotBanOverrides: Record<string, SpotBanOverride> = {
   ...AYUKAWA_OVERRIDES,
   ...INUBASHIRI_OVERRIDES,
   ...CHIBA_1221_OVERRIDES,
+  ...AUDIT_1225_OVERRIDES,
 };

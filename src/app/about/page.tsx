@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { SPOT_COUNT_FORMATTED } from "@/lib/data/spot-count";
+import { SITE_LAUNCHED } from "@/lib/site-facts";
 
 export const metadata: Metadata = {
   title: "ツリスポについて｜釣りスポット総合情報サイト",
@@ -187,7 +188,7 @@ export default function AboutPage() {
                 <h3 className="text-lg font-bold">創業ストーリー</h3>
               </div>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                ツリスポは2025年、釣り好きの個人が「初心者がもっと気軽に釣りを始められる世界を作りたい」という想いから立ち上げました。
+                ツリスポは{SITE_LAUNCHED}、釣り好きの個人が「初心者がもっと気軽に釣りを始められる世界を作りたい」という想いから立ち上げました。
                 自身が釣りを始めた頃、「どこで何が釣れるのか」「どんな道具が必要なのか」といった
                 基本的な情報がバラバラに散らばっていて、なかなか一歩を踏み出せなかった経験がきっかけです。
               </p>
@@ -604,7 +605,7 @@ export default function AboutPage() {
                 <Badge variant="secondary" className="text-xs">
                   設立年
                 </Badge>
-                <span className="text-sm">2025年</span>
+                <span className="text-sm">{SITE_LAUNCHED}</span>
               </div>
               <Separator />
               <div className="flex items-center gap-3">

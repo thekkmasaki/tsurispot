@@ -6,7 +6,7 @@
  * - 根拠を示せない主張（「現地調査」「専門家ネットワーク」「週次更新」等）は書かない。
  * - 内部実装（JSON-LD の種類等）の説明は載せない。
  */
-import { banScopeText } from "@/lib/fishing-ban-label";
+import { banScopeText, limitLabel } from "@/lib/fishing-ban-label";
 import { isFullyBanned } from "@/lib/full-ban";
 import { fishingSpots } from "@/lib/data/spots";
 import { fishSpecies } from "@/lib/data/fish";
@@ -20,8 +20,7 @@ import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS, type FishingSpot } from "@/types";
 import { facilityLabel, feeShortText, openingHoursText, closedDaysText } from "@/lib/managed-pond";
 
 export const SITE_URL = "https://tsurispot.com";
-/** ドメイン登録・リポジトリ作成ともに 2026-02-20（GitHub / WHOIS で確認） */
-export const SITE_LAUNCHED = "2026年2月";
+export { SITE_LAUNCHED } from "@/lib/site-facts";
 
 /** データの最終更新日（git のデータファイル最終コミット日。配信日ではない） */
 export const LLMS_LAST_UPDATED = filesLatestYmd(/^src\/lib\/data\//) ?? LATEST_CONTENT_DATE;
@@ -139,6 +138,7 @@ export function spotBestSeason(spot: FishingSpot): string {
 export function spotRestrictions(spot: FishingSpot): string {
   const items: string[] = [];
   if (spot.fishingBan) items.push(banScopeText(spot.fishingBan));
+  if (spot.fishingLimit && !isFullyBanned(spot)) items.push(limitLabel(spot.fishingLimit));
   const r = spot.rules;
   if (r) {
     if (!r.castingAllowed) items.push("投げ釣り禁止");
