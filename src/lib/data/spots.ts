@@ -15,6 +15,7 @@ import { spotWeeklyEvidenceFixes, type WeeklyEvidenceFix } from "./spot-weekly-e
 import { spotCatchVerificationFixes } from "./spot-catch-verification";
 import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
+import { spotLocationFixes } from "./spot-location-fixes";
 import { isFullyBanned, withoutFishingAdvice } from "../full-ban";
 import { applyFishingTickets } from "./fishing-ticket";
 import { applyPrefectureChumBan } from "./prefecture-chum-ban";
@@ -258,11 +259,14 @@ function applyRegionOverrides(spots: FishingSpot[]): FishingSpot[] {
   const overrides = spotRegionOverrides as Record<string, { region?: Region; address?: string }>;
   return spots.map((spot) => {
     const o = overrides[spot.slug];
-    if (!o) return spot;
+    // 数km以上ずれていた座標の直し（spot-location-fixes.ts）
+    const fix = spotLocationFixes[spot.slug];
+    if (!o && !fix) return spot;
     return {
       ...spot,
-      ...(o.region ? { region: o.region } : {}),
-      ...(o.address ? { address: o.address } : {}),
+      ...(o?.region ? { region: o.region } : {}),
+      ...(o?.address ? { address: o.address } : {}),
+      ...(fix ? { latitude: fix.latitude, longitude: fix.longitude } : {}),
     };
   });
 }

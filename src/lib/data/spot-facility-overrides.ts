@@ -33,6 +33,58 @@ export interface SpotFacilityOverride {
 const VERIFIED = "2026-11-21";
 const CHECK_NOTE = "料金・営業時間は変わることがあります。出かける前に公式サイトで確認してください";
 
+// 2026-12-26: 同じ施設が2〜3ページあり、料金がページごと・公式と食い違っていた分を公式の値にそろえた日
+const FEE_CHECK_1226 = "2026-12-26";
+
+// 和歌山マリーナシティ釣り公園（同じ施設が3ページある）。公式サイトの料金・営業時間
+const MARINA_CITY_FEE = "大人（中学生以上）1,000円・小学生600円・小学生未満無料（同伴の大人と同じ枠で釣る）";
+const MARINA_CITY_PARKING = "有料（和歌山マリーナシティの駐車場。1日1回1,500円）";
+const MARINA_CITY: SpotFacilityOverride = {
+  isFree: false,
+  feeDetail: MARINA_CITY_FEE,
+  hasParking: true,
+  parkingDetail: MARINA_CITY_PARKING,
+  hasRentalRod: true,
+  rentalDetail: "レンタル竿1,000円",
+  officialUrl: "https://www.marinacity.com/tsuri/",
+  managementInfo: {
+    organizationName: "和歌山マリーナシティ釣り公園",
+    contactPhone: "050-3506-5279",
+    contactUrl: "https://www.marinacity.com/tsuri/",
+    openingHours: "7:00〜17:00",
+    closedDays: "毎週火曜",
+    fishingFee: MARINA_CITY_FEE,
+    notes: ["決められた場所以外での釣りは禁止", "園内での火気の使用は禁止", CHECK_NOTE],
+    verifiedAt: FEE_CHECK_1226,
+    sourceUrl: "https://www.marinacity.com/tsuri/",
+  },
+};
+
+// 日明・海峡釣り公園（北九州市。同じ施設が2ページあり、片方だけ「有料」になっていた）
+const HIAGARI_PARK: SpotFacilityOverride = {
+  isFree: true,
+  feeDetail: "入場無料",
+  hasParking: true,
+  parkingDetail: "駐車場あり（料金は公式サイトに記載なし）",
+  officialUrl: "https://kitaqport.jp/jap/umibe/enjoy/leisure.html",
+  managementInfo: {
+    organizationName: "日明・海峡釣り公園（北九州市港湾空港局）",
+    contactPhone: "093-521-1093",
+    contactUrl: "https://kitaqport.jp/jap/umibe/enjoy/leisure.html",
+    openingHours: "防潮堤 4〜10月 6:00〜18:00／11〜3月 7:00〜17:00。遊歩道は年中開放",
+    closedDays: "防潮堤は毎週水曜（祝日の場合は直後の平日）と12/29〜1/3",
+    fishingFee: "無料",
+    notes: ["気象状況により防潮堤を臨時に閉めることがあります", CHECK_NOTE],
+    verifiedAt: FEE_CHECK_1226,
+    sourceUrl: "https://kitaqport.jp/jap/umibe/enjoy/leisure.html",
+  },
+};
+
+// 若洲海浜公園の駐車場（東京都の海上公園ガイド 2025年4月）
+const WAKASU_PARKING = "有料（最初の1時間400円・入場後20分は無料、以降1時間ごとに100円、24時間以内は最大1,000円）";
+// 新舞子マリンパークの駐車場（愛知県の観光サイト）
+const SHINMAIKO_PARKING = "海開きの期間中と土日祝は1,000円";
+
 // 指示書03（docs/fishing-ban-investigation-03.md）で公式情報を確認した日
 const INVESTIGATION_03 = "2026-11-21";
 
@@ -97,6 +149,54 @@ export const spotFacilityOverrides: Record<string, SpotFacilityOverride> = {
       otherRules: ["竿釣り・手釣り以外は禁止", "北釣台では内側に向けた投げ釣り・ルアー釣りは禁止", "竿は1人2本まで", "営業時間内のみ利用可（毎週火曜は休園）"],
     },
   },
+
+  // 2026-12-26: 和歌山マリーナシティ釣り公園。3ページで大人1,100円・子ども550円／660円とばらばらだった
+  "marina-city-fishing": MARINA_CITY,
+  "wakayama-marina-city": {
+    ...MARINA_CITY,
+    description:
+      "柵と足場が整備された有料の海釣り施設です。利用料は大人（中学生以上）1,000円、小学生600円で、営業時間内のみ利用でき竿は2本までとなります。投げ釣りは禁止で夜釣りもできませんが、サビキのアジ、カゴ釣りのマダイ、フカセのクロダイ、秋から冬のワインドのタチウオまで6魚種が狙え、ルアーとコマセの使用は認められています。阪和自動車道海南ICから約10分、JR海南駅からバスで約15分。有料駐車場、トイレ、コンビニ、釣具店、レンタル竿がそろうため、道具を持たない家族連れでも釣行を組み立てやすい施設です。",
+  },
+  "wakayama-marina-tsuuri-k8": MARINA_CITY,
+  "wakayama-marina-ohanato": { hasParking: true, parkingDetail: MARINA_CITY_PARKING },
+
+  // 2026-12-26: 日明・海峡釣り公園。片方が「施設利用料が必要・駐車場は有料」、もう片方が「無料」だった（公式は無料）
+  "kokura-hiagari-tsuri-kouen": {
+    ...HIAGARI_PARK,
+    rules: { otherRules: ["入場無料", "防潮堤は開放時間内のみ利用可（毎週水曜は休み）"] },
+  },
+  "hiagari-tsuri-kouen-w6": HIAGARI_PARK,
+
+  // 2026-12-26: 若洲。海釣り施設は無料なのに片方のページが有料扱い、駐車場は500円/回と古かった
+  "wakasu-seaside-park": { hasParking: true, parkingDetail: WAKASU_PARKING },
+  "wakasu-kaihin-add2": { isFree: true, feeDetail: "無料", hasParking: true, parkingDetail: WAKASU_PARKING },
+
+  // 2026-12-26: 新舞子マリンパーク。駐車場が「夏季500円」「有料」とばらばらだった。魚釣り施設の料金は公式で確認できず変えていない
+  "shinmaiko-marine-park": { hasParking: true, parkingDetail: SHINMAIKO_PARKING },
+  "chita-shinmaiko-marine-a13": { hasParking: true, parkingDetail: SHINMAIKO_PARKING },
+
+  // 2026-12-26: 脇田海釣り桟橋。住所は北九州市若松区なのに本文が「遠賀郡岡垣町」、駐車場が「無料」だった
+  "wakita-fishing-pier": {
+    description:
+      "北九州市若松区安屋の海釣り専用施設。整備された桟橋から安全に釣りが楽しめ、レンタル竿や餌の販売もある。釣り台の利用料は大人1日1,000円、小・中学生1日500円。投げ釣りやルアー釣りは禁止で、サビキ釣りのアジ、穴釣りのカサゴ、クロダイなど足元の釣りが中心になる。毎週火曜（祝日の場合は営業）と年末年始は休み。駐車場は有料（12月から3月は無料）。",
+    feeDetail: "釣り台 大人1日1,000円・小中学生1日500円（遊歩道は無料）",
+    hasParking: true,
+    parkingDetail: "有料（12/1〜3/31は無料）",
+    managementInfo: {
+      organizationName: "脇田海釣り桟橋（北九州市）",
+      contactPhone: "093-741-3610",
+      contactUrl: "https://kitaqport.jp/jap/umibe/enjoy/leisure.html",
+      openingHours: "4〜10月 6:00〜19:00／11・12月 6:00〜18:00／1〜3月 7:00〜17:00",
+      closedDays: "毎週火曜（祝日の場合は営業）、12/29〜1/3",
+      fishingFee: "大人1日1,000円・小中学生1日500円",
+      notes: [CHECK_NOTE],
+      verifiedAt: FEE_CHECK_1226,
+      sourceUrl: "https://kitaqport.jp/jap/umibe/enjoy/leisure.html",
+    },
+  },
+
+  // 2026-12-26: 呉市音戸。住所が呉市中心部のホテルのものだった（座標は音戸町渡子の海岸）
+  "kure-ondo": { address: "広島県呉市音戸町" },
 
   // 尼崎市立魚つり公園: 料金・駐車場・レンタルが古く、ルアー可になっていた（公式は投げ・ルアー禁止）
   "amagasaki-fishing-park": {
