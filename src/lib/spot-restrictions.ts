@@ -1,5 +1,5 @@
 import type { FishingSpot } from "@/types";
-import { banSummaryLabel } from "@/lib/fishing-ban-label";
+import { banSummaryLabel, limitLabel } from "@/lib/fishing-ban-label";
 
 /**
  * スポット単位の「釣り禁止・制限」情報の要約。
@@ -52,10 +52,10 @@ export function getForbiddenRuleLabels(spot: Pick<FishingSpot, "rules">): string
 
 /**
  * スポットの禁止・制限情報を1件に要約する。何も無ければ null。
- * 優先順: 釣り禁止(全面) → 釣り禁止(一部) → 立入・釣り禁止区域の記載 → 釣法の禁止。
+ * 優先順: 釣り禁止(全面) → 釣り禁止(一部) → 出典つきの釣り方・魚種の制限（fishingLimit） → 立入・釣り禁止区域の記載 → 釣法の禁止。
  */
 export function getSpotRestrictionSummary(
-  spot: Pick<FishingSpot, "fishingBan" | "rules">,
+  spot: Pick<FishingSpot, "fishingBan" | "fishingLimit" | "rules">,
 ): SpotRestrictionSummary | null {
   const ban = spot.fishingBan;
   if (ban) {
@@ -65,6 +65,16 @@ export function getSpotRestrictionSummary(
       detail: ban.reason,
       sourceUrls: ban.sourceUrls,
       confirmedAt: ban.confirmedAt,
+    };
+  }
+  const limit = spot.fishingLimit;
+  if (limit) {
+    return {
+      level: "method",
+      label: limitLabel(limit),
+      detail: limit.reason,
+      sourceUrls: limit.sourceUrls,
+      confirmedAt: limit.confirmedAt,
     };
   }
   const areas = spot.rules?.restrictedAreas?.filter((a) => a.trim().length > 0) ?? [];

@@ -61,6 +61,7 @@ import { GearGuideList } from "@/components/spots/gear-guide";
 import { SafetyWarning } from "@/components/spots/safety-warning";
 import { AccessNotesNotice } from "@/components/spots/access-notes-notice";
 import { FishingBanNotice } from "@/components/spots/fishing-ban-notice";
+import { FishingLimitNotice } from "@/components/spots/fishing-limit-notice";
 import { banShortLabel } from "@/lib/fishing-ban-label";
 import { isFullyBanned } from "@/lib/full-ban";
 import { ChumRegulationNotice } from "@/components/spots/chum-regulation-notice";
@@ -155,6 +156,7 @@ import {
   isNightFishingAdvisable,
   getAdvisableCatchableFish,
   getAdvisableGearGuides,
+  isNightFishingBanned,
 } from "@/lib/utils/spot-rule-consistency";
 import { METHOD_GUIDES, guidesForMethods } from "@/lib/data/method-guides";
 import { safeJsonLd } from "@/lib/safe-json-ld";
@@ -652,7 +654,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
     <div className="mt-6">
       <SatelliteAnalysisSection
         structureTypes={spot.structureTypes}
-        nightFishingBanned={spot.rules?.nightFishing === false}
+        nightFishingBanned={isNightFishingBanned(spot)}
         spotName={spot.name}
         spotType={spot.spotType}
         isAnalyzed={!!analysisResult}
@@ -972,6 +974,11 @@ export default async function SpotDetailPage({ params }: PageProps) {
       {spot.fishingBan && (
         <div className="mt-4">
           <FishingBanNotice ban={spot.fishingBan} spotName={spot.name} />
+        </div>
+      )}
+      {spot.fishingLimit && !fullBan && (
+        <div className="mt-4">
+          <FishingLimitNotice limit={spot.fishingLimit} />
         </div>
       )}
 
@@ -1307,7 +1314,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           {!(spot.isManagedPond || spot.slug === "fishing-park-hirano" || fullBan) && (
           <section>
             <h3 className="mb-3 text-lg font-bold">混雑予想</h3>
-            <CrowdPredictionCard rating={spot.rating} isFree={spot.isFree} difficulty={spot.difficulty} prefecture={spot.region.prefecture} hasParking={spot.hasParking} reviewCount={spot.reviewCount} nightFishingAllowed={spot.rules?.nightFishing === false ? false : undefined} closedNote={spot.managementInfo?.closedDays} />
+            <CrowdPredictionCard rating={spot.rating} isFree={spot.isFree} difficulty={spot.difficulty} prefecture={spot.region.prefecture} hasParking={spot.hasParking} reviewCount={spot.reviewCount} nightFishingAllowed={isNightFishingBanned(spot) ? false : undefined} closedNote={spot.managementInfo?.closedDays} />
           </section>
           )}
           {/* ファミリー向け情報: トイレ・駐車場あり＋初心者向けの場合のみ表示 */}

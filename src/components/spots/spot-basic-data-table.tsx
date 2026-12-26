@@ -5,6 +5,7 @@ import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
 import { getPrefectureByName } from "@/lib/data/prefectures";
 import { getFishingRuleByPrefName } from "@/lib/data/fishing-rules-data";
 import { isFullyBanned } from "@/lib/full-ban";
+import { isNightFishingBanned } from "@/lib/utils/spot-rule-consistency";
 import { getCatchTier } from "@/lib/data/fish-aptitude";
 import { getTideStationForSpot } from "@/lib/tide/nearest-station";
 import { getStationSlug } from "@/lib/tide/station-slugs";
@@ -100,8 +101,8 @@ export function SpotBasicDataTable({ spot }: { spot: FishingSpot }) {
 
   if (fullBan) {
     // 夜釣りの行は出さない（釣り禁止の行だけにする）
-  } else if (spot.rules?.nightFishing === true) rows.push({ label: "夜釣り", value: "可" });
-  else if (spot.rules?.nightFishing === false) rows.push({ label: "夜釣り", value: "不可" });
+  } else if (isNightFishingBanned(spot)) rows.push({ label: "夜釣り", value: "不可" });
+  else if (spot.rules?.nightFishing === true) rows.push({ label: "夜釣り", value: "可" });
 
   // 釣り禁止・ルール
   const restriction = getSpotRestrictionSummary(spot);

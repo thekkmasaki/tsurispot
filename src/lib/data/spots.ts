@@ -9,6 +9,7 @@ import { mergeDescription } from "./spot-description-enrich";
 import { isSameSpotName } from "./spot-name-normalize";
 import { spotTipsAdd } from "./spot-tips-add";
 import { spotBanOverrides } from "./spot-ban-overrides";
+import { spotFishingLimits } from "./spot-fishing-limits";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
 import { spotWeeklyEvidenceFixes, type WeeklyEvidenceFix } from "./spot-weekly-evidence-fixes";
@@ -285,6 +286,23 @@ function applyBanOverrides(spots: FishingSpot[]): FishingSpot[] {
   });
 }
 
+/** 釣り方・時間・魚種の制限（spot-fishing-limits.ts）を付ける。釣り禁止とは別の表示になる */
+function applyFishingLimits(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    const limit = spotFishingLimits[spot.slug];
+    if (!limit) return spot;
+    if (!limit.forbidden?.includes("night")) return { ...spot, fishingLimit: limit };
+    // 夜に入れない場所で「夜 20:00〜23:00」や夜釣りの心得を出さない
+    const safetyNotes = spot.safetyNotes?.filter((note) => !note.includes("夜釣り"));
+    return {
+      ...spot,
+      fishingLimit: limit,
+      bestTimes: spot.bestTimes.filter((b) => !b.label.includes("夜")),
+      safetyNotes: safetyNotes?.length ? safetyNotes : undefined,
+    };
+  });
+}
+
 /**
  * 公式サイトのある釣り施設の料金・駐車場・営業時間などを、公式の値で上書きする（spot-facility-overrides.ts）。
  *
@@ -427,7 +445,9 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
     applyCastingBanFixes(
       applyWeeklyEvidenceFixes(
         applyWeeklyEvidenceFixes(
-          applyFacilityOverrides(applyBatchRules(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+          applyFacilityOverrides(
+            applyBatchRules(applyFishingLimits(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+          )
         ),
         spotCatchVerificationFixes,
       )
