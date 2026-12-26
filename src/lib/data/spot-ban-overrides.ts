@@ -1231,6 +1231,18 @@ export const spotBanOverrides: Record<string, SpotBanOverride> = {
   "yaizu-shinko": YAIZU_GYOKO,
   "yaizu-shinko-teibo": YAIZU_GYOKO,
   "tambarako-dam-a12": TAMBARA,
+  // 小樽市のページが小樽港の防波堤（北・南・島）を紹介したうえで「防波堤は越波等により危険なため立入禁止」としている
+  "otaru-kita-bouhatei": {
+    fishingBan: {
+      scope: "full",
+      reason:
+        "小樽市は、北防波堤・南防波堤・島防波堤からなる小樽港の防波堤について、波が越えるなど危険なため立入禁止としています（2026年2月10日更新のページ）。北防波堤に入って釣りをすることはできません。",
+      sourceUrls: ["https://www.city.otaru.lg.jp/docs/2026011900021/"],
+      confirmedAt: "2026-12-25",
+    },
+    description:
+      "小樽港の北側に延びる歴史のある防波堤。小樽市は、波が越えるなど危険なため小樽港の防波堤を立入禁止としており、ここで釣りはできません。小樽港の周辺で釣りをするなら、立入禁止になっていない場所を選び、現地の掲示に従ってください。",
+  },
   // スポット自体が消波ブロックの上なので、注記ではなく本文を差し替える（消波ブロックは全面立入禁止）
   "hayakawa-kakou-tetra-e8": {
     fishingBan: { ...ODAWARA.fishingBan, scope: "full" },
