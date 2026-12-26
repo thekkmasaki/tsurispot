@@ -24,6 +24,7 @@ const SmartMobileStickyAd = dynamic(() => import("@/components/layout/smart-mobi
 const SideRailAds = dynamic(() => import("@/components/ads/ad-unit").then(m => ({ default: m.SideRailAds })));
 import "./globals.css";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { SITE_LAUNCHED_ISO } from "@/lib/site-facts";
 
 const SPOT_COUNT = SPOT_COUNT_FORMATTED;
 
@@ -203,7 +204,7 @@ export default function RootLayout({
               logo: "https://tsurispot.com/logo.svg",
               description:
                 `全国${SPOT_COUNT}箇所以上の釣りスポットを掲載する総合情報サイト。地図で直感的に釣り場を探せ、今の時期に釣れる魚やおすすめの仕掛け情報を提供。`,
-              foundingDate: "2026-02",
+              foundingDate: SITE_LAUNCHED_ISO,
               publishingPrinciples: "https://tsurispot.com/about/editorial-policy",
               contactPoint: {
                 "@type": "ContactPoint",
