@@ -78,19 +78,6 @@ function MapPinIcon({ className }: { className?: string }) {
   );
 }
 
-function FishIcon({ className }: { className?: string }) {
-  return (
-    <svg {...svgProps} className={className}>
-      <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" />
-      <path d="M18 12v.5" />
-      <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" />
-      <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" />
-      <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" />
-      <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" />
-    </svg>
-  );
-}
-
 const SPOT_TYPE_DEFAULT_IMAGES: Record<string, { src: string; label: string }> = {
   breakwater: { src: "/images/spot-types/breakwater.svg", label: "堤防" },
   port: { src: "/images/spot-types/port.svg", label: "漁港" },
@@ -100,46 +87,7 @@ const SPOT_TYPE_DEFAULT_IMAGES: Record<string, { src: string; label: string }> =
   pier: { src: "/images/spot-types/pier.svg", label: "桟橋" },
 };
 
-const SPOT_TYPE_FEATURES: Record<string, { emoji: string; features: string[]; scenery: string }> = {
-  breakwater: {
-    emoji: "🏗️",
-    features: ["足場が安定", "柵があり安全", "ファミリー向け"],
-    scenery: "コンクリートの堤防から広がる海の景色が楽しめます",
-  },
-  port: {
-    emoji: "⚓",
-    features: ["常夜灯あり", "足場が良い", "車横付け可能な場所も"],
-    scenery: "漁船が停泊する港の風景の中で釣りが楽しめます",
-  },
-  beach: {
-    emoji: "🏖️",
-    features: ["広大な砂浜", "遠投が可能", "サーフキャスティング向き"],
-    scenery: "開放的な砂浜と波打ち際の美しい景観が広がります",
-  },
-  rocky: {
-    emoji: "🪨",
-    features: ["大物が期待", "潮通し良好", "上級者向け"],
-    scenery: "ダイナミックな岩場と磯の自然が広がっています",
-  },
-  river: {
-    emoji: "🌊",
-    features: ["汽水域の豊富な魚種", "潮の影響あり", "シーバス好ポイント"],
-    scenery: "川と海が交わる独特の水辺環境が見られます",
-  },
-  pier: {
-    emoji: "🌉",
-    features: ["水深がある", "足場が安定", "初心者も安心"],
-    scenery: "桟橋から見下ろす澄んだ水面が魅力です",
-  },
-};
-
 const DEFAULT_IMAGE = { src: "/images/spot-types/other.svg", label: "釣りスポット" };
-
-const DEFAULT_FEATURES = {
-  emoji: "🎣",
-  features: ["多彩な魚種", "自然豊かな環境", "四季の変化を楽しめる"],
-  scenery: "自然に囲まれた釣りスポットの景色が楽しめます",
-};
 
 interface SpotPhotoGalleryProps {
   photos?: SpotPhoto[];
@@ -451,7 +399,6 @@ export function SpotPhotoGallery({ photos, spotType, spotName, spotSlug, latitud
 
   if (!hasPhotos) {
     const defaultImg = SPOT_TYPE_DEFAULT_IMAGES[spotType] || DEFAULT_IMAGE;
-    const typeFeatures = SPOT_TYPE_FEATURES[spotType] || DEFAULT_FEATURES;
     return (
       <div>
         <h2 className="mb-3 flex items-center gap-2 text-lg font-bold sm:mb-4">
@@ -488,28 +435,13 @@ export function SpotPhotoGallery({ photos, spotType, spotName, spotSlug, latitud
 
           {/* Content area */}
           <div className="p-4 sm:p-5">
-            {/* Spot type features */}
-            <p className="mb-3 text-sm text-muted-foreground">
-              {typeFeatures.scenery}
-            </p>
-
-            <div className="mb-4 flex flex-wrap gap-2">
-              {typeFeatures.features.map((feature) => (
-                <span
-                  key={feature}
-                  className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:bg-blue-950/50 dark:text-blue-300"
-                >
-                  <FishIcon className="size-3 shrink-0" />
-                  {feature}
-                </span>
-              ))}
-            </div>
-
+            {/* 種別ごとの決まり文句（「柵があり安全」「足場が安定」など）は出さない。
+                その釣り場で確かめた事実ではなく、死亡事故のあった防波堤にも出ていた（2026-12-25 点検） */}
             {/* Community photos */}
             <CommunityPhotoStrip photos={communityPhotos} spotSlug={spotSlug} onDeleted={loadCommunityPhotos} />
 
             {/* Divider */}
-            <div className={communityPhotos.length > 0 ? "my-4 border-t" : "mb-4 border-t"} />
+            {communityPhotos.length > 0 && <div className="my-4 border-t" />}
 
             {/* Photo upload CTA */}
             <SpotPhotoUploader spotSlug={spotSlug} spotName={spotName} onUploaded={loadCommunityPhotos} />

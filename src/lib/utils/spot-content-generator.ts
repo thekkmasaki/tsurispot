@@ -10,10 +10,11 @@
 // @/ エイリアスではなく相対パスで参照する。
 import type { FishingSpot, CatchableFish } from "../../types";
 // next.config.ts（→ spots.ts）から読まれるため @/ エイリアスは使えない。相対パスで書く。
-import { getAdvisableCatchableFish } from "./spot-rule-consistency";
+import { getAdvisableCatchableFish, isNightFishingBanned } from "./spot-rule-consistency";
 import { SPOT_TYPE_LABELS } from "../../types";
 import { buildManagedSummary, buildManagedFaqs } from "../managed-pond";
 import { isFullyBanned } from "../full-ban";
+import { withoutPrefectureChumText } from "../data/prefecture-chum-ban";
 import { isUnofficialBan } from "../fishing-ban-label";
 
 // ── 型定義 ────────────────────────────────────
@@ -485,7 +486,7 @@ export function generateSpotIntro(spot: FishingSpot): string {
   // 4) 注意点 (30-50字) — typeFeaturesから
   intro.push(typeFeatures.caution + "。");
 
-  return intro.join("");
+  return withoutPrefectureChumText(spot, intro.join(""));
 }
 
 /**
@@ -540,7 +541,7 @@ export function generateSpotTips(spot: FishingSpot): string[] {
     tips.push(`${bestMonths.slice(0, 2).join("・")}頃が最も魚種が豊富な時期`);
   }
 
-  return tips.slice(0, 5);
+  return tips.map((t) => withoutPrefectureChumText(spot, t)).filter(Boolean).slice(0, 5);
 }
 
 /**
@@ -551,7 +552,7 @@ export function generateTimeAdvice(spot: FishingSpot): string {
   const topFishName = topFish?.fish.name || "";
   // ルールで夜釣り禁止のスポットでは、夜を推す文言を一切生成しない
   // （「夜釣りNG」表示と攻略法「夕方〜夜が活性UP」が同居していた実バグの対策）
-  const nightBanned = spot.rules?.nightFishing === false;
+  const nightBanned = isNightFishingBanned(spot);
   const hasNight = !nightBanned && spot.catchableFish.some(cf =>
     typeof cf.recommendedTime === "string" ? cf.recommendedTime.includes("夜") : false
   );
@@ -1063,7 +1064,7 @@ export function generateImprovedFAQs(spot: FishingSpot): { question: string; ans
     });
   }
 
-  return faqs.slice(0, 6);
+  return faqs.slice(0, 6).map((f) => ({ ...f, answer: withoutPrefectureChumText(spot, f.answer) }));
 }
 
 /**

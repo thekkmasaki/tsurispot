@@ -63,6 +63,11 @@ export interface FishingSpot {
   /** "banned" は全面釣り禁止。元データには書かず、fishingBan から自動で付く（lib/full-ban.ts） */
   difficulty: "beginner" | "intermediate" | "advanced" | "all" | "banned";
   isFree: boolean;
+  /**
+   * 川・湖で遊漁券の案内が要る場所（lib/data/fishing-ticket.ts が付ける。元データには書かない）。
+   * 付いている釣り場は isFree=false になる。"required"=必要と確認済み、"check"=要確認
+   */
+  fishingTicket?: "required" | "check";
   feeDetail?: string;
   hasParking: boolean;
   parkingDetail?: string;
@@ -89,6 +94,8 @@ export interface FishingSpot {
   rules?: SpotRules;
   /** 現在釣りが禁止されている場合の情報。設定すると警告バナーを出し、釣果投稿を封鎖する */
   fishingBan?: FishingBan;
+  /** 釣りはできるが釣り方・時間・魚種に制限がある（lib/data/spot-fishing-limits.ts） */
+  fishingLimit?: FishingLimit;
   parkingPeakInfo?: ParkingPeakInfo;
   parkingGuide?: ParkingGuide;
   familyInfo?: FamilyInfo;
@@ -134,6 +141,7 @@ export interface ListSpot {
   categoryDetail: string | null;
   difficulty: FishingSpot["difficulty"];
   isFree: boolean;
+  fishingTicket?: FishingSpot["fishingTicket"];
   hasParking: boolean;
   hasToilet: boolean;
   hasConvenienceStore: boolean;
@@ -222,6 +230,28 @@ export interface FishingBan {
   confirmedAt: string;
   /** 代替として案内する釣り可能スポットの slug */
   alternativeSpotSlugs?: string[];
+}
+
+/** 場所全体で一年中できない釣り方（FishingLimit.forbidden） */
+export type ForbiddenFishingStyle = "casting" | "lure" | "chum" | "night";
+
+/**
+ * 釣りはできるが、釣り方・時間・魚種などに制限がある（釣り禁止とは分けて表示する）。
+ * データは lib/data/spot-fishing-limits.ts。
+ */
+export interface FishingLimit {
+  /** 要約（例: 「まき餌釣り禁止」） */
+  label: string;
+  /** 制限の内容と根拠（ページに表示される本文） */
+  reason: string;
+  /** 場所全体で一年中できない釣り方。おすすめの釣り方からも外す。区域・期間が限られるものは書かない */
+  forbidden?: ForbiddenFishingStyle[];
+  /** 根拠の種類。FishingBan と同じ（省略時は official） */
+  basis?: "official" | "unofficial";
+  sourceUrls: string[];
+  sourceNote?: string;
+  /** 確認日 "YYYY-MM-DD" */
+  confirmedAt: string;
 }
 
 export interface SpotRules {

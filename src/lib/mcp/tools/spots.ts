@@ -19,6 +19,7 @@ import {
   requireSpot,
   requireJapanLatLng,
   banInfo,
+  limitInfo,
   facilityList,
   spotSummary,
   truncate,
@@ -143,6 +144,7 @@ export function getSpotDetails(args: Record<string, unknown>) {
         }
       : undefined,
     fishingBan: banInfo(spot),
+    fishingLimit: limitInfo(spot),
     safetyNotes: spot.safetyNotes?.slice(0, 10),
     url: siteUrl(`/spots/${spot.slug}`),
     notice: RULES_NOTICE,

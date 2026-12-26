@@ -183,8 +183,12 @@ const FACILITIES = {
 } as const;
 type FacilityKey = keyof typeof FACILITIES;
 const isFacilityKey = (k: string): k is FacilityKey => k in FACILITIES;
+// その月に釣れる魚が1つも無い施設は季節営業が終わっているので載せない
+// （2026-12-25 4〜11月のニジマス釣り「紅小町の郷」が12月の予定に入っていた。12月は全国で34施設が該当）
+const openThisMonth = (s: (typeof fishingSpots)[number]) =>
+  s.catchableFish.length === 0 || s.catchableFish.some((cf) => isMonthInRange(monthNum, cf.monthStart, cf.monthEnd));
 const facilitySpots = (key: FacilityKey) =>
-  fishingSpots.filter((s) => s.isManagedPond && facilityLabel(s) === FACILITIES[key].label && snsSafe(s));
+  fishingSpots.filter((s) => s.isManagedPond && facilityLabel(s) === FACILITIES[key].label && openThisMonth(s) && snsSafe(s));
 
 // 釣り人口（検索需要）の大きい県を優先する
 const DEMAND_TIER1 = new Set(["tokyo", "kanagawa", "chiba", "osaka", "hyogo", "aichi", "shizuoka", "fukuoka"]);
