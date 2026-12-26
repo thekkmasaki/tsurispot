@@ -1,5 +1,5 @@
 {
- "_comment": "2026-11-25 冬のSNSリール候補（管理釣り場・釣り堀・海上釣り堀・ワカサギ）の個別調査（WebSearch）。閉業・名称変更・実在不明（施設のunknown）は常に除外、冬季休業・禁漁/不漁/氷上中止は months の月だけ除外。サイト表示には影響しない。 2026-12-21: 同日の個別調査で「実在・住所の確認が必要」とされた105件も、確認が済むまで常に除外する（千葉ヒラメTOP8リールに実在しない「新官海水浴場前サーフ」が載ったため）。 2026-12-25: 掲載データに冬季休業と書いてあるのに候補に残っていた12施設を追加し、営業を確認できた喜水園を外した。",
+ "_comment": "2026-11-25 冬のSNSリール候補（管理釣り場・釣り堀・海上釣り堀・ワカサギ）の個別調査（WebSearch）。閉業・名称変更・実在不明（施設のunknown）は常に除外、冬季休業・禁漁/不漁/氷上中止は months の月だけ除外。サイト表示には影響しない。 2026-12-21: 同日の個別調査で「実在・住所の確認が必要」とされた105件も、確認が済むまで常に除外する（千葉ヒラメTOP8リールに実在しない「新官海水浴場前サーフ」が載ったため）。 2026-12-25: 掲載データに冬季休業と書いてあるのに候補に残っていた12施設を追加し、営業を確認できた喜水園を外した。 同日、投稿前の確認で禁止・立入禁止の指摘や場所の誤りが見つかった所を追加した（ban_reported は二次情報や一部禁止も含む。data_error はデータを直したら外してよい）。",
  "entries": {
   "aichi-chita-okada-shinike-fpct": {
    "name": "F・P・C・T 岡田新池",
@@ -3909,6 +3909,344 @@
    "kind": "海上釣り堀",
    "status": "seasonal_closed_winter",
    "summary": "2026年は12月21日以降が冬季休業（2026-11-17 掲載情報の確認。2026-12-25 追加）。"
+  },
+  "kochi-katsurahama-higashi-iso": {
+   "name": "高知市・桂浜東側磯",
+   "pref": "高知県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "桂浜公園の公式案内が園内での釣りを断っている。磯が園内に入るかは未確認（2026-12-25 投稿前の確認）"
+  },
+  "muroto-misaki-port": {
+   "name": "室戸岬港",
+   "pref": "高知県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "港内は関係者以外立入禁止との釣りサイトの指摘（tsuriyoho、2026年版）。公式未確認（2026-12-25 投稿前の確認）"
+  },
+  "omaezaki-surf": {
+   "name": "御前崎サーフ",
+   "pref": "静岡県",
+   "kind": "釣り場",
+   "status": "data_error",
+   "summary": "登録の位置（灯台の東側）は釣り禁止とする釣りサイトが2件。ヒラメの釣り場として紹介されるのは西側（2026-12-25 投稿前の確認）"
+  },
+  "hamanako-imagiri": {
+   "name": "浜名湖今切口",
+   "pref": "静岡県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "東西の導流堤が立入禁止（釣りサイト複数、静岡新聞の見出し）（2026-12-25 投稿前の確認）"
+  },
+  "maisaka-port": {
+   "name": "舞阪港",
+   "pref": "静岡県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "港の大部分が関係者以外立入禁止との指摘（釣りサイト複数）（2026-12-25 投稿前の確認）"
+  },
+  "hamanako-maisaka-e8": {
+   "name": "浜名湖・舞阪漁港",
+   "pref": "静岡県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "maisaka-port と同じ港。同じ理由（2026-12-25 投稿前の確認）"
+  },
+  "maisaka-gyokou-hamamatsu-a9": {
+   "name": "舞阪漁港",
+   "pref": "静岡県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "maisaka-port と同じ港。同じ理由（2026-12-25 投稿前の確認）"
+  },
+  "sagara-ko-teibo": {
+   "name": "相良港堤防",
+   "pref": "静岡県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "南側防波堤と北側突堤が立入禁止（釣りサイト3件）（2026-12-25 投稿前の確認）"
+  },
+  "okuzure-kaigan": {
+   "name": "大崩海岸",
+   "pref": "静岡県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "旧道が崩落で通行止め。安全に着けるか不明（2026-12-25 投稿前の確認）"
+  },
+  "fukude-port": {
+   "name": "福田港",
+   "pref": "静岡県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "西・東・中の防波堤が立入禁止（釣りサイト3件）（2026-12-25 投稿前の確認）"
+  },
+  "shimizu-tomoegawa-kakou": {
+   "name": "清水・巴川河口",
+   "pref": "静岡県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "鉄道岸壁が2026年1月時点で一部立入禁止（釣りサイト）（2026-12-25 投稿前の確認）"
+  },
+  "awaji-gunge-kou-k8": {
+   "name": "淡路島・郡家港",
+   "pref": "兵庫県",
+   "kind": "釣り場",
+   "status": "data_error",
+   "summary": "市が誤り（洲本市ではなく淡路市郡家）。12月のメバルの根拠なし（2026-12-25 投稿前の確認）"
+  },
+  "torikai-gyoko": {
+   "name": "鳥飼漁港",
+   "pref": "兵庫県",
+   "kind": "釣り場",
+   "status": "data_error",
+   "summary": "市が誤り（南あわじ市ではなく洲本市）（2026-12-25 投稿前の確認）"
+  },
+  "akashiura-nishi-hato": {
+   "name": "明石浦漁港西波止",
+   "pref": "兵庫県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "漁港は概ね関係者以外立入禁止との指摘（二次情報）（2026-12-25 投稿前の確認）"
+  },
+  "nadahama-higashi-tetra": {
+   "name": "灘浜東テトラ",
+   "pref": "兵庫県",
+   "kind": "釣り場",
+   "status": "data_error",
+   "summary": "住所が誤り（灘浜緑地は飾磨区中島ではなく白浜町）。登録の住所の先は立入禁止との指摘（2026-12-25 投稿前の確認）"
+  },
+  "ako-fukuura": {
+   "name": "赤穂・福浦",
+   "pref": "兵庫県",
+   "kind": "釣り場",
+   "status": "weak_evidence",
+   "summary": "説明の石積み堤防を確認できず、見つかったのは砂浜（2026-12-25 投稿前の確認）"
+  },
+  "iwaya-kou-a12": {
+   "name": "岩屋港",
+   "pref": "兵庫県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "堤防はほぼ立入禁止との指摘（uosoku 2026-10-07）（2026-12-25 投稿前の確認）"
+  },
+  "asano-gyoko-aioi": {
+   "name": "浅野漁港",
+   "pref": "兵庫県",
+   "kind": "釣り場",
+   "status": "unverified",
+   "summary": "相生市にこの名前の漁港を確認できず（2026-12-25 投稿前の確認）"
+  },
+  "sumoto-kou-add4": {
+   "name": "洲本港",
+   "pref": "兵庫県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "赤灯の波止と北防波堤が立入禁止（一部、uosoku 2026-10-06）（2026-12-25 投稿前の確認）"
+  },
+  "awaji-tsuna-kou-k8": {
+   "name": "淡路島・津名港",
+   "pref": "兵庫県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "岸壁側に関係者以外立入禁止の貼り紙（一部、2023-04 の情報）（2026-12-25 投稿前の確認）"
+  },
+  "hayashisaki-gyoko": {
+   "name": "林崎漁港",
+   "pref": "兵庫県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "テトラ帯が柵で立入禁止（一部、2025-04-29）（2026-12-25 投稿前の確認）"
+  },
+  "tarumi-gyoko": {
+   "name": "垂水漁港",
+   "pref": "兵庫県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "大波止・沖一文字・中波止の先端などが禁止（一部、2026-10-10）（2026-12-25 投稿前の確認）"
+  },
+  "mukogawajiri-ichimonji-osaka": {
+   "name": "武庫川尻一文字",
+   "pref": "大阪府",
+   "kind": "釣り場",
+   "status": "data_error",
+   "summary": "所在は兵庫県（西宮市・尼崎市の沖）。大阪のランキングに出すと誤り（2026-12-25 投稿前の確認）"
+  },
+  "tadaoka-takaba-tetra-a9": {
+   "name": "忠岡・高場テトラ帯",
+   "pref": "大阪府",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "高場は立入禁止、忠岡テラスも閉鎖中との指摘（二次情報が複数一致）（2026-12-25 投稿前の確認）"
+  },
+  "konohana-tsuneyoshi-gogan-a13": {
+   "name": "此花区常吉護岸",
+   "pref": "大阪府",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "周辺の埠頭・護岸は立入禁止との指摘（2026-07）（2026-12-25 投稿前の確認）"
+  },
+  "osaka-hokko-yacht-gogan": {
+   "name": "大阪北港ヨットハーバー護岸",
+   "pref": "大阪府",
+   "kind": "釣り場",
+   "status": "data_error",
+   "summary": "登録の住所が大阪市の立入禁止指定（舞洲地区護岸の一部）と同じ地区。ヨットハーバーの実際の住所は常吉2丁目（2026-12-25 投稿前の確認）"
+  },
+  "dejima-gyokou-sakai-a11": {
+   "name": "出島漁港",
+   "pref": "大阪府",
+   "kind": "釣り場",
+   "status": "data_error",
+   "summary": "区が誤り（堺市西区ではなく堺区）（2026-12-25 投稿前の確認）"
+  },
+  "bishamon-ko": {
+   "name": "毘沙門港",
+   "pref": "神奈川県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "港内は関係者以外立入禁止・釣り禁止との指摘（釣りサイト複数）（2026-12-25 投稿前の確認）"
+  },
+  "jogashima-wharf": {
+   "name": "城ヶ島岸壁",
+   "pref": "神奈川県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "突堤・防波堤が立入禁止、岸壁もほぼ釣り禁止との指摘（2026-11-03）（2026-12-25 投稿前の確認）"
+  },
+  "kamoi-ko": {
+   "name": "鴨居港",
+   "pref": "神奈川県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "港内は釣り禁止、東防波堤は立入禁止との指摘（uosoku 2026-07）（2026-12-25 投稿前の確認）"
+  },
+  "kotsubo-gyoko6": {
+   "name": "小坪漁港",
+   "pref": "神奈川県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "港内は2020年11月から釣り禁止・立入禁止（逗子市への取材に基づく記事、2025-09-10 更新）（2026-12-25 投稿前の確認）"
+  },
+  "fukuura-gyokou-kanagawa": {
+   "name": "福浦漁港",
+   "pref": "神奈川県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "岸壁の一部を除き立入・釣り禁止との指摘（釣りサイト複数）（2026-12-25 投稿前の確認）"
+  },
+  "enoura-gyokou": {
+   "name": "江之浦漁港",
+   "pref": "神奈川県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "東側堤防が立入禁止（一部、二次情報）（2026-12-25 投稿前の確認）"
+  },
+  "ogusu-kaigan-a11": {
+   "name": "大楠海岸",
+   "pref": "神奈川県",
+   "kind": "釣り場",
+   "status": "unverified",
+   "summary": "この名前の釣り場を特定できず。同じ秋谷の漁港は釣り禁止（2026-12-25 投稿前の確認）"
+  },
+  "ukedo-gyokou": {
+   "name": "請戸漁港",
+   "pref": "福島県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "県の立入禁止マップ（2025-06）で防波堤が立入禁止。港が釣り禁止との指摘も2件（2026-12-25 投稿前の確認）"
+  },
+  "yotsukura-kou": {
+   "name": "四倉港",
+   "pref": "福島県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "県の立入禁止マップ（2025-06）で防波堤が立入禁止（2026-12-25 投稿前の確認）"
+  },
+  "ena-kou": {
+   "name": "江名港",
+   "pref": "福島県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "県の立入禁止マップ（2025-06）で防波堤が立入禁止（2026-12-25 投稿前の確認）"
+  },
+  "nakanosaku-kou": {
+   "name": "中之作港",
+   "pref": "福島県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "県の立入禁止マップ（2025-06）で防波堤が立入禁止（2026-12-25 投稿前の確認）"
+  },
+  "iwaki-nakoso-port": {
+   "name": "いわき市勿来港",
+   "pref": "福島県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "県の立入禁止マップ（2025-06）で防波堤が立入禁止（2026-12-25 投稿前の確認）"
+  },
+  "minamisoma-kashima-e8": {
+   "name": "南相馬鹿島漁港",
+   "pref": "福島県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "正式名は真野川漁港。県の立入禁止マップ（2025-06）で両岸の防波堤が立入禁止（2026-12-25 投稿前の確認）"
+  },
+  "minamisoma-odaka-gyokou-e8": {
+   "name": "南相馬小高漁港",
+   "pref": "福島県",
+   "kind": "釣り場",
+   "status": "unverified",
+   "summary": "水産庁の漁港一覧で南相馬市の漁港は真野川だけ。実在しない疑い（2026-12-25 投稿前の確認）"
+  },
+  "iwaki-misaki-iso-e8": {
+   "name": "いわき三崎公園下の磯",
+   "pref": "福島県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "県の海岸危険箇所マップ（2025-06）でがけ崩れのおそれがある区間（2026-12-25 投稿前の確認）"
+  },
+  "kamaishi-port": {
+   "name": "釜石港",
+   "pref": "岩手県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "コンテナ埠頭・一部の護岸と防波堤が立入禁止（一部、2026-12-23）（2026-12-25 投稿前の確認）"
+  },
+  "miyako-ko": {
+   "name": "宮古港",
+   "pref": "岩手県",
+   "kind": "釣り場",
+   "status": "ban_reported",
+   "summary": "立入禁止の箇所が多数。釣りができるのは出崎埠頭の一部（2026-09）（2026-12-25 投稿前の確認）"
+  },
+  "chiba-kimitsu-isogen-fishing-park": {
+   "name": "磯源フィッシングパーク",
+   "pref": "千葉県",
+   "kind": "釣り場",
+   "status": "unverified",
+   "summary": "平日の休業が続くとの公式告知の記録があり、12月の営業を確認できず（2026-12-25 投稿前の確認）"
+  },
+  "kannonzaki": {
+   "fish": [
+    "mejina"
+   ],
+   "name": "観音崎",
+   "pref": "神奈川県",
+   "kind": "釣り場",
+   "status": "weak_evidence",
+   "summary": "遠浅でメジナの釣果が見つからない（2026-12-25 投稿前の確認）"
+  },
+  "aichi-toyone-toyoneland-nijimasu-tsuribori": {
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "name": "とよねランドオートキャンプ村 にじます釣り堀",
+   "pref": "愛知県",
+   "kind": "管理釣り場",
+   "status": "seasonal_closed_winter",
+   "summary": "公式の告知でマス釣りは2026-09-01に終了。施設は冬季休業で再開は2月20日の予定（2026-12-25 投稿前の確認）"
   }
  }
 }
