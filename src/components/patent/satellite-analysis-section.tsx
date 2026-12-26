@@ -126,7 +126,8 @@ export function SatelliteAnalysisSection({
       {/* Header */}
       <div className="mb-6 flex items-center gap-3">
         <span className="text-2xl" aria-hidden="true">
-          {"\u{1F6F0}\u{FE0F}"}
+          {/* 衛星の絵文字は実際に解析した釣り場だけ（解析していない釣り場で解析したように見せない） */}
+          {isAnalyzed ? "\u{1F6F0}\u{FE0F}" : "\u{1F3A3}"}
         </span>
         <h2 className="text-xl font-bold text-slate-800">
           {isAnalyzed ? "AI構造物解析" : "想定される構造物・釣り場の特徴"}

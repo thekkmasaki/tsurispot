@@ -957,7 +957,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
             </a>
           </div>
           <p className="mt-2 text-center text-[11px] text-muted-foreground">
-            GPS座標で案内するので確実にたどり着けます
+            地図上の位置へ案内します。入口は現地でご確認ください
           </p>
         </div>}
 
@@ -2012,7 +2012,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           managementOrg={spot.managementInfo?.organizationName}
           hasPublicRules={Boolean(prefRule) || Boolean(spot.rules)}
           catchReportCount={ugcCatchReports.length}
-          hasSatellite={Boolean(spot.structureTypes && spot.structureTypes.length > 0)}
+          hasAerialAnalysis={analysisResult !== null}
         />
 
         {/* 同じ魚が釣れる他のスポット (Phase A 内部リンク強化) */}
@@ -2380,9 +2380,9 @@ export default async function SpotDetailPage({ params }: PageProps) {
         </h2>
         <ul className="space-y-1 text-xs text-muted-foreground">
           <li>・釣り場情報: ツリスポ編集部調べ（{new Date().getFullYear()}年{new Date().getMonth() + 1}月時点）</li>
-          <li>・座標情報: Google Maps（緯度{spot.latitude.toFixed(4)}、経度{spot.longitude.toFixed(4)}）</li>
+          <li>・座標情報: 地図上の位置（緯度{spot.latitude.toFixed(4)}、経度{spot.longitude.toFixed(4)}）</li>
           {spot.googleRating && <li>・レビュー評価: Google マップのクチコミ（{spot.googleReviewCount}件）に基づく</li>}
-          {!fullBan && <li>・釣れる魚情報: 公開情報および編集部調べに基づく（{spot.catchableFish.length}魚種確認）</li>}
+          {!fullBan && <li>・釣れる魚情報: 公開情報および編集部調べに基づく（{spot.catchableFish.length}件を掲載）</li>}
         </ul>
       </section>
       </div>{/* メインコンテンツ閉じ */}

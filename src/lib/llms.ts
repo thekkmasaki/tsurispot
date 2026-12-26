@@ -20,8 +20,7 @@ import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS, type FishingSpot } from "@/types";
 import { facilityLabel, feeShortText, openingHoursText, closedDaysText } from "@/lib/managed-pond";
 
 export const SITE_URL = "https://tsurispot.com";
-/** ドメイン登録・リポジトリ作成ともに 2026-02-20（GitHub / WHOIS で確認） */
-export const SITE_LAUNCHED = "2026年2月";
+export { SITE_LAUNCHED } from "@/lib/site-facts";
 
 /** データの最終更新日（git のデータファイル最終コミット日。配信日ではない） */
 export const LLMS_LAST_UPDATED = filesLatestYmd(/^src\/lib\/data\//) ?? LATEST_CONTENT_DATE;
