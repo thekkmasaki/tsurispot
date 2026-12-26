@@ -12,10 +12,12 @@ interface ParkingGuideCardProps {
 }
 
 /** parkingDetailテキストから料金種別を推論 */
-function inferFee(parkingDetail?: string): "free" | "paid" | "conditional" {
+function inferFee(parkingDetail?: string): "free" | "paid" | "conditional" | "unknown" {
   if (!parkingDetail) return "free";
   const text = parkingDetail.toLowerCase();
   if (/無料/.test(text)) return "free";
+  // 「料金は公式サイトに記載なし」を既定の「無料」に落とすと、確かめていない料金を無料と言い切ってしまう
+  if (/料金[^。）)]*(記載なし|不明|要確認)/.test(text)) return "unknown";
   if (/有料|円/.test(text)) return "paid";
   if (/夏季|期間|時期|シーズン/.test(text)) return "conditional";
   return "free";
@@ -39,6 +41,7 @@ const FEE_CONFIG = {
   free: { label: "無料", className: "border-green-300 bg-green-50 text-green-700" },
   paid: { label: "有料", className: "border-orange-300 bg-orange-50 text-orange-700" },
   conditional: { label: "条件付き", className: "border-yellow-300 bg-yellow-50 text-yellow-700" },
+  unknown: { label: "料金は要確認", className: "border-gray-300 bg-gray-50 text-gray-700" },
 } as const;
 
 function GoogleMapsLink({ latitude, longitude, label }: { latitude: number; longitude: number; label: string }) {
@@ -250,6 +253,7 @@ export function getParkingBadgeText(
   const details: string[] = [];
   if (fee === "free") details.push("無料");
   else if (fee === "paid") details.push("有料");
+  else if (fee === "unknown") details.push("料金は要確認");
   if (capacity) details.push(`${capacity}台`);
   if (details.length > 0) parts.push(`（${details.join("・")}）`);
   return parts.join("");
@@ -263,7 +267,7 @@ export function getParkingAmenityDescription(
 ): string {
   if (!hasParking) return "駐車場なし";
   const fee = parkingGuide?.fee ?? inferFee(parkingDetail);
-  const feeLabel = fee === "free" ? "無料" : fee === "paid" ? "有料" : "条件付き無料";
+  const feeLabel = fee === "free" ? "無料" : fee === "paid" ? "有料" : fee === "unknown" ? "料金は要確認" : "条件付き無料";
   const capacity = parkingGuide?.capacity ?? inferCapacity(parkingDetail);
   const parts = [feeLabel];
   if (parkingGuide?.feeDetail) parts.push(parkingGuide.feeDetail);
@@ -285,7 +289,7 @@ export function getParkingFaqAnswer(
   const fee = parkingGuide?.fee ?? inferFee(parkingDetail);
   const feeLabel = fee === "free" ? "無料" : fee === "paid" ? "有料" : "条件付き無料";
   const capacity = parkingGuide?.capacity ?? inferCapacity(parkingDetail);
-  const parts = [`はい、${spotName}には${feeLabel}の駐車場があります。`];
+  const parts = [fee === "unknown" ? `はい、${spotName}には駐車場があります。` : `はい、${spotName}には${feeLabel}の駐車場があります。`];
   if (parkingGuide?.feeDetail) parts.push(`料金は${parkingGuide.feeDetail}です。`);
   if (capacity) parts.push(`駐車可能台数は約${capacity}台です。`);
   if (parkingGuide?.walkToSpot) parts.push(`釣り場まで${parkingGuide.walkToSpot}です。`);
