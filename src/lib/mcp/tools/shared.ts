@@ -218,8 +218,11 @@ export function resolveFishSlugs(query: string): Set<string> {
 
 export function findSpot(slug: string): FishingSpot | undefined {
   const s = slug.trim().replace(/^.*\/spots\//, "").replace(/[/?#].*$/, "");
-  const target = dedupRedirects.get(s) ?? s;
-  return fishingSpots.find((x) => x.slug === target);
+  // 公開中の slug を先に見る。転送表には、いま公開中の slug から消えた slug へ向くものが残っている（葉山港・室生ダムなど）
+  const live = fishingSpots.find((x) => x.slug === s);
+  if (live) return live;
+  const target = dedupRedirects.get(s);
+  return target ? fishingSpots.find((x) => x.slug === target) : undefined;
 }
 
 export function requireSpot(args: Record<string, unknown>): FishingSpot {

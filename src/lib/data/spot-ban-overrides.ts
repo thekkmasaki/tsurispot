@@ -1,5 +1,6 @@
 import type { FishingBan } from "@/types";
 import { AUDIT_1225_OVERRIDES } from "./spot-ban-audit-1225";
+import { BENCHMARK_1226_OVERRIDES } from "./spot-ban-benchmark-1226";
 
 /**
  * 釣り禁止の監査結果（2026-11）。重複統合後の slug → 禁止情報。spots.ts の applyBanOverrides で適用する。
@@ -11,11 +12,16 @@ import { AUDIT_1225_OVERRIDES } from "./spot-ban-audit-1225";
  *
  * - description: 本文を丸ごと差し替える（全面禁止で、元の本文が釣行を勧めているとき）
  * - notice: 元の本文の先頭に足す注記（一部禁止で、元の本文を残すとき）
+ * - limitedAccess: 一部禁止のうち、釣りを認めている場所・時期が限られるか、掲載の住所や本文が指す場所
+ *   そのものが禁止・自粛の対象のとき true。「初心者向け」「安全」の札と家族向けの案内を外す
+ * - safetyNotes: 元の安全メモが決まりと食い違うときに差し替える
  */
 export interface SpotBanOverride {
   fishingBan: FishingBan;
   description?: string;
   notice?: string;
+  limitedAccess?: true;
+  safetyNotes?: string[];
 }
 
 const CONFIRMED = "2026-11-21";
@@ -1269,4 +1275,5 @@ export const spotBanOverrides: Record<string, SpotBanOverride> = {
   ...INUBASHIRI_OVERRIDES,
   ...CHIBA_1221_OVERRIDES,
   ...AUDIT_1225_OVERRIDES,
+  ...BENCHMARK_1226_OVERRIDES,
 };
