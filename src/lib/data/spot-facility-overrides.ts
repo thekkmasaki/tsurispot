@@ -573,4 +573,19 @@ export const spotFacilityOverrides: Record<string, SpotFacilityOverride> = {
   // 2026-12-25 確認: どちらも施設の開放は日中だけで、一括ルールの「夜釣り可」が誤りだった
   "soma-kou-5gou-futou": { rules: { nightFishing: false } },
   "ashiya-kou-fukuoka": { rules: { nightFishing: false } },
+  // 2026-12-26 確認: 注記で「有料」「釣り券が必要」と書くのに、料金は「無料」、遊漁券は「不要」のままだった
+  "akita-north-breakwater-a13": {
+    isFree: false,
+    feeDetail: "開放日の入場料 大人・高校生1,500円、中学生600円、小学生400円（令和8年度、秋田港有効利活用協会）",
+    officialUrl: "https://www.akibo-ayk.com/",
+  },
+  "watarase-yusuichi": {
+    isFree: false,
+    feeDetail: "釣りには下都賀漁業協同組合の釣り券が必要です（渡良瀬遊水地アクリメーション振興財団）",
+    rules: {
+      nightFishing: false,
+      fishingLicenseRequired: true,
+      otherRules: ["谷中湖の北ブロックと橋の上は釣り禁止", "谷中ブロックは餌釣りだけ。ルアーと毛ばりは南ブロックだけ"],
+    },
+  },
 };
