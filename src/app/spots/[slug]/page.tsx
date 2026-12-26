@@ -99,6 +99,9 @@ import { CatchlogFormPromo } from "@/components/promo/catchlog-promo";
 import { getSpotContributionsAsync } from "@/lib/data/spot-contributions";
 import { SpotContributionList } from "@/components/spots/spot-contribution-list";
 import { SpotEeatFooter } from "@/components/spots/spot-eeat-footer";
+import { LastConfirmedLabel, LastConfirmedNote } from "@/components/spots/last-confirmed-label";
+import { getLastConfirmedMonths } from "@/lib/data/last-confirmed-catch";
+import { showsLastConfirmed } from "@/lib/last-confirmed-ab";
 import { SpotBasicDataTable } from "@/components/spots/spot-basic-data-table";
 import { SpotContributionForm } from "@/components/spots/spot-contribution-form";
 import { NearbyAccommodation, RakutenTravelCta } from "@/components/spots/nearby-accommodation";
@@ -362,6 +365,11 @@ export default async function SpotDetailPage({ params }: PageProps) {
   // 全面釣り禁止のスポットでは、過去の釣果を「最新釣果」として出さない
   const latestCatch = fullBan ? null : spotLatestCatch;
   const spotWeeklyCatches = (weeklyCatchesBySpot[slug] ?? []).slice(0, 6);
+  // 釣れる魚ごとの「最後に釣果が確認された月」。管理釣り場は放流魚が施設の案内で決まるため出さない
+  const lastConfirmed =
+    showsLastConfirmed(slug) && !spot.isManagedPond && !fullBan
+      ? getLastConfirmedMonths(slug, spot.catchableFish, weeklyCatchesBySpot[slug])
+      : null;
   const nearbyRecentCatches = latestCatch
     ? []
     : pickNearbyRecentCatches(spot, weeklyCatchesBySpot, (s) => {
@@ -1382,6 +1390,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           {spot.catchableFish.length > 0 && (
             <section>
               <h3 className="mb-3 text-lg font-bold">魚種別の釣り方</h3>
+              {lastConfirmed && <LastConfirmedNote confirmedCount={lastConfirmed.size} />}
               <div className="space-y-2">
                 {spot.catchableFish.map((cf, idx) => {
                   const methodExplanation = explainMethod(cf.method);
@@ -1394,8 +1403,9 @@ export default async function SpotDetailPage({ params }: PageProps) {
                         </div>
                         <p className="text-xs text-muted-foreground shrink-0">{explainTime(cf.recommendedTime)}</p>
                       </div>
+                      {lastConfirmed && <LastConfirmedLabel month={lastConfirmed.get(cf.fish.slug)} />}
                       {methodExplanation && (<p className="mt-1.5 text-xs text-muted-foreground"><Lightbulb className="mr-1 inline size-3 text-sunset-gold" aria-hidden="true" />{cf.method}とは… {methodExplanation}</p>)}
-                      {/* source フィールドはUI非表示（内部管理用に残す） */}
+                      {/* source（出典の文字列）は出さず、確かめられた月だけを上に出す */}
                       <div className="mt-2"><FishLikeButton spotSlug={slug} fishSlug={cf.fish.slug} /></div>
                     </div>
                   );
