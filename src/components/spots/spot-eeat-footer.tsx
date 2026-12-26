@@ -12,8 +12,11 @@ type Props = {
   hasPublicRules: boolean;
   /** 実ユーザー釣果報告の件数（サンプル cr-* 除外済み） */
   catchReportCount: number;
-  /** 衛星画像解析(structureTypes)があるか */
-  hasSatellite: boolean;
+  /**
+   * この釣り場の航空写真を実際に解析した結果があるか（patent/data/structures かつ座標が一致）。
+   * structureTypes は spotType から当てはめた値が大半なので、有無の判定に使わない。
+   */
+  hasAerialAnalysis: boolean;
 };
 
 /**
@@ -28,13 +31,13 @@ export function SpotEeatFooter({
   managementOrg,
   hasPublicRules,
   catchReportCount,
-  hasSatellite,
+  hasAerialAnalysis,
 }: Props) {
-  const sources: string[] = ["GPS実測座標に基づくアクセス・地図情報"];
+  const sources: string[] = ["地図上の位置情報（現地での測量値ではなく、実際の場所とずれることがあります）"];
   if (managementOrg) sources.push(`管理団体「${managementOrg}」の公開情報`);
   if (hasPublicRules) sources.push(`${prefecture}の公的な釣りルール情報`);
   if (catchReportCount > 0) sources.push(`利用者から寄せられた釣果報告 ${catchReportCount}件`);
-  if (hasSatellite) sources.push("衛星画像による地形・構造物の解析");
+  if (hasAerialAnalysis) sources.push("航空写真のAI解析による構造物の推定");
 
   return (
     <section className="mt-8 rounded-xl border bg-muted/20 p-4 text-xs text-muted-foreground">
@@ -44,7 +47,7 @@ export function SpotEeatFooter({
       </h2>
       <p className="mb-3 leading-relaxed">
         {spotName}の釣り場情報は、釣り場データベース「ツリスポ」編集部が
-        実データをもとに編集・管理しています。最新の現地状況・釣り禁止区域は必ず現地表示や管理者にご確認ください。{" "}
+        公開情報や地図をもとに編集・管理しています。最新の現地状況・釣り禁止区域は必ず現地表示や管理者にご確認ください。{" "}
         <Link prefetch={false} href="/about" className="text-primary underline underline-offset-2">
           運営者情報
         </Link>

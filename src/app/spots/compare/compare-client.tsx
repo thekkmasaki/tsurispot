@@ -8,6 +8,7 @@ import { FishingSpot, SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
 import { SpotImage } from "@/components/ui/spot-image";
 import { resolveSpotImageSrc } from "@/lib/data/spot-image-resolver";
 import { setCompareList } from "@/components/spots/compare-bar";
+import { feeShortLabel } from "@/lib/fee-label";
 
 function BoolCell({ value }: { value: boolean }) {
   return value ? (
@@ -54,7 +55,7 @@ export function CompareClient({ spots }: { spots: FishingSpot[] }) {
       label: "料金",
       render: (s) => (
         <Badge className={s.isFree ? "bg-orange-500 hover:bg-orange-500" : "bg-gray-500 hover:bg-gray-500"}>
-          {s.isFree ? "無料" : "有料"}
+          {feeShortLabel(s)}
         </Badge>
       ),
     },
