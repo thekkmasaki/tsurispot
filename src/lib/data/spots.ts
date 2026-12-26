@@ -18,7 +18,7 @@ import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
 import { isFullyBanned, withoutFishingAdvice } from "../full-ban";
 import { applyFishingTickets } from "./fishing-ticket";
-import { applyPrefectureChumBan } from "./prefecture-chum-ban";
+import { applyNightBan, applyPrefectureChumBan } from "./prefecture-chum-ban";
 
 // 重複排除で消えたslugから勝者slugへのマップ（自動リダイレクト用）
 export const dedupRedirects = new Map<string, string>();
@@ -432,7 +432,7 @@ function applyCastingBanFixes(spots: FishingSpot[]): FishingSpot[] {
  * 本文は「釣れる魚」の釣り方から組み立てるので、必ず釣り方を直した後に通す。
  */
 function enrichWithRuleFixes(spots: FishingSpot[]): FishingSpot[] {
-  return enrichDescriptions(applyFishingTickets(applyPrefectureChumBan(spots)));
+  return enrichDescriptions(applyFishingTickets(applyNightBan(applyPrefectureChumBan(spots))));
 }
 
 /**
