@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fish } from "lucide-react";
 import { SPOT_COUNT_FORMATTED } from "@/lib/data/spot-count";
 import { SHOP_PLANS_PAUSED } from "@/lib/data/plans";
+import { SITE_LAUNCHED } from "@/lib/site-facts";
 
 export function Footer() {
   return (
@@ -241,9 +242,9 @@ export function Footer() {
         </div>
 
         <div className="mt-6 border-t border-white/10 pt-6 text-center text-sm text-blue-100/80">
-          <p>&copy; 2025-2026 ツリスポ All rights reserved.</p>
+          <p>&copy; 2026 ツリスポ All rights reserved.</p>
           <p className="mt-1 text-xs">
-            編集: ツリスポ編集部｜運営開始: 2025年｜掲載スポット: {SPOT_COUNT_FORMATTED}箇所｜<Link href="/technology" prefetch={false} className="underline-offset-2 hover:text-white hover:underline">特許出願中（特願2026-042836）</Link>
+            編集: ツリスポ編集部｜運営開始: {SITE_LAUNCHED}｜掲載スポット: {SPOT_COUNT_FORMATTED}箇所｜<Link href="/technology" prefetch={false} className="underline-offset-2 hover:text-white hover:underline">特許出願中（特願2026-042836）</Link>
           </p>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed">
             当サイトはAmazon.co.jpを宣伝しリンクすることによってサイトが紹介料を獲得できる手段を提供することを目的に設定されたアフィリエイトプログラムである、Amazonアソシエイト・プログラムの参加者です。
@@ -325,7 +326,7 @@ export function Footer() {
           <Link href="/legal" prefetch={false} className="hover:text-white">特商法表記</Link>
         </div>
         <p className="mt-3 text-center text-xs text-blue-100/80">
-          &copy; 2025-2026 ツリスポ
+          &copy; 2026 ツリスポ
         </p>
         <p className="mt-1 text-center text-[10px] text-blue-100/70">
           編集: ツリスポ編集部｜<Link href="/technology" prefetch={false} className="underline-offset-2 hover:text-white hover:underline">特許出願中</Link>

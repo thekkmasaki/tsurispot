@@ -94,6 +94,8 @@ export interface FishingSpot {
   rules?: SpotRules;
   /** 現在釣りが禁止されている場合の情報。設定すると警告バナーを出し、釣果投稿を封鎖する */
   fishingBan?: FishingBan;
+  /** 釣りはできるが釣り方・時間・魚種に制限がある（lib/data/spot-fishing-limits.ts） */
+  fishingLimit?: FishingLimit;
   parkingPeakInfo?: ParkingPeakInfo;
   parkingGuide?: ParkingGuide;
   familyInfo?: FamilyInfo;
@@ -228,6 +230,28 @@ export interface FishingBan {
   confirmedAt: string;
   /** 代替として案内する釣り可能スポットの slug */
   alternativeSpotSlugs?: string[];
+}
+
+/** 場所全体で一年中できない釣り方（FishingLimit.forbidden） */
+export type ForbiddenFishingStyle = "casting" | "lure" | "chum" | "night";
+
+/**
+ * 釣りはできるが、釣り方・時間・魚種などに制限がある（釣り禁止とは分けて表示する）。
+ * データは lib/data/spot-fishing-limits.ts。
+ */
+export interface FishingLimit {
+  /** 要約（例: 「まき餌釣り禁止」） */
+  label: string;
+  /** 制限の内容と根拠（ページに表示される本文） */
+  reason: string;
+  /** 場所全体で一年中できない釣り方。おすすめの釣り方からも外す。区域・期間が限られるものは書かない */
+  forbidden?: ForbiddenFishingStyle[];
+  /** 根拠の種類。FishingBan と同じ（省略時は official） */
+  basis?: "official" | "unofficial";
+  sourceUrls: string[];
+  sourceNote?: string;
+  /** 確認日 "YYYY-MM-DD" */
+  confirmedAt: string;
 }
 
 export interface SpotRules {

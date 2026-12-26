@@ -1,4 +1,4 @@
-import type { FishingBan } from "@/types";
+import type { FishingBan, FishingLimit } from "@/types";
 
 /**
  * 釣り禁止情報の表示ラベル（バナー・要点・県別ルール表・llms.txt・MCP で共通）。
@@ -27,4 +27,9 @@ export function banSummaryLabel(ban: Pick<FishingBan, "scope" | "basis">): strin
 export function banScopeText(ban: Pick<FishingBan, "scope" | "basis">): string {
   const base = ban.scope === "full" ? "全面釣り禁止" : "一部区域・条件付きで釣り禁止";
   return isUnofficialBan(ban) ? `${base}との情報あり（公式の公表は未確認）` : base;
+}
+
+/** 釣り方・時間・魚種の制限の要約（例: 「まき餌釣り禁止」「砂浜からの投げ釣りは禁止（未確認情報）」） */
+export function limitLabel(limit: Pick<FishingLimit, "label" | "basis">): string {
+  return limit.basis === "unofficial" ? `${limit.label}（未確認情報）` : limit.label;
 }
