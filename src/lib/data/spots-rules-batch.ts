@@ -1960,7 +1960,7 @@ export const spotRulesBatch: Record<string, SpotRules> = {
     lureAllowed: true,
     chumAllowed: true,
     nightFishing: true,
-    fishingLicenseRequired: false,
+    fishingLicenseRequired: true,
     otherRules: ["ゴミは必ず持ち帰り"],
   },
 

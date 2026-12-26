@@ -5,6 +5,7 @@ import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
 import { getPrefectureByName } from "@/lib/data/prefectures";
 import { getFishingRuleByPrefName } from "@/lib/data/fishing-rules-data";
 import { isFullyBanned } from "@/lib/full-ban";
+import { isNightFishingBanned } from "@/lib/utils/spot-rule-consistency";
 import { getCatchTier } from "@/lib/data/fish-aptitude";
 import { getTideStationForSpot } from "@/lib/tide/nearest-station";
 import { getStationSlug } from "@/lib/tide/station-slugs";
@@ -17,6 +18,7 @@ import {
   isMonthInRange,
   sourceHostOf,
 } from "@/lib/spot-restrictions";
+import { getUnverifiedAccessNotes } from "@/lib/spot-access-notes";
 
 const TIER_ORDER = { excellent: 0, good: 1, fair: 2, excluded: 3 } as const;
 
@@ -99,11 +101,12 @@ export function SpotBasicDataTable({ spot }: { spot: FishingSpot }) {
 
   if (fullBan) {
     // 夜釣りの行は出さない（釣り禁止の行だけにする）
-  } else if (spot.rules?.nightFishing === true) rows.push({ label: "夜釣り", value: "可" });
-  else if (spot.rules?.nightFishing === false) rows.push({ label: "夜釣り", value: "不可" });
+  } else if (isNightFishingBanned(spot)) rows.push({ label: "夜釣り", value: "不可" });
+  else if (spot.rules?.nightFishing === true) rows.push({ label: "夜釣り", value: "可" });
 
   // 釣り禁止・ルール
   const restriction = getSpotRestrictionSummary(spot);
+  const accessNotes = getUnverifiedAccessNotes(spot);
   const prefRule = getFishingRuleByPrefName(spot.region.prefecture);
   if (restriction) {
     const firstSource = restriction.sourceUrls[0];
@@ -123,6 +126,17 @@ export function SpotBasicDataTable({ spot }: { spot: FishingSpot }) {
               {restriction.confirmedAt && `・${restriction.confirmedAt}確認`}）
             </span>
           )}
+        </>
+      ),
+    });
+  } else if (accessNotes.length > 0) {
+    // 公式の出典がないメモ。「禁止情報は未確認」だけだと、登録済みの注意に気づけない
+    rows.push({
+      label: "釣り禁止・ルール",
+      value: (
+        <>
+          <span className="font-medium">{accessNotes.join("／")}</span>
+          <span className="block text-xs text-muted-foreground">公式の案内では未確認。現地の看板で確認してください</span>
         </>
       ),
     });

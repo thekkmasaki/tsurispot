@@ -10,10 +10,11 @@
 // @/ エイリアスではなく相対パスで参照する。
 import type { FishingSpot, CatchableFish } from "../../types";
 // next.config.ts（→ spots.ts）から読まれるため @/ エイリアスは使えない。相対パスで書く。
-import { getAdvisableCatchableFish } from "./spot-rule-consistency";
+import { getAdvisableCatchableFish, isNightFishingBanned } from "./spot-rule-consistency";
 import { SPOT_TYPE_LABELS } from "../../types";
 import { buildManagedSummary, buildManagedFaqs } from "../managed-pond";
 import { isFullyBanned } from "../full-ban";
+import { withoutPrefectureChumText } from "../data/prefecture-chum-ban";
 import { isUnofficialBan } from "../fishing-ban-label";
 
 // ── 型定義 ────────────────────────────────────
@@ -178,6 +179,31 @@ export const FISH_TIPS: Record<string, string> = {
 };
 
 // ── 釣り方×スポットタイプの文脈別説明 ──────────────────
+// ── 撒き餌（コマセ）禁止の釣り場 ──────────────────
+// 2026-12-25 御宿岩和田港: 「港内は撒き餌禁止」の警告を出したのに、FAQの定型文が
+// 「コマセは少量ずつ撒いて群れを留める」「コマセカゴにアミエビを詰めて」と撒き餌を勧めていた。
+// ルールで chumAllowed=false、または禁止情報の本文に撒き餌の禁止が書かれている釣り場では、
+// 定型文から撒き餌に触れる文を外す。
+const CHUM_WORDS = /コマセ|撒き餌|まき餌|撒いて|アミエビ/;
+
+export function isChumBanned(spot: Pick<FishingSpot, "rules" | "fishingBan">): boolean {
+  if (spot.rules?.chumAllowed === false) return true;
+  const reason = spot.fishingBan?.reason ?? "";
+  return /(撒き餌|まき餌|コマセ)[^。]{0,12}禁止/.test(reason);
+}
+
+/** 撒き餌禁止の釣り場なら、撒き餌に触れる文（「。」区切り）を外す。それ以外はそのまま返す */
+export function withoutChumAdvice(spot: Pick<FishingSpot, "rules" | "fishingBan">, text: string): string {
+  if (!text || !isChumBanned(spot) || !CHUM_WORDS.test(text)) return text;
+  const endsWithPeriod = text.endsWith("。");
+  const kept = text
+    .split("。")
+    .map((t) => t.trim())
+    .filter((t) => t.length > 0 && !CHUM_WORDS.test(t));
+  if (kept.length === 0) return "";
+  return kept.join("。") + (endsWithPeriod ? "。" : "");
+}
+
 export const METHOD_CONTEXT: Record<string, Record<string, string>> = {
   "サビキ釣り": {
     port: "港内の常夜灯付近や足場のよい岸壁がベストポイント。コマセカゴにアミエビを詰めて上下に振れば、群れが寄ってきます",
@@ -446,11 +472,11 @@ export function generateSpotIntro(spot: FishingSpot): string {
   // 3) 狙い方のコツ (50-80字) — top fishに対応するFISH_TIPSがあれば引用
   if (spot.catchableFish.length > 0) {
     const topFishName = spot.catchableFish[0].fish.name;
-    const tip = FISH_TIPS[topFishName];
+    const tip = withoutChumAdvice(spot, FISH_TIPS[topFishName] ?? "");
     if (tip) {
       intro.push(`${topFishName}を狙うなら${tip}。`);
     } else if (methods.length > 0) {
-      const methodCtx = METHOD_CONTEXT[methods[0]]?.[spot.spotType];
+      const methodCtx = withoutChumAdvice(spot, METHOD_CONTEXT[methods[0]]?.[spot.spotType] ?? "");
       if (methodCtx) {
         intro.push(`${methods[0]}の場合、${methodCtx}。`);
       }
@@ -460,7 +486,7 @@ export function generateSpotIntro(spot: FishingSpot): string {
   // 4) 注意点 (30-50字) — typeFeaturesから
   intro.push(typeFeatures.caution + "。");
 
-  return intro.join("");
+  return withoutPrefectureChumText(spot, intro.join(""));
 }
 
 /**
@@ -515,7 +541,7 @@ export function generateSpotTips(spot: FishingSpot): string[] {
     tips.push(`${bestMonths.slice(0, 2).join("・")}頃が最も魚種が豊富な時期`);
   }
 
-  return tips.slice(0, 5);
+  return tips.map((t) => withoutPrefectureChumText(spot, t)).filter(Boolean).slice(0, 5);
 }
 
 /**
@@ -526,7 +552,7 @@ export function generateTimeAdvice(spot: FishingSpot): string {
   const topFishName = topFish?.fish.name || "";
   // ルールで夜釣り禁止のスポットでは、夜を推す文言を一切生成しない
   // （「夜釣りNG」表示と攻略法「夕方〜夜が活性UP」が同居していた実バグの対策）
-  const nightBanned = spot.rules?.nightFishing === false;
+  const nightBanned = isNightFishingBanned(spot);
   const hasNight = !nightBanned && spot.catchableFish.some(cf =>
     typeof cf.recommendedTime === "string" ? cf.recommendedTime.includes("夜") : false
   );
@@ -551,7 +577,7 @@ export function generateTimeAdvice(spot: FishingSpot): string {
   };
 
   if (topFishName && fishTimeAdvice[topFishName]) {
-    const advice = fishTimeAdvice[topFishName];
+    const advice = withoutChumAdvice(spot, fishTimeAdvice[topFishName]);
     // 夜釣り禁止スポットでは夜推しの魚種テンプレを使わず、
     // 営業時間前提のスポットタイプ別テンプレへフォールバック
     if (!nightBanned || !advice.includes("夜")) {
@@ -880,8 +906,9 @@ export function generateSpotSummary(spot: FishingSpot): {
  */
 export function generateContextMethodBrief(method: string, spot: FishingSpot): string {
   const methodContextMap = METHOD_CONTEXT[method];
-  if (methodContextMap && methodContextMap[spot.spotType]) {
-    return methodContextMap[spot.spotType];
+  const contextText = withoutChumAdvice(spot, methodContextMap?.[spot.spotType] ?? "");
+  if (contextText) {
+    return contextText;
   }
   // フォールバック: 汎用的な説明
   const targetFish = spot.catchableFish.filter(cf => cf.method === method).slice(0, 2).map(cf => cf.fish.name);
@@ -1027,8 +1054,9 @@ export function generateImprovedFAQs(spot: FishingSpot): { question: string; ans
     }
     // 魚種固有のヒント
     const topFishName = topMethodFish[0];
-    if (topFishName && FISH_TIPS[topFishName]) {
-      methodAnswer += FISH_TIPS[topFishName];
+    const fishTip = topFishName ? withoutChumAdvice(spot, FISH_TIPS[topFishName] ?? "") : "";
+    if (fishTip) {
+      methodAnswer += fishTip;
     }
     faqs.push({
       question: `${spot.name}でおすすめの釣り方は？`,
@@ -1036,7 +1064,7 @@ export function generateImprovedFAQs(spot: FishingSpot): { question: string; ans
     });
   }
 
-  return faqs.slice(0, 6);
+  return faqs.slice(0, 6).map((f) => ({ ...f, answer: withoutPrefectureChumText(spot, f.answer) }));
 }
 
 /**
