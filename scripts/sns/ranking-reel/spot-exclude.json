@@ -2251,6 +2251,13 @@
    "status": "unknown",
    "summary": "いこーよの告知は2017〜2020年が中心で、2024年以降の営業根拠は見つからない（公式サイトkawajimatsuribori.comあり）。"
   },
+  "saitama-kawaguchi-nakanoshima-center": {
+   "name": "つり堀 中の島センター",
+   "pref": "埼玉県",
+   "kind": "釣り堀",
+   "status": "closed",
+   "summary": "2026-12-26 リール「釣り堀 埼玉のおすすめTOP10」に閉店の指摘コメント。店頭のお知らせで2026-12-31閉店（川口マガジンが11/12に現地確認、同サイトの開店・閉店一覧 12/22更新にも掲載）。サイト側は spot-closures.ts で一覧から外した。"
+  },
   "saitama-kazo-yoshinuma": {
    "name": "加須吉沼",
    "pref": "埼玉県",

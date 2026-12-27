@@ -1,4 +1,4 @@
-import { CatchableFish, FishingSpot, Region, SpotRules } from "@/types";
+import { CatchableFish, FishingSpot, Region, SpotClosure, SpotRules } from "@/types";
 import spotRegionOverrides from "./generated/spot-region-overrides.json";
 import { allRawSpots } from "./spots-registry";
 import { spotRulesBatch } from "./spots-rules-batch";
@@ -17,6 +17,7 @@ import { spotCatchVerificationFixes } from "./spot-catch-verification";
 import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
 import { spotLocationFixes } from "./spot-location-fixes";
+import { spotClosures } from "./spot-closures";
 import { isFullyBanned, withoutFishingAdvice } from "../full-ban";
 import { applyFishingTickets } from "./fishing-ticket";
 import { applyPrefectureChumBan } from "./prefecture-chum-ban";
@@ -461,7 +462,20 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
 
 // 全面釣り禁止の釣り場から、難易度・釣れる魚などの勧める情報を外す。
 // あとから魚や釣り方を足す処理に戻されないよう、必ず最後に通す。
-export const fishingSpots: FishingSpot[] = spotsBeforeFullBanFilter.map(withoutFishingAdvice);
+// 閉店した施設（spot-closures.ts）は一覧・検索・ランキング・sitemap などのどこにも出さない。
+export const fishingSpots: FishingSpot[] = spotsBeforeFullBanFilter
+  .filter((s) => !Object.hasOwn(spotClosures, s.slug))
+  .map(withoutFishingAdvice);
+
+/** 閉店した施設。個別ページで閉店の案内を出すためだけに使う（一覧やおすすめには混ぜない） */
+export const closedSpots: FishingSpot[] = spotsBeforeFullBanFilter
+  .filter((s) => Object.hasOwn(spotClosures, s.slug))
+  .map((s) => ({ ...s, closure: spotClosures[s.slug] }));
+
+export function getClosedSpotBySlug(slug: string): (FishingSpot & { closure: SpotClosure }) | undefined {
+  const spot = closedSpots.find((s) => s.slug === slug);
+  return spot?.closure ? { ...spot, closure: spot.closure } : undefined;
+}
 
 /**
  * 人に勧めてよい釣り場（全面釣り禁止を除く）。

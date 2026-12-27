@@ -1769,7 +1769,8 @@ export const managedSaitamaSpots: FishingSpot[] = [
     },
   },
 
-  // 座標は番地不明扱い(254・259 とも同じ点を返す)
+  // 2026-12-31 で閉店(spot-closures.ts)。番地は現地を見た記事と釣り堀の紹介サイトで一致した254(旧データは254と259で食い違い)。
+  // 座標は254・259 とも同じ点を返す
   {
     id: "mp-1231",
     name: "つり堀 中の島センター",
@@ -1782,7 +1783,7 @@ export const managedSaitamaSpots: FishingSpot[] = [
       "定休は火曜(祝日なら水曜)で、第4火曜と水曜は連休になる。公式サイトはなく、料金は釣り堀の紹介サイトと釣り情報サイトの掲載値。",
     latitude: 35.8682,
     longitude: 139.7655,
-    address: "埼玉県川口市大字藤兵衛新田(番地は情報源で254と259が食い違う)",
+    address: "埼玉県川口市藤兵衛新田254",
     accessInfo: "車でのアクセスが基本。駐車場の詳細は未確認。",
     region: R_CHUO,
     spotType: "pond",
