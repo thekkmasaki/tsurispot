@@ -96,6 +96,8 @@ export interface FishingSpot {
   fishingBan?: FishingBan;
   /** 釣りはできるが釣り方・時間・魚種に制限がある（lib/data/spot-fishing-limits.ts） */
   fishingLimit?: FishingLimit;
+  /** 閉店・閉業した施設（lib/data/spot-closures.ts）。元データには書かない。付いている施設は fishingSpots に入らない */
+  closure?: SpotClosure;
   parkingPeakInfo?: ParkingPeakInfo;
   parkingGuide?: ParkingGuide;
   familyInfo?: FamilyInfo;
@@ -250,6 +252,17 @@ export interface FishingLimit {
   basis?: "official" | "unofficial";
   sourceUrls: string[];
   sourceNote?: string;
+  /** 確認日 "YYYY-MM-DD" */
+  confirmedAt: string;
+}
+
+/** 閉店・閉業の情報。データは lib/data/spot-closures.ts。 */
+export interface SpotClosure {
+  /** 閉店日（最終営業日） "YYYY-MM-DD" */
+  closedOn: string;
+  /** 閉店の根拠（ページに表示される本文） */
+  note: string;
+  sourceUrls: string[];
   /** 確認日 "YYYY-MM-DD" */
   confirmedAt: string;
 }
