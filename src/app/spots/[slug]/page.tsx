@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { PublicSpotPhoto, SpotPhotoEntryLike } from "@/lib/spot-photo-public";
 import { getShakurhythmSpotContext } from "@/lib/shakurhythm";
 import { ShakurhythmSpotNote } from "@/components/promo/shakurhythm-spot-note";
+import { ClosedSpotPage, buildClosedSpotMetadata } from "@/components/spots/closed-spot-page";
 import { SpotCategoryBadge } from "@/components/spots/spot-category-badge";
 import { getSpotCategory, getSpotCategoryDetail } from "@/lib/spot-category";
 import Link from "next/link";
@@ -42,7 +43,7 @@ import { trimDescription, buildSpotTitle } from "@/lib/utils/seo";
 import { buildSpotMetaDescription } from "@/lib/seo/meta-description";
 import { isLowQualitySpot, isSitemapEligible } from "@/lib/seo-quality";
 import { getSpotAliasNames, getVisibleSpotAliases } from "@/lib/data/spot-aliases";
-import { fishingSpots, getSpotBySlug, getNearbySpots, getSpotsByPrefecture, getSpotsByFish, getSpotsByMethod, getSpotsBySpotType, getSpotsByDifficulty, type NearbySpot } from "@/lib/data/spots";
+import { fishingSpots, getClosedSpotBySlug, getSpotBySlug, getNearbySpots, getSpotsByPrefecture, getSpotsByFish, getSpotsByMethod, getSpotsBySpotType, getSpotsByDifficulty, type NearbySpot } from "@/lib/data/spots";
 import { TrackedSpotLink } from "@/components/spots/tracked-spot-link";
 import { RelatedSpotsByFish } from "@/components/spots/related-spots-by-fish";
 import { RelatedSpotsByMethod } from "@/components/spots/related-spots-by-method";
@@ -201,6 +202,8 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const closedSpot = getClosedSpotBySlug(slug);
+  if (closedSpot) return buildClosedSpotMetadata(closedSpot);
   const spot = getSpotBySlug(slug);
   if (!spot) notFound();
 
@@ -318,6 +321,9 @@ async function getInitialCommunityPhotos(slug: string): Promise<PublicSpotPhoto[
 
 export default async function SpotDetailPage({ params }: PageProps) {
   const { slug } = await params;
+  // 閉店した施設は、料金・釣れる魚・「今日行く」などを出さず、閉店の案内だけのページにする
+  const closedSpot = getClosedSpotBySlug(slug);
+  if (closedSpot) return <ClosedSpotPage spot={closedSpot} />;
   const rawSpot = getSpotBySlug(slug);
   if (!rawSpot) notFound();
   const spot = enrichSpotWithStructures(rawSpot);

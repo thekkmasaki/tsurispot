@@ -4,6 +4,7 @@ import { spotsBeforeFullBanFilter as fishingSpots, dedupRedirects } from "@/lib/
 import { allRawSpots } from "@/lib/data/spots-registry";
 import { spotMergeMap, spotMergeNoFishInherit } from "@/lib/data/spot-merge-map";
 import { spotCastingBanFixes } from "@/lib/data/spot-casting-ban-fixes";
+import { spotFishRemovals } from "@/lib/data/spot-guide-verification";
 
 /**
  * 同一施設の重複ページ統合（spot-merge-map.ts / deduplicateSpots Pass5）の回帰テスト。
@@ -43,6 +44,8 @@ describe("spot-merge-map（同一施設の重複統合）", () => {
       for (const [fishSlug, method] of Object.entries(spotCastingBanFixes[winner]?.methods ?? {})) {
         if (method === null) winnerFish.add(fishSlug);
       }
+      // 漁業権などで採ってはいけない魚として外したもの（spot-guide-verification.ts）も対象外
+      for (const fishSlug of Object.keys(spotFishRemovals[winner] ?? {})) winnerFish.add(fishSlug);
       const missing = defs!.map((d) => d.catchableFish.filter((cf) => !winnerFish.has(cf.fish.slug)).map((cf) => cf.fish.slug));
       expect(
         missing.some((m) => m.length === 0),
