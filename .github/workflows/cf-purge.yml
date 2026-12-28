@@ -32,7 +32,7 @@ on:
 jobs:
   purge:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -94,11 +94,17 @@ jobs:
             batch=("${list[@]:$i:30}")
             prefixes=$(printf '"tsurispot.com%s",' "${batch[@]}")
             prefixes="[${prefixes%,}]"
-            resp=$(curl -sS -X POST \
-              "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
-              -H "Authorization: Bearer ${CF_API_TOKEN}" \
-              -H "Content-Type: application/json" \
-              --data "{\"prefixes\":${prefixes}}")
+            # 回数制限（エラー1134）に当たったら60秒待って再送する（deploy.yml のスポット purge と同じ）
+            for try in 1 2 3 4 5; do
+              resp=$(curl -sS -X POST \
+                "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
+                -H "Authorization: Bearer ${CF_API_TOKEN}" \
+                -H "Content-Type: application/json" \
+                --data "{\"prefixes\":${prefixes}}")
+              echo "$resp" | grep -q '"code":1134' || break
+              echo "回数制限 → 60秒待って再送（${try}回目）"
+              sleep 60
+            done
             echo "$resp" | grep -q '"success":true' || {
               echo "$resp"
               echo "::error::purge 失敗（offset=$i）"
