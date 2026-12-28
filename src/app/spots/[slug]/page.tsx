@@ -166,7 +166,7 @@ import { METHOD_GUIDES, guidesForMethods } from "@/lib/data/method-guides";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { feeShortLabel } from "@/lib/fee-label";
 import { getHiddenAccessNotes } from "@/lib/spot-access-notes";
-import { withoutPrefectureChumText } from "@/lib/data/prefecture-chum-ban";
+import { isPrefectureChumBanned, usesChum, withoutPrefectureChumText } from "@/lib/data/prefecture-chum-ban";
 import { getManagedByPrefecture, MIN_MANAGED_PER_PREF } from "@/lib/managed-pond-hub";
 import {
   buildManagedTitle,
@@ -669,6 +669,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
       <SatelliteAnalysisSection
         structureTypes={spot.structureTypes}
         nightFishingBanned={isNightFishingBanned(spot)}
+        isForbiddenMethod={(label) => forbiddenMethods.has(label) || (isPrefectureChumBanned(spot) && usesChum(label))}
         spotName={spot.name}
         spotType={spot.spotType}
         isAnalyzed={!!analysisResult}

@@ -10,7 +10,7 @@
 // @/ エイリアスではなく相対パスで参照する。
 import type { FishingSpot, CatchableFish } from "../../types";
 // next.config.ts（→ spots.ts）から読まれるため @/ エイリアスは使えない。相対パスで書く。
-import { getAdvisableCatchableFish, isNightFishingBanned } from "./spot-rule-consistency";
+import { getAdvisableCatchableFish, isNightFishingBanned, withoutForbiddenMethodText } from "./spot-rule-consistency";
 import { SPOT_TYPE_LABELS } from "../../types";
 import { buildManagedSummary, buildManagedFaqs } from "../managed-pond";
 import { isFullyBanned } from "../full-ban";
@@ -313,7 +313,7 @@ function getEasyFish(spot: FishingSpot): CatchableFish[] {
 function getUniqueMethods(spot: FishingSpot): string[] {
   const seen = new Set<string>();
   return spot.catchableFish.filter(cf => {
-    if (seen.has(cf.method)) return false;
+    if (!cf.method || seen.has(cf.method)) return false;
     seen.add(cf.method);
     return true;
   }).map(cf => cf.method);
@@ -498,15 +498,17 @@ export function generateSpotTips(spot: FishingSpot): string[] {
   const tips: string[] = [];
   const typeFeatures = getSpotTypeFeatures(spot);
   const typeLabel = SPOT_TYPE_LABELS[spot.spotType];
-  const easyFish = getEasyFish(spot);
-  const methods = getUniqueMethods(spot);
+  // 禁止の釣り方をコツに出さない
+  const advisable = { ...spot, catchableFish: getAdvisableCatchableFish(spot) };
+  const easyFish = getEasyFish(advisable);
+  const methods = getUniqueMethods(advisable);
 
   // 1. spotType別のメリット
   tips.push(typeFeatures.merit);
 
   // 2. topFish + methodの組み合わせ
-  if (spot.catchableFish.length > 0 && methods.length > 0) {
-    const topCf = spot.catchableFish[0];
+  const topCf = advisable.catchableFish.find((cf) => cf.method);
+  if (topCf) {
     tips.push(`${topCf.method}で${topCf.fish.name}${easyFish.length > 0 ? "の数釣りが楽しめる" : "を狙える"}`);
   }
 
@@ -541,7 +543,7 @@ export function generateSpotTips(spot: FishingSpot): string[] {
     tips.push(`${bestMonths.slice(0, 2).join("・")}頃が最も魚種が豊富な時期`);
   }
 
-  return tips.map((t) => withoutPrefectureChumText(spot, t)).filter(Boolean).slice(0, 5);
+  return tips.map((t) => withoutForbiddenMethodText(spot, withoutPrefectureChumText(spot, t))).filter(Boolean).slice(0, 5);
 }
 
 /**
@@ -659,7 +661,7 @@ export function generateSeasonDetail(spot: FishingSpot): { season: string; fish:
     });
   }
 
-  return details;
+  return details.map((d) => ({ ...d, advice: withoutForbiddenMethodText(spot, d.advice) }));
 }
 
 // ── 季節テーブル（春夏秋冬 × 対象魚 × 釣り方 × アドバイス）──────────────
@@ -794,7 +796,7 @@ export function buildSeasonTable(spot: FishingSpot): SeasonTableRow[] {
       seasonSlug: slug,
       label,
       fish,
-      advice: seasonAdvice(spot, slug, fish.length > 0),
+      advice: withoutForbiddenMethodText(spot, seasonAdvice(spot, slug, fish.length > 0)),
       isOffSeason: fish.length === 0,
     };
   });
@@ -872,7 +874,7 @@ export function generateSpotSummary(spot: FishingSpot): {
   const topFish = shownFish.join("・");
   const remainingFishCount = fishNames.length - shownFish.length;
   const bestMonths = getBestMonths(spot);
-  const methods = getUniqueMethods(spot);
+  const methods = getUniqueMethods({ ...spot, catchableFish: getAdvisableCatchableFish(spot) });
   const typeFeatures = getSpotTypeFeatures(spot);
 
   // 一言特徴
@@ -951,15 +953,18 @@ export function generateImprovedFAQs(spot: FishingSpot): { question: string; ans
   const faqs: { question: string; answer: string }[] = [];
   const typeLabel = SPOT_TYPE_LABELS[spot.spotType];
   const typeFeatures = getSpotTypeFeatures(spot);
-  const easyFish = getEasyFish(spot);
-  const methods = getUniqueMethods(spot);
+  // 禁止の釣り方を回答で勧めない（魚の種類の数と時期は元のデータのまま数える）
+  const advisable = { ...spot, catchableFish: getAdvisableCatchableFish(spot) };
+  const easyFish = getEasyFish(advisable);
+  const methods = getUniqueMethods(advisable);
   const bestMonths = getBestMonths(spot);
   const seasonFish = getSeasonFish(spot);
 
   // Q1: 何が釣れる？（全スポット共通だが回答を充実）
   if (spot.catchableFish.length > 0) {
     const fishByMethod: Record<string, string[]> = {};
-    for (const cf of spot.catchableFish) {
+    for (const cf of advisable.catchableFish) {
+      if (!cf.method) continue;
       if (!fishByMethod[cf.method]) fishByMethod[cf.method] = [];
       if (fishByMethod[cf.method].length < 3) fishByMethod[cf.method].push(cf.fish.name);
     }
@@ -969,7 +974,7 @@ export function generateImprovedFAQs(spot: FishingSpot): { question: string; ans
 
     faqs.push({
       question: `${spot.name}ではどんな魚が釣れますか？`,
-      answer: `${spot.name}では${spot.catchableFish.length}種類の魚が確認されています。${methodDetails}が狙えます。${easyFish.length > 0 ? `中でも${easyFish.slice(0, 2).map(cf => cf.fish.name).join("・")}は比較的釣りやすく、初心者にもおすすめです。` : ""}`,
+      answer: `${spot.name}では${spot.catchableFish.length}種類の魚が確認されています。${methodDetails ? `${methodDetails}が狙えます。` : ""}${easyFish.length > 0 ? `中でも${easyFish.slice(0, 2).map(cf => cf.fish.name).join("・")}は比較的釣りやすく、初心者にもおすすめです。` : ""}`,
     });
   }
 
@@ -977,7 +982,7 @@ export function generateImprovedFAQs(spot: FishingSpot): { question: string; ans
   if (spot.difficulty === "beginner") {
     faqs.push({
       question: `${spot.name}は初心者でも釣れますか？`,
-      answer: `はい、${spot.name}は${typeLabel}で足場が安定しているため初心者にもおすすめです。${easyFish.length > 0 ? `まずは${easyFish[0].method}で${easyFish[0].fish.name}を狙ってみましょう。` : `${methods.length > 0 ? methods[0] : "サビキ釣り"}から始めるのがおすすめです。`}${spot.hasRentalRod ? "レンタル竿もあるので手ぶらでも楽しめます。" : ""}${spot.hasParking ? "駐車場" : ""}${spot.hasParking && spot.hasToilet ? "・" : ""}${spot.hasToilet ? "トイレ" : ""}${spot.hasParking || spot.hasToilet ? "完備で安心です。" : ""}`,
+      answer: `はい、${spot.name}は${typeLabel}で足場が安定しているため初心者にもおすすめです。${easyFish.length > 0 ? `まずは${easyFish[0].method ? `${easyFish[0].method}で` : ""}${easyFish[0].fish.name}を狙ってみましょう。` : `${methods.length > 0 ? methods[0] : "サビキ釣り"}から始めるのがおすすめです。`}${spot.hasRentalRod ? "レンタル竿もあるので手ぶらでも楽しめます。" : ""}${spot.hasParking ? "駐車場" : ""}${spot.hasParking && spot.hasToilet ? "・" : ""}${spot.hasToilet ? "トイレ" : ""}${spot.hasParking || spot.hasToilet ? "完備で安心です。" : ""}`,
     });
   } else if (spot.difficulty === "intermediate") {
     faqs.push({
@@ -1046,7 +1051,7 @@ export function generateImprovedFAQs(spot: FishingSpot): { question: string; ans
   // Q6: おすすめの釣り方（具体的なアドバイス付き）
   if (methods.length > 0) {
     const topMethod = methods[0];
-    const topMethodFish = spot.catchableFish.filter(cf => cf.method === topMethod).slice(0, 3).map(cf => cf.fish.name);
+    const topMethodFish = advisable.catchableFish.filter(cf => cf.method === topMethod).slice(0, 3).map(cf => cf.fish.name);
     const contextBrief = generateContextMethodBrief(topMethod, spot);
     let methodAnswer = `${spot.name}で最も人気の釣り方は${topMethod}です。${topMethodFish.length > 0 ? `${topMethodFish.join("・")}が主なターゲット。` : ""}${contextBrief}。`;
     if (methods.length > 1) {
@@ -1064,7 +1069,7 @@ export function generateImprovedFAQs(spot: FishingSpot): { question: string; ans
     });
   }
 
-  return faqs.slice(0, 6).map((f) => ({ ...f, answer: withoutPrefectureChumText(spot, f.answer) }));
+  return faqs.slice(0, 6).map((f) => ({ ...f, answer: withoutForbiddenMethodText(spot, withoutPrefectureChumText(spot, f.answer)) }));
 }
 
 /**

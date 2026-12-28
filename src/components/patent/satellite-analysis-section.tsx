@@ -23,6 +23,8 @@ interface SatelliteAnalysisSectionProps {
   structureTypes: StructureCategory[];
   /** 夜釣り禁止のスポットか。true のとき、構造物の説明から夜間・常夜灯の文を外す */
   nightFishingBanned?: boolean;
+  /** この釣り場で禁止の釣り方か（表示名で判定）。推奨釣法と構造物の説明から外す */
+  isForbiddenMethod?: (label: string) => boolean;
   spotName: string;
   spotType: string;
   /** 実際に航空写真をAI解析した結果か（true=実解析スポット / false=釣り場タイプ由来の一般的想定）。
@@ -33,6 +35,14 @@ interface SatelliteAnalysisSectionProps {
     month: number;
     fish: MonthlyRecommendationFish[];
   };
+}
+
+/** 禁止の釣り方を勧める文を、構造物の説明から落とす */
+function withoutMethodSentences(description: string, forbiddenLabels: string[]): string {
+  const kept = description
+    .split("。")
+    .filter((sentence) => sentence && !forbiddenLabels.some((label) => sentence.includes(label)));
+  return kept.length > 0 ? `${kept.join("。")}。` : "";
 }
 
 /** 夜釣り禁止の施設に「夜間は常夜灯に…」と書かないよう、夜間前提の文を落とす */
@@ -112,6 +122,7 @@ const METHOD_SLUG_LABELS: Record<string, string> = {
 export function SatelliteAnalysisSection({
   structureTypes,
   nightFishingBanned = false,
+  isForbiddenMethod = () => false,
   spotName,
   isAnalyzed = false,
   monthlyRecommendation,
@@ -119,7 +130,9 @@ export function SatelliteAnalysisSection({
   if (structureTypes.length === 0) return null;
 
   const fishSlugs = getStructureFishSlugs(structureTypes);
-  const methods = getStructureMethods(structureTypes);
+  // 構造物からの一般的な推定なので、釣り場ごとの禁止（投げ釣り禁止・まき餌禁止など）を外してから出す
+  const methods = getStructureMethods(structureTypes).filter((slug) => !isForbiddenMethod(METHOD_SLUG_LABELS[slug] ?? slug));
+  const forbiddenLabels = Object.values(METHOD_SLUG_LABELS).filter(isForbiddenMethod);
 
   return (
     <section className="rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 p-6 sm:p-8">
@@ -199,7 +212,7 @@ export function SatelliteAnalysisSection({
                 </h3>
               </div>
               <p className="text-sm leading-relaxed text-slate-600">
-                {nightFishingBanned ? withoutNightSentences(info.description) : info.description}
+                {withoutMethodSentences(nightFishingBanned ? withoutNightSentences(info.description) : info.description, forbiddenLabels)}
               </p>
             </div>
           );
