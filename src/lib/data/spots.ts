@@ -1,4 +1,4 @@
-import { CatchableFish, FishingSpot, Region, SpotRules } from "@/types";
+import { CatchableFish, FishingSpot, Region, SpotClosure, SpotRules } from "@/types";
 import spotRegionOverrides from "./generated/spot-region-overrides.json";
 import { allRawSpots } from "./spots-registry";
 import { spotRulesBatch } from "./spots-rules-batch";
@@ -9,6 +9,7 @@ import { mergeDescription } from "./spot-description-enrich";
 import { isSameSpotName } from "./spot-name-normalize";
 import { spotTipsAdd } from "./spot-tips-add";
 import { spotBanOverrides } from "./spot-ban-overrides";
+import { spotFishingLimits } from "./spot-fishing-limits";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
 import { spotWeeklyEvidenceFixes, type WeeklyEvidenceFix } from "./spot-weekly-evidence-fixes";
@@ -16,9 +17,11 @@ import { spotCatchVerificationFixes } from "./spot-catch-verification";
 import { applyGuideVerification } from "./spot-guide-verification";
 import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
+import { spotLocationFixes } from "./spot-location-fixes";
+import { spotClosures } from "./spot-closures";
 import { isFullyBanned, withoutFishingAdvice } from "../full-ban";
 import { applyFishingTickets } from "./fishing-ticket";
-import { applyPrefectureChumBan } from "./prefecture-chum-ban";
+import { applyNightBan, applyPrefectureChumBan } from "./prefecture-chum-ban";
 
 // 重複排除で消えたslugから勝者slugへのマップ（自動リダイレクト用）
 export const dedupRedirects = new Map<string, string>();
@@ -259,11 +262,14 @@ function applyRegionOverrides(spots: FishingSpot[]): FishingSpot[] {
   const overrides = spotRegionOverrides as Record<string, { region?: Region; address?: string }>;
   return spots.map((spot) => {
     const o = overrides[spot.slug];
-    if (!o) return spot;
+    // 数km以上ずれていた座標の直し（spot-location-fixes.ts）
+    const fix = spotLocationFixes[spot.slug];
+    if (!o && !fix) return spot;
     return {
       ...spot,
-      ...(o.region ? { region: o.region } : {}),
-      ...(o.address ? { address: o.address } : {}),
+      ...(o?.region ? { region: o.region } : {}),
+      ...(o?.address ? { address: o.address } : {}),
+      ...(fix ? { latitude: fix.latitude, longitude: fix.longitude } : {}),
     };
   });
 }
@@ -283,6 +289,23 @@ function applyBanOverrides(spots: FishingSpot[]): FishingSpot[] {
     if (!o) return spot;
     const description = o.description ?? (o.notice ? `${o.notice}${spot.description ?? ""}` : spot.description);
     return { ...spot, fishingBan: o.fishingBan, description };
+  });
+}
+
+/** 釣り方・時間・魚種の制限（spot-fishing-limits.ts）を付ける。釣り禁止とは別の表示になる */
+function applyFishingLimits(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    const limit = spotFishingLimits[spot.slug];
+    if (!limit) return spot;
+    if (!limit.forbidden?.includes("night")) return { ...spot, fishingLimit: limit };
+    // 夜に入れない場所で「夜 20:00〜23:00」や夜釣りの心得を出さない
+    const safetyNotes = spot.safetyNotes?.filter((note) => !note.includes("夜釣り"));
+    return {
+      ...spot,
+      fishingLimit: limit,
+      bestTimes: spot.bestTimes.filter((b) => !b.label.includes("夜")),
+      safetyNotes: safetyNotes?.length ? safetyNotes : undefined,
+    };
   });
 }
 
@@ -415,7 +438,7 @@ function applyCastingBanFixes(spots: FishingSpot[]): FishingSpot[] {
  * 本文は「釣れる魚」の釣り方から組み立てるので、必ず釣り方を直した後に通す。
  */
 function enrichWithRuleFixes(spots: FishingSpot[]): FishingSpot[] {
-  return enrichDescriptions(applyFishingTickets(applyPrefectureChumBan(spots)));
+  return enrichDescriptions(applyFishingTickets(applyNightBan(applyPrefectureChumBan(spots))));
 }
 
 /**
@@ -428,7 +451,9 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
     applyCastingBanFixes(
       applyGuideVerification(applyWeeklyEvidenceFixes(
         applyWeeklyEvidenceFixes(
-          applyFacilityOverrides(applyBatchRules(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+          applyFacilityOverrides(
+            applyBatchRules(applyFishingLimits(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+          )
         ),
         spotCatchVerificationFixes,
       ))
@@ -438,7 +463,20 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
 
 // 全面釣り禁止の釣り場から、難易度・釣れる魚などの勧める情報を外す。
 // あとから魚や釣り方を足す処理に戻されないよう、必ず最後に通す。
-export const fishingSpots: FishingSpot[] = spotsBeforeFullBanFilter.map(withoutFishingAdvice);
+// 閉店した施設（spot-closures.ts）は一覧・検索・ランキング・sitemap などのどこにも出さない。
+export const fishingSpots: FishingSpot[] = spotsBeforeFullBanFilter
+  .filter((s) => !Object.hasOwn(spotClosures, s.slug))
+  .map(withoutFishingAdvice);
+
+/** 閉店した施設。個別ページで閉店の案内を出すためだけに使う（一覧やおすすめには混ぜない） */
+export const closedSpots: FishingSpot[] = spotsBeforeFullBanFilter
+  .filter((s) => Object.hasOwn(spotClosures, s.slug))
+  .map((s) => ({ ...s, closure: spotClosures[s.slug] }));
+
+export function getClosedSpotBySlug(slug: string): (FishingSpot & { closure: SpotClosure }) | undefined {
+  const spot = closedSpots.find((s) => s.slug === slug);
+  return spot?.closure ? { ...spot, closure: spot.closure } : undefined;
+}
 
 /**
  * 人に勧めてよい釣り場（全面釣り禁止を除く）。

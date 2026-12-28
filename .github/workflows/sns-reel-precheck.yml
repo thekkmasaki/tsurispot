@@ -1,11 +1,17 @@
 name: SNSランキング 事前チェック（向こう1週間の投稿予定 / 承認の保存）
 
 # 手順は scripts/sns/ranking-reel/PRECHECK.md。
-# 週1回（水曜の週報の後）、Claude の定期タスクがこのワークフローを2回起動する:
+# 週1回（水曜の週報の後）、Claude の定期タスクが sns-precheck/YYYYMMDD ブランチに
+# scripts/sns/ranking-reel/precheck-request.json を push して、このワークフローを2回動かす:
 #   1) mode=plan  … 台帳から本番と同じ条件で向こう7日（14枠）の投稿予定を作り、ログと成果物に出す
 #   2) mode=apply … Claude が釣り禁止・近年の釣況・生息域を確認した結果（承認・除外スポット）を Redis に保存する
 # 投稿（sns-ranking-reel.yml / run.mjs）は承認のある枠だけ投稿する。
+# Redis の鍵は GitHub の Secrets だけで使う（Claude の環境に鍵を置かなくてよい。2026-12 まで鍵が無くて一度も動いていなかった）。
+# 手動で動かすときは workflow_dispatch を使う。
 on:
+  push:
+    branches: ['sns-precheck/**']
+    paths: ['scripts/sns/ranking-reel/precheck-request.json']
   workflow_dispatch:
     inputs:
       mode:
@@ -23,6 +29,13 @@ on:
         description: 'apply: 承認のJSON配列（PRECHECK.md の形式）'
         required: false
 
+permissions:
+  contents: read
+
+concurrency:
+  group: sns-reel-precheck
+  cancel-in-progress: false
+
 jobs:
   run:
     runs-on: ubuntu-24.04
@@ -33,15 +46,26 @@ jobs:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
     steps:
       - uses: actions/checkout@v4
+      - name: 依頼を読む（push は precheck-request.json、手動は入力欄）
+        id: req
+        env:
+          INPUT_MODE: ${{ inputs.mode }}
+        run: |
+          mode="$INPUT_MODE"
+          [ "$GITHUB_EVENT_NAME" = "push" ] && mode=$(jq -r '.mode' scripts/sns/ranking-reel/precheck-request.json)
+          case "$mode" in plan|apply) echo "mode=$mode" >> "$GITHUB_OUTPUT" ;; *) echo "mode が不正: $mode"; exit 1 ;; esac
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
       - name: 依存インストール
-        if: inputs.mode == 'plan'
+        if: steps.req.outputs.mode == 'plan'
         run: npm ci
+      - name: 予定作成・承認保存（push）
+        if: github.event_name == 'push'
+        run: node scripts/sns/ranking-reel/plan-week.mjs request
       - name: 投稿予定を作る
-        if: inputs.mode == 'plan'
+        if: github.event_name != 'push' && steps.req.outputs.mode == 'plan'
         env:
           FROM: ${{ inputs.from }}
           DAYS: ${{ inputs.days }}
@@ -50,12 +74,12 @@ jobs:
           [ -n "$FROM" ] && ARGS+=(--from "$FROM")
           node scripts/sns/ranking-reel/plan-week.mjs "${ARGS[@]}"
       - name: 承認を保存する
-        if: inputs.mode == 'apply'
+        if: github.event_name != 'push' && steps.req.outputs.mode == 'apply'
         env:
           PRECHECK_DECISIONS: ${{ inputs.decisions }}
         run: node scripts/sns/ranking-reel/plan-week.mjs apply
       - name: 予定を保存（確認用・14日）
-        if: inputs.mode == 'plan'
+        if: steps.req.outputs.mode == 'plan'
         uses: actions/upload-artifact@v4
         with:
           name: sns-precheck-plan-${{ github.run_id }}

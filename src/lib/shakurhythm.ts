@@ -7,7 +7,7 @@
  */
 import type { FishingSpot } from "@/types";
 import { isFishListedAtSpot } from "@/lib/data/fish-aptitude";
-import { getForbiddenMethods, isNightFishingAdvisable } from "@/lib/utils/spot-rule-consistency";
+import { getForbiddenMethods, isNightFishingAdvisable, isNightFishingBanned } from "@/lib/utils/spot-rule-consistency";
 
 export const SHAKURHYTHM_APP_STORE_URL = "https://apps.apple.com/jp/app/id6825799808";
 
@@ -54,7 +54,7 @@ export function getShakurhythmSpotContext(
   const inSeason = entries.some((cf) => inRange(month, cf.monthStart, cf.monthEnd));
   const highSeason = inSeason && (inRange(month, 4, 6) || inRange(month, 9, 11));
   const night =
-    spot.rules?.nightFishing === false ? "banned" : isNightFishingAdvisable(spot) ? "ok" : "unknown";
+    isNightFishingBanned(spot) ? "banned" : isNightFishingAdvisable(spot) ? "ok" : "unknown";
   return {
     spotName: spot.name,
     prefecture: spot.region.prefecture,

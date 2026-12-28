@@ -2,27 +2,31 @@
 
 2026-11 にリールへ「釣り禁止じゃね？」「何年も前の情報」「聞いたことない」とコメントが続いたため、投稿前に Claude が1件ずつ確認する。
 **承認の無い枠は投稿されない**（run.mjs。`SNS_REQUIRE_APPROVAL=false` で従来の自動選定に戻せる）。
-承認データが1件も無い間（導入直後）は従来どおり自動選定で投稿し、最初の apply から承認制になる。
+承認データが1件も無い間（導入直後）は従来どおり自動選定で投稿し、最初の apply から承認制になる。承認を読めなかった回も投稿しない。
 
 ## いつ
 毎週水曜 13時台（JST、週報の後）。Claude の定期タスクが新しいセッションで起動し、この手順を最後まで行う。
 対象は翌日（木曜）から7日間・14枠（朝 am / 夜 pm）。
 
+検索は WebSearch の mode=extended を使う（standard は公的 PDF ばかりで釣り場の情報が出ない）。結果は題名だけなので、公式ページと釣りサイトを開いて読む。
+
 ## 手順
 
-### 1. 予定を作る（セッションから Redis を直接読む）
-Claude の GitHub 連携はワークフローを起動できない（2026-11-25 に 403 を確認）ため、予定作成も承認の保存もセッション内で行う。
-Upstash の REST トークンは、この環境のネットワークシークレットとして保存されていて、通信の経路で自動付与される（値は見えない）。
+### 1. 予定を作る（GitHub Actions に作らせる）
+投稿の台帳と承認は Redis にあり、鍵は GitHub の Secrets だけに置く。Claude の環境から Redis には直接つながない。
+`sns-precheck/YYYYMMDD` ブランチ（YYYYMMDD は実行日）に依頼ファイルを push すると、`sns-reel-precheck.yml` が動く。このブランチは PR にしない・merge しない。
 
 ```bash
-export UPSTASH_REDIS_REST_URL="https://<Upstash の REST ホスト>"   # 環境変数に保存済みなら不要
-export UPSTASH_REDIS_REST_TOKEN=dummy   # 実際のトークンは通信経路で差し替わる
-node scripts/sns/ranking-reel/plan-week.mjs plan --days 7
+git fetch origin master && git checkout -B sns-precheck/20261230 origin/master
+echo '{"mode":"plan","days":7}' > scripts/sns/ranking-reel/precheck-request.json   # 開始日を変えるなら "from":"YYYY-MM-DD"
+git add -f scripts/sns/ranking-reel/precheck-request.json && git commit -m "SNSリール事前チェック: 予定を作る" && git push -u origin HEAD
+gh api "repos/thekkmasaki/tsurispot/actions/workflows/sns-reel-precheck.yml/runs?branch=sns-precheck/20261230"   # 完了を待つ
+gh api repos/thekkmasaki/tsurispot/actions/runs/<run_id>/logs > logs.zip   # 中の ===PLAN-JSON=== を読む
 ```
-Redis に届かない（401/403・`no rule allows host`）ときは、何も変えずにその旨を報告して終える（トークンが未設定）。
+push できない・ワークフローが失敗したときは、別の方法を探さず、理由と「次の水曜まで承認の無い枠は投稿されない」ことを報告して終える。
 
 ### 2. 予定を読む
-`out/sns-precheck/plan.json`（標準出力の `===PLAN-JSON===` 〜 `===PLAN-JSON-END===` も同じ）を読む。
+ログの `===PLAN-JSON===` 〜 `===PLAN-JSON-END===` の間の JSON を読む（成果物の `plan.json` も同じ）。
 各枠: `date, slot, pref, fish, prefName, fishName, spots[10], pool[最大20], alternatives`。spots / pool は `slug|名前|市区町村|種別`。
 
 ### 3. 確認する（枠ごと）
@@ -31,6 +35,7 @@ Redis に届かない（401/403・`no rule allows host`）ときは、何も変�
  - `docs/sns-spot-audit-2026-11-25.md` の追記と select-topic.ts の TOPIC_SKIP も参照。
 **b. スポット（上位10件。除外が出たら pool の繰り上がり分も）**: 1件1回 `{スポット名} 釣り禁止`（一般的な名前なら市町村名を足す）。
  結果が「見つからない」でも、`{スポット名} 立入禁止 フェンス 閉鎖 {今年}` でもう1回検索する（2026-11 西浦漁港: 防波堤の立入禁止は釣具店の Instagram と釣りブログにしか出ておらず、1回目の検索で見落とした）。
+ 管理釣り場・釣り堀・海上釣り堀は、禁止の代わりに `{施設名} 閉店 {今年}` で検索し、別の呼び名（市町村名＋釣り堀 閉店）でも1回調べる（2026-12 中の島センター: 地元サイトは「中之島ヘラセンター」の名前で閉店を伝えていた）。
  住所の市区町村が実在の地名と合っているかも確認する（同: 「糸島市西浦」は存在せず、正しくは福岡市西区西浦）。
  - `scripts/sns/ranking-reel/ban-audit.json` に載っているものはすでに除外済み（選ばれない）。
  - 2026-11-25 の個別調査で `none` だったスポットでも、半年たったら検索し直す。
@@ -43,13 +48,16 @@ Redis に届かない（401/403・`no rule allows host`）ときは、何も変�
 同じ週に同じ魚・同じ県が続かないようにする（朝夜で同じ魚は避ける）。適当なものが無ければ `"skip": true`（その枠は投稿しない）。
 
 ### 5. 承認を保存
-次の形の JSON 配列を作り、1 と同じ環境変数で `PRECHECK_DECISIONS="$(cat decisions.json)" node scripts/sns/ranking-reel/plan-week.mjs apply` を実行する。
-（GitHub Actions の `sns-reel-precheck.yml` を mode=apply で起動しても同じ。Actions を起動できる人が手動で行う場合用）
+同じブランチの `precheck-request.json` を次の形に書き換えて、もう一度 push する。ワークフローが Redis に保存し、Discord に要約を送る。
+リポジトリは公開なので、`note` に個人情報や社外秘を書かない。ログに「承認を保存: N枠」と出たことを確かめる。
 ```json
-[{"date":"2026-12-03","slot":"am","pref":"hyogo","fish":"kasago","excludeSpots":["slug-a"],"note":"slug-aは立入禁止の指摘(釣りサイト)"},
- {"date":"2026-12-03","slot":"pm","skip":true,"note":"代わりのお題なし"}]
+{"mode":"apply","decisions":[
+ {"date":"2026-12-03","slot":"am","pref":"hyogo","fish":"kasago","excludeSpots":["slug-a"],"note":"slug-aは立入禁止の指摘(釣りサイト)"},
+ {"date":"2026-12-03","slot":"pm","skip":true,"note":"代わりのお題なし"}
+]}
 ```
 14枠すべて入れる（入っていない枠は投稿されない）。
+除外したあとの繰り上がりも本番に出る。`select-topic.ts --exclude-spots` で作り直し、確認していない所が残らなくなるまで `excludeSpots` に足す（6件以上残ればよい）。
 
 ### 6. 恒久的な修正
 - 新しく見つかった禁止の指摘は `scripts/sns/ranking-reel/ban-audit.json` に追記し、県×魚の問題は `TOPIC_SKIP`、データの誤りは該当スポット（`src/lib/data/`）を直す。
@@ -63,7 +71,10 @@ Redis に届かない（401/403・`no rule allows host`）ときは、何も変�
   - 同じテンプレート（同じ method・source）が他県のスポットにも入っていないか確認し、他県も同じ検索で確かめる（福岡・広島のサワラは岸の釣果ありで残した）。
   - 特定スポットだけ釣れない（生息しなくなった等） → そのスポットの catchableFish から削除し本文も直す（例: 聖湖のワカサギ）。
 - **「釣り禁止」**: `spot-ban-overrides.ts` に fishingBan（公式未確認なら basis: "unofficial"）。
-- **「営業してない」**: 本文先頭に休業・閉業を明記し、`spot-exclude.json` に status で追加。閉業が確定したら掲載を外す。
+- **「営業してない」**: 閉店日が分かる根拠（店頭のお知らせ・公式の告知・現地を見た報道）があるかで分ける。
+  - ある → `src/lib/data/spot-closures.ts` に1行足し、`spot-exclude.json` にも `"status": "closed"` で追加。一覧・検索・ランキング・リールから外れ、個別ページは閉店の案内になる。
+  - 噂や休業の可能性だけ → 本文先頭に明記し、`spot-exclude.json` に status で追加。
+  - 同じリールに載せたほかの施設も、営業中かを確かめる。
 - 重複統合の敗者から魚が引き継がれる（mergeSpotData）ので、勝者から魚を消すだけで済むか `isFishListedAtSpot` 後の結果で確認する。
 - コメントへの返信案（お礼＋直したこと）をユーザーに渡す。
 

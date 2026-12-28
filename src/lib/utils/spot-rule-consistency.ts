@@ -42,6 +42,11 @@ const OTHER_RULE_PATTERNS: { pattern: RegExp; methods: string[] }[] = [
  */
 export function getForbiddenMethods(spot: FishingSpot): Set<string> {
   const forbidden = new Set<string>();
+  const limited = new Set(spot.fishingLimit?.forbidden ?? []);
+  if (limited.has("casting")) for (const m of CASTING_METHODS) forbidden.add(m);
+  if (limited.has("lure")) for (const m of LURE_METHODS) forbidden.add(m);
+  if (limited.has("chum")) for (const m of CHUM_METHODS) forbidden.add(m);
+  if (limited.has("night")) forbidden.add("夜釣り");
   const rules = spot.rules;
   if (!rules) return forbidden;
   const otherRules = rules.otherRules ?? [];
@@ -72,13 +77,18 @@ export function getForbiddenMethods(spot: FishingSpot): Set<string> {
   return forbidden;
 }
 
+/** 夜釣りができない釣り場か（ルールまたは出典つきの制限で確認できたものだけ） */
+export function isNightFishingBanned(spot: Pick<FishingSpot, "rules" | "fishingLimit">): boolean {
+  return spot.rules?.nightFishing === false || (spot.fishingLimit?.forbidden ?? []).includes("night");
+}
+
 /**
  * 夜間の釣りを訴求してよいスポットか。
  * catchableFish の recommendedTime に「夜」があっても、ルールで夜釣り禁止なら false。
  * （夜釣りNGなのにナイトフィッシングガイドやメバリング推奨が出ていた実バグの対策）
  */
 export function isNightFishingAdvisable(spot: FishingSpot): boolean {
-  if (spot.rules?.nightFishing === false) return false;
+  if (isNightFishingBanned(spot)) return false;
   return spot.catchableFish.some((cf) => cf.recommendedTime.includes("夜"));
 }
 
@@ -97,7 +107,7 @@ export function getAdvisableGearGuides(spot: FishingSpot): NonNullable<FishingSp
  */
 export function getAdvisableCatchableFish(spot: FishingSpot): FishingSpot["catchableFish"] {
   const forbidden = getForbiddenMethods(spot);
-  const nightBanned = spot.rules?.nightFishing === false;
+  const nightBanned = isNightFishingBanned(spot);
   return spot.catchableFish.filter((cf) => {
     if (forbidden.has(cf.method)) return false;
     // 夜専用（recommendedTime が夜のみ）のおすすめは夜釣り禁止スポットでは出さない。

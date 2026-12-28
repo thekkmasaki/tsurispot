@@ -54,9 +54,19 @@ if (!dryRun) {
 // 手動で --pref/--fish を指定した実行は人が判断したものとして承認不要。dry-run も承認不要（プレビューだけなので）。
 const manual = !!(arg("pref") || arg("fish"));
 let approval = null;
+let approvedCount = 0; // 保存済みの承認の数。0 なら事前チェックの導入前
 if (!manual) {
-  try { approval = JSON.parse((await redis(["HGET", APPROVED_KEY, `${date}-${slot}`])) ?? "null"); }
-  catch (e) { console.warn("承認の読込失敗:", e.message); }
+  try {
+    approval = JSON.parse((await redis(["HGET", APPROVED_KEY, `${date}-${slot}`])) ?? "null");
+    if (!approval) approvedCount = Number((await redis(["HLEN", APPROVED_KEY])) ?? 0);
+  } catch (e) {
+    // 読めないときに「承認なし＝導入前」とみなすと、確認していないお題が投稿される。確かめられない回は投稿しない
+    console.warn("承認の読込失敗:", e.message);
+    if (!dryRun && process.env.SNS_REQUIRE_APPROVAL !== "false") {
+      await discord(`⚠️ **SNSランキング** ${date} ${slot} は事前チェックの承認を読めなかったため投稿しませんでした（${e.message}）。`);
+      process.exit(0);
+    }
+  }
 }
 if (approval?.skip && !dryRun) {
   console.log(`${date} ${slot} は事前チェックで「投稿しない」と判断済み: ${approval.note}`);
@@ -64,9 +74,7 @@ if (approval?.skip && !dryRun) {
   process.exit(0);
 }
 // 承認データが1件も無い間（事前チェックの導入前）は従来どおり自動選定で投稿する
-const precheckActive = !approval && !manual && !dryRun && process.env.SNS_REQUIRE_APPROVAL !== "false"
-  ? Number((await redis(["HLEN", APPROVED_KEY]).catch(() => 0)) ?? 0) > 0
-  : false;
+const precheckActive = !approval && !manual && !dryRun && process.env.SNS_REQUIRE_APPROVAL !== "false" && approvedCount > 0;
 if (precheckActive) {
   console.log(`${date} ${slot} は事前チェックの承認が無いため投稿しない`);
   // 予備の毎時起動で何度も通知しないよう、1枠1回だけ知らせる
