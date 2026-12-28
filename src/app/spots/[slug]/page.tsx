@@ -157,6 +157,7 @@ import {
 import { getCatchAssessment, getCatchTier } from "@/lib/data/fish-aptitude";
 import {
   getForbiddenMethods,
+  withoutForbiddenMethodText,
   isNightFishingAdvisable,
   getAdvisableCatchableFish,
   getAdvisableGearGuides,
@@ -1481,7 +1482,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           {(() => {
             const methods = spot.catchableFish.map((cf) => cf.method);
             const features: { slug: string; label: string; desc: string }[] = [];
-            if (methods.some((m) => m.includes("サビキ"))) {
+            if (methods.some((m) => m.includes("サビキ") && !forbiddenMethods.has(m))) {
               features.push({ slug: "sabiki", label: "サビキ釣りの道具・仕掛けガイド", desc: "アジ・イワシ・サバを手軽に釣るサビキ仕掛けの選び方" });
             }
             if (spot.difficulty === "beginner") {
@@ -1852,7 +1853,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
                   <div className="space-y-2">
                     {topMethods.map((cf, idx) => {
                       const guideHref = METHOD_GUIDES[cf.method]?.href;
-                      const brief = withoutPrefectureChumText(spot, generateContextMethodBrief(cf.method, spot));
+                      const brief = withoutForbiddenMethodText(spot, withoutPrefectureChumText(spot, generateContextMethodBrief(cf.method, spot)));
                       const targetFish = spot.catchableFish.filter(f => f.method === cf.method).slice(0, 3).map(f => f.fish.name).join("・");
                       return (
                         <div key={cf.fish.id + cf.method} className="rounded-lg border bg-muted/30 p-3">
@@ -1865,7 +1866,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
                               </Link>
                             )}
                           </div>
-                          <p className="mt-1 text-xs text-muted-foreground">{brief}</p>
+                          {brief && <p className="mt-1 text-xs text-muted-foreground">{brief}</p>}
                           <p className="mt-0.5 text-xs text-muted-foreground">対象魚: {targetFish}</p>
                         </div>
                       );
