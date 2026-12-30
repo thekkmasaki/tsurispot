@@ -34,6 +34,22 @@ export async function appendLedger(entry) {
   await redis(["LTRIM", LEDGER_KEY, "0", "399"]);
 }
 
+/** HGETALL の結果（[キー, JSON, ...] の並び）を { キー: 値 } にする。読めない行は捨てる */
+export function hashRows(flat) {
+  const out = {};
+  for (let i = 0; i + 1 < (flat?.length ?? 0); i += 2) {
+    try { out[flat[i]] = JSON.parse(flat[i + 1]); } catch { /* 壊れた行は無視 */ }
+  }
+  return out;
+}
+/** 今日から from の前日までの承認のうち、まだ投稿していない枠（古い順。投稿しない枠も含む） */
+export function pendingApprovals(approved, ledger, today, from) {
+  const posted = new Set(ledger.filter((e) => e.ok).map((e) => `${e.date}-${e.slot === "am" ? "am" : "pm"}`));
+  return approved
+    .filter((e) => e?.date >= today && e.date < from && !posted.has(`${e.date}-${e.slot}`))
+    .sort((a, b) => `${a.date}-${a.slot}`.localeCompare(`${b.date}-${b.slot}`));
+}
+
 /** トークン: Redis（自動更新済みの最新値）→ 環境変数（初期値）の順に採用 */
 export async function getToken(platform) {
   try {

@@ -20,7 +20,7 @@ import { execFileSync } from "child_process";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { readLedger, redis, discord, APPROVED_KEY } from "./lib.mjs";
+import { readLedger, redis, discord, hashRows, pendingApprovals, APPROVED_KEY } from "./lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -38,6 +38,11 @@ if (mode === "plan") {
   // 台帳が読めないまま作ると、重複回避の効かない（本番と違う）予定になるので止める
   const ledger = await readLedger(90).catch((e) => { console.error("台帳読込失敗:", e.message); return []; });
   if (ledger.length === 0) { console.error("投稿の台帳（Redis）を読めないため、予定を作りません"); process.exit(1); }
+  // 承認済みでまだ投稿していない枠（実行日の夜など）は台帳に無い。数えないと同じお題が翌週の予定に重なる
+  const approved = Object.values(hashRows(await redis(["HGETALL", APPROVED_KEY])));
+  const pending = pendingApprovals(approved, ledger, jstToday(), from);
+  console.log(`承認済みで未投稿の枠: ${pending.map((e) => `${e.date}-${e.slot} ${e.skip ? "投稿しない" : `${e.pref}/${e.fish}`}`).join("、") || "なし"}`);
+  for (const e of pending) if (!e.skip) ledger.unshift({ date: e.date, slot: e.slot, pref: e.pref, fish: e.fish, ok: true, simulated: true });
   const plan = [];
   for (let i = 0; i < days; i++) {
     const date = addDays(from, i);
