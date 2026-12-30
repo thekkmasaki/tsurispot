@@ -130,7 +130,9 @@ describe("find_nearby_spots", () => {
 
 describe("get_fishing_forecast", () => {
   it("天気・風・水温・潮・釣行指数・7日分の見通しを返す", async () => {
-    const r = await getFishingForecast({ slug: seaSpot.slug, date: addDaysYmd(todayJST(), 1) });
+    // 休園日（年末年始など）は釣行指数を返さないので、明日以降で開いている日を使う
+    const date = [1, 2, 3, 4, 5, 6].map((i) => addDaysYmd(todayJST(), i)).find((d) => !isSpotClosedOn(seaSpot, d))!;
+    const r = await getFishingForecast({ slug: seaSpot.slug, date });
     expect(r.weather.summary).toBe("晴れ");
     expect(r.weather.windMaxMs).toBe(3);
     expect(r.weather.windDirection).toBe("北の風");

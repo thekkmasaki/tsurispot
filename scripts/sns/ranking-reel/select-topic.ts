@@ -8,6 +8,8 @@
  * 使い方:
  *   npx --yes tsx@4.23.15 scripts/sns/ranking-reel/select-topic.ts [--date 2026-10-01] [--pref hyogo --fish tachiuo --month 10]
  *   [--exclude "hyogo/tachiuo,osaka/aji"]   … 直近投稿済みの 県/魚 を除外（publish 側が台帳から渡す）
+ *   [--only-spots "slug-a,slug-b,slug-c" --pref region-kanto --fish managed] … 事前チェックで1件ずつ確かめた釣り場だけで作る
+ *     （3件から出せる。--pref は県のほか region-kanto のような地方・japan（全国）も指定できる）
  *   [--recent-fish "tachiuo,aji"] [--recent-pref "hyogo"] … 連日の同一魚種・同一県を避ける
  * 出力: JSON（stdout）
  */
@@ -24,6 +26,9 @@ import spotExclude from "./spot-exclude.json";
 
 const TOP_N = 10;
 const MIN_FOR_POST = 6; // これ未満の組合せはランキングとして薄いので投稿しない
+// 事前チェックで1件ずつ確かめた釣り場だけで作るとき（--only-spots）の下限。「3選」として出す。
+// 2026-12-30 年始の14枠は、確かめて使える釣り場が県ごとに6件そろわず1枠しか残らなかった（165件中24件が使えた）
+const MIN_CONFIRMED = 3;
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -38,6 +43,8 @@ const month = MONTHS.find((m) => m.num === monthNum)!;
 const exclude = list(arg("exclude"));
 // 週次の事前チェック（PRECHECK.md）で外したスポット。run.mjs が承認データから渡す
 const excludeSpots = list(arg("exclude-spots"));
+// 事前チェックで1件ずつ確かめた釣り場。指定があれば、この中からだけ載せる
+const onlySpots = list(arg("only-spots"));
 const recentFish = list(arg("recent-fish"));
 const recentPref = list(arg("recent-pref"));
 // 出世魚は同じ魚として扱う（ブリの直後にイナダ、のような実質同じお題の連続を避ける）
@@ -120,6 +127,16 @@ const REGION_SLUG: Record<string, string> = {
 const prefArea = (p: (typeof prefectures)[number]): Area =>
   ({ slug: p.slug, name: p.name, short: p.nameShort, scope: "pref", prefNames: new Set([p.name]) });
 
+/** --pref の値（県・地方・全国）から範囲を作る。--only-spots のときだけ使う */
+function areaBySlug(slug: string): Area | null {
+  if (slug === "japan") return { slug, name: "全国", short: "全国", scope: "national", prefNames: new Set(prefectures.map((p) => p.name)) };
+  const p = prefectures.find((x) => x.slug === slug);
+  if (p) return prefArea(p);
+  const rg = Object.keys(REGION_SLUG).find((k) => REGION_SLUG[k] === slug);
+  if (!rg) return null;
+  return { slug, name: rg, short: rg, scope: "region", prefNames: new Set(prefectures.filter((x) => x.regionGroup === rg).map((x) => x.name)) };
+}
+
 /** スポット群を 県（6件以上）→ 残りを地方（6件以上）にまとめる。national=true なら全国もお題にする */
 function areaGroups(spots: Spot[], national: boolean): { area: Area; count: number }[] {
   const out: { area: Area; count: number }[] = [];
@@ -180,6 +197,12 @@ const FACILITIES = {
     label: "海上釣り堀",
     method: { name: "エサ釣り（ウキ・ズボ釣り）", tips: ["予約制の施設が多いので事前に確認", "タナ（深さ）合わせが釣果の決め手", "防寒着とライフジャケットは必須"], hook: "エビ・ダンゴ・魚の切り身" },
   },
+  // 海釣り公園・海釣り施設。釣りのための施設なので、釣り禁止の心配が無く冬も出しやすい（2026-12-30 追加）。
+  // 管理釣り場のデータ（isManagedPond）ではなく名前で拾う
+  umizuri: {
+    label: "海釣り施設",
+    method: { name: "足場の良い所での海釣り", tips: ["貸し竿・エサの有無は事前に確認", "投げ釣り・まき餌の決まりは施設ごと", "強風の日は閉園することがある"], hook: "サビキ・胴突き仕掛け" },
+  },
 } as const;
 type FacilityKey = keyof typeof FACILITIES;
 const isFacilityKey = (k: string): k is FacilityKey => k in FACILITIES;
@@ -187,8 +210,13 @@ const isFacilityKey = (k: string): k is FacilityKey => k in FACILITIES;
 // （2026-12-25 4〜11月のニジマス釣り「紅小町の郷」が12月の予定に入っていた。12月は全国で34施設が該当）
 const openThisMonth = (s: (typeof fishingSpots)[number]) =>
   s.catchableFish.length === 0 || s.catchableFish.some((cf) => isMonthInRange(monthNum, cf.monthStart, cf.monthEnd));
+const UMIZURI_NAME = /海釣り(公園|施設|広場|センター|桟橋|テラス)|海づり|つり園|魚釣園|魚つり公園|釣り桟橋|マリーナシティ.*釣り公園|海峡釣り公園|とっとパーク/;
+const isFacilityOf = (s: (typeof fishingSpots)[number], key: FacilityKey) =>
+  key === "umizuri"
+    ? !s.isManagedPond && UMIZURI_NAME.test(s.name) && !/跡/.test(s.name)
+    : !!s.isManagedPond && facilityLabel(s) === FACILITIES[key].label;
 const facilitySpots = (key: FacilityKey) =>
-  fishingSpots.filter((s) => s.isManagedPond && facilityLabel(s) === FACILITIES[key].label && openThisMonth(s) && snsSafe(s));
+  fishingSpots.filter((s) => isFacilityOf(s, key) && openThisMonth(s) && snsSafe(s));
 
 // 釣り人口（検索需要）の大きい県を優先する
 const DEMAND_TIER1 = new Set(["tokyo", "kanagawa", "chiba", "osaka", "hyogo", "aichi", "shizuoka", "fukuoka"]);
@@ -210,7 +238,7 @@ const FOCUS_FISH = new Set(["aoriika", "tachiuo", "buri", "sawara", "inada"]);
 // 重点お題どうしは「最後に使ってから一番間が空いたもの」を優先して全部を均等に回す（--history の台帳を使う）。
 const WINTER_FOCUS = ["managed", "tsuribori", "kaijo", "kobudai", "wakasagi", "kasago", "mebaru", "magochi", "hirame",
   // 同日追加: 12月にデータがそろっていて冬に狙える定番（クロダイ・メジナ・シーバス・アイナメ・サヨリ）と、12月が旬で地域需要の強いハタハタ（秋田）
-  "kurodai", "mejina", "suzuki", "ainame", "sayori", "hatahata"];
+  "kurodai", "mejina", "suzuki", "ainame", "sayori", "hatahata", "umizuri"];
 const MONTH_FOCUS: Record<number, string[]> = { 12: WINTER_FOCUS, 1: WINTER_FOCUS, 2: WINTER_FOCUS };
 // 何本前まで遡って使用履歴を見るか（重点お題の数より十分大きく）
 const FOCUS_HISTORY = 30;
@@ -334,10 +362,25 @@ for (const slug of WIDE_AREA_FISH) {
 // 3) 施設（重点お題の月だけ。--fish managed 等で強制も可）
 for (const key of Object.keys(FACILITIES) as FacilityKey[]) {
   if (!(focusSet.has(key) || forcedFish === key)) continue;
-  for (const g of areaGroups(facilitySpots(key), false)) {
+  for (const g of areaGroups(facilitySpots(key), key === "umizuri")) {
     candidates.push({ kind: "facility", key, name: FACILITIES[key].label, area: g.area, count: g.count,
       popularity: 10, isPeakMonth: true });
   }
+}
+
+// 4) 事前チェックで確かめた釣り場だけで作るお題。1)〜3) の候補（6件の下限や地方のまとめ方）は使わない
+if (onlySpots.size > 0) {
+  const a = forcedPref ? areaBySlug(forcedPref) : null;
+  const fish = forcedFish ? fishBySlug.get(forcedFish) : undefined;
+  if (!a || !forcedFish || (!fish && !isFacilityKey(forcedFish))) {
+    console.error(`--only-spots には正しい --pref と --fish が要ります: pref=${forcedPref ?? "-"} fish=${forcedFish ?? "-"}`);
+    process.exit(2);
+  }
+  candidates.length = 0;
+  candidates.push(isFacilityKey(forcedFish)
+    ? { kind: "facility", key: forcedFish, name: FACILITIES[forcedFish].label, area: a, count: onlySpots.size, popularity: 10, isPeakMonth: true }
+    : { kind: "fish", key: fish!.slug, name: fish!.name, area: a, count: onlySpots.size,
+      popularity: fish!.popularity ?? 99, isPeakMonth: fish!.peakMonths?.includes(monthNum) ?? false });
 }
 
 const scored = candidates
@@ -396,6 +439,8 @@ function buildRanking(c: Candidate): Ranked[] {
   } else {
     ordered = matchingSpots(c.area, c.key);
   }
+  // 確かめた釣り場だけに絞る。禁止・休業の除外（snsSafe）と魚・月の条件は、ここまでに同じ強さで掛かっている
+  if (onlySpots.size > 0) ordered = ordered.filter((x) => onlySpots.has(x.spot.slug));
   // スコア上位20件の中から写真ありを優先して10件選び、最終的な並びはスコア順を保つ
   const seenPlace: string[] = [];
   const pool = ordered
@@ -417,12 +462,23 @@ if (pickIndex < 0) pickIndex = 0;
 const pick = scored[pickIndex].c;
 const area = pick.area;
 const ranked = buildRanking(pick);
+if (onlySpots.size > 0) {
+  // 確かめた釣り場が、禁止・魚・月などの条件で落ちたら知らせる。3件に届かなければ作らない
+  const used = new Set(ranked.map((x) => x.spot.slug));
+  const dropped = [...onlySpots].filter((x) => !used.has(x));
+  if (dropped.length) console.error(`載せない（掲載条件に合わない・同じ場所の重複）: ${dropped.join(", ")}`);
+  if (ranked.length < MIN_CONFIRMED) {
+    console.error(`確かめた釣り場が${ranked.length}件しか残らないため作りません（${MIN_CONFIRMED}件から）: ${area.slug}/${pick.key}`);
+    process.exit(2);
+  }
+}
 
 const cityOf = (s: Spot) => {
   const a = s.region.areaName || "";
   // 郡の付かない町村（千葉県一宮町・白子町・鋸南町など）と東京の区も町村名・区名で出す。
   // 以前は市・郡が無い住所でエリア名に落ち、白子町が「九十九里・銚子」と出ていた（2026-12-21）
-  const m = (s.address || "").replace(/〒[\d-]+\s*/, "").match(/(?:都|道|府|県)([^町村]+?市(?!市)|.+?郡|[^市郡]+?[区町村])(.+?[区町村])?/);
+  // 市の名前に町・村が入る所（大町市など）と、区名のあとが「市」で始まる住所（新宿区市谷田町）も崩さない（2026-12-30）
+  const m = (s.address || "").replace(/〒[\d-]+\s*/, "").match(/(?:都|道|府|県)((?:十日町|大町|町田|武蔵村山|東村山|村山|村上|羽村|田村|大村)市|[^町村区]+?市(?!市)|.+?郡|[^市郡]+?[区町村])(.+?[区町村])?/);
   const city = m
     ? m[1].endsWith("郡") ? m[2] ?? m[1]
       : m[1].endsWith("市") ? m[1] + (m[2]?.endsWith("区") ? m[2] : "")
@@ -434,6 +490,9 @@ const cityOf = (s: Spot) => {
   return `${p?.nameShort ?? ""} ${city}`.trim();
 };
 
+// 湖・池・沼の釣り場は、データ上の種別が「河川」でも「湖沼」と出す（山中湖・高滝湖など）
+const isLake = (s: Spot) => s.spotType === "river" && /[湖沼池]$/.test(s.name.replace(/（.*?）|\(.*?\)/g, "").trim());
+
 const fishOfPick = pick.kind === "fish" ? fishBySlug.get(pick.key) : undefined;
 const fishMethod = fishOfPick?.fishingMethods?.find((m) => m.difficulty === "beginner") ?? fishOfPick?.fishingMethods?.[0];
 const method = pick.kind === "facility" && isFacilityKey(pick.key)
@@ -442,7 +501,9 @@ const method = pick.kind === "facility" && isFacilityKey(pick.key)
     ? { name: fishMethod.methodName, tips: fishMethod.tips.slice(0, 3), hook: fishMethod.tackle.hookOrLure }
     : null;
 
-const url = pick.kind === "facility"
+const url = pick.key === "umizuri"
+  ? `https://tsurispot.com/spot-type/pier${area.scope === "pref" ? `/${area.slug}` : ""}`
+  : pick.kind === "facility"
   ? `https://tsurispot.com/managed-ponds${area.scope === "pref" ? `/${area.slug}` : ""}`
   : area.scope === "pref"
     ? `https://tsurispot.com/prefecture/${area.slug}/${month.slug}/${pick.key}`
@@ -451,18 +512,20 @@ const url = pick.kind === "facility"
 const out = {
   date: dateStr,
   kind: pick.kind,
+  // 1件ずつ確かめた釣り場だけで作った（順位ではなく「○選」と書く）
+  confirmed: onlySpots.size > 0,
   month: { num: monthNum, name: month.name, slug: month.slug },
   // 台帳・ファイル名の互換のため、範囲は pref、施設キーは fish に入れる
   pref: { slug: area.slug, name: area.name, short: area.short, scope: area.scope },
-  fish: { slug: pick.key, name: pick.name, isPeakMonth: pick.isPeakMonth, category: fishOfPick?.category ?? (pick.key === "kaijo" ? "sea" : "freshwater") },
+  fish: { slug: pick.key, name: pick.name, isPeakMonth: pick.isPeakMonth, category: fishOfPick?.category ?? (pick.key === "kaijo" || pick.key === "umizuri" ? "sea" : "freshwater") },
   url,
   totalSpots: pick.count,
   method,
   spots: ranked.map(({ spot, isPeak }) => {
     // 「一緒に」はその月に釣れる魚だけ（2026-12-21 千葉ヒラメTOP8で、12月の保田港・飯岡港に夏の魚「アジ・イワシ」が出ていた）。
-    // 施設お題は月を問わない（放流魚の一覧のため）
+    // 施設お題は月を問わない（放流魚の一覧のため）。海釣り施設は放流ではないので月で絞る
     const others = spot.catchableFish
-      .filter((cf) => pick.kind === "facility" || isMonthInRange(monthNum, cf.monthStart, cf.monthEnd))
+      .filter((cf) => (pick.kind === "facility" && pick.key !== "umizuri") || isMonthInRange(monthNum, cf.monthStart, cf.monthEnd))
       .map((cf) => cf.fish.name)
       .filter((n, i, arr) => n !== pick.name && arr.indexOf(n) === i)
       .slice(0, 2);
@@ -481,13 +544,13 @@ const out = {
     // 「(二次情報)」は社内向けの注記なので画像に出さない
     const fee = pick.kind === "facility" ? feeShortText(spot)?.replace(/[（(]二次情報[）)]/g, "").trim() : undefined;
     const note = pick.kind === "facility"
-      ? [others.join("・"), fee && fee.length <= 14 ? fee : ""].filter(Boolean).join("｜")
+      ? [others.join("・"), fee && fee.length <= 14 && !fee.includes("回数券") ? fee : ""].filter(Boolean).join("｜")
       : others.length ? "一緒に: " + others.join("・") : "";
     return {
       name: spot.name.replace(/（.*?）|\(.*?\)/g, "").trim(),
       slug: spot.slug,
       city: cityOf(spot),
-      type: pick.kind === "facility" ? facilityLabel(spot) : SPOT_TYPE_LABELS[spot.spotType] ?? "",
+      type: pick.key === "umizuri" ? "海釣り公園" : pick.kind === "facility" ? facilityLabel(spot) : isLake(spot) ? "湖沼" : SPOT_TYPE_LABELS[spot.spotType] ?? "",
       difficulty,
       isPeak,
       others,
