@@ -538,11 +538,11 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "kuji-osanai-river-a13": {
     fishingBan: {
       scope: "partial",
-      reason: "久慈川漁業協同組合の遊漁規則（岩手県が公開）では、久慈川の湊橋の下流端と夏井川の流出口から久慈川の河口までの区域で、9月1日から翌年2月末日まで釣りなどの遊漁が禁止されています。また岩手県の規則により、同じ期間、久慈川の河口から半径800mの海ではサケをとることができません。",
-      sourceUrls: ["https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/008/532/0901kujikawakisoku.pdf", "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/035/462/r7.6.1_iwateken_tyouseikisoku.pdf"],
+      reason: "久慈川漁業協同組合の遊漁規則（岩手県が公開）では、久慈川の湊橋の下流端と夏井川の流出口から久慈川の河口までの区域で、9月1日から翌年2月末日まで釣りなどの遊漁が禁止されています。また岩手県の規則により、同じ期間、久慈川の河口から半径800mの海ではサケをとることができません。久慈川漁協は2025年3月31日に解散して漁業権がなくなったため、川の禁止が今も続いているかは確かめられていません。",
+      sourceUrls: ["https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/008/532/0901kujikawakisoku.pdf", "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/035/462/r7.6.1_iwateken_tyouseikisoku.pdf", "https://www.jfa.maff.go.jp/j/enoki/attach/pdf/gyogyouken_jouhou3-455.pdf"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※久慈川の湊橋から河口までの区域は、9月1日から翌年2月末日まで遊漁禁止です。長内川の河口周辺で釣るときは、禁止区域に入らないよう久慈川漁協に確かめてください。",
+    notice: "※久慈川の湊橋から河口までの区域は、漁協の規則で9月1日から翌年2月末日まで遊漁禁止とされてきました。漁協は2025年に解散しました。長内川の河口周辺で釣る前に、今の決まりを岩手県か現地の標識で確かめてください。",
   },
   // 宮古市津軽石川河口
   "miyako-tsugaruishigawa-kakou": {

@@ -225,7 +225,7 @@ export const freshwaterSpotsChubuAdd: FishingSpot[] = [
     latitude: 36.7103, longitude: 137.2444, address: "〒930-0911 富山県富山市本郷島",
     accessInfo: "北陸道立山ICから約10分。あいの風とやま鉄道水橋駅から車で約5分。",
     region: lr("r770"), spotType: "river", difficulty: "advanced",
-    isFree: false, feeDetail: "遊漁券 大人1,500円（1日）",
+    isFree: true, feeDetail: "漁協の遊漁券はいりません",
     hasParking: true, parkingDetail: "河川敷に駐車スペースあり",
     hasToilet: false, hasConvenienceStore: true, hasFishingShop: true, hasRentalRod: false,
     mainImageUrl: "", images: [],
@@ -271,7 +271,7 @@ export const freshwaterSpotsChubuAdd: FishingSpot[] = [
   // ===== 福井県 =====
   {
     id: "fw-138", name: "足羽川", slug: "asuwa-river",
-    description: "渓流名所・池田町の谷から福井市街へ流れ下る九頭竜川の支流。上流の池田町周辺はイワナ・ヤマメの魚影が濃く、3〜9月の渓流シーズンは朝マヅメのエサ釣り・ルアーが本命。龍双ヶ滝周辺は特に景色が良く、上流から釣り下がるスタイルが定番だ。6〜10月はアユの友釣りも楽しめる。遊漁券は大人1日1,200円と手頃で、池田町各所に駐車スペースとトイレがある。北陸道福井ICから約40分。上流部は道路が狭くクマの出没にも注意。福井市街の中流域は桜の名所で、春は花見を兼ねた釣行も気持ちがいい。",
+    description: "渓流名所・池田町の谷から福井市街へ流れ下る九頭竜川の支流。上流の池田町周辺はイワナ・ヤマメの魚影が濃く、3〜9月の渓流シーズンは朝マヅメのエサ釣り・ルアーが本命。龍双ヶ滝周辺は特に景色が良く、上流から釣り下がるスタイルが定番だ。6〜10月はアユの友釣りも楽しめる。釣りには遊漁券が必要で、池田町各所に駐車スペースとトイレがある。北陸道福井ICから約40分。上流部は道路が狭くクマの出没にも注意。福井市街の中流域は桜の名所で、春は花見を兼ねた釣行も気持ちがいい。",
     latitude: 35.8625, longitude: 136.1858, address: "〒910-2511 福井県今立郡池田町稲荷36-25-1",
     accessInfo: "北陸道福井ICから約40分。JR福井駅から車で約40分。",
     region: lr("r772"), spotType: "river", difficulty: "intermediate",
@@ -370,7 +370,7 @@ export const freshwaterSpotsChubuAdd: FishingSpot[] = [
     latitude: 36.7500, longitude: 137.3417, address: "〒937-0842 富山県魚津市吉野",
     accessInfo: "北陸道滑川ICから約5分。あいの風とやま鉄道滑川駅から車で約5分。",
     region: lr("r779"), spotType: "river", difficulty: "advanced",
-    isFree: false, feeDetail: "遊漁券 大人1,300円（1日）",
+    isFree: true, feeDetail: "漁協の遊漁券はいりません",
     hasParking: true, parkingDetail: "河川敷に駐車スペースあり",
     hasToilet: false, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: [],
@@ -413,7 +413,7 @@ export const freshwaterSpotsChubuAdd: FishingSpot[] = [
   },
   {
     id: "fw-144", name: "真名川", slug: "managawa-river",
-    description: "福井県大野市を流れる九頭竜川の支流。九頭竜川との合流点付近は6〜10月のアユ友釣りの好ポイントで、上流の真名川ダム（麻那姫湖）周辺では3〜9月にイワナのエサ釣りやヤマメのルアーの渓流釣りが楽しめる。遊漁券は大人1,200円（1日）と手頃で、時間帯は朝マヅメが特に有望。河川沿いに駐車スペースがあり、JR越前大野駅から車で約10分、北陸道福井ICから約40分。天空の城で知られる越前大野の城下町観光と組み合わせた釣行も人気がある。ダムの放水による増水と、上流部でのクマの出没には注意したい。",
+    description: "福井県大野市を流れる九頭竜川の支流。九頭竜川との合流点付近は6〜10月のアユ友釣りの好ポイントで、上流の真名川ダム（麻那姫湖）周辺では3〜9月にイワナのエサ釣りやヤマメのルアーの渓流釣りが楽しめる。釣りには遊漁券が必要で、時間帯は朝マヅメが特に有望。河川沿いに駐車スペースがあり、JR越前大野駅から車で約10分、北陸道福井ICから約40分。天空の城で知られる越前大野の城下町観光と組み合わせた釣行も人気がある。ダムの放水による増水と、上流部でのクマの出没には注意したい。",
     latitude: 35.9850, longitude: 136.4850, address: "〒912-0084 福井県大野市中野40",
     accessInfo: "北陸道福井ICから約40分。JR越前大野駅から車で約10分。",
     region: lr("r781"), spotType: "river", difficulty: "intermediate",

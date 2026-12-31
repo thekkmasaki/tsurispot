@@ -23,6 +23,13 @@ import { FUKUSHIMA_COOPS, FUKUSHIMA_SPOT_LINKS } from "./fukushima";
 import { YAMAGATA_COOPS, YAMAGATA_SPOT_LINKS } from "./yamagata";
 import { MIYAGI_COOPS, MIYAGI_SPOT_LINKS } from "./miyagi";
 import { NIIGATA_COOPS, NIIGATA_SPOT_LINKS } from "./niigata";
+import { HOKKAIDO_COOPS, HOKKAIDO_SPOT_LINKS } from "./hokkaido";
+import { AOMORI_COOPS, AOMORI_SPOT_LINKS } from "./aomori";
+import { IWATE_COOPS, IWATE_SPOT_LINKS } from "./iwate";
+import { AKITA_COOPS, AKITA_SPOT_LINKS } from "./akita";
+import { TOYAMA_COOPS, TOYAMA_SPOT_LINKS } from "./toyama";
+import { ISHIKAWA_COOPS, ISHIKAWA_SPOT_LINKS } from "./ishikawa";
+import { FUKUI_COOPS, FUKUI_SPOT_LINKS } from "./fukui";
 
 export type { InlandFisheryCoop, InlandFisherySpotLink } from "./types";
 
@@ -52,6 +59,13 @@ const PREFECTURES: { coops: InlandFisheryCoop[]; links: Record<string, InlandFis
   { coops: YAMAGATA_COOPS, links: YAMAGATA_SPOT_LINKS },
   { coops: MIYAGI_COOPS, links: MIYAGI_SPOT_LINKS },
   { coops: NIIGATA_COOPS, links: NIIGATA_SPOT_LINKS },
+  { coops: HOKKAIDO_COOPS, links: HOKKAIDO_SPOT_LINKS },
+  { coops: AOMORI_COOPS, links: AOMORI_SPOT_LINKS },
+  { coops: IWATE_COOPS, links: IWATE_SPOT_LINKS },
+  { coops: AKITA_COOPS, links: AKITA_SPOT_LINKS },
+  { coops: TOYAMA_COOPS, links: TOYAMA_SPOT_LINKS },
+  { coops: ISHIKAWA_COOPS, links: ISHIKAWA_SPOT_LINKS },
+  { coops: FUKUI_COOPS, links: FUKUI_SPOT_LINKS },
 ];
 
 export const inlandFisheryCoops: InlandFisheryCoop[] = PREFECTURES.flatMap((p) => p.coops);

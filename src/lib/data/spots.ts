@@ -18,6 +18,7 @@ import { RIVERS_NAGANO_YAMANASHI_LIMITS } from "./spot-ban-rivers-nagano-yamanas
 import { RIVERS_WEST_LIMITS } from "./spot-ban-rivers-west";
 import { RIVERS_KANTO_TOKAI_LIMITS } from "./spot-ban-rivers-kanto-tokai";
 import { RIVERS_TOHOKU_S_LIMITS } from "./spot-ban-rivers-tohoku-s";
+import { RIVERS_TOHOKU_N_LIMITS } from "./spot-ban-rivers-tohoku-n";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
 import { applyPondVerifications } from "./managed-pond-verification";
@@ -331,6 +332,7 @@ function applyFishingLimits(spots: FishingSpot[]): FishingSpot[] {
       RIVERS_NAGANO_YAMANASHI_LIMITS[spot.slug] ??
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
       RIVERS_WEST_LIMITS[spot.slug];
 =======
       RIVERS_KANTO_TOKAI_LIMITS[spot.slug];
@@ -338,6 +340,9 @@ function applyFishingLimits(spots: FishingSpot[]): FishingSpot[] {
 =======
       RIVERS_TOHOKU_S_LIMITS[spot.slug];
 >>>>>>> feature/rivers-tohoku-s
+=======
+      RIVERS_TOHOKU_N_LIMITS[spot.slug];
+>>>>>>> feature/rivers-tohoku-n
     if (!limit) return spot;
     if (!limit.forbidden?.includes("night")) return { ...spot, fishingLimit: limit };
     // 夜に入れない場所で「夜 20:00〜23:00」や夜釣りの心得を出さない

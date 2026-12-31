@@ -10,6 +10,7 @@ import { RIVERS_WEST_OVERRIDES } from "./spot-ban-rivers-west";
 import { RIVERS_KINKI_OVERRIDES } from "./spot-ban-rivers-kinki";
 import { RIVERS_KANTO_TOKAI_OVERRIDES } from "./spot-ban-rivers-kanto-tokai";
 import { RIVERS_TOHOKU_S_OVERRIDES } from "./spot-ban-rivers-tohoku-s";
+import { RIVERS_TOHOKU_N_OVERRIDES } from "./spot-ban-rivers-tohoku-n";
 
 /**
  * 釣り禁止の監査結果（2026-11）。重複統合後の slug → 禁止情報。spots.ts の applyBanOverrides で適用する。
@@ -1324,4 +1325,5 @@ export const spotBanOverrides: Record<string, SpotBanOverride> = {
   ...RIVERS_KINKI_OVERRIDES,
   ...RIVERS_KANTO_TOKAI_OVERRIDES,
   ...RIVERS_TOHOKU_S_OVERRIDES,
+  ...RIVERS_TOHOKU_N_OVERRIDES,
 };

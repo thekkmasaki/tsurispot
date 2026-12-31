@@ -150,7 +150,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
   },
   {
     id: "fw-524", name: "岩洞湖", slug: "iwate-gandoko-lake",
-    description: "岩手県盛岡市薮川の山あいに広がる人造湖で、東北を代表するワカサギ釣りのメッカ。厳寒期の1〜3月は結氷した湖面での氷上穴釣りが最盛期を迎え、テント内で暖を取りながらの数釣りが楽しめる。5〜9月はイワナがルアーで狙え、周囲を原生林に囲まれた静かな環境も魅力だ。遊漁券は玉山漁協の日券600円で、湖畔には無料駐車場とトイレを完備。東北自動車道盛岡ICから約40分と車でのアクセスも良好。氷上釣りは解禁日と氷の状態を必ず確認し、防寒装備を万全に整えて向かいたい初心者向けフィールド。",
+    description: "岩手県盛岡市薮川の山あいに広がる人造湖で、東北を代表するワカサギ釣りのメッカ。厳寒期の1〜3月は結氷した湖面での氷上穴釣りが最盛期を迎え、テント内で暖を取りながらの数釣りが楽しめる。5〜9月はイワナがルアーで狙え、周囲を原生林に囲まれた静かな環境も魅力だ。釣りには岩洞湖漁協の遊漁券が必要で、湖畔には無料駐車場とトイレを完備。東北自動車道盛岡ICから約40分と車でのアクセスも良好。氷上釣りは解禁日と氷の状態を必ず確認し、防寒装備を万全に整えて向かいたい初心者向けフィールド。",
     latitude: 39.8072, longitude: 141.2661, address: "岩手県盛岡市薮川字外山",
     accessInfo: "東北自動車道盛岡ICから約40分。",
     region: lr("r5105"), spotType: "river", difficulty: "beginner",
@@ -167,7 +167,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:00", springSunset: "18:25", summerSunrise: "04:10", summerSunset: "19:10", autumnSunrise: "05:10", autumnSunset: "17:15", winterSunrise: "06:50", winterSunset: "16:15", tip: "冬のワカサギは朝イチが好調。テント・暖房器具を準備すると快適。" },
-    safetyLevel: "caution", safetyNotes: ["遊漁券必要（玉山漁協）", "氷上釣りは解禁日と氷の状態を必ず確認", "防寒装備は万全に"],
+    safetyLevel: "caution", safetyNotes: ["遊漁券必要（岩洞湖漁協）", "氷上釣りは解禁日と氷の状態を必ず確認", "防寒装備は万全に"],
   },
   {
     id: "fw-525", name: "白樺湖", slug: "nagano-shirakabako-lake",
@@ -215,7 +215,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
   },
   {
     id: "fw-527", name: "九頭竜湖", slug: "fukui-kuzuryuko-lake",
-    description: "遊漁券は日券大人1,500円、イワナやヤマメは流入河川との合流点が好ポイント。福井県大野市にある九頭竜ダムのダム湖で、渓流魚の釣期は3月から9月。周囲の山々は紅葉の名所でもあり、秋の釣行は景色も楽しめる。九頭竜川本流の鮎釣りと合わせて訪れる人も多い。",
+    description: "釣りには奥越漁協の遊漁券が必要で、イワナやヤマメは流入河川との合流点が好ポイント。福井県大野市にある九頭竜ダムのダム湖で、渓流魚の釣期は3月から9月。周囲の山々は紅葉の名所でもあり、秋の釣行は景色も楽しめる。九頭竜川本流の鮎釣りと合わせて訪れる人も多い。",
     latitude: 35.9228, longitude: 136.6767, address: "福井県大野市長野",
     accessInfo: "東海北陸自動車道白鳥ICから約30分。JR九頭竜線九頭竜湖駅から徒歩約15分。",
     region: lr("r5110"), spotType: "river", difficulty: "intermediate",
@@ -233,7 +233,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:20", springSunset: "18:25", summerSunrise: "04:40", summerSunset: "19:10", autumnSunrise: "05:30", autumnSunset: "17:15", winterSunrise: "06:55", winterSunset: "16:40", tip: "九頭竜川本流の鮎シーズンと合わせて計画すると充実した釣行に。" },
-    safetyLevel: "caution", safetyNotes: ["遊漁券必要（九頭竜川漁協）", "ダム放水に注意"],
+    safetyLevel: "caution", safetyNotes: ["遊漁券必要（奥越漁協）", "ダム放水に注意"],
   },
   {
     id: "fw-528", name: "釜房ダム（釜房湖）", slug: "miyagi-kamafusa-dam-lake",
