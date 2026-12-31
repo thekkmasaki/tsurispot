@@ -75,7 +75,7 @@ export async function generateMetadata({
   const metaMethodMap = new Map<string, number>();
   for (const spot of spots) {
     const cf = spot.catchableFish.find((c) => c.fish.slug === fishSlug);
-    if (cf) metaMethodMap.set(cf.method, (metaMethodMap.get(cf.method) || 0) + 1);
+    if (cf?.method) metaMethodMap.set(cf.method, (metaMethodMap.get(cf.method) || 0) + 1);
   }
   const metaTopMethods = Array.from(metaMethodMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([m]) => m);
   // 初心者向け（難易度やさしい）スポット数を実データから集計し、description の訴求に使う（CTR向上・捏造なし）
@@ -167,7 +167,8 @@ export default async function PrefectureFishPage({ params }: PageProps) {
   // 釣り方別に集計
   const methodMap = new Map<string, number>();
   for (const { catchInfo } of spotsWithCatchInfo) {
-    if (catchInfo) {
+    // 釣り方が空の登録（出典で確かめられなかったもの）は数えない。空のまま文に入れると「〜では で狙える」と欠ける
+    if (catchInfo?.method) {
       const m = catchInfo.method;
       methodMap.set(m, (methodMap.get(m) || 0) + 1);
     }
