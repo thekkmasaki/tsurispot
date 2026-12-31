@@ -6,8 +6,8 @@
 
 | 判定 | 公式で確認 | 未確認情報 | 計 |
 |---|---|---|---|
-| 全面禁止 | 12 | 0 | 12 |
-| 一部禁止 | 14 | 0 | 14 |
+| 全面禁止 | 11 | 0 | 11 |
+| 一部禁止 | 15 | 0 | 15 |
 | 釣り方・時間・期間の制限 | 1 | 0 | 1 |
 | 見つからない | | | 48 |
 
@@ -30,7 +30,6 @@
 | 酒田北港緑地 | sakata-kitako-ryokuchi-a11 | 全面禁止 | 公式 | 2026-07-10 | <https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/index.html> <https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/sisetugaiyou.html> | 北港緑地が酒田港の施設であることは県の「酒田港の施設」で確認。緑地だけを名指しした釣りの案内（可・不可とも）は見つからない。展望台のページにも釣りの記載なし |
 | 鶴岡市小波渡漁港堤防 | tsuruoka-kobato-breakwater-a12 | 全面禁止 | 公式 | 2024-10-08 | <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/9gatsu/0610753.html> <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/4gatsu/0610126.html> <https://www.pref.yamagata.jp/documents/35612/h26-1.pdf> | 釣りサイト（2024-08更新）も堤防は立入禁止と記載。座標は北へずれている |
 | 鶴岡市由良漁港北堤防 | tsuruoka-yura-north-breakwater-a13 | 全面禁止 | 公式 | 2024-10-08 | <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/9gatsu/0610753.html> <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/4gatsu/0610126.html> <https://www.pref.yamagata.jp/documents/35612/h26-1.pdf> | 名前・座標とも由良漁港の防波堤。釣堀は2026年は4/18〜10/18の土日祝と海水浴期間に営業（鶴岡市） |
-| 酒田市日和山公園下海岸 | sakata-hiyoriyama-beach-a13 | 全面禁止 | 公式 | 2026-07-10 | <https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/index.html> <https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/sisetugaiyou.html> <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2026nen/4gatsu/0810107.html> | 本文は「海岸線・サーフ」と書くが、公園の下は酒田港で砂浜は見当たらない（港の外の浜を指すつもりなら当てはまらない）。type=surf も要確認 |
 | 鶴岡市由良漁港 | tsuruoka-yura-port | 一部禁止 | 公式 | 2024-10-08 | <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/9gatsu/0610753.html> <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/4gatsu/0610126.html> <https://www.pref.yamagata.jp/documents/35612/h26-1.pdf> | 由良には有料の由良海洋釣堀がある（鶴岡市・県も代わりとして紹介） |
 | 吹浦漁港 | fukura-gyokou | 一部禁止 | 公式 | 2024-10-08 | <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/9gatsu/0610753.html> <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/4gatsu/0610099.html> <https://www.pref.yamagata.jp/documents/35612/h26-1.pdf> | 第三防波堤（第3防波堤）には立入防止柵。2025年8月の県民の声では漁港内の立入禁止の看板が増えたとの指摘。釣りサイト(2026-10)も河口側と外洋側の堤防は立入禁止と書く |
 | 鼠ヶ関弁天島 | nezugaseki-bentenjima | 一部禁止 | 公式 | 2026-07-10 | <https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/index.html> <https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/nezugaiyou.html> | 個人の旅行ブログ（2024-11-13）に、灯台側の先がバリケードで進入禁止との記述1件。島の外側の磯が港の区域に入るかは公式に確認できず。県の概要は「港を囲む大小の小島」の一つとしている |
@@ -45,6 +44,7 @@
 | 酒田市飛島法木港 | sakata-tobishima-houki-port-a12 | 一部禁止 | 公式 | 2024-10-08 | <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/9gatsu/0610753.html> <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/4gatsu/0610126.html> <https://www.pref.yamagata.jp/documents/35612/h26-1.pdf> | 県管理の第4種漁港（勝浦・中村・法木の3地区）。酒田市の観光サイトは「島全体が釣り場、防波堤も向く」と書いており（日付なし）、県の回答と食い違う。島での実際の運用は確認できず |
 | 酒田市宮海漁港 | sakata-miyaumi-port-a13 | 一部禁止 | 公式 | 2026-07-10 | <https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/index.html> <https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/sisetugaiyou.html> <https://www.pref.yamagata.jp/documents/35612/h26-1.pdf> | 漁港の実在が確認できない。港を指すなら酒田港の北港地区（宮海ふ頭）で full。水路の海水浴場側を指す可能性があり partial |
 | 酒田市飛島中村漁港 | sakata-tobishima-nakamura-port-a13 | 一部禁止 | 公式 | 2024-10-08 | <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/9gatsu/0610753.html> <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2024nen/4gatsu/0610126.html> <https://www.pref.yamagata.jp/documents/35612/h26-1.pdf> | 県管理の第4種漁港（勝浦・中村・法木の3地区）。酒田市の観光サイトは「島全体が釣り場、防波堤も向く」と書いており（日付なし）、県の回答と食い違う。島での実際の運用は確認できず |
+| 酒田市日和山公園下海岸 | sakata-hiyoriyama-beach-a13 | 一部禁止 | 公式 | 2026-07-10 | <https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/index.html> <https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/sisetugaiyou.html> <https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2026nen/4gatsu/0810107.html> | 本文は「海岸線・サーフ」と書くが、公園の下は酒田港で砂浜は見当たらない（港の外の浜を指すつもりなら当てはまらない）。type=surf も要確認 ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
 | 遊佐町月光川河口サーフ | yuza-gakkogawa-surf-a12 | 制限 | 公式 | 令和8年版 | <https://www.pref.yamagata.jp/documents/20398/r8fishingrule.pdf> | 県の冊子「水産動植物の採捕禁止区域」の表（規則37条）。河口と海の境の線は未確認。海側は同じ時期に網漁具だけ禁止（39条）で竿釣りは対象外。川に入るには遊漁証も要る |
 
 ## 見つからなかった場所

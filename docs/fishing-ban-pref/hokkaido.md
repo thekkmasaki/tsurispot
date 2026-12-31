@@ -6,8 +6,8 @@
 
 | 判定 | 公式で確認 | 未確認情報 | 計 |
 |---|---|---|---|
-| 全面禁止 | 7 | 0 | 7 |
-| 一部禁止 | 17 | 14 | 31 |
+| 全面禁止 | 5 | 0 | 5 |
+| 一部禁止 | 19 | 14 | 33 |
 | 釣り方・時間・期間の制限 | 16 | 0 | 16 |
 | 見つからない | | | 86 |
 
@@ -19,19 +19,18 @@
 
 | 釣り場 | slug | 判定 | 根拠 | 資料の日付 | 出典 | 残る疑問 |
 |---|---|---|---|---|---|---|
-| 苫小牧東港フェリーターミナル周辺 | tomakomai-east-ferry | 全面禁止 | 公式 | 2026-12-31閲覧 | <https://www.jptmk.com/040citizens/05keepoff.html> <https://www.jptmk.com/040citizens/07fishing.html> | ふ頭全体の立入禁止と「釣り可能は1か所だけ」の組み合わせで判断。この場所の名を挙げた禁止文はない。慎重にするなら partial も可。既存の tomakomai-higashi-ko は partial。 |
 | 小樽港南防波堤 | otaru-minami-bouchatei6 | 全面禁止 | 公式 | 2026-02-10 | <https://www.city.otaru.lg.jp/docs/2026011900021/> | 既存の otaru-south-breakwater と同じ防波堤（重複の可能性）。 |
 | 枝幸港 | esashi-port | 全面禁止 | 公式 | 令和8年4月1日〜令和9年3月31日の制限 | <https://www.esashi.jp/life/public_property/suisan.html> <https://www.esashi.jp/files/00003600/00003637/20260304152533.pdf> | 年度ごとの制限のため、2027年4月に更新の確認が要る。令和8年度は全岸壁が工事作業ヤードになる年で、来年度は一部が開く可能性もある。同じ町のオホーツク枝幸漁港などは別の港。 |
 | 留萌港南防波堤 | rumoi-south-breakwater-a10 | 全面禁止 | 公式 | 2025-04-30 | <https://www.e-rumoi.jp/keizai/kei_00017.html> | 本文は秋のサケ釣りの名所と紹介しており、差し替えが要る。 |
 | 白老漁港 | shiraoi-gyokou-e8 | 全面禁止 | 公式 | 2021-11-11 | <https://www.town.shiraoi.hokkaido.jp/docs/page2021111100012.html> <https://www.town.shiraoi.hokkaido.jp/docs/page2018110600018.html> | 道の漁港一覧に「白老漁港」はなく（白老町の漁港は登別漁港だけ）、白老港のことと判断。既存の shiraoi-kou6 と重複の可能性。座標は白老港より北東にずれている。 |
 | 網走港帽子岩 | abashiri-boushiiwa6 | 全面禁止 | 公式 | 2026-09-15 | <https://www.city.abashiri.hokkaido.jp/soshiki/22/2472.html> <https://www.city.abashiri.hokkaido.jp/uploaded/attachment/15926.jpg> | 区域図の画像を目で見て、帽子岩全体と前後の防波堤が赤（立入禁止区域）と確認。船からの釣りには触れていない。 |
-| 苫小牧東港フェンス前 | tomakomai-higashi-fence-e8 | 全面禁止 | 公式 | 2026-12-31閲覧 | <https://www.jptmk.com/040citizens/05keepoff.html> <https://www.jptmk.com/040citizens/07fishing.html> | ふ頭全体の立入禁止と「釣り可能は1か所だけ」の組み合わせで判断。この場所の名を挙げた禁止文はない。慎重にするなら partial も可。既存の tomakomai-higashi-ko は partial。 |
 | 瀬棚漁港 | setana-gyoko | 一部禁止 | 公式 | 制限期間 令和8年9月8日〜11月20日 | <https://www.town.setana.lg.jp/industry/suisanrinmu/post_1880.html> | 住所（瀬棚区本町）と三本杉岩の記述から瀬棚港のことと判断。座標は約4km南にずれている。setana-kou6 と重複の可能性。 |
 | 瀬棚港 | setana-kou6 | 一部禁止 | 公式 | 制限期間 令和8年9月8日〜11月20日 | <https://www.town.setana.lg.jp/industry/suisanrinmu/post_1880.html> | 画像の掲示を目で読んだ。「ご遠慮願います」というお願いの形。毎年続くかは不明。 |
 | 余市港 | yoichi-port | 一部禁止 | 未確認情報 | 2026-07-28更新／2022-05-20更新 | <https://uosoku.com/home/hokai/dounan/yoichi/> <https://tsuriba.info/spot/1262> | 「余市港 釣り全面禁止？」（2024-02、fishing.k-networks.jp）と「余市港 釣り禁止区域」（eto-juku.com）という記事が検索に出るが、どちらも開けなかった。禁止の範囲がさらに広い可能性があり、余市町か余市郡漁協への確認が望ましい。余市川の河口規制は港から約1.3km離れている。 |
 | 函館港 | hakodate-kou | 一部禁止 | 公式 | 2025-01-28 | <https://www.city.hakodate.hokkaido.jp/citizensvoice/docs/2025012200017/> <https://www.hkd.mlit.go.jp/ky/kk/kuukou/ud49g7000000oxtl-att/ud49g7000000oywh.pdf> | 国の一覧（2020-04時点）では万代・港町・中央・西・若松の各ふ頭が国際埠頭施設。市の「市民の声」の別の2ページ（緑の島、西波止場）は開けなかった。 |
 | 函館港万代ふ頭 | hakodate-bandai-futo-e8 | 一部禁止 | 未確認情報 | 2026-07-21更新 | <https://uosoku.com/home/hokai/dounan/hakodatekou/> <https://tsuriba.info/spot/1234> <https://www.hkd.mlit.go.jp/ky/kk/kuukou/ud49g7000000oxtl-att/ud49g7000000oywh.pdf> | 国の一覧（2020-04時点）は南側第1・正面・北側第1岸壁。釣り団体HBCの入釣禁止ふ頭の一覧にも万代がある。 |
 | 常呂漁港 | tokoro-gyokou | 一部禁止 | 公式 | 2026-07-23 | <https://www.okhotsk.pref.hokkaido.lg.jp/ss/sis/127458.html> | 常呂川の河口規制（左右1,000m・沖合1,000m、6/1〜12/10、さけ・ます）も近い。港が範囲に入るかは地図で未確認。 |
+| 苫小牧東港フェリーターミナル周辺 | tomakomai-east-ferry | 一部禁止 | 公式 | 2026-12-31閲覧 | <https://www.jptmk.com/040citizens/05keepoff.html> <https://www.jptmk.com/040citizens/07fishing.html> | ふ頭全体の立入禁止と「釣り可能は1か所だけ」の組み合わせで判断。この場所の名を挙げた禁止文はない。慎重にするなら partial も可。既存の tomakomai-higashi-ko は partial。 ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
 | 古平漁港 | furubira-gyoko | 一部禁止 | 公式 | ページに日付なし（2026-12-31閲覧） | <https://www.town.furubira.lg.jp/info/detail.php?id=372> | 図の画像は表示されず範囲は未確認。釣りブログ syabero.com/kinshi-250424/（2026-04-14更新）は、2025年3月から原則釣り禁止で、西防波堤と東防波堤の一部だけ容認と書く。公式には確認できず、notice で情報として触れた。 |
 | 室蘭港 | muroran-port | 一部禁止 | 公式 | 2024-08-21／施設一覧は2020-04-01時点 | <https://www.city.muroran.lg.jp/content/?content=933> <https://www.hkd.mlit.go.jp/ky/kk/kuukou/ud49g7000000oxtl-att/ud49g7000000oywh.pdf> | 市の区域図PDFは開いていない。釣りサイト（uosoku、2026-07更新）は北外防波堤も立入禁止とする。釣り文化振興モデル港で、祝津絵鞆の内防波堤などの開放が進行中。 |
 | 室蘭港崎守埠頭 | muroran-sakimori-futou6 | 一部禁止 | 公式 | 2024-08-21 | <https://www.city.muroran.lg.jp/content/?content=933> <https://www.hkd.mlit.go.jp/mr/release/a00ihh000000debg-att/a00ihh000000dxg0.pdf> <https://www.hkd.mlit.go.jp/ky/kk/kuukou/ud49g7000000oxtl-att/ud49g7000000oywh.pdf> | 既存の muroran-sakimori-futo と同じ場所。文は既存の登録に合わせた。第3・第4バースも国際埠頭施設（2020-04時点）。 |
@@ -57,6 +56,7 @@
 | 網走港第4ふ頭 | abashiri-daisi-futo-e8 | 一部禁止 | 公式 | 2026-09-15 | <https://www.city.abashiri.hokkaido.jp/soshiki/22/2472.html> <https://www.city.abashiri.hokkaido.jp/uploaded/attachment/15926.jpg> <https://www.city.abashiri.hokkaido.jp/soshiki/16/2460.html> | 図で第4埠頭1号・2号岸壁と第3埠頭2号岸壁が黄色（立入制限区域）。常に入れないのか、船がいるときだけかは本文に書かれていないため partial。 |
 | 興部漁港 | okoppe-gyoko | 一部禁止 | 公式 | 2026-03-25 | <https://www.okhotsk.pref.hokkaido.lg.jp/ss/sis/119496.html> | 興部川の河口規制（左右500m、5/1〜12/10）は、地図上で港の手前まで。港は約600m離れている。本文は秋のサケに触れている。座標は市街地。 |
 | 苫小牧勇払マリーナ周辺 | tomakomai-yufutsu-marina-a13 | 一部禁止 | 公式 | 2026-12-31閲覧 | <https://www.jptmk.com/040citizens/05keepoff.html> <https://www.jptmk.com/040citizens/07fishing.html> <https://www.pref.hokkaido.lg.jp/fs/1/3/1/2/9/7/1/8/_/P22-P23.pdf> | 安平川の規制は左右1,000m・沖合500m。地図上でマリーナは河口の西へ数百m。東側の親水防波堤は立入可。公園の投げ釣り禁止がマリーナにも及ぶかは不明。 |
+| 苫小牧東港フェンス前 | tomakomai-higashi-fence-e8 | 一部禁止 | 公式 | 2026-12-31閲覧 | <https://www.jptmk.com/040citizens/05keepoff.html> <https://www.jptmk.com/040citizens/07fishing.html> | ふ頭全体の立入禁止と「釣り可能は1か所だけ」の組み合わせで判断。この場所の名を挙げた禁止文はない。慎重にするなら partial も可。既存の tomakomai-higashi-ko は partial。 ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
 | 余市漁港 | yoichi-gyokou-e8 | 制限 | 公式 | 道のページの最終更新 2026-09-07（フィッシングルール2026） | <https://www.pref.hokkaido.lg.jp/fs/1/3/1/2/9/7/1/7/_/P20-P21.pdf> <https://www.pref.hokkaido.lg.jp/sr/ggk/ggs/turi-r-m/rule-manner.html> | 本文が「余市川河口」とするため、河口わきの余市河口漁港とみた。住所の港町は余市港側で、本港は河口から約1.3km。余市港の立入禁止情報は yoichi-port を参照。 道の表の距離は標柱までの目安。さけ・ます以外の釣りは対象外。PDFは画像のためブラウザで表を目で読んだ。 |
 | 函館港緑の島 | hakodate-midorinoshima6 | 制限 | 公式 | 2026年12月の案内を含むページ（2026-12-31閲覧） | <https://www.city.hakodate.hokkaido.jp/docs/2014010700629/> | 夏は日没後も20時まで開いているため、forbidden の night は場所の表示として要判断。12月は花火のため16時から規制の日あり。市は釣りを禁止していない。 |
 | 天塩港 | teshio-kou | 制限 | 公式 | 道のページの最終更新 2026-09-07（フィッシングルール2026） | <https://www.pref.hokkaido.lg.jp/fs/1/3/1/2/9/7/1/8/_/P22-P23.pdf> <https://www.pref.hokkaido.lg.jp/sr/ggk/ggs/turi-r-m/rule-manner.html> | 地図上で港全体が範囲内。本文は「天塩川ではサケ釣りも盛んで秋は特に賑わう」と紹介しているが、川の中のさけ・ます釣りも禁止のため、最優先で直しが要る。 道の表の距離は標柱までの目安。さけ・ます以外の釣りは対象外。PDFは画像のためブラウザで表を目で読んだ。 |

@@ -6,8 +6,8 @@
 
 | 判定 | 公式で確認 | 未確認情報 | 計 |
 |---|---|---|---|
-| 全面禁止 | 0 | 2 | 2 |
-| 一部禁止 | 7 | 0 | 7 |
+| 全面禁止 | 0 | 0 | 0 |
+| 一部禁止 | 7 | 2 | 9 |
 | 釣り方・時間・期間の制限 | 1 | 0 | 1 |
 | 見つからない | | | 14 |
 
@@ -19,15 +19,15 @@
 
 | 釣り場 | slug | 判定 | 根拠 | 資料の日付 | 出典 | 残る疑問 |
 |---|---|---|---|---|---|---|
-| 磯崎港 | isozaki-kou | 全面禁止 | 未確認情報 | 2026-11-12 | <https://uosoku.com/home/kanto/ibaraki/isozaki/> <https://jpcmap.com/fishing/map/ibaraki/ibarakiko/isozaki-port> | 公式の告知は見つからない |
-| 磯崎漁港 | isozaki-gyokou6 | 全面禁止 | 未確認情報 | 2026-11-12 | <https://uosoku.com/home/kanto/ibaraki/isozaki/> <https://jpcmap.com/fishing/map/ibaraki/ibarakiko/isozaki-port> | 公式の告知は見つからない |
 | 大洗磯前海岸 | oarai-isozen-coast | 一部禁止 | 公式 | 掲載日は確認できず | <https://www.oarai-isosakijinja.net/keidai/kamiiso/> | 神社のページに釣りの記述はない。本文の「神磯の鳥居を眺めながらの釣り」は残してよいが、鳥居の岩場へ行かせない注記が要る。隣の大洗港は釣り禁止（表示済み） |
 | 神栖市波崎海岸サーフ | kamisu-hasaki-surf | 一部禁止 | 公式 | 掲載日は確認できず | <https://www.pref.ibaraki.jp/doboku/kasen/coast/070000.html> <https://www.pref.ibaraki.jp/doboku/kasen/coast/documents/headland_pamphlet.pdf> | 県のパンフレットに神栖海岸（旧波崎海岸）の突堤が載る。海水浴期間の釣りの扱いは公式に見つからず。利根川左岸導流堤から半径1,000mの海はサケ・マスだけ5/1〜12/31採捕禁止。本文の「利根川河口の南側」は誤り（波崎は北側）。表示済みの kashimanada-surf・kashima-surf-e8 と同じ扱い |
 | 鹿島灘海岸サーフ（大竹海岸） | kashimanada-ohtake-surf | 一部禁止 | 公式 | 掲載日は確認できず | <https://www.pref.ibaraki.jp/doboku/kasen/coast/070000.html> <https://www.pref.ibaraki.jp/doboku/kasen/coast/documents/headland_pamphlet.pdf> | 大竹の名はパンフレットになく「鉾田海岸（旧旭・旧大洋）」とある。鹿島灘全体への県の呼びかけとして当てはめた。海水浴期間の釣りは公式に見つからず。表示済みの kashimanada-surf・kashima-surf-e8 と同じ扱い |
+| 磯崎港 | isozaki-kou | 一部禁止 | 未確認情報 | 2026-11-12 | <https://uosoku.com/home/kanto/ibaraki/isozaki/> <https://jpcmap.com/fishing/map/ibaraki/ibarakiko/isozaki-port> | 公式の告知は見つからない ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
 | 鹿島灘・下津海岸 | kashimanada-shimotsu-a11 | 一部禁止 | 公式 | 掲載日は確認できず | <https://www.pref.ibaraki.jp/doboku/kasen/coast/070000.html> <https://www.pref.ibaraki.jp/doboku/kasen/coast/documents/headland_pamphlet.pdf> | 下津の名はパンフレットになく「鹿嶋海岸（武井釜〜角折）」「神向寺」とある。座標は下津より北（旧大洋・大野寄り）。海水浴期間の釣りは公式に見つからず。表示済みの kashimanada-surf・kashima-surf-e8 と同じ扱い |
 | 鹿島灘・須田浜海岸 | kashimanada-sudahama-a12 | 一部禁止 | 公式 | 掲載日は確認できず | <https://www.pref.ibaraki.jp/doboku/kasen/coast/070000.html> <https://www.pref.ibaraki.jp/doboku/kasen/coast/documents/headland_pamphlet.pdf> | 須田の名はパンフレットになく「神栖海岸（旧波崎海岸）」「矢田部〜豊ヶ浜」とある。表示済みの kashimanada-surf・kashima-surf-e8 と同じ扱い |
 | 大竹海岸・鉾田エリア | otake-kaigan-hokota-a12 | 一部禁止 | 公式 | 掲載日は確認できず | <https://www.pref.ibaraki.jp/doboku/kasen/coast/070000.html> <https://www.pref.ibaraki.jp/doboku/kasen/coast/documents/headland_pamphlet.pdf> | 大竹の名はパンフレットになく「鉾田海岸（旧旭・旧大洋）」とある。鹿島灘全体への県の呼びかけとして当てはめた。表示済みの kashimanada-surf・kashima-surf-e8 と同じ扱い |
 | 鉾田・大竹海岸南側サーフ | hokota-otake-south-surf-a13 | 一部禁止 | 公式 | 掲載日は確認できず | <https://www.pref.ibaraki.jp/doboku/kasen/coast/070000.html> <https://www.pref.ibaraki.jp/doboku/kasen/coast/documents/headland_pamphlet.pdf> | 大竹の名はパンフレットになく「鉾田海岸（旧旭・旧大洋）」とある。「南側」だが座標は大竹海岸より北。表示済みの kashimanada-surf・kashima-surf-e8 と同じ扱い |
+| 磯崎漁港 | isozaki-gyokou6 | 一部禁止 | 未確認情報 | 2026-11-12 | <https://uosoku.com/home/kanto/ibaraki/isozaki/> <https://jpcmap.com/fishing/map/ibaraki/ibarakiko/isozaki-port> | 公式の告知は見つからない ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
 | 鹿島港魚釣園 | kashima-port-fishing-park | 制限 | 公式 | 2026-12-31に確認 | <https://www.pref.ibaraki.jp/doboku/kako/tsuri.html> | 鹿嶋市の魚釣園のページは取得の上限で開けず、投げ釣りなど釣り方の制限は未確認 |
 
 ## 見つからなかった場所

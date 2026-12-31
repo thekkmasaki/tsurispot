@@ -4,16 +4,6 @@ import type { PrefBanEntry } from "./types";
 const CONFIRMED = "2026-12-31";
 
 export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
-  // 苫小牧東港フェリーターミナル周辺
-  "tomakomai-east-ferry": {
-    fishingBan: {
-      scope: "full",
-      reason: "苫小牧港管理組合は、ふ頭（岸壁や荷さばき地）と防波堤への立ち入りを認めていません。東港区で「釣り可能箇所」としているのは、海釣り施設の「一本防波堤」だけです。フェリーターミナル周辺の岸壁は含まれていません。",
-      sourceUrls: ["https://www.jptmk.com/040citizens/05keepoff.html", "https://www.jptmk.com/040citizens/07fishing.html"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "苫小牧東港のフェリーターミナルに近い岸壁です。苫小牧港管理組合は、ふ頭や防波堤への立ち入りを認めておらず、東港区の釣り可能箇所は海釣り施設「一本防波堤」だけとしています。この場所で釣りはできません。一本防波堤は開放日が限られるため、出かける前に施設の案内を確かめてください。",
-  },
   // 小樽港南防波堤
   "otaru-minami-bouchatei6": {
     fishingBan: {
@@ -64,16 +54,6 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
     },
     description: "網走港の防波堤の途中にある岩礁です。網走市は、帽子岩と前後の防波堤を立入禁止区域に指定しており、釣りの目的でも入れません。違反すると5万円以下の過料となることがあります。網走港の周りで釣りをするときは、市の区域図で立入禁止の場所を確かめてください。",
   },
-  // 苫小牧東港フェンス前
-  "tomakomai-higashi-fence-e8": {
-    fishingBan: {
-      scope: "full",
-      reason: "苫小牧港管理組合は、ふ頭（岸壁や荷さばき地）と防波堤への立ち入りを認めていません。東港区で「釣り可能箇所」としているのは、海釣り施設の「一本防波堤」だけです。弁天の岸壁は含まれていません。",
-      sourceUrls: ["https://www.jptmk.com/040citizens/05keepoff.html", "https://www.jptmk.com/040citizens/07fishing.html"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "苫小牧東港の弁天にある、港の作業に使われる岸壁です。苫小牧港管理組合は、ふ頭や防波堤への立ち入りを認めておらず、東港区の釣り可能箇所は海釣り施設「一本防波堤」だけとしています。この場所で釣りはできません。一本防波堤は開放日が限られるため、出かける前に施設の案内を確かめてください。",
-  },
   // 瀬棚漁港
   "setana-gyoko": {
     fishingBan: {
@@ -115,7 +95,7 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.hakodate.hokkaido.jp/citizensvoice/docs/2025012200017/", "https://www.hkd.mlit.go.jp/ky/kk/kuukou/ud49g7000000oxtl-att/ud49g7000000oywh.pdf"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※函館港の港町ふ頭には立入禁止の岸壁があります。万代ふ頭などにも、保安のため入れない場所があるとの情報があります。フェンスや看板の先には入らず、函館市の案内で確かめてください。",
+    description: "※函館港の港町ふ頭には立入禁止の岸壁があります。万代ふ頭などにも、保安のため入れない場所があるとの情報があります。フェンスや看板の先には入らず、函館市の案内で確かめてください。函館山を背にした美しい港。ロックフィッシュも好調。",
   },
   // 函館港万代ふ頭
   "hakodate-bandai-futo-e8": {
@@ -127,7 +107,7 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り情報サイト2つ（1つは2026年7月更新、もう1つは更新日なし）の記述です。国の一覧で国際埠頭施設とは確認できましたが、立入禁止の範囲は函館市の公式ページで確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※万代ふ頭は、先端付近などが立入禁止との情報があります。国際船舶用の岸壁があるふ頭です。フェンスや看板の先には入らず、入れる場所は函館市の案内と現地の表示で確かめてください。",
+    description: "※万代ふ頭は、先端付近などが立入禁止との情報があります。国際船舶用の岸壁があるふ頭です。フェンスや看板の先には入らず、入れる場所は函館市の案内と現地の表示で確かめてください。函館港の商業エリアに近い岸壁で、アクセス抜群の釣り場。日中はサビキでイワシやアジも。",
   },
   // 常呂漁港
   "tokoro-gyokou": {
@@ -137,7 +117,19 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.okhotsk.pref.hokkaido.lg.jp/ss/sis/127458.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※常呂漁港の北防波堤・第2北防波堤・東防波堤は、規制線より先が立入禁止です。消波ブロックや胸壁の上にも登れません。釣りは規制線の手前までにし、現地の表示に従ってください。",
+    description: "※常呂漁港の北防波堤・第2北防波堤・東防波堤は、規制線より先が立入禁止です。消波ブロックや胸壁の上にも登れません。釣りは規制線の手前までにし、現地の表示に従ってください。カーリングの町として知られる北見市常呂の漁港。サロマ湖の入口に近く、カレイやチカの魚影が濃い。ホタテ養殖の合間に釣りが楽しめる。",
+    limitedAccess: true,
+  },
+  // 苫小牧東港フェリーターミナル周辺
+  "tomakomai-east-ferry": {
+    fishingBan: {
+      scope: "partial",
+      reason: "苫小牧港管理組合は、ふ頭や防波堤を立入禁止とし、岸壁での釣りをやめるよう求めています。東港区で「釣り可能箇所」としているのは、海釣り施設の「一本防波堤」だけです。フェリーターミナル周辺のどこまでが対象かを示す図は見つかっていません。",
+      sourceUrls: ["https://www.jptmk.com/040citizens/05keepoff.html", "https://www.jptmk.com/040citizens/07fishing.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※苫小牧港のふ頭と防波堤は立入禁止です。東港で釣りができる場所として案内されているのは「一本防波堤」だけです。苫小牧東港のフェリーターミナル近くです。",
+    limitedAccess: true,
   },
   // 古平漁港
   "furubira-gyoko": {
@@ -158,7 +150,7 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.muroran.lg.jp/content/?content=933", "https://www.hkd.mlit.go.jp/ky/kk/kuukou/ud49g7000000oxtl-att/ud49g7000000oywh.pdf"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※室蘭港の崎守・祝津・中央などのふ頭には、保安のため立入禁止の制限区域があります。ゲートやフェンスの内側には入らず、室蘭市の区域図と現地の看板で確かめてください。",
+    description: "※室蘭港の崎守・祝津・中央などのふ頭には、保安のため立入禁止の制限区域があります。ゲートやフェンスの内側には入らず、室蘭市の区域図と現地の看板で確かめてください。春はウキ釣りのホッケ、夏から秋はサビキ釣りのアジ、晩秋から冬は投げ釣りのカレイが本命で、夜はワームのクロソイやメバリングも楽しめる通年型の釣り場。水深があり大型の回遊魚も期待できる。カレイは下げ潮で潮目ができる時間帯が好機。JR室蘭駅から徒歩約15分、無料駐車スペースとトイレがありコンビニも近い。",
   },
   // 室蘭港崎守埠頭
   "muroran-sakimori-futou6": {
@@ -168,7 +160,8 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.muroran.lg.jp/content/?content=933", "https://www.hkd.mlit.go.jp/mr/release/a00ihh000000debg-att/a00ihh000000dxg0.pdf", "https://www.hkd.mlit.go.jp/ky/kk/kuukou/ud49g7000000oxtl-att/ud49g7000000oywh.pdf"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※崎守ふ頭には、第6・第7バースなど、保安のため立入禁止の制限区域があります。ゲートやフェンスの内側には入らず、開放されている場所でだけ釣りをしてください。",
+    description: "※崎守ふ頭には、第6・第7バースなど、保安のため立入禁止の制限区域があります。ゲートやフェンスの内側には入らず、開放されている場所でだけ釣りをしてください。カレイやハゼの投げ釣りからクロソイ・アイナメのロックフィッシュまで幅広く楽しめ、夜景も美しい工業港として知られる。",
+    limitedAccess: true,
   },
   // 岩内港
   "iwanai-port": {
@@ -230,7 +223,8 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り情報サイト2つ（2026年7月更新、2021年3月更新）の記述です。広尾町の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※十勝港の南防波堤と北側の外防波堤は立入禁止との情報があります。第3・第4ふ頭にも入れない部分があるとされます。フェンスや看板の先には入らず、広尾町の案内で確かめてください。",
+    description: "※十勝港の南防波堤と北側の外防波堤は立入禁止との情報があります。第3・第4ふ頭にも入れない部分があるとされます。フェンスや看板の先には入らず、広尾町の案内で確かめてください。カレイとマダラの投げ釣りで知られる十勝唯一の重要港湾。太平洋に面した広尾町の港で、5〜10月は投げ釣りでカレイ、10〜3月はマダラが本命。4〜7月はサビキでホッケ、夜はワームでクロソイ、ブラクリでアイナメも狙える。港内は広くポイントが点在し、無料駐車場とトイレ、コンビニが近いので長時間の釣行にも向く。",
+    limitedAccess: true,
   },
   // ウトロ漁港
   "utoro-gyokou6": {
@@ -240,7 +234,8 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["http://www.town.shari.hokkaido.jp/material/files/group/17/leafletR8.pdf"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※ウトロ漁港は、南護岸と衛生管理エリアが立入禁止です。西港内のさけ・ます釣りは8月1日から10月31日まで禁止で、東港でも控えるよう求められています。斜里町の図で確かめてください。",
+    description: "※ウトロ漁港は、南護岸と衛生管理エリアが立入禁止です。西港内のさけ・ます釣りは8月1日から10月31日まで禁止で、東港でも控えるよう求められています。斜里町の図で確かめてください。5〜10月は投げ釣りでカレイ、5〜11月はワームでクロソイ、4〜6月はサビキでホッケ、3〜6月はルアーでサクラマス、4〜11月はブラクリでアイナメが狙えます。知床半島西側の観光拠点で、道の駅うとろの駐車場とトイレが使えます。",
+    limitedAccess: true,
   },
   // 斜里漁港
   "shari-gyokou6": {
@@ -263,7 +258,8 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り情報サイト2つ（1つは2026年9月更新、もう1つは日付なし）の記述で、防波堤の呼び方が食い違っています。根室市の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※花咲港の防波堤は、先端側が立入禁止との情報があります。港の外側の岸壁にも入れない部分があるとされます。柵や看板の先には入らず、根室市の案内と現地の表示で確かめてください。",
+    description: "※花咲港の防波堤は、先端側が立入禁止との情報があります。港の外側の岸壁にも入れない部分があるとされます。柵や看板の先には入らず、根室市の案内と現地の表示で確かめてください。根室市南部の港で花咲ガニの産地として有名。釣りではカレイやアイナメが狙え、春のホッケシーズンには数釣りが楽しめる。太平洋に面し潮通しが良い。",
+    limitedAccess: true,
   },
   // 留萌港南岸壁
   "rumoi-minami-gampeki6": {
@@ -319,7 +315,8 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り情報サイト2つ（2026年6月と7月の更新）の記述です。北防波堤そのものを立入禁止とするのは1サイトで、稚内市の公式ページでは確認できていません。国際船舶用の岸壁は国の一覧（2020年4月時点）で確認しました",
       confirmedAt: CONFIRMED,
     },
-    notice: "※稚内港の北防波堤は立入禁止との情報があります。フェリーターミナルの近くにも、保安のため入れない場所があるとされます。フェンスや看板の先には入らず、稚内市の案内で確かめてください。",
+    description: "※稚内港の北防波堤は立入禁止との情報があります。フェリーターミナルの近くにも、保安のため入れない場所があるとされます。フェンスや看板の先には入らず、稚内市の案内で確かめてください。日本最北端の港町。北海道ならではの大型カレイやホッケが狙える。夏場はサバやイワシのサビキ釣りも楽しめる。",
+    limitedAccess: true,
   },
   // 稚内港北防波堤
   "wakkanai-kitabouchatei6": {
@@ -344,7 +341,8 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り情報サイト2つ（2026年6月と7月の更新）の記述です。北防波堤そのものを立入禁止とするのは1サイトで、稚内市の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※稚内港の北防波堤は立入禁止との情報があります。フェリーターミナルの近くにも、保安のため入れない場所があるとされます。フェンスや看板の先には入らず、稚内市の案内で確かめてください。",
+    description: "※稚内港の北防波堤は立入禁止との情報があります。フェリーターミナルの近くにも、保安のため入れない場所があるとされます。フェンスや看板の先には入らず、稚内市の案内で確かめてください。日本最北の港だけに風の強い日が多く、波をかぶる荒天時は近づかないこと。冬季は極寒のため長時間の釣りは避け、防寒対策を万全にして臨みたい。",
+    limitedAccess: true,
   },
   // 美国漁港
   "bikuni-gyoko": {
@@ -356,7 +354,7 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "地元の釣りブログ1つ（2024年8月27日の記事、2026年4月更新）の記述です。看板の文面が書かれています。積丹町や北海道の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※美国漁港では、定置網の漁船が泊まる付近が立入禁止との情報があります。その付近では釣りと駐車をせず、ほかの場所でも、現地の看板と漁業者の案内に従ってください。",
+    description: "※美国漁港では、定置網の漁船が泊まる付近が立入禁止との情報があります。その付近では釣りと駐車をせず、ほかの場所でも、現地の看板と漁業者の案内に従ってください。美国漁港は積丹ブルーの海に面した風光明媚な釣り場。春3月はホッケの接岸をサビキ仕掛けで、秋10〜11月はワームでクロソイ・アブラコと、季節で主役が入れ替わる。夏のヒラメや秋のサケ狙いで訪れる釣り人もいるが、サケ・マスは採捕規制があるため必ず最新のルールを確認したい。札幌から約2時間30分、余市から約40分で、港内に駐車スペースとトイレがあり遠征の拠点にしやすい。黄金岬展望台が近く、観光と合わせた釣行にも向く。船揚場や係留ロープの周辺は避けること。",
   },
   // 積丹美国漁港
   "shakotan-bikuni-gyokou6": {
@@ -368,7 +366,7 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "地元の釣りブログ1つ（2024年8月27日の記事、2026年4月更新）の記述です。看板の文面が書かれています。積丹町や北海道の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※美国漁港では、定置網の漁船が泊まる付近が立入禁止との情報があります。その付近では釣りと駐車をせず、ほかの場所でも、現地の看板と漁業者の案内に従ってください。",
+    description: "※美国漁港では、定置網の漁船が泊まる付近が立入禁止との情報があります。その付近では釣りと駐車をせず、ほかの場所でも、現地の看板と漁業者の案内に従ってください。積丹ブルーで有名な積丹半島東側の漁港。透明度の高い海でロックフィッシュやカレイが楽しめる。",
   },
   // 紋別港
   "monbetsu-port": {
@@ -380,7 +378,7 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイトと釣り団体の一覧（どちらも日付なし）の記述です。国の一覧で国際埠頭施設とは確認できましたが、立入禁止の範囲は紋別市の公式ページで確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※紋別港の第2ふ頭と第3ふ頭には、立入禁止の区域があるとの情報があります。フェンスや看板の先には入らず、入れる場所は紋別市の案内と現地の表示で確かめてください。",
+    description: "※紋別港の第2ふ頭と第3ふ頭には、立入禁止の区域があるとの情報があります。フェンスや看板の先には入らず、入れる場所は紋別市の案内と現地の表示で確かめてください。オホーツク海に面した港。カレイやアイナメの実績が高く、夏はサバも回遊する。流氷シーズン以外が釣りのシーズン。",
   },
   // 紋別港第3ふ頭
   "monbetsu-ko-dai3-futo": {
@@ -424,7 +422,18 @@ export const HOKKAIDO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.jptmk.com/040citizens/05keepoff.html", "https://www.jptmk.com/040citizens/07fishing.html", "https://www.pref.hokkaido.lg.jp/fs/1/3/1/2/9/7/1/8/_/P22-P23.pdf"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※勇払マリーナの波消しブロックの上は立入禁止です。釣りは管理組合が釣り可能としている場所でしてください。近くの安平川の河口付近は、5月から9月まで、さけ・ます釣りが禁止です。",
+    description: "※勇払マリーナの波消しブロックの上は立入禁止です。釣りは管理組合が釣り可能としている場所でしてください。近くの安平川の河口付近は、5月から9月まで、さけ・ます釣りが禁止です。勇払マリーナの外側で楽しめる釣りスポット。",
+  },
+  // 苫小牧東港フェンス前
+  "tomakomai-higashi-fence-e8": {
+    fishingBan: {
+      scope: "partial",
+      reason: "苫小牧港管理組合は、ふ頭や防波堤を立入禁止とし、岸壁での釣りをやめるよう求めています。東港区で「釣り可能箇所」としているのは、海釣り施設の「一本防波堤」だけです。「フェンス前」は通称で、組合の案内には出てきません。",
+      sourceUrls: ["https://www.jptmk.com/040citizens/05keepoff.html", "https://www.jptmk.com/040citizens/07fishing.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※苫小牧港のふ頭と防波堤は立入禁止です。東港で釣りができる場所として案内されているのは「一本防波堤」だけです。フェンスの内側には入らないでください。苫小牧東港の岸壁の手前にある場所の通称です。",
+    limitedAccess: true,
   },
   // 余市漁港
   "yoichi-gyokou-e8": {

@@ -4,89 +4,16 @@ import type { PrefBanEntry } from "./types";
 const CONFIRMED = "2026-12-31";
 
 export const KANAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
-  // 金田漁港
-  "kaneda-gyokou": {
-    fishingBan: {
-      scope: "full",
-      reason: "金田漁港は港の中が全面釣り禁止だと、複数の釣り場サイトが伝えています（2026年4月・12月）。漁の作業や船の出入りのじゃまになり、事故のおそれもあるためとされています。",
-      basis: "unofficial",
-      sourceUrls: ["https://sotoneta.com/kaneda-port/", "https://bonjourphoto.yokohama/kaneda-port.html", "https://umi2ri.com/k/port/0000.html"],
-      sourceNote: "釣り場サイト3つの記述です（2026年4月、2026年12月、日付なし）。三浦市の公式ページでは、釣り禁止の告知を確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "三浦市南下浦町の漁港です。港の中は全面釣り禁止で、関係者以外は入れない場所も多いとの情報があります。漁船の出入りや荷揚げが続く作業の場です。ここでの釣りは控えてください。釣りをするときは、立入禁止になっていない場所や、釣りが認められた施設を選んでください。",
-  },
-  // 間口港
-  "maguchi-ko": {
-    fishingBan: {
-      scope: "full",
-      reason: "間口漁港は、堤防も岸壁も全面釣り禁止で、看板とフェンスがあると、複数の釣り場サイトが伝えています（2026年4月ほか）。船釣りの乗り場としては使われています。",
-      basis: "unofficial",
-      sourceUrls: ["https://sotoneta.com/maguchi-port/", "https://jpcmap.com/fishing/map/kanagawa/miura-peninsula/maguchi-fishing-port"],
-      sourceNote: "釣り場サイト2つの記述です（2026年4月、日付なし）。どちらも現地の看板に触れています。三浦市の公式ページでは、釣り禁止の告知を確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "三浦市南下浦町松輪の漁港です。堤防も岸壁も全面釣り禁止で、フェンスで区切られた立入禁止の場所もあるとの情報があります。釣り船の利用のほかは、ここでの釣りは控えてください。釣りをするときは、立入禁止になっていない場所や、釣りが認められた施設を選んでください。",
-  },
-  // 佐島漁港
-  "sajima-gyokou": {
-    fishingBan: {
-      scope: "full",
-      reason: "佐島漁港は、堤防と岸壁が関係者以外立入禁止で、釣りもできないと、釣り場サイトが伝えています（2026年1月）。横須賀市も、市内の漁港施設は漁などに使われており、釣りの目的で使うのは難しいと回答しています。",
-      basis: "unofficial",
-      sourceUrls: ["https://sotoneta.com/sajima-port/", "https://www.city.yokosuka.kanagawa.jp/voicebank/9215.html"],
-      sourceNote: "港の釣り禁止は釣り場サイト1つ（2026年1月）の記述です。横須賀市のページは市内の港全体についての回答で、佐島漁港を名指しした禁止は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "横須賀市佐島の漁港です。堤防と岸壁は関係者以外立入禁止で、釣りもできないとの情報があります。横須賀市も、漁港施設を釣りの目的で使うのは難しいと回答しています。釣り船に乗るときのほかは、ここでの釣りは控えてください。釣りをするときは、立入禁止になっていない場所や、釣りが認められた施設を選んでください。",
-  },
-  // 走水港
-  "hashirimizu-ko": {
-    fishingBan: {
-      scope: "full",
-      reason: "走水の漁港は、港の中や防波堤が関係者以外立入禁止で、岸からの釣りは全面禁止だと、複数の釣り場サイトが伝えています（2026年6月・7月）。釣り船の乗り場としては使われています。",
-      basis: "unofficial",
-      sourceUrls: ["https://sotoneta.com/hashirimizu-port/", "https://uosoku.com/home/kanto/kanagawa/miura/hashirimizukou/", "https://umi2ri.com/k/port/0000.html"],
-      sourceNote: "釣り場サイト3つの記述です（2026年6月、2026年7月、日付なし）。横須賀市の公式ページでは、走水港を名指しした禁止は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "横須賀市走水の港です。港の中と防波堤は関係者以外立入禁止で、岸からの釣りは全面禁止との情報があります。釣り船に乗るときのほかは、ここでの釣りは控えてください。釣りをするときは、立入禁止になっていない場所や、釣りが認められた施設を選んでください。",
-  },
-  // 真鶴・岩漁港
-  "manazuru-iwa-gyokou-a9": {
-    fishingBan: {
-      scope: "full",
-      reason: "真鶴町の岩港は、2020年から釣り禁止になっていると、複数の釣り場サイトが伝えています（2026年4月・7月の更新でも釣り禁止と表示）。",
-      basis: "unofficial",
-      sourceUrls: ["https://uosoku.com/home/kanto/kanagawa/syounan/iwa/", "https://tsuricast.jp/kanagawa/sagamibay/manazuru/iwa-ko"],
-      sourceNote: "釣り場サイト2つの記述です（2026年7月、2026年4月の更新）。真鶴町や漁協の公式ページでは、釣り禁止の告知を確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "真鶴町岩にある港です。2020年から釣り禁止になっているとの情報があり、港はダイビングや漁に使われています。ここでの釣りは控えてください。釣りをするときは、立入禁止になっていない場所や、釣りが認められた施設を選んでください。",
-  },
-  // 岩港
-  "iwa-kou-manazuru": {
-    fishingBan: {
-      scope: "full",
-      reason: "真鶴町の岩港は、2020年から釣り禁止になっていると、複数の釣り場サイトが伝えています（2026年4月・7月の更新でも釣り禁止と表示）。",
-      basis: "unofficial",
-      sourceUrls: ["https://uosoku.com/home/kanto/kanagawa/syounan/iwa/", "https://tsuricast.jp/kanagawa/sagamibay/manazuru/iwa-ko"],
-      sourceNote: "釣り場サイト2つの記述です（2026年7月、2026年4月の更新）。真鶴町や漁協の公式ページでは、釣り禁止の告知を確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "真鶴町岩にある港です。2020年から釣り禁止になっているとの情報があり、港はダイビングや漁に使われています。ここでの釣りは控えてください。釣りをするときは、立入禁止になっていない場所や、釣りが認められた施設を選んでください。",
-  },
   // 小坪漁港
   "kotsubo-gyoko6": {
     fishingBan: {
       scope: "full",
-      reason: "小坪漁港は、港の中と防波堤が釣り禁止・立入禁止だと、複数の釣り場サイトが伝えています。2020年11月から掲示され、12月に現地で確かめたという記事があります（2024年2月更新）。",
-      basis: "unofficial",
-      sourceUrls: ["https://oretsuri.com/zushi-tsuriba", "https://tsuribaannai.com/miurapeninsula/", "https://zushi-portal.jp/beach/zushi-hayama-fishing-spots"],
+      reason: "漁港を管理する逗子市の計画の案（2025年）に、現状では小坪漁港の中は釣り禁止と書かれています。複数の釣り場サイトも、2020年11月から釣り禁止・立入禁止の掲示があると伝えています。",
+      sourceUrls: ["https://www.city.zushi.kanagawa.jp/_res/projects/default_project/_page_/001/012/924/plan.pdf", "https://oretsuri.com/zushi-tsuriba", "https://tsuribaannai.com/miurapeninsula/", "https://zushi-portal.jp/beach/zushi-hayama-fishing-spots"],
       sourceNote: "釣り場サイト2つ（2024年2月、2021年11月）と地域サイト1つ（2026年6月）の記述です。地域サイトは「一部に釣り禁止区域」とだけ書いています。逗子市の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "逗子市小坪の漁港です。2020年11月から、港の中と防波堤が釣り禁止・立入禁止になっているとの情報があります。ここでの釣りは控えてください。釣りをするときは、立入禁止になっていない場所や、釣りが認められた施設を選んでください。",
+    description: "逗子市小坪の漁港です。逗子市の計画の案（2025年）に、いまは漁港の中は釣り禁止と書かれています。2020年11月から掲示もあるとされます。ここでの釣りはできません。釣りをするときは、釣りが認められた別の場所を選んでください。",
   },
   // 久里浜港
   "kurihama-ko6": {
@@ -96,7 +23,8 @@ export const KANAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.yokosuka.kanagawa.jp/5820/sisetu/kurihamasotobouhatei-tatiiri.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※久里浜港の外防波堤（通称・東電防波堤）は立入禁止です（横須賀市）。防波堤には入らず、ほかの岸壁でも立入禁止の表示や作業中の場所を避けてください。",
+    description: "※久里浜港の外防波堤（通称・東電防波堤）は立入禁止です（横須賀市）。防波堤には入らず、ほかの岸壁でも立入禁止の表示や作業中の場所を避けてください。サビキのアジ・イワシと投げ釣りのシロギスが狙える港。東京湾フェリーが発着する横須賀市久里浜の港で、堤防が主な釣り場になる。5〜11月は朝夕のサビキでアジ、4〜11月はイワシが上がり、5〜10月は投げ釣りでシロギス、11〜3月はカレイが本命。夜はルアーでシーバスも狙える。京急久里浜駅から徒歩15分でトイレ・コンビニ・釣具店が近く、身軽な装備でも動きやすい。駐車場は有料。",
+    limitedAccess: true,
   },
   // 大津港（横須賀）
   "otsu-kou-yokosuka-a12": {
@@ -114,6 +42,84 @@ export const KANAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※大津で釣りができるのは「大津地区1号護岸遊歩道」だけで、投げ釣りと撒き餌は禁止です（横須賀市）。漁港の施設の中と防波堤には入れず、隣の高潮対策護岸は釣り禁止です。横須賀市の大津港は東京湾に面した港です。遊歩道では、足元に仕掛けを落とす釣り方で、アジやカワハギなどを狙えます。京急大津駅から徒歩約10分です。",
+    limitedAccess: true,
+  },
+  // 金田漁港
+  "kaneda-gyokou": {
+    fishingBan: {
+      scope: "partial",
+      reason: "金田漁港は港の中が全面釣り禁止だと、複数の釣り場サイトが伝えています（2026年4月・12月）。漁の作業や船の出入りのじゃまになり、事故のおそれもあるためとされています。",
+      basis: "unofficial",
+      sourceUrls: ["https://sotoneta.com/kaneda-port/", "https://bonjourphoto.yokohama/kaneda-port.html", "https://umi2ri.com/k/port/0000.html"],
+      sourceNote: "釣り場サイト3つの記述です（2026年4月、2026年12月、日付なし）。三浦市の公式ページでは、釣り禁止の告知を確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※金田漁港の中は釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。三浦半島の東京湾側にある漁港です。",
+    limitedAccess: true,
+  },
+  // 間口港
+  "maguchi-ko": {
+    fishingBan: {
+      scope: "partial",
+      reason: "間口漁港は、堤防も岸壁も全面釣り禁止で、看板とフェンスがあると、複数の釣り場サイトが伝えています（2026年4月ほか）。船釣りの乗り場としては使われています。",
+      basis: "unofficial",
+      sourceUrls: ["https://sotoneta.com/maguchi-port/", "https://jpcmap.com/fishing/map/kanagawa/miura-peninsula/maguchi-fishing-port"],
+      sourceNote: "釣り場サイト2つの記述です（2026年4月、日付なし）。どちらも現地の看板に触れています。三浦市の公式ページでは、釣り禁止の告知を確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※間口漁港の堤防と岸壁は釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。三浦半島の南東部、剣崎灯台に近い小さな漁港です。",
+    limitedAccess: true,
+  },
+  // 佐島漁港
+  "sajima-gyokou": {
+    fishingBan: {
+      scope: "partial",
+      reason: "佐島漁港は、堤防と岸壁が関係者以外立入禁止で、釣りもできないと、釣り場サイトが伝えています（2026年1月）。横須賀市も、市内の漁港施設は漁などに使われており、釣りの目的で使うのは難しいと回答しています。",
+      basis: "unofficial",
+      sourceUrls: ["https://sotoneta.com/sajima-port/", "https://www.city.yokosuka.kanagawa.jp/voicebank/9215.html"],
+      sourceNote: "港の釣り禁止は釣り場サイト1つ（2026年1月）の記述です。横須賀市のページは市内の港全体についての回答で、佐島漁港を名指しした禁止は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※佐島漁港の堤防と岸壁は立入禁止との情報があります。禁止の範囲はサイトによって違うので、現地の看板で確かめてください。横須賀市の西側、相模湾に面した漁港です。",
+    limitedAccess: true,
+  },
+  // 走水港
+  "hashirimizu-ko": {
+    fishingBan: {
+      scope: "partial",
+      reason: "走水の漁港は、港の中や防波堤が関係者以外立入禁止で、岸からの釣りは全面禁止だと、複数の釣り場サイトが伝えています（2026年6月・7月）。釣り船の乗り場としては使われています。",
+      basis: "unofficial",
+      sourceUrls: ["https://sotoneta.com/hashirimizu-port/", "https://uosoku.com/home/kanto/kanagawa/miura/hashirimizukou/", "https://umi2ri.com/k/port/0000.html"],
+      sourceNote: "釣り場サイト3つの記述です（2026年6月、2026年7月、日付なし）。横須賀市の公式ページでは、走水港を名指しした禁止は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※走水の漁港の中と防波堤は、釣り禁止・立入禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。横須賀市の走水海岸に面した港です。",
+    limitedAccess: true,
+  },
+  // 真鶴・岩漁港
+  "manazuru-iwa-gyokou-a9": {
+    fishingBan: {
+      scope: "partial",
+      reason: "真鶴町の岩港は、2020年から釣り禁止になっていると、複数の釣り場サイトが伝えています（2026年4月・7月の更新でも釣り禁止と表示）。2022年の町議会の報告会でも、岩では漁協が釣りを禁止していると話されています。範囲や町の案内は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://uosoku.com/home/kanto/kanagawa/syounan/iwa/", "https://tsuricast.jp/kanagawa/sagamibay/manazuru/iwa-ko", "https://www.town.manazuru.kanagawa.jp/material/files/group/38/10gikaihoukokukai.pdf"],
+      sourceNote: "釣り場サイト2つの記述です（2026年7月、2026年4月の更新）。真鶴町や漁協の公式ページでは、釣り禁止の告知を確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※岩港は、漁協が釣りを禁止しているとの情報があります。範囲を示す公式の案内は見つかっていないので、現地の看板で確かめてください。真鶴町の相模湾に面した港です。",
+    limitedAccess: true,
+  },
+  // 岩港
+  "iwa-kou-manazuru": {
+    fishingBan: {
+      scope: "partial",
+      reason: "真鶴町の岩港は、2020年から釣り禁止になっていると、複数の釣り場サイトが伝えています（2026年4月・7月の更新でも釣り禁止と表示）。2022年の町議会の報告会でも、岩では漁協が釣りを禁止していると話されています。範囲や町の案内は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://uosoku.com/home/kanto/kanagawa/syounan/iwa/", "https://tsuricast.jp/kanagawa/sagamibay/manazuru/iwa-ko", "https://www.town.manazuru.kanagawa.jp/material/files/group/38/10gikaihoukokukai.pdf"],
+      sourceNote: "釣り場サイト2つの記述です（2026年7月、2026年4月の更新）。真鶴町や漁協の公式ページでは、釣り禁止の告知を確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※岩港は、漁協が釣りを禁止しているとの情報があります。範囲を示す公式の案内は見つかっていないので、現地の看板で確かめてください。真鶴町の小さな港です。",
     limitedAccess: true,
   },
   // 毘沙門港
@@ -178,7 +184,7 @@ export const KANAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場サイト2つの記述です（日付なし、2026年7月更新）。藤沢市の公式ページでは、範囲を確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※片瀬漁港で釣りができるのは、西側の堤防の一部だけとの情報があります（公式の公表は未確認）。赤灯台のある東側、船だまり、スロープは釣り禁止とされています。釣りができる範囲を現地の看板で確かめてください。",
+    description: "※片瀬漁港で釣りができるのは、西側の堤防の一部だけとの情報があります（公式の公表は未確認）。赤灯台のある東側、船だまり、スロープは釣り禁止とされています。釣りができる範囲を現地の看板で確かめてください。",
     limitedAccess: true,
   },
   // 江の島片瀬漁港
@@ -191,7 +197,7 @@ export const KANAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場サイト2つの記述です（日付なし、2026年7月更新）。藤沢市の公式ページでは、範囲を確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※片瀬漁港で釣りができるのは、西側の堤防の一部だけとの情報があります（公式の公表は未確認）。赤灯台のある東側、船だまり、スロープは釣り禁止とされています。釣りができる範囲を現地の看板で確かめてください。",
+    description: "※片瀬漁港で釣りができるのは、西側の堤防の一部だけとの情報があります（公式の公表は未確認）。赤灯台のある東側、船だまり、スロープは釣り禁止とされています。釣りができる範囲を現地の看板で確かめてください。片瀬江ノ島駅すぐの漁港で、アクセス抜群。しらす直売所も併設されており観光も楽しめる。",
     limitedAccess: true,
   },
   // 福浦漁港
@@ -204,7 +210,8 @@ export const KANAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場サイト2つの記述です（2026年12月更新、日付なし）。湯河原町の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※福浦漁港は、赤灯台のある長い堤防の先が立入禁止との情報があります（公式の公表は未確認）。柵の先には入らず、ほかの場所でも現地の看板を確かめてください。",
+    description: "※福浦漁港は、赤灯台のある長い堤防の先が立入禁止との情報があります（公式の公表は未確認）。柵の先には入らず、ほかの場所でも現地の看板を確かめてください。湯河原町の小さな漁港。相模湾の入り口に位置し、メジナやカサゴなど根魚が豊富。のんびりとした雰囲気で釣りが楽しめる。",
+    limitedAccess: true,
   },
   // 真鶴港
   "manazuru-port": {
@@ -229,7 +236,8 @@ export const KANAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場サイト2つの記述です（2026年7月、2023年10月の更新）。小田原市の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※江之浦漁港は、テトラ帯や東側の堤防が立入禁止で、南側にも釣り禁止の場所があるとの情報があります（公式の公表は未確認）。範囲は現地の看板で確かめてください。",
+    description: "※江之浦漁港は、テトラ帯や東側の堤防が立入禁止で、南側にも釣り禁止の場所があるとの情報があります（公式の公表は未確認）。範囲は現地の看板で確かめてください。小田原市の西端に位置する小さな漁港。",
+    limitedAccess: true,
   },
   // 二宮漁港
   "ninomiya-gyokou": {
@@ -280,7 +288,7 @@ export const KANAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場サイト2つの記述です（2026年12月、2024年1月の更新）。神奈川県東部漁港事務所や三浦市の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※超低温冷蔵庫前のそばの白灯台の堤防、西側の突堤、旧魚市場の前は、立入禁止や釣り禁止との情報があります（公式の公表は未確認）。岸壁でも、市場や船の作業のじゃまになるときは釣りをやめてください。",
+    description: "※超低温冷蔵庫前のそばの白灯台の堤防、西側の突堤、旧魚市場の前は、立入禁止や釣り禁止との情報があります（公式の公表は未確認）。岸壁でも、市場や船の作業のじゃまになるときは釣りをやめてください。三崎港・超低温冷蔵庫前は水深があり良型の釣果実績が高い岸壁。8〜10月がベストシーズンで、回遊が当たれば数・型ともに期待できる。三崎口駅からバスで「三崎港」下車、徒歩約8分と公共交通でも行きやすい。岸壁は漁業や市場関係の車両が通るため、通路を空けて釣り座を構え、係留ロープ付近は避けよう。",
   },
   // うらり前岸壁
   "urari-mae": {
@@ -292,7 +300,7 @@ export const KANAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場サイト2つの記述です（2026年12月、2024年1月の更新）。施設や三浦市の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※「うらり」の海側のデッキは8時から17時まで釣り不可、東側の先端も禁止との情報があります（公式の公表は未確認）。買い物客が多い場所なので、現地の表示を確かめてください。",
+    description: "※「うらり」の海側のデッキは8時から17時まで釣り不可、東側の先端も禁止との情報があります（公式の公表は未確認）。買い物客が多い場所なので、現地の表示を確かめてください。三崎港の産直センター「うらり」前の岸壁。買い物や食事と併せて楽しめる。",
   },
   // 三崎・通り矢堤防
   "misaki-toriya-teirou-a12": {
@@ -317,7 +325,7 @@ export const KANAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場サイト2つの記述です（2024年1月更新、2026年9月以降の更新）。漁協や三浦市の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※城ヶ島の岸壁は、釣り堀のまわりが釣り禁止、城ヶ島大橋側が関係者以外立入禁止との情報があります（公式の公表は未確認）。看板のある場所には入らないでください。",
+    description: "※城ヶ島の岸壁は、釣り堀のまわりが釣り禁止、城ヶ島大橋側が関係者以外立入禁止との情報があります（公式の公表は未確認）。看板のある場所には入らないでください。三浦半島最南端の島。",
   },
   // 逗子海岸
   "zushi-beach": {

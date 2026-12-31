@@ -6,8 +6,8 @@
 
 | 判定 | 公式で確認 | 未確認情報 | 計 |
 |---|---|---|---|
-| 全面禁止 | 1 | 0 | 1 |
-| 一部禁止 | 7 | 0 | 7 |
+| 全面禁止 | 0 | 0 | 0 |
+| 一部禁止 | 8 | 0 | 8 |
 | 釣り方・時間・期間の制限 | 2 | 0 | 2 |
 | 見つからない | | | 17 |
 
@@ -19,7 +19,6 @@
 
 | 釣り場 | slug | 判定 | 根拠 | 資料の日付 | 出典 | 残る疑問 |
 |---|---|---|---|---|---|---|
-| 新木場・夢の島緑道公園 | shinkiba-yumenoshima-a13 | 全面禁止 | 公式 | 管理者のお知らせに日付なし（2026-12-31に確認） | <https://www.tptc.co.jp/park/03_03/news/detail/1877> <https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/guide25_01> | 工事中の一時的な閉鎖。再開したら表示を外す。公園の案内ページには「通年利用可能」とあり食い違うが、お知らせを優先 |
 | 豊洲ぐるり公園 | toyosu-gururi-park | 一部禁止 | 公式 | 2026-02-09更新（ルール）／2021-03-23（禁止エリア） | <https://toyosugururi.jp/tousers.html> <https://toyosugururi.jp/news/entry-293.html> | 禁止エリアの範囲は図だけで、文字では確認できず。まき餌・サビキの禁止は公式に名指しはなく「針に直接つけるエサのみ」からの読み取り |
 | 東京湾大井埠頭 | tokyo-wan-ooi6 | 一部禁止 | 公式 | 2023-12 | <https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/39228_kokusaisuiikishisetsu_seigen> | 住所は東大井1丁目（京浜運河側）で、本文もコンテナふ頭ではなく「周辺の護岸」。京浜運河側の釣りは大井ふ頭中央海浜公園の案内（表示済み）で一部可 |
 | 神津島港 | kozushima-ko6 | 一部禁止 | 公式 | 2024-06（令和6年のルール） | <https://www.vill.kouzushima.tokyo.jp/images/2024/06/20240617_r6_rule.pdf> | 神津島港は前浜港のこと。桟橋そのものが禁漁区に入るかは文面だけでは読み切れない（「前浜港〜沢尻湾にかけて」）。桟橋の釣りを案内する二次情報があるため partial にした |
@@ -27,6 +26,7 @@
 | 品川ふ頭 | shinagawa-futo6 | 一部禁止 | 公式 | 2023-12 | <https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/39228_kokusaisuiikishisetsu_seigen> | 制限区域は水域の指定。陸側の岸壁の立入禁止を明記した都のページは見つからず。ふ頭全体が実質入れない可能性が高く、full かどうかの確認が要る |
 | 八丈島・神湊漁港 | hachijojima-kaminato-a9 | 一部禁止 | 公式 | 2026-10-04の控え | <https://www.soumu.metro.tokyo.lg.jp/09hatijou/kakuka_top/d-top/d-tatiiri> | ページは島の港全般への案内で、港の名前と釣りの記載はない。文面どおりなら岸壁・防波堤は full だが、2026年の釣りサイトは島の港での釣りを紹介しており、運用と食い違うため partial にした。full にするかは判断が要る。八丈支庁に「神湊漁港に立入禁止柵設置」（2009年3月）のお知らせがあるが、ページは開けなかった |
 | 八丈島・神湊港 | hachijojima-kamminato-kou-a12 | 一部禁止 | 公式 | 2026-10-04の控え | <https://www.soumu.metro.tokyo.lg.jp/09hatijou/kakuka_top/d-top/d-tatiiri> | ページは島の港全般への案内で、港の名前と釣りの記載はない。文面どおりなら岸壁・防波堤は full だが、2026年の釣りサイトは島の港での釣りを紹介しており、運用と食い違うため partial にした。full にするかは判断が要る。神湊港＝神湊漁港。hachijojima-kaminato-a9 と重複の疑い。2009年3月の「神湊漁港に立入禁止柵設置」のページは開けなかった |
+| 新木場・夢の島緑道公園 | shinkiba-yumenoshima-a13 | 一部禁止 | 公式 | 管理者のお知らせに日付なし（2026-12-31に確認） | <https://www.tptc.co.jp/park/03_03/news/detail/1877> <https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/guide25_01> | 工事中の一時的な閉鎖。再開したら表示を外す。公園の案内ページには「通年利用可能」とあり食い違うが、お知らせを優先 ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
 | 有明西ふ頭公園 | ariake-nishi-futo-park | 制限 | 公式 | 2026年11月に控えを確認 | <https://www.tptc.co.jp/cms/park/pages/park/03_09/camp/tsurimanners.pdf> <https://www.tptc.co.jp/park/02_05> | 釣りができるのは園内の運河沿いで、範囲は公園マップの画像（未確認）。釣りのご案内のページは本文がお台場海浜公園のもので、使っていない。ルアーの扱いは記載なし |
 | 新木場公園 | shinkiba-park | 制限 | 公式 | 2026年11月に控えを確認 | <https://www.tptc.co.jp/cms/park/pages/park/03_09/camp/tsurimanners.pdf> <https://www.tptc.co.jp/park/03_04> | 「釣りのご案内 注意事項(PDF)」の本文は取得の上限で未読。釣り可能エリアの範囲は未確認 |
 

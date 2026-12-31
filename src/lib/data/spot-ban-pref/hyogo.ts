@@ -4,16 +4,6 @@ import type { PrefBanEntry } from "./types";
 const CONFIRMED = "2026-12-31";
 
 export const HYOGO_ENTRIES: Record<string, PrefBanEntry> = {
-  // 丸山海釣り公園跡
-  "maruyama-tsuri-ato": {
-    fishingBan: {
-      scope: "full",
-      reason: "南あわじ市の丸山海釣り公園は、2024年3月末で運営を終えて閉園しました。水産庁の資料に、運営の終了と施設を撤去する予定が書かれています。現在は入園も釣りもできません。",
-      sourceUrls: ["https://www.jfa.maff.go.jp/j/keikaku/attach/pdf/230718-92.pdf", "https://www.awajishima-kanko.jp/manual/detail.html?bid=632"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "南あわじ市阿那賀の丸山漁港にあった有料の海釣り施設の跡です。2024年3月末で閉園し、水産庁の資料では撤去する予定とされています。現在は入園できず、釣りもできません。閉じた施設には入らず、同じ市内で釣りをするなら、開園時間を守って福良港の海釣り公園メガフロートを利用してください。",
-  },
   // 室津漁港
   "murotsu-gyoko": {
     fishingBan: {
@@ -35,6 +25,17 @@ export const HYOGO_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※津井から湊にかけての沿岸には、釣りを含む一切の採捕が禁止された保護水面があります。漁港の外の海岸で竿を出す前に、県の区域図で範囲を確かめてください。南あわじ市の津井にある、播磨灘に面した漁港です。",
+    limitedAccess: true,
+  },
+  // 丸山海釣り公園跡
+  "maruyama-tsuri-ato": {
+    fishingBan: {
+      scope: "partial",
+      reason: "南あわじ市の丸山海釣り公園は、2024年3月末で運営を終えて閉園しました。水産庁の資料に、運営の終了と施設を撤去する予定が書かれています。跡地の立入りについての公式の案内は見つかっていません。",
+      sourceUrls: ["https://www.jfa.maff.go.jp/j/keikaku/attach/pdf/230718-92.pdf", "https://www.awajishima-kanko.jp/manual/detail.html?bid=632"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※丸山海釣り公園は2024年3月末で閉園しました。施設での釣りはできません。跡地に入れるかどうかの公式の案内は見つかっていないので、立入禁止の看板や柵があれば従ってください。淡路島の南あわじ市にあった海釣り公園です。",
     limitedAccess: true,
   },
   // 淡路島・丸山漁港

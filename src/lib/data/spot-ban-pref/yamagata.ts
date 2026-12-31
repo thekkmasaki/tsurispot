@@ -114,16 +114,6 @@ export const YAMAGATA_ENTRIES: Record<string, PrefBanEntry> = {
     },
     description: "山形県鶴岡市の由良漁港にある堤防で、近くに景勝地の白山島があります。漁港を管理する山形県が、防波堤を関係者以外立入禁止にしているため、ここで釣りはできません。柵や看板の先へは入らないでください。由良には有料の海洋釣堀があるので、釣りをするときは営業日を確かめて利用してください。",
   },
-  // 酒田市日和山公園下海岸
-  "sakata-hiyoriyama-beach-a13": {
-    fishingBan: {
-      scope: "full",
-      reason: "港湾を管理する山形県は、酒田港について、船や貨物を扱う場所での事故を防ぎ利用者の安全を守るため、港内での釣りを禁止しています（2026年7月10日更新の案内）。防波堤やふ頭の岸壁にも柵や看板があり、関係者以外は入れません。",
-      sourceUrls: ["https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/index.html", "https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/sisetugaiyou.html", "https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2026nen/4gatsu/0810107.html"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "山形県酒田市の日和山公園の下にある、酒田港本港地区の水辺です。港湾を管理する山形県が港内での釣りを禁止しているため、ここで釣りはできません。柵や看板のある岸壁や防波堤へは入らないでください。釣りをするときは、立入禁止や釣り禁止になっていない別の場所を選んでください。",
-  },
   // 鶴岡市由良漁港
   "tsuruoka-yura-port": {
     fishingBan: {
@@ -276,6 +266,17 @@ export const YAMAGATA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※飛島漁港の勝浦・中村・法木の防波堤は、関係者以外立入禁止です（山形県）。防波堤より内側の岸壁の扱いは公表されていません。現地の看板に従い、分からないときは宿や酒田市の案内で確かめてください。酒田市の沖にある離島、飛島の港です。",
+    limitedAccess: true,
+  },
+  // 酒田市日和山公園下海岸
+  "sakata-hiyoriyama-beach-a13": {
+    fishingBan: {
+      scope: "partial",
+      reason: "港湾を管理する山形県は、船や貨物を扱う場所での事故を防ぐため、酒田港の港内での釣りを禁止しています（2026年7月10日更新の案内）。日和山公園の下の海岸が港内に入るかどうかは、県の案内からは言い切れません。",
+      sourceUrls: ["https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/index.html", "https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/sisetugaiyou.html", "https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2026nen/4gatsu/0810107.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※酒田港の港内は、県が釣りを禁止しています。この海岸が港内に入るかは公式の案内で確かめられていないので、現地の看板で確かめてください。酒田市の日和山公園の下にあたる場所です。",
     limitedAccess: true,
   },
   // 遊佐町月光川河口サーフ

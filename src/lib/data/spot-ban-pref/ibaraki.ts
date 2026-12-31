@@ -4,30 +4,6 @@ import type { PrefBanEntry } from "./types";
 const CONFIRMED = "2026-12-31";
 
 export const IBARAKI_ENTRIES: Record<string, PrefBanEntry> = {
-  // 磯崎港
-  "isozaki-kou": {
-    fishingBan: {
-      scope: "full",
-      reason: "磯崎漁港は、2025年ごろから漁港の中に立ち入れなくなり、全面釣り禁止になっていると、複数の釣りサイトが伝えています。現地には、漁港内に立ち入らないよう求める看板があるとされます。管理者の公表は確認できていません。",
-      basis: "unofficial",
-      sourceUrls: ["https://uosoku.com/home/kanto/ibaraki/isozaki/", "https://jpcmap.com/fishing/map/ibaraki/ibarakiko/isozaki-port"],
-      sourceNote: "釣りサイト2つ（1つは2026年11月更新、もう1つは日付なし）の記述です。ひたちなか市や茨城県の公表は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "ひたちなか市の、阿字ヶ浦の近くにある漁港です。漁港の中は立入禁止で、釣りもできないとの情報があります。現地には立ち入らないよう求める看板があるとされます。ここでの釣りは控えてください。釣りをするときは、漁港の外で立入禁止になっていない場所を選び、現地の看板を確かめてください。",
-  },
-  // 磯崎漁港
-  "isozaki-gyokou6": {
-    fishingBan: {
-      scope: "full",
-      reason: "磯崎漁港は、2025年ごろから漁港の中に立ち入れなくなり、全面釣り禁止になっていると、複数の釣りサイトが伝えています。現地には、漁港内に立ち入らないよう求める看板があるとされます。管理者の公表は確認できていません。",
-      basis: "unofficial",
-      sourceUrls: ["https://uosoku.com/home/kanto/ibaraki/isozaki/", "https://jpcmap.com/fishing/map/ibaraki/ibarakiko/isozaki-port"],
-      sourceNote: "釣りサイト2つ（1つは2026年11月更新、もう1つは日付なし）の記述です。ひたちなか市や茨城県の公表は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "ひたちなか市の、阿字ヶ浦の近くにある漁港です。漁港の中は立入禁止で、釣りもできないとの情報があります。現地には立ち入らないよう求める看板があるとされます。ここでの釣りは控えてください。釣りをするときは、漁港の外で立入禁止になっていない場所を選び、現地の看板を確かめてください。",
-  },
   // 大洗磯前海岸
   "oarai-isozen-coast": {
     fishingBan: {
@@ -57,6 +33,19 @@ export const IBARAKI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※鹿島灘の海岸で、砂浜から沖へ伸びる突堤（ヘッドランド）とその周辺は立入禁止です（茨城県）。釣りは突堤から離れた砂浜でしてください。秋〜冬はルアーでヒラメ、初夏〜秋はキスの投げ釣りやマゴチが狙える。",
+  },
+  // 磯崎港
+  "isozaki-kou": {
+    fishingBan: {
+      scope: "partial",
+      reason: "磯崎漁港は、2025年ごろから漁港の中に立ち入れなくなり、全面釣り禁止になっていると、複数の釣りサイトが伝えています。現地には、漁港内に立ち入らないよう求める看板があるとされます。管理者の公表は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://uosoku.com/home/kanto/ibaraki/isozaki/", "https://jpcmap.com/fishing/map/ibaraki/ibarakiko/isozaki-port"],
+      sourceNote: "釣りサイト2つ（1つは2026年11月更新、もう1つは日付なし）の記述です。ひたちなか市や茨城県の公表は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※磯崎漁港は、漁港の中への立入りと釣りが禁止されているとの情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。ひたちなか市の小さな漁港です。",
+    limitedAccess: true,
   },
   // 鹿島灘・下津海岸
   "kashimanada-shimotsu-a11": {
@@ -97,6 +86,19 @@ export const IBARAKI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※鹿島灘の海岸で、砂浜から沖へ伸びる突堤（ヘッドランド）とその周辺は立入禁止です（茨城県）。釣りは突堤から離れた砂浜でしてください。大竹海岸の南側サーフは、ヒラメのルアー釣りとシロギスの投げ釣りが釣果の柱。ヒラメは秋から冬（9〜2月）が最盛期で、朝マヅメの回遊を狙う。シロギスは初夏から秋（5〜10月）に投げ釣りで数が出る。海岸沿いに駐車スペースがある無料のサーフだが、トイレやコンビニはないため事前の準備が必要。潮の流れを読んで立ち位置を決めたい中級者向けの砂浜。",
+  },
+  // 磯崎漁港
+  "isozaki-gyokou6": {
+    fishingBan: {
+      scope: "partial",
+      reason: "磯崎漁港は、2025年ごろから漁港の中に立ち入れなくなり、全面釣り禁止になっていると、複数の釣りサイトが伝えています。現地には、漁港内に立ち入らないよう求める看板があるとされます。管理者の公表は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://uosoku.com/home/kanto/ibaraki/isozaki/", "https://jpcmap.com/fishing/map/ibaraki/ibarakiko/isozaki-port"],
+      sourceNote: "釣りサイト2つ（1つは2026年11月更新、もう1つは日付なし）の記述です。ひたちなか市や茨城県の公表は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※磯崎漁港は、漁港の中への立入りと釣りが禁止されているとの情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。ひたちなか市の太平洋に面した漁港で、酒列磯前神社の近くです。",
+    limitedAccess: true,
   },
   // 鹿島港魚釣園
   "kashima-port-fishing-park": {

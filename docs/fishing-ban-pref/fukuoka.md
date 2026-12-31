@@ -6,8 +6,8 @@
 
 | 判定 | 公式で確認 | 未確認情報 | 計 |
 |---|---|---|---|
-| 全面禁止 | 2 | 0 | 2 |
-| 一部禁止 | 20 | 20 | 40 |
+| 全面禁止 | 0 | 0 | 0 |
+| 一部禁止 | 22 | 20 | 42 |
 | 釣り方・時間・期間の制限 | 3 | 0 | 3 |
 | 見つからない | | | 35 |
 
@@ -19,8 +19,8 @@
 
 | 釣り場 | slug | 判定 | 根拠 | 資料の日付 | 出典 | 残る疑問 |
 |---|---|---|---|---|---|---|
-| 北九州・門司港 | kitakyushu-moji-port | 全面禁止 | 公式 | 市の回答書は日付の記載なし／保安対策ページは2026-12-24の控えで確認 | <https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf> <https://kitaqport.jp/jap/ct/safety.html> | 大里本町の住所だが本文は門司港の堤防。既に表示済みの門司港レトロ岸壁・門司港堤防と同じ決まり |
-| 門司港 | moji-kou-w5 | 全面禁止 | 公式 | 市の回答書は日付の記載なし／保安対策ページは2026-12-24の控えで確認 | <https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf> <https://kitaqport.jp/jap/ct/safety.html> | 西海岸は門司10〜11号岸壁の並び。既に表示済みの門司港レトロ岸壁・門司港堤防と同じ決まり |
+| 北九州・門司港 | kitakyushu-moji-port | 一部禁止 | 公式 | 市の回答書は日付の記載なし／保安対策ページは2026-12-24の控えで確認 | <https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf> <https://kitaqport.jp/jap/ct/safety.html> <https://www.mlit.go.jp/kowan/content/001363455.pdf> | 大里本町の住所だが本文は門司港の堤防。既に表示済みの門司港レトロ岸壁・門司港堤防と同じ決まり ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
+| 門司港 | moji-kou-w5 | 一部禁止 | 公式 | 市の回答書は日付の記載なし／保安対策ページは2026-12-24の控えで確認 | <https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf> <https://kitaqport.jp/jap/ct/safety.html> <https://www.mlit.go.jp/kowan/content/001363455.pdf> | 西海岸は門司10〜11号岸壁の並び。既に表示済みの門司港レトロ岸壁・門司港堤防と同じ決まり ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
 | 小倉港日明護岸 | kokura-hiagari-gogan-a12 | 一部禁止 | 公式 | 市の回答書は日付の記載なし／保安対策ページは2026-12-24の控えで確認 | <https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf> <https://kitaqport.jp/jap/ct/safety.html> | 西港町は釣り公園と同じ町名。公園の外なら実質禁止。護岸という言葉は市の回答に直接出てこないため、日明港の既存表示にそろえて partial |
 | 門司港大里護岸 | moji-dairi-gogan-a13 | 一部禁止 | 公式 | 市の回答書は日付の記載なし／保安対策ページは2026-12-24の控えで確認 | <https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf> | 大里海岸緑地での釣りの可否は公式に見つからない。ルールブックPDFは画像で読めず |
 | 若松運河 | wakamatsu-unga | 一部禁止 | 公式 | 市の回答書は日付の記載なし／保安対策ページは2026-12-24の控えで確認／釣りサイトは2019-02-01 | <https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf> <https://kitaqport.jp/jap/ct/safety.html> <https://www.turi-search.jp/2019/02/01/%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%B8%82-%E8%8B%A5%E6%9D%BE%E9%81%8B%E6%B2%B3/> | 運河の護岸。公式は港湾施設全般の決まりで、運河の名指しはない。範囲の部分は2019年の二次情報 |

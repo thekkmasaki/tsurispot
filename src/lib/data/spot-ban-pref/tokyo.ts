@@ -4,16 +4,6 @@ import type { PrefBanEntry } from "./types";
 const CONFIRMED = "2026-12-31";
 
 export const TOKYO_ENTRIES: Record<string, PrefBanEntry> = {
-  // 新木場・夢の島緑道公園
-  "shinkiba-yumenoshima-a13": {
-    fishingBan: {
-      scope: "full",
-      reason: "管理者の東京港埠頭は、夢の島緑道公園の東側の釣りエリアを工事のため閉鎖し、「当公園では現在、釣りをすることができません」と案内しています。終わる時期は未定です。",
-      sourceUrls: ["https://www.tptc.co.jp/park/03_03/news/detail/1877", "https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/guide25_01"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "江東区の夢の島にある、運河沿いの緑道公園です。東側の釣りエリアが工事のため閉鎖されていて、いまは釣りができません。終わる時期は未定です。再開したかどうかは、海上公園の公式サイトのお知らせで確かめてください。",
-  },
   // 豊洲ぐるり公園
   "toyosu-gururi-park": {
     fishingBan: {
@@ -97,6 +87,17 @@ export const TOKYO_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※岸壁や防波堤などの港湾施設は、関係者以外立入禁止です（東京都八丈支庁）。釣りをする前に、入ってよい場所を八丈支庁の港湾課か現地の看板で確かめ、船の発着中は近づかないでください。八丈島の東側にある漁港です。出かける前に別の釣り場も考えておいてください。",
+    limitedAccess: true,
+  },
+  // 新木場・夢の島緑道公園
+  "shinkiba-yumenoshima-a13": {
+    fishingBan: {
+      scope: "partial",
+      reason: "管理者の東京港埠頭は、夢の島緑道公園の東側の釣りエリアを工事のため閉鎖し、「当公園では現在、釣りをすることができません」と案内しています。終わる時期は未定です。新木場緑道公園については触れていません。",
+      sourceUrls: ["https://www.tptc.co.jp/park/03_03/news/detail/1877", "https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/guide25_01"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※夢の島緑道公園は、護岸の工事のため、いま釣りができません（終わる時期は未定）。新木場緑道公園での釣りの扱いは公式の案内で確かめられていないので、現地の看板で確かめてください。江東区の夢の島マリーナの近くです。",
     limitedAccess: true,
   },
   // 有明西ふ頭公園

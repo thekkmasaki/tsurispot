@@ -6,8 +6,8 @@
 
 | 判定 | 公式で確認 | 未確認情報 | 計 |
 |---|---|---|---|
-| 全面禁止 | 1 | 0 | 1 |
-| 一部禁止 | 4 | 31 | 35 |
+| 全面禁止 | 0 | 0 | 0 |
+| 一部禁止 | 5 | 31 | 36 |
 | 釣り方・時間・期間の制限 | 18 | 0 | 18 |
 | 見つからない | | | 99 |
 
@@ -19,9 +19,9 @@
 
 | 釣り場 | slug | 判定 | 根拠 | 資料の日付 | 出典 | 残る疑問 |
 |---|---|---|---|---|---|---|
-| 丸山海釣り公園跡 | maruyama-tsuri-ato | 全面禁止 | 公式 | 令和5年度末で運営終了 | <https://www.jfa.maff.go.jp/j/keikaku/attach/pdf/230718-92.pdf> <https://www.awajishima-kanko.jp/manual/detail.html?bid=632> | 撤去が済んだかは未確認。入力の説明文は淡路島北部・明石海峡となっており場所が誤り（正しくは南西部の阿那賀）。県の活用推進計画では、民間による海上釣り堀・護岸の釣り場が計画されている（時期は未確認） |
 | 室津漁港 | murotsu-gyoko | 一部禁止 | 未確認情報 | 2022-06-02ほか | <https://rental-boatfishing.com/archives/4930> <https://tokyo360photo.com/murotsu-fishing-port> | 片方は2022年の情報。採用は弱め |
 | 津井漁港 | tsui-gyoko | 一部禁止 | 公式 | 規則は令和7年2月18日改正 | <https://web.pref.hyogo.lg.jp/nk16/documents/tyouseikisoku.pdf> <https://www.hyogo-suigi.jp/fishing/manners/area/> | 規則32条1号。基点は津井2051番地地先、湊岩神の鼻、津井字雁子浜1480番地地先、湊港北防波堤の灯標。区域図の画像が開けず、漁港の中や堤防が入るかは未確認。採用前に区域図で要確認 |
+| 丸山海釣り公園跡 | maruyama-tsuri-ato | 一部禁止 | 公式 | 令和5年度末で運営終了 | <https://www.jfa.maff.go.jp/j/keikaku/attach/pdf/230718-92.pdf> <https://www.awajishima-kanko.jp/manual/detail.html?bid=632> | 撤去が済んだかは未確認。入力の説明文は淡路島北部・明石海峡となっており場所が誤り（正しくは南西部の阿那賀）。県の活用推進計画では、民間による海上釣り堀・護岸の釣り場が計画されている（時期は未確認） ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
 | 淡路島・丸山漁港 | awaji-maruyama-gyokou-k8 | 一部禁止 | 未確認情報 | 2022-10／2026-12 | <https://www.taikobo.net/place/map/pdf/awaji7.pdf?230922> <https://cat-land-fishing.jp/awajishima/> | 元の情報は2022年のもので、2026年のサイトも公式では確認できていないとしている。採用は弱め |
 | 広畑港 | hirohata-ko | 一部禁止 | 未確認情報 | 2025-08-22／2024-11-30 | <https://tsuriba-navi.com/hirohata-ryokuchi/> <https://rental-boatfishing.com/archives/5787> |  |
 | 妻鹿漁港 | mega-gyokou | 一部禁止 | 未確認情報 | 2025-04-26／2024-10-15 | <https://tsuriba-navi.com/megagyoko_higashi_bouhatei/> <https://hyougo-awajisima.okaturitai.com/2takasago-ako/07mega-nadahama/> |  |

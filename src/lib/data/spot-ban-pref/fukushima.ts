@@ -4,16 +4,6 @@ import type { PrefBanEntry } from "./types";
 const CONFIRMED = "2026-12-31";
 
 export const FUKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
-  // 請戸漁港
-  "ukedo-gyokou": {
-    fishingBan: {
-      scope: "full",
-      reason: "福島県の相馬港湾建設事務所は、管内の漁港で転落防止柵のある決まった釣り場の外を釣り禁止区域とし、看板を立てています。防波堤も立入禁止です。請戸川の河口から半径550m以内の海は、9月1日から翌年5月31日まで採捕も禁止です。",
-      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/uploaded/life/842638_2448259_misc.pdf", "https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/41390a/gyokoujouhou.html"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "浪江町の請戸川河口にある漁港です。福島県は、転落防止柵のある決まった釣り場の外を釣り禁止区域とし、防波堤も立入禁止にしています。県が釣りができる場所として公表しているのは、相馬港と松川浦漁港の周辺の一部だけなので、県の釣りマップで確かめてください。",
-  },
   // 新地町釣師浜漁港
   "shinchi-tsurushihama-gyoko": {
     fishingBan: {
@@ -24,16 +14,6 @@ export const FUKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
     },
     description: "福島県の北端、新地町にある釣師浜漁港です。福島県は、転落防止柵のある決まった釣り場の外を釣り禁止区域とし、防波堤も立入禁止にしています。県が釣りができる場所として公表しているのは、相馬港と松川浦漁港の周辺の一部だけなので、県の釣りマップで確かめてください。",
   },
-  // 富岡漁港
-  "tomioka-gyokou6": {
-    fishingBan: {
-      scope: "full",
-      reason: "福島県の相馬港湾建設事務所は、管内の漁港で転落防止柵のある決まった釣り場の外を釣り禁止区域とし、看板を立てています。防波堤も立入禁止です。富岡川の河口から半径550m以内の海は、9月1日から翌年5月31日まで採捕も禁止です。",
-      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/uploaded/life/842638_2448259_misc.pdf", "https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/41390a/gyokoujouhou.html", "https://uosoku.com/home/touhoku/fukushima/tomiokag/"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "富岡町の太平洋に面した漁港です。福島県は、転落防止柵のある決まった釣り場の外を釣り禁止区域とし、防波堤も立入禁止にしています。県が釣りができる場所として公表しているのは、相馬港と松川浦漁港の周辺の一部だけなので、県の釣りマップで確かめてください。",
-  },
   // 新地漁港
   "shinchi-gyokou6": {
     fishingBan: {
@@ -43,26 +23,6 @@ export const FUKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "福島県の北端、新地町にある漁港（釣師浜漁港）です。福島県は、転落防止柵のある決まった釣り場の外を釣り禁止区域とし、防波堤も立入禁止にしています。県が釣りができる場所として公表しているのは、相馬港と松川浦漁港の周辺の一部だけなので、県の釣りマップで確かめてください。",
-  },
-  // 南相馬鹿島漁港
-  "minamisoma-kashima-e8": {
-    fishingBan: {
-      scope: "full",
-      reason: "福島県の相馬港湾建設事務所は、管内の漁港で転落防止柵のある決まった釣り場の外を釣り禁止区域とし、看板を立てています。防波堤も立入禁止です。鹿島区にある漁港は真野川漁港で、ここに柵つきの釣り場があるという案内は見つかっていません。",
-      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/uploaded/life/842638_2448259_misc.pdf", "https://www.pref.fukushima.lg.jp/sec/41390a/gyokoujouhou.html"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "南相馬市鹿島区の太平洋沿いにある漁港（真野川漁港）です。福島県は、転落防止柵のある決まった釣り場の外を釣り禁止区域とし、防波堤も立入禁止にしています。県が釣りができる場所として公表しているのは、相馬港と松川浦漁港の周辺の一部だけなので、県の釣りマップで確かめてください。",
-  },
-  // 鹿島漁港
-  "kashima-fukushima-port-a10": {
-    fishingBan: {
-      scope: "full",
-      reason: "福島県の相馬港湾建設事務所は、管内の漁港で転落防止柵のある決まった釣り場の外を釣り禁止区域とし、看板を立てています。防波堤も立入禁止です。鹿島区にある漁港は真野川漁港で、ここに柵つきの釣り場があるという案内は見つかっていません。",
-      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/uploaded/life/842638_2448259_misc.pdf", "https://www.pref.fukushima.lg.jp/sec/41390a/gyokoujouhou.html"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "南相馬市鹿島区にある漁港（真野川漁港）です。福島県は、転落防止柵のある決まった釣り場の外を釣り禁止区域とし、防波堤も立入禁止にしています。県が釣りができる場所として公表しているのは、相馬港と松川浦漁港の周辺の一部だけなので、県の釣りマップで確かめてください。",
   },
   // 鹿島漁港北堤防
   "kashima-fuku-north-breakwater-a11": {
@@ -114,16 +74,6 @@ export const FUKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
     },
     description: "いわき市の江名港にある北側の堤防です。福島県は、高潮や強風、津波などで海に転落する危険があるとして、江名港の防波堤を立入禁止にしています。堤防には入らないでください。いわき市内で県が釣り場として案内しているのは、小名浜港の2号ふ頭先端部と、いわきサンマリーナの釣り桟橋です。",
   },
-  // 南相馬市鹿島港堤防
-  "minamisoma-kashima-breakwater-a12": {
-    fishingBan: {
-      scope: "full",
-      reason: "福島県の相馬港湾建設事務所は、管内の漁港で転落防止柵のある決まった釣り場の外を釣り禁止区域とし、看板を立てています。防波堤も立入禁止です。鹿島区にある漁港は真野川漁港で、ここに柵つきの釣り場があるという案内は見つかっていません。",
-      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/uploaded/life/842638_2448259_misc.pdf", "https://www.pref.fukushima.lg.jp/sec/41390a/gyokoujouhou.html"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "南相馬市鹿島区の漁港（真野川漁港）にある堤防です。福島県は、転落防止柵のある決まった釣り場の外を釣り禁止区域とし、防波堤も立入禁止にしています。県が釣りができる場所として公表しているのは、相馬港と松川浦漁港の周辺の一部だけなので、県の釣りマップで確かめてください。",
-  },
   // いわき市中之作港内堤防
   "iwaki-nakanosaku-inner-a12": {
     fishingBan: {
@@ -163,16 +113,6 @@ export const FUKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "いわき市小浜町にある小浜漁港の堤防です。福島県は、高潮や強風、津波などで海に転落する危険があるとして、小浜漁港の防波堤を立入禁止にしています。堤防には入らないでください。いわき市内で県が釣り場として案内しているのは、小名浜港の2号ふ頭先端部と、いわきサンマリーナの釣り桟橋です。",
-  },
-  // 相馬市相馬港6号埠頭
-  "soma-rokugou-wharf-a12": {
-    fishingBan: {
-      scope: "full",
-      reason: "福島県の相馬港湾建設事務所は、相馬港を関係者以外立入禁止とし、転落防止柵のある決まった釣り場の外を釣り禁止区域にしています。釣りができる場所は県の釣りマップに限られ、ふ頭の岸壁は含まれていません。",
-      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/sec/41390a/soumakoumatsukawaurafishingarea.html"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "相馬港のふ頭にある岸壁です。福島県は相馬港を関係者以外立入禁止とし、決まった釣り場の外を釣り禁止区域にしています。この岸壁では釣りができません。相馬港で釣りができるのは、釣り桟橋や、有料で予約制の新地町海釣り公園など、県の釣りマップに載っている場所だけです。",
   },
   // いわき市豊間漁港堤防
   "iwaki-toyoma-breakwater-a13": {
@@ -257,6 +197,17 @@ export const FUKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
     description: "※勿来漁港の防波堤は立入禁止です（福島県）。県は、釣りができるのは指定された場所だけと案内しています。岸壁でも、現地の看板を確かめ、分からないときは釣りを控えてください。福島県の南の端、茨城県との境に近い漁港です。小名浜港の2号ふ頭の先端や、いわきサンマリーナの釣り桟橋は、釣り場として案内されています。",
     limitedAccess: true,
   },
+  // 請戸漁港
+  "ukedo-gyokou": {
+    fishingBan: {
+      scope: "partial",
+      reason: "福島県の相馬港湾建設事務所は、相馬港と管内の漁港で、転落防止柵のある区域以外を釣り禁止区域とし、看板を立てたと公表しています（2020年8月）。公表の文に請戸漁港の名前はありません。防波堤は県の図で立入禁止です。請戸川の河口から半径550m以内の海は、9月1日から翌年5月31日まで採捕も禁止です。",
+      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/uploaded/life/842638_2448259_misc.pdf", "https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/41390a/gyokoujouhou.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※県は、管内の漁港では転落防止柵のある区域の外を釣り禁止にしています。防波堤は立入禁止です。請戸漁港に柵のある釣り場があるという案内は見つかっていないので、現地の看板で確かめてください。浪江町の漁港です。",
+    limitedAccess: true,
+  },
   // 勿来海岸
   "nakoso-kaigan6": {
     fishingBan: {
@@ -300,6 +251,17 @@ export const FUKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
     description: "※四倉漁港の防波堤は立入禁止です（福島県）。県は、釣りができるのは指定された場所だけと案内しています。岸壁でも、現地の看板を確かめ、分からないときは釣りを控えてください。いわき市の北部、道の駅よつくら港のとなりにある港です。小名浜港の2号ふ頭の先端や、いわきサンマリーナの釣り桟橋は、釣り場として案内されています。",
     limitedAccess: true,
   },
+  // 富岡漁港
+  "tomioka-gyokou6": {
+    fishingBan: {
+      scope: "partial",
+      reason: "福島県の相馬港湾建設事務所は、相馬港と管内の漁港で、転落防止柵のある区域以外を釣り禁止区域とし、看板を立てたと公表しています（2020年8月）。公表の文に富岡漁港の名前はありません。防波堤は県の図で立入禁止です。富岡川の河口から半径550m以内の海は、9月1日から翌年5月31日まで採捕も禁止です。",
+      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/uploaded/life/842638_2448259_misc.pdf", "https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/41390a/gyokoujouhou.html", "https://uosoku.com/home/touhoku/fukushima/tomiokag/"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※県は、管内の漁港では転落防止柵のある区域の外を釣り禁止にしています。防波堤は立入禁止です。富岡漁港に柵のある釣り場があるという案内は見つかっていないので、現地の看板で確かめてください。富岡町の太平洋に面した漁港です。",
+    limitedAccess: true,
+  },
   // 久之浜港
   "hisanohama-kou": {
     fishingBan: {
@@ -320,6 +282,17 @@ export const FUKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※松川浦漁港の防波堤は立入禁止で、漁港の岸壁にも釣り禁止区域があります。釣りは、県の釣りマップで釣り可能区域になっている航路沿いの護岸などに限り、現地の看板も確かめてください。相馬市の、松川浦に面した漁港です。釣りができる区域では、夏から初冬はハゼ、秋から春はカレイが狙えます。",
+    limitedAccess: true,
+  },
+  // 南相馬鹿島漁港
+  "minamisoma-kashima-e8": {
+    fishingBan: {
+      scope: "partial",
+      reason: "福島県の相馬港湾建設事務所は、相馬港と管内の漁港で、転落防止柵のある区域以外を釣り禁止区域とし、看板を立てたと公表しています（2020年8月）。鹿島区にある真野川漁港の名前は、公表の文にはありません。防波堤は県の図で立入禁止です。",
+      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/uploaded/life/842638_2448259_misc.pdf", "https://www.pref.fukushima.lg.jp/sec/41390a/gyokoujouhou.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※県は、管内の漁港では転落防止柵のある区域の外を釣り禁止にしています。防波堤は立入禁止です。鹿島区の真野川漁港に柵のある釣り場があるという案内は見つかっていないので、現地の看板で確かめてください。南相馬市の太平洋沿いにあります。",
     limitedAccess: true,
   },
   // いわき小浜漁港
@@ -365,6 +338,17 @@ export const FUKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
     description: "※豊間漁港の沼之内地区の防波堤は立入禁止です（福島県）。県は、釣りができるのは指定された場所だけと案内しています。岸壁でも、現地の看板を確かめ、分からないときは釣りを控えてください。いわき市にある、太平洋に面した漁港です。小名浜港の2号ふ頭の先端や、いわきサンマリーナの釣り桟橋は、釣り場として案内されています。",
     limitedAccess: true,
   },
+  // 鹿島漁港
+  "kashima-fukushima-port-a10": {
+    fishingBan: {
+      scope: "partial",
+      reason: "福島県の相馬港湾建設事務所は、相馬港と管内の漁港で、転落防止柵のある区域以外を釣り禁止区域とし、看板を立てたと公表しています（2020年8月）。鹿島区にある真野川漁港の名前は、公表の文にはありません。防波堤は県の図で立入禁止です。",
+      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/uploaded/life/842638_2448259_misc.pdf", "https://www.pref.fukushima.lg.jp/sec/41390a/gyokoujouhou.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※県は、管内の漁港では転落防止柵のある区域の外を釣り禁止にしています。防波堤は立入禁止です。鹿島区の真野川漁港に柵のある釣り場があるという案内は見つかっていないので、現地の看板で確かめてください。南相馬市鹿島区の漁港です。",
+    limitedAccess: true,
+  },
   // 豊間漁港
   "toyoma-port-a10": {
     fishingBan: {
@@ -407,6 +391,28 @@ export const FUKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※勿来漁港の防波堤は立入禁止です（福島県）。県は、釣りができるのは指定された場所だけと案内しています。岸壁でも、現地の看板を確かめ、分からないときは釣りを控えてください。福島県の南の端、茨城県との境に近い漁港です。小名浜港の2号ふ頭の先端や、いわきサンマリーナの釣り桟橋は、釣り場として案内されています。",
+    limitedAccess: true,
+  },
+  // 南相馬市鹿島港堤防
+  "minamisoma-kashima-breakwater-a12": {
+    fishingBan: {
+      scope: "partial",
+      reason: "福島県の相馬港湾建設事務所は、相馬港と管内の漁港で、転落防止柵のある区域以外を釣り禁止区域とし、看板を立てたと公表しています（2020年8月）。鹿島区にある真野川漁港の名前は、公表の文にはありません。防波堤は県の図で立入禁止です。",
+      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/uploaded/life/842638_2448259_misc.pdf", "https://www.pref.fukushima.lg.jp/sec/41390a/gyokoujouhou.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※県は、管内の漁港では転落防止柵のある区域の外を釣り禁止にしています。防波堤は立入禁止です。鹿島区の真野川漁港に柵のある釣り場があるという案内は見つかっていないので、現地の看板で確かめてください。南相馬市の鹿島区にあります。",
+    limitedAccess: true,
+  },
+  // 相馬市相馬港6号埠頭
+  "soma-rokugou-wharf-a12": {
+    fishingBan: {
+      scope: "partial",
+      reason: "福島県の相馬港湾建設事務所は、相馬港を関係者以外立入禁止とし、転落防止柵のある決まった釣り場の外を釣り禁止区域にしています。県の釣りマップにふ頭の岸壁は載っていません。「6号埠頭」という名前の場所は、県の案内では確かめられていません。",
+      sourceUrls: ["https://www.pref.fukushima.lg.jp/uploaded/attachment/462005.pdf", "https://www.pref.fukushima.lg.jp/sec/41390a/soumakoumatsukawaurafishingarea.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※相馬港は、県が釣りを認めた区域の外は釣り禁止です。ふ頭の岸壁は、釣りができる区域に入っていません。釣りは釣り桟橋など、県の釣りマップにある場所だけでできます。相馬港のふ頭として登録されている場所です。",
     limitedAccess: true,
   },
   // 相馬市松川浦新漁港

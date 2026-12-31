@@ -4,36 +4,6 @@ import type { PrefBanEntry } from "./types";
 const CONFIRMED = "2026-12-31";
 
 export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
-  // 川奈港
-  "kawana-port": {
-    fishingBan: {
-      scope: "full",
-      reason: "静岡県熱海土木事務所は、管理する港湾・漁港の堤防や岸壁での釣りをすべて禁止と案内しています。川奈港は、県が管理する伊東港の川奈地区です。釣具店の案内でも、白灯のある堤防と小堤防は全面立入禁止です。",
-      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/dobokujimusho/atamidoboku/1047126/1047133.html", "https://www.pref.shizuoka.jp/machizukuri/kowan/1003578/1029642.html", "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/028/141/7-10itouatamiika.pdf", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=114"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "伊東市川奈にある港です。県が管理する伊東港の川奈地区にあたり、静岡県熱海土木事務所は港の堤防や岸壁での釣りをすべて禁止と案内しています。白灯のある堤防は立入禁止です。港では竿を出さず、釣りが認められた施設を選んでください。",
-  },
-  // 御前崎港
-  "omaezaki-ko-shizuoka": {
-    fishingBan: {
-      scope: "full",
-      reason: "静岡県御前崎港管理事務所の「御前崎港ハーバーセーフティマップ」は、港の5つの防波堤を立ち入り禁止、西・中央・東の各埠頭を関係者以外立ち入り禁止と示しています。ふだんは釣りで入れず、岸壁を開放する催しの日だけが例外です。",
-      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/kowan/1083737/1083717/1085514.html", "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/085/514/o-hsm.pdf", "https://www.mlit.go.jp/kowan/content/001731862.pdf"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "静岡県が管理する貨物と漁業の港です。県の御前崎港管理事務所の地図では、5つの防波堤は立ち入り禁止、西・中央・東の埠頭は関係者以外立ち入り禁止です。ふだんは港の中で釣りができません。御前崎市が案内する岸壁の開放日を確かめるか、別の釣り場を選んでください。",
-  },
-  // 御前崎港・新堤防
-  "omaezaki-shin-teihou-a9": {
-    fishingBan: {
-      scope: "full",
-      reason: "静岡県御前崎港管理事務所の「御前崎港ハーバーセーフティマップ」は、港の5つの防波堤を立ち入り禁止、西・中央・東の各埠頭を関係者以外立ち入り禁止と示しています。ふだんは釣りで入れず、岸壁を開放する催しの日だけが例外です。",
-      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/kowan/1083737/1083717/1085514.html", "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/085/514/o-hsm.pdf", "https://www.mlit.go.jp/kowan/content/001731862.pdf"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "御前崎港の新堤防です。静岡県の御前崎港管理事務所の地図では、港の5つの防波堤は立ち入り禁止で、埠頭も関係者以外は入れません。堤防には入らず、別の釣り場を選んでください。岸壁を開放する催しの日は、御前崎市の案内で確かめられます。",
-  },
   // 御前崎港堤防
   "omaezaki-ko-teibo": {
     fishingBan: {
@@ -43,52 +13,6 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "御前崎港の堤防です。静岡県の御前崎港管理事務所の地図では、港の5つの防波堤は立ち入り禁止で、埠頭も関係者以外は入れません。堤防には入らず、別の釣り場を選んでください。岸壁を開放する催しの日は、御前崎市の案内で確かめられます。",
-  },
-  // 沼津港外防波堤
-  "numazu-sotobouchoutei-e8": {
-    fishingBan: {
-      scope: "full",
-      reason: "沼津港の外港にある赤灯台・白灯台の堤防は立入禁止になっていると、複数の釣りサイトが伝えています。沖側の堤防は途中が施設の敷地になり、通り抜けられないそうです。港を管理する静岡県や沼津市の公式の公表は確認できていません。",
-      basis: "unofficial",
-      sourceUrls: ["https://tsuribaannai.com/numazuport/", "https://tokyo360photo.com/numadu-port-fishing", "https://fishingoody.com/numazu-port-fishing/", "https://bonjourphoto.yokohama/numazu-sea-fishing-points.html"],
-      sourceNote: "釣りサイト4件（2022年6月、2024年8月、2026年10月、2026年12月確認）。静岡県・沼津市の公式の公表は確認できていない",
-      confirmedAt: CONFIRMED,
-    },
-    description: "沼津港の外側にある大きな防波堤です。以前は回遊魚の釣り場として人気でしたが、今は立入禁止で、先端へ通り抜けられないと複数の釣りサイトが伝えています。堤防には入らず、港口公園前の護岸など、現地で認められている場所を確かめてください。",
-  },
-  // 沼津港外港堤防
-  "numazu-gaiko-teibo": {
-    fishingBan: {
-      scope: "full",
-      reason: "沼津港の外港にある赤灯台・白灯台の堤防は立入禁止になっていると、複数の釣りサイトが伝えています。沖側の堤防は途中が施設の敷地になり、通り抜けられないそうです。港を管理する静岡県や沼津市の公式の公表は確認できていません。",
-      basis: "unofficial",
-      sourceUrls: ["https://tsuribaannai.com/numazuport/", "https://tokyo360photo.com/numadu-port-fishing", "https://fishingoody.com/numazu-port-fishing/", "https://bonjourphoto.yokohama/numazu-sea-fishing-points.html"],
-      sourceNote: "釣りサイト4件（2022年6月、2024年8月、2026年10月、2026年12月確認）。静岡県・沼津市の公式の公表は確認できていない",
-      confirmedAt: CONFIRMED,
-    },
-    description: "沼津港の外側にある大きな防波堤です。以前は回遊魚の釣り場として人気でしたが、今は立入禁止で、先端へ通り抜けられないと複数の釣りサイトが伝えています。堤防には入らず、港口公園前の護岸など、現地で認められている場所を確かめてください。",
-  },
-  // 大瀬崎
-  "osezaki": {
-    fishingBan: {
-      scope: "full",
-      reason: "大瀬崎は2020年8月7日から釣り禁止だと、釣具店や複数の釣りサイトが伝えています。地元の漁協・神社・潜水協会などの連名の看板があり、ゴロタ浜や堤防も対象です。漁協の連合会も釣りはできないと答えたそうです。沼津市の公式の公表は確認できていません。",
-      basis: "unofficial",
-      sourceUrls: ["https://www.ishiguro-gr.com/stores/blog/detail.php?id=15928", "https://tsuritasu.com/spot_osezaki_ban_20240628/", "https://turidoco.com/home/blog/389"],
-      sourceNote: "釣具店の告知（2020年8月）と釣りサイト2件（2024年6月、2026年5月）。沼津市・漁協の公式ページでの公表は確認できていない",
-      confirmedAt: CONFIRMED,
-    },
-    description: "駿河湾に突き出した沼津市の岬で、ダイビングの名所として知られる場所です。2020年8月7日から、ゴロタ浜や堤防を含めて釣り禁止になっていると、釣具店や釣りサイトが伝えています。釣り目的では入らず、別の釣り場を選んでください。",
-  },
-  // 多賀港
-  "taga-port": {
-    fishingBan: {
-      scope: "full",
-      reason: "静岡県熱海土木事務所は、管理する港湾・漁港の堤防や岸壁での釣りをすべて禁止と案内しています。多賀の港は、県が管理する熱海港の多賀地区にあたります。県が釣り場として案内しているのは、熱海港の海釣り施設です。",
-      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/dobokujimusho/atamidoboku/1047126/1047133.html", "https://www.pref.shizuoka.jp/machizukuri/kowan/1003578/1029638.html"],
-      confirmedAt: CONFIRMED,
-    },
-    description: "熱海市の多賀湾にある小さな港です。県が管理する熱海港の多賀地区にあたり、静岡県熱海土木事務所は港の堤防や岸壁での釣りをすべて禁止と案内しています。ここでは竿を出さず、釣りをするなら、県が案内している有料の熱海港海釣り施設を使ってください。",
   },
   // 大川港
   "okawa-port": {
@@ -188,6 +112,17 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
     description: "※隣の堤防は、県の案内では釣り禁止です。白灯のある堤防は立入禁止です。夏は海水浴場になります。4〜9月は決められた海面でイカ類も釣れません。現地の看板で確かめてください。伊東市の人工ビーチ。夏は海水浴場だが、春秋は投げ釣りでキスが好調。",
     limitedAccess: true,
   },
+  // 川奈港
+  "kawana-port": {
+    fishingBan: {
+      scope: "partial",
+      reason: "静岡県熱海土木事務所は、港湾・漁港の堤防や岸壁での釣りを「全て禁止」と案内しています（2023年1月）。川奈港は、県が管理する伊東港の川奈地区です。案内に川奈の名前はなく、釣りサイトには一部の堤防は禁止ではないとする記述もあります。",
+      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/dobokujimusho/atamidoboku/1047126/1047133.html", "https://www.pref.shizuoka.jp/machizukuri/kowan/1003578/1029642.html", "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/028/141/7-10itouatamiika.pdf", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=114"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※県は、管理する港の堤防や岸壁での釣りをすべて禁止と案内しています。この案内に川奈の名前は書かれておらず、範囲は言い切れません。釣りの前に静岡県熱海土木事務所の案内と現地の看板で確かめてください。伊東市の南部にある港です。",
+    limitedAccess: true,
+  },
   // 西伊豆・土肥港
   "nishiizu-toi-kou-a12": {
     fishingBan: {
@@ -212,6 +147,28 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※港の中央の突堤と、旧港の関係者用の区域は立入禁止との情報があります。釣りができるのは屋形堤防などに限られるとされているため、現地の看板で確かめてください。駿河湾に面し、初夏〜冬は夕マヅメのサビキでアジ、秋はエギングでアオリイカが好調。冬場はウキフカセでメジナ、夜は穴釣りでカサゴも。",
+    limitedAccess: true,
+  },
+  // 御前崎港
+  "omaezaki-ko-shizuoka": {
+    fishingBan: {
+      scope: "partial",
+      reason: "静岡県御前崎港管理事務所の「御前崎港ハーバーセーフティマップ」は、港の5つの防波堤を立ち入り禁止、西・中央・東の各埠頭を関係者以外立ち入り禁止と示しています。マリンパークの浜と園地は、この図では立入禁止になっていません。",
+      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/kowan/1083737/1083717/1085514.html", "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/085/514/o-hsm.pdf", "https://www.mlit.go.jp/kowan/content/001731862.pdf"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※御前崎港の5つの防波堤は立入禁止、西・中央・東の各埠頭は関係者以外立入禁止です。釣りをするときは、立入禁止の区域の外に限り、現地の看板で確かめてください。御前崎市の駿河湾の入口にある港です。",
+    limitedAccess: true,
+  },
+  // 御前崎港・新堤防
+  "omaezaki-shin-teihou-a9": {
+    fishingBan: {
+      scope: "partial",
+      reason: "静岡県御前崎港管理事務所の「御前崎港ハーバーセーフティマップ」は、港の5つの防波堤を立ち入り禁止、西・中央・東の各埠頭を関係者以外立ち入り禁止と示しています。「新堤防」という名前は図にありません。",
+      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/kowan/1083737/1083717/1085514.html", "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/085/514/o-hsm.pdf", "https://www.mlit.go.jp/kowan/content/001731862.pdf"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※御前崎港の5つの防波堤は立入禁止、西・中央・東の各埠頭は関係者以外立入禁止です。「新堤防」がどの堤防を指すかは公式の図では確かめられていませんが、図にある防波堤はどれも入れません。御前崎港の堤防として登録されている場所です。",
     limitedAccess: true,
   },
   // 稲取港
@@ -277,6 +234,19 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
     description: "※三津の沖へ延びる防波堤は立入禁止で、港の中も釣り禁止との情報があります。竿を出す前に、現地の看板か、漁港を管理する沼津市の水産海浜課に確かめてください。沼津市内浦長浜、駿河湾の内浦湾に面した静かな漁港。水深があり、4月〜11月はカゴ釣りのマダイとウキフカセのクロダイが朝マヅメに実績十分。5月〜11月はサビキ釣りのアジが夕マヅメに安定し、9月〜12月は朝のルアーでカマスの回遊も狙える。港周辺に無料駐車場とトイレがあり、無料で釣りができるのも魅力。JR沼津駅からバスで約30分、東名沼津ICから車で約25分。",
     limitedAccess: true,
   },
+  // 沼津港外防波堤
+  "numazu-sotobouchoutei-e8": {
+    fishingBan: {
+      scope: "partial",
+      reason: "沼津港の外港にある赤灯台・白灯台の堤防は立入禁止になっていると、複数の釣りサイトが伝えています。沖側の堤防は途中が施設の敷地になり、通り抜けられないそうです。港を管理する静岡県や沼津市の公式の公表は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://tsuribaannai.com/numazuport/", "https://tokyo360photo.com/numadu-port-fishing", "https://fishingoody.com/numazu-port-fishing/", "https://bonjourphoto.yokohama/numazu-sea-fishing-points.html"],
+      sourceNote: "釣りサイト4件（2022年6月、2024年8月、2026年10月、2026年12月確認）。静岡県・沼津市の公式の公表は確認できていない",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※沼津港の外港にある赤灯台・白灯台の堤防は、立入禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。沼津港の外側にのびる防波堤です。",
+    limitedAccess: true,
+  },
   // 沼津港・我入道
   "numazu-ganyudo-a10": {
     fishingBan: {
@@ -288,6 +258,19 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※外港の堤防は立入禁止で、港の中も多くの場所が釣り禁止との情報があります。竿を出せるのは港口公園前の護岸など一部とされているため、現地の看板で確かめてください。沼津市の狩野川の河口に近い場所です。",
+    limitedAccess: true,
+  },
+  // 沼津港外港堤防
+  "numazu-gaiko-teibo": {
+    fishingBan: {
+      scope: "partial",
+      reason: "沼津港の外港にある赤灯台・白灯台の堤防は立入禁止になっていると、複数の釣りサイトが伝えています。沖側の堤防は途中が施設の敷地になり、通り抜けられないそうです。港を管理する静岡県や沼津市の公式の公表は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://tsuribaannai.com/numazuport/", "https://tokyo360photo.com/numadu-port-fishing", "https://fishingoody.com/numazu-port-fishing/", "https://bonjourphoto.yokohama/numazu-sea-fishing-points.html"],
+      sourceNote: "釣りサイト4件（2022年6月、2024年8月、2026年10月、2026年12月確認）。静岡県・沼津市の公式の公表は確認できていない",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※沼津港の外港にある赤灯台・白灯台の堤防は、立入禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。駿河湾に面した沼津港の外港の堤防です。",
     limitedAccess: true,
   },
   // 沼津港外港
@@ -314,6 +297,19 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※外港の堤防は立入禁止で、港の中も多くの場所が釣り禁止との情報があります。竿を出せるのは港口公園前の護岸など一部とされているため、現地の看板で確かめてください。沼津市の内港です。JR沼津駅から徒歩約15分で、近くに飲食店街があります。",
+    limitedAccess: true,
+  },
+  // 大瀬崎
+  "osezaki": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大瀬崎は2020年8月7日から釣り禁止だと、釣具店や複数の釣りサイトが伝えています。地元の漁協・神社・潜水協会などの連名の看板があり、ゴロタ浜や堤防も対象です。漁協の連合会も釣りはできないと答えたそうです。沼津市の公式の公表は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://www.ishiguro-gr.com/stores/blog/detail.php?id=15928", "https://tsuritasu.com/spot_osezaki_ban_20240628/", "https://turidoco.com/home/blog/389"],
+      sourceNote: "釣具店の告知（2020年8月）と釣りサイト2件（2024年6月、2026年5月）。沼津市・漁協の公式ページでの公表は確認できていない",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大瀬崎は、ゴロタ浜や堤防も含めて釣り禁止との情報があります。地元の漁協などの看板があるとされます。沼津市の公表は確認できていないので、現地の看板で確かめてください。沼津市の、駿河湾に突き出した岬です。",
     limitedAccess: true,
   },
   // 浜名湖・舞阪漁港
@@ -425,6 +421,17 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※港の大部分と北防波堤は立入禁止との情報があります。企業の岸壁やフェンス、立入禁止の表示がある場所には入らないでください。市などが開く釣り大会の日は扱いが変わります。焼津市の大井川河口に位置する港。秋にはタチウオも接岸する。",
+    limitedAccess: true,
+  },
+  // 多賀港
+  "taga-port": {
+    fishingBan: {
+      scope: "partial",
+      reason: "静岡県熱海土木事務所は、港湾・漁港の堤防や岸壁での釣りを「全て禁止」と案内しています（2023年1月）。多賀の港は、県が管理する熱海港の多賀地区です。案内に多賀の名前はなく、釣りサイトには全面禁止ではないとする記述もあります。",
+      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/dobokujimusho/atamidoboku/1047126/1047133.html", "https://www.pref.shizuoka.jp/machizukuri/kowan/1003578/1029638.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※県は、管理する港の堤防や岸壁での釣りをすべて禁止と案内しています。県が釣り場として案内しているのは、熱海港の海釣り施設です。この案内に多賀の名前は書かれておらず、範囲は言い切れません。釣りの前に静岡県熱海土木事務所の案内と現地の看板で確かめてください。熱海と網代の間にある小さな港です。",
     limitedAccess: true,
   },
   // 熱海サンビーチ護岸

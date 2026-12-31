@@ -4,78 +4,6 @@ import type { PrefBanEntry } from "./types";
 const CONFIRMED = "2026-12-31";
 
 export const CHIBA_ENTRIES: Record<string, PrefBanEntry> = {
-  // 浜荻漁港
-  "hamaogi-gyokou": {
-    fishingBan: {
-      scope: "full",
-      reason: "浜荻漁港は、2024年春ごろから関係者以外立入禁止で釣りができないと、複数の釣りサイトとブログが伝えています。釣り人のマナーが原因とされます。千葉県・鴨川市の公式の案内は確認できていません。",
-      basis: "unofficial",
-      sourceUrls: ["https://uosoku.com/home/kanto/chiba/soto/hamaogiko/", "https://ameblo.jp/k-saltman/entry-12849888739.html", "https://fish-on-search.jp/feature/tsuriba/close/"],
-      sourceNote: "釣りサイト2件とブログ1件（2024年4月、2025年12月の口コミ、2026年10月更新）。千葉県・鴨川市の公式の公表は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "浜荻漁港は、鴨川市浜荻にある外房の漁港です。2024年春ごろから港は関係者以外の立ち入りが禁止され、釣りはできないと伝えられています。港の中には入らず、釣りが認められているほかの場所を選んでください。",
-  },
-  // 富津新港
-  "futtsu-shinko6": {
-    fishingBan: {
-      scope: "full",
-      reason: "富津新港（木更津港の富津ふ頭）は立入禁止で、釣りができないと複数の釣りサイトが伝えています。千葉県木更津港湾事務所も、富津ふ頭へ入る道路は港湾関係者以外の車の進入を禁止していると案内しています。",
-      basis: "unofficial",
-      sourceUrls: ["https://tsuribaannai.com/futtunewfishingport/", "https://tsuricast.jp/chiba/tokyobay/futtsu/futtsu-shinko", "https://uosoku.com/home/kanto/chiba/awa/fusin/", "https://kimitsu.net/%E4%BA%BA%E6%B0%97%E3%81%AE%E9%87%A3%E3%82%8A%E3%82%B9%E3%83%9D%E3%83%83%E3%83%88%E3%80%8C%E5%AF%8C%E6%B4%A5%E6%96%B0%E6%B8%AF%E3%80%8D%E3%81%8C%E9%87%A3%E3%82%8A%E7%A6%81%E6%AD%A2%E3%81%AB%EF%BC%81/", "https://www.pref.chiba.lg.jp/cs-kisarazu-k/index.html"],
-      sourceNote: "釣りサイト・地域サイト4件（2020年9月〜2026年10月）。県の公式で確認できたのは車の進入禁止までで、釣り禁止の公表は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "富津新港は、東京湾に面した木更津港の富津ふ頭にある港です。2020年春ごろからフェンスと看板で閉鎖され、釣りはできないと伝えられています。ふ頭には入らず、近くでは柵のある富津みなと公園など、開放されている場所を選んでください。",
-  },
-  // 萩生港
-  "hagyu-kou": {
-    fishingBan: {
-      scope: "full",
-      reason: "萩生港は全面的に釣り禁止だと、複数の釣りサイトが伝えています。無断駐車やゴミの問題が続き、2021年ごろに禁止になったとされます。港を管理する富津市の公式の案内は確認できていません。",
-      basis: "unofficial",
-      sourceUrls: ["https://jpcmap.com/fishing/map/chiba/uchibou/hagiu-port", "https://tsuricast.jp/chiba/uchibo/futtsu/hagio-ko-ban", "https://uosoku.com/home/kanto/chiba/awa/hagyuu/"],
-      sourceNote: "釣りサイト3件（2021年2月の口コミ、2026年4月更新、2026年8月更新）。富津市の公式の公表は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "萩生港は、富津市萩生にある内房の小さな漁港です。駐車やゴミの問題から、2021年ごろに港全体が釣り禁止・立入禁止になったと伝えられています。港の中には入らず、釣りが認められているほかの場所を選んでください。",
-  },
-  // 金谷港
-  "kanaya-port": {
-    fishingBan: {
-      scope: "full",
-      reason: "東京湾フェリーが出る金谷の港は、フェリー乗り場まわりが釣り禁止だと複数の釣りサイトが伝えています。沖へ延びる堤防（通称トウフ）は老朽化で立入禁止とされ、2024年11月には構内で退去を促されたとの報告もあります。",
-      basis: "unofficial",
-      sourceUrls: ["https://fish-on-search.jp/feature/tsuriba/chiba/kanayaferry-close/", "https://uosoku.com/home/kanto/chiba/awa/kanayaf/", "https://tsuribaannai.com/hamakanayafishingport/", "https://tsuricast.jp/chiba/uchibo/futtsu/hamakanaya-tofu-ban"],
-      sourceNote: "釣りサイト4件（2023年11月〜2026年10月）。千葉県・富津市の公式の公表は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "金谷港は、東京湾フェリーが発着する富津市の港です。フェリー乗り場まわりには釣り禁止の看板があり、沖へ延びる堤防も立入禁止だと伝えられています。港では竿を出さず、釣りは開放されている別の場所を選んでください。",
-  },
-  // 袖ケ浦海浜公園
-  "sodegaura-seaside-park": {
-    fishingBan: {
-      scope: "full",
-      reason: "袖ケ浦海浜公園は、園内での釣りが禁止です。2020年8月ごろから禁止になったと複数の釣りサイトが伝えています。公園の以前の公式サイトにも、園内のつりは禁止だとするお知らせが載っています。",
-      basis: "unofficial",
-      sourceUrls: ["https://turi-camp.net/2022/11/18/sodegaura-seaside-park-fishing-prohibited/", "https://uosoku.com/home/kanto/chiba/chiba/sode/", "https://almosteverydayfishing.com/2022/03/15/0314c/", "http://sodegaura-kaihinkoen.com/news/%E5%9C%92%E5%86%85%E3%81%AE%E3%81%A4%E3%82%8A%E3%81%AF%E7%A6%81%E6%AD%A2%E3%81%A7%E3%81%99"],
-      sourceNote: "釣りサイト3件（2020年11月〜2022年11月時点の記述、うち1件は2026年10月更新）。公園の以前の公式サイトのお知らせは、検索結果で題名を確認しただけで本文は開けていません。今の指定管理者のサイトも開けていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "袖ケ浦海浜公園は、東京湾に面した展望塔のある、千葉県の公園です。園内での釣りは禁止とされています。護岸やテトラ帯に出て竿を出さず、釣りは市原市の海づり施設など、釣りが認められている場所を選んでください。",
-  },
-  // 江見漁港
-  "emi-gyokou-a12": {
-    fishingBan: {
-      scope: "full",
-      reason: "江見漁港は、2021年ごろから立入禁止・釣り禁止になっていると、釣りサイト2件が伝えています。ゴミなどの問題が背景にあるとされます。千葉県・鴨川市の公式の案内は確認できていません。",
-      basis: "unofficial",
-      sourceUrls: ["https://tsuribaannai.com/emifishingport/", "https://uosoku.com/home/kanto/chiba/awa/emi/"],
-      sourceNote: "釣りサイト2件（2021年8月の現地写真・2024年6月更新、2026年10月更新）。千葉県・鴨川市の公式の公表は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "江見漁港は、鴨川市南部の江見地区にある、外房の小さな漁港です。2021年ごろから港は立入禁止・釣り禁止になっていると伝えられています。港の中には入らず、釣りが認められているほかの場所を選んでください。",
-  },
   // 片貝漁港
   "katakai-gyoko": {
     fishingBan: {
@@ -192,6 +120,19 @@ export const CHIBA_ENTRIES: Record<string, PrefBanEntry> = {
     description: "※外側の堤防は立入禁止とされ、駐車場所も閉鎖されています。看板やロープのある場所には入らないでください。アオリイカの禁漁期間があるとの情報もあります。南房総市の小さな入り江にある静かな漁港。",
     limitedAccess: true,
   },
+  // 浜荻漁港
+  "hamaogi-gyokou": {
+    fishingBan: {
+      scope: "partial",
+      reason: "浜荻漁港は、2024年春ごろから関係者以外立入禁止で釣りができないと、複数の釣りサイトとブログが伝えています。釣り人のマナーが原因とされます。千葉県・鴨川市の公式の案内は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://uosoku.com/home/kanto/chiba/soto/hamaogiko/", "https://ameblo.jp/k-saltman/entry-12849888739.html", "https://fish-on-search.jp/feature/tsuriba/close/"],
+      sourceNote: "釣りサイト2件とブログ1件（2024年4月、2025年12月の口コミ、2026年10月更新）。千葉県・鴨川市の公式の公表は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※浜荻漁港は、関係者以外立入禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。千葉県鴨川市浜荻にある小さな漁港です。",
+    limitedAccess: true,
+  },
   // 乙浜漁港
   "otohama-gyokou": {
     fishingBan: {
@@ -218,6 +159,19 @@ export const CHIBA_ENTRIES: Record<string, PrefBanEntry> = {
     description: "※南側の堤防（白灯台側）は途中のフェンスから先が立入禁止とされています。フェンスを越えず、港内では掲示された釣り人向けのルールに従ってください。童謡「月の沙漠」で有名な御宿町の漁港。",
     limitedAccess: true,
   },
+  // 富津新港
+  "futtsu-shinko6": {
+    fishingBan: {
+      scope: "partial",
+      reason: "富津新港（木更津港の富津ふ頭）は立入禁止で、釣りができないと複数の釣りサイトが伝えています。千葉県木更津港湾事務所も、富津ふ頭へ入る道路は港湾関係者以外の車の進入を禁止していると案内しています。",
+      basis: "unofficial",
+      sourceUrls: ["https://tsuribaannai.com/futtunewfishingport/", "https://tsuricast.jp/chiba/tokyobay/futtsu/futtsu-shinko", "https://uosoku.com/home/kanto/chiba/awa/fusin/", "https://kimitsu.net/%E4%BA%BA%E6%B0%97%E3%81%AE%E9%87%A3%E3%82%8A%E3%82%B9%E3%83%9D%E3%83%83%E3%83%88%E3%80%8C%E5%AF%8C%E6%B4%A5%E6%96%B0%E6%B8%AF%E3%80%8D%E3%81%8C%E9%87%A3%E3%82%8A%E7%A6%81%E6%AD%A2%E3%81%AB%EF%BC%81/", "https://www.pref.chiba.lg.jp/cs-kisarazu-k/index.html"],
+      sourceNote: "釣りサイト・地域サイト4件（2020年9月〜2026年10月）。県の公式で確認できたのは車の進入禁止までで、釣り禁止の公表は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※富津新港は立入禁止との情報があります。富津ふ頭へ入る道路は、港の関係者以外の車は進入禁止です。釣りの扱いを示す公式の案内は見つかっていないので、現地の看板で確かめてください。東京湾に面した木更津港の富津ふ頭にあります。",
+    limitedAccess: true,
+  },
   // 大貫港
   "onuki-kou": {
     fishingBan: {
@@ -242,6 +196,19 @@ export const CHIBA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※港内には関係者以外立入禁止の区域があります。車での乗り入れもできないとされます。看板のある場所には入らず、釣れる場所は現地の掲示で確かめてください。富津市竹岡にある内房の小さな漁港。竹岡式ラーメンで全国的に有名なエリアだが、釣り場としてもクロダイやメジナの実績が高い。",
+    limitedAccess: true,
+  },
+  // 萩生港
+  "hagyu-kou": {
+    fishingBan: {
+      scope: "partial",
+      reason: "萩生港は全面的に釣り禁止だと、複数の釣りサイトが伝えています。無断駐車やゴミの問題が続き、2021年ごろに禁止になったとされます。港を管理する富津市の公式の案内は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://jpcmap.com/fishing/map/chiba/uchibou/hagiu-port", "https://tsuricast.jp/chiba/uchibo/futtsu/hagio-ko-ban", "https://uosoku.com/home/kanto/chiba/awa/hagyuu/"],
+      sourceNote: "釣りサイト3件（2021年2月の口コミ、2026年4月更新、2026年8月更新）。富津市の公式の公表は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※萩生港は釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。富津市萩生にある小さな港です。",
     limitedAccess: true,
   },
   // 浜金谷港
@@ -294,6 +261,19 @@ export const CHIBA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※フェリー乗り場まわりと沖の堤防は釣り禁止・立入禁止とされています。隣の金谷漁港も堤防や港内に入れない所があります。看板のある場所には入らず、現地の表示を確かめてください。東京湾フェリーが発着する金谷港。サビキ釣りでアジやイワシ、投げ釣りでシロギスやカレイが狙える。フェリーで三浦半島からアクセスする釣り人も多い。",
+    limitedAccess: true,
+  },
+  // 金谷港
+  "kanaya-port": {
+    fishingBan: {
+      scope: "partial",
+      reason: "東京湾フェリーが出る金谷の港は、フェリー乗り場まわりが釣り禁止だと複数の釣りサイトが伝えています。沖へ延びる堤防（通称トウフ）は老朽化で立入禁止とされ、2024年11月には構内で退去を促されたとの報告もあります。",
+      basis: "unofficial",
+      sourceUrls: ["https://fish-on-search.jp/feature/tsuriba/chiba/kanayaferry-close/", "https://uosoku.com/home/kanto/chiba/awa/kanayaf/", "https://tsuribaannai.com/hamakanayafishingport/", "https://tsuricast.jp/chiba/uchibo/futtsu/hamakanaya-tofu-ban"],
+      sourceNote: "釣りサイト4件（2023年11月〜2026年10月）。千葉県・富津市の公式の公表は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※フェリー乗り場のまわりと沖へ延びる堤防は、釣り禁止・立入禁止との情報があります。ほかの岸壁はサイトによって説明が違うので、現地の看板で確かめてください。東京湾フェリーが発着する内房の港です。鋸山ロープウェイの乗り場も近くにあります。",
     limitedAccess: true,
   },
   // 九十九里・片貝新堤防
@@ -359,6 +339,19 @@ export const CHIBA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※中央の白灯台の堤防と漁協前の護岸、平舘側の沖堤防は入れないとされます。外海側は5月1日〜9月15日が釣り禁止です。両脇の広い護岸は釣りができるとの情報ですが、現地の看板を確かめてください。秋はサビキでアジが数釣りでき、ウキフカセのクロダイや穴釣りのカサゴも通年楽しめる。",
+    limitedAccess: true,
+  },
+  // 袖ケ浦海浜公園
+  "sodegaura-seaside-park": {
+    fishingBan: {
+      scope: "partial",
+      reason: "袖ケ浦海浜公園は、園内での釣りが禁止です。2020年8月ごろから禁止になったと複数の釣りサイトが伝えています。公園の以前の公式サイトにも、園内のつりは禁止だとするお知らせが載っています。",
+      basis: "unofficial",
+      sourceUrls: ["https://turi-camp.net/2022/11/18/sodegaura-seaside-park-fishing-prohibited/", "https://uosoku.com/home/kanto/chiba/chiba/sode/", "https://almosteverydayfishing.com/2022/03/15/0314c/", "http://sodegaura-kaihinkoen.com/news/%E5%9C%92%E5%86%85%E3%81%AE%E3%81%A4%E3%82%8A%E3%81%AF%E7%A6%81%E6%AD%A2%E3%81%A7%E3%81%99"],
+      sourceNote: "釣りサイト3件（2020年11月〜2022年11月時点の記述、うち1件は2026年10月更新）。公園の以前の公式サイトのお知らせは、検索結果で題名を確認しただけで本文は開けていません。今の指定管理者のサイトも開けていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※園内での釣りは禁止との情報があります。今の管理者の案内では確かめられていないので、現地の看板で確かめてください。東京湾に面した袖ケ浦市の公園です。",
     limitedAccess: true,
   },
   // 犬吠埼灯台下
@@ -433,6 +426,19 @@ export const CHIBA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※寄浦地区は立入禁止です。祓地区（ウオポート側）にも釣り禁止の看板があり、南側の堤防も立入禁止とされます。看板のない左側の堤防で釣れるとの情報（2026年5月）はありますが、現地の掲示に従ってください。鯛の浦で知られる安房小湊の港。マダイは保護区域外で狙え、サビキ釣りでアジやイワシも好調に釣れる。",
+    limitedAccess: true,
+  },
+  // 江見漁港
+  "emi-gyokou-a12": {
+    fishingBan: {
+      scope: "partial",
+      reason: "江見漁港は、2021年ごろから立入禁止・釣り禁止になっていると、釣りサイト2件が伝えています。ゴミなどの問題が背景にあるとされます。千葉県・鴨川市の公式の案内は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://tsuribaannai.com/emifishingport/", "https://uosoku.com/home/kanto/chiba/awa/emi/"],
+      sourceNote: "釣りサイト2件（2021年8月の現地写真・2024年6月更新、2026年10月更新）。千葉県・鴨川市の公式の公表は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※江見漁港は、立入禁止・釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。鴨川市南部の江見地区にある小さな漁港です。",
     limitedAccess: true,
   },
   // 鴨川漁港

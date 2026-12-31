@@ -7,22 +7,24 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
   // 北九州・門司港
   "kitakyushu-moji-port": {
     fishingBan: {
-      scope: "full",
-      reason: "北九州市港湾空港局は、日明海峡海釣り公園など一部の施設を除き、岸壁や防波堤などの港湾施設での釣りを禁止しています。門司港の門司11号岸壁も、名前を挙げて釣り禁止と答えています。門司の1号から13号岸壁の多くは、保安上の立入制限区域でもあります。",
-      sourceUrls: ["https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf", "https://kitaqport.jp/jap/ct/safety.html"],
+      scope: "partial",
+      reason: "北九州市港湾空港局は、日明海峡海釣り公園など一部の施設を除き、岸壁や防波堤などの港湾施設での釣りを禁止しています。門司11号岸壁も、名前を挙げて釣り禁止と答えています。一方で、大里地区の物揚場は国の「釣り文化振興モデル港」の対象施設に入っており、港のすべてで禁止とは言い切れません。",
+      sourceUrls: ["https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf", "https://kitaqport.jp/jap/ct/safety.html", "https://www.mlit.go.jp/kowan/content/001363455.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "関門海峡に面した北九州市門司区の港です。北九州市は、海釣り公園などを除いて、岸壁や防波堤など港湾施設での釣りを禁止しており、門司港の岸壁や堤防では釣りができません。門司で釣りをするときは、市が案内している小倉北区の日明・海峡釣り公園など、釣りが認められた施設を利用してください。",
+    description: "※北九州市は、海釣り公園など一部の施設を除き、岸壁や防波堤での釣りを禁止しています。門司の1号から13号岸壁の多くは立入りも制限されています。釣りは、認められた場所だけでしてください。関門海峡に面した港で、門司港レトロの近くです。",
+    limitedAccess: true,
   },
   // 門司港
   "moji-kou-w5": {
     fishingBan: {
-      scope: "full",
-      reason: "北九州市港湾空港局は、日明海峡海釣り公園など一部の施設を除き、岸壁や防波堤などの港湾施設での釣りを禁止しています。門司港の門司11号岸壁も、名前を挙げて釣り禁止と答えています。門司の1号から13号岸壁の多くは、保安上の立入制限区域でもあります。",
-      sourceUrls: ["https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf", "https://kitaqport.jp/jap/ct/safety.html"],
+      scope: "partial",
+      reason: "北九州市港湾空港局は、日明海峡海釣り公園など一部の施設を除き、岸壁や防波堤などの港湾施設での釣りを禁止しています。門司11号岸壁も、名前を挙げて釣り禁止と答えています。一方で、大里地区の物揚場は国の「釣り文化振興モデル港」の対象施設に入っており、港のすべてで禁止とは言い切れません。",
+      sourceUrls: ["https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf", "https://kitaqport.jp/jap/ct/safety.html", "https://www.mlit.go.jp/kowan/content/001363455.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "関門海峡に面した北九州市門司区の港です。北九州市は、海釣り公園などを除いて、岸壁や防波堤など港湾施設での釣りを禁止しており、門司港の岸壁や堤防では釣りができません。門司で釣りをするときは、市が案内している小倉北区の日明・海峡釣り公園など、釣りが認められた施設を利用してください。",
+    description: "※北九州市は、海釣り公園など一部の施設を除き、岸壁や防波堤での釣りを禁止しています。門司の1号から13号岸壁の多くは立入りも制限されています。釣りは、認められた場所だけでしてください。関門海峡に面した港で、門司港レトロの近くです。",
+    limitedAccess: true,
   },
   // 小倉港日明護岸
   "kokura-hiagari-gogan-a12": {
@@ -76,7 +78,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf", "https://kitaqport.jp/jap/ct/safety.html", "https://www.turi-search.jp/2019/02/01/%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%B8%82-%E8%8B%A5%E6%9D%BE%E9%81%8B%E6%B2%B3/"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※北九州市は、岸壁や防波堤などの港湾施設での釣りを禁止しています。運河の護岸のどこまでが対象かは公表されていません。釣り禁止や立入禁止の表示がある場所には入らないでください。",
+    description: "※北九州市は、岸壁や防波堤などの港湾施設での釣りを禁止しています。運河の護岸のどこまでが対象かは公表されていません。釣り禁止や立入禁止の表示がある場所には入らないでください。若松運河・洞海湾は北九州の運河で、シーバスやクロダイが狙える。かつての工業地帯だが水質改善が進み、周年狙えるシーバスのルアーと春・秋のクロダイのウキフカセが本命。",
   },
   // 若松港
   "wakamatsu-port": {
@@ -97,7 +99,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://kitaqport.jp/jap/ct/safety.html", "https://ssl.city.kitakyushu.lg.jp/files/001154850.pdf"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※田野浦の岸壁（2号から7号）は立入制限区域で、釣りもできません（北九州市）。フェンスやゲートの中には入らず、海岸で釣るときも現地の表示を確認してください。",
+    description: "※田野浦の岸壁（2号から7号）は立入制限区域で、釣りもできません（北九州市）。フェンスやゲートの中には入らず、海岸で釣るときも現地の表示を確認してください。北九州市門司区田野浦の海岸。関門海峡の東側に位置し、潮流が速く魚影が濃い。メバリングやアジングの夜釣りが特に盛ん。",
   },
   // 脇田漁港
   "wakita-gyokou": {
@@ -107,7 +109,8 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.kitakyushu.lg.jp/contents/924_11370.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※漁港のそばの「ひびき海の公園」では、脇田海釣り桟橋以外の釣りが禁止です（北九州市）。漁港内にも釣り禁止の場所があるとの情報があるため、現地の表示を確認してください。",
+    description: "※漁港のそばの「ひびき海の公園」では、脇田海釣り桟橋以外の釣りが禁止です（北九州市）。漁港内にも釣り禁止の場所があるとの情報があるため、現地の表示を確認してください。若松区の響灘に面した漁港。潮流が速くアジやサバの回遊が安定。",
+    limitedAccess: true,
   },
   // 博多港中央ふ頭護岸
   "hakata-chuou-futo-gogan": {
@@ -128,7 +131,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.fukuoka.lg.jp/kowan/koei/hakata-port/hoan.html", "https://www.city.fukuoka.lg.jp/kowan/koei/hakata-port/04.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※中央ふ頭の一部の岸壁（沖浜町3番地先など）は保安上の制限区域で、立入りできません（福岡市）。フェンスやゲートの中には入らず、ほかの岸壁でも現地の表示を確認してください。",
+    description: "※中央ふ頭の一部の岸壁（沖浜町3番地先など）は保安上の制限区域で、立入りできません（福岡市）。フェンスやゲートの中には入らず、ほかの岸壁でも現地の表示を確認してください。福岡市の博多湾中央ふ頭は都心からアクセス抜群の釣りスポット。",
   },
   // 博多港中央ふ頭
   "hakata-chuou-futo-w6": {
@@ -138,7 +141,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.fukuoka.lg.jp/kowan/koei/hakata-port/hoan.html", "https://www.city.fukuoka.lg.jp/kowan/koei/hakata-port/04.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※中央ふ頭の一部の岸壁（沖浜町3番地先など）は保安上の制限区域で、立入りできません（福岡市）。フェンスやゲートの中には入らず、ほかの岸壁でも現地の表示を確認してください。",
+    description: "※中央ふ頭の一部の岸壁（沖浜町3番地先など）は保安上の制限区域で、立入りできません（福岡市）。フェンスやゲートの中には入らず、ほかの岸壁でも現地の表示を確認してください。博多港の中央ふ頭エリア。天神や中洲から近くアクセス抜群。",
   },
   // 福岡市中央ふ頭
   "fukuoka-chuo-futo-w5": {
@@ -148,7 +151,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.fukuoka.lg.jp/kowan/koei/hakata-port/hoan.html", "https://www.city.fukuoka.lg.jp/kowan/koei/hakata-port/04.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※中央ふ頭の一部の岸壁（沖浜町3番地先など）は保安上の制限区域で、立入りできません（福岡市）。フェンスやゲートの中には入らず、ほかの岸壁でも現地の表示を確認してください。",
+    description: "※中央ふ頭の一部の岸壁（沖浜町3番地先など）は保安上の制限区域で、立入りできません（福岡市）。フェンスやゲートの中には入らず、ほかの岸壁でも現地の表示を確認してください。博多港の中心部にある大型ふ頭。夜の常夜灯周りでのアジングが特に好調。",
   },
   // 箱崎埠頭
   "hakozaki-futou-a12": {
@@ -158,7 +161,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.fukuoka.lg.jp/kowan/koei/hakata-port/hoan.html", "https://www.city.fukuoka.lg.jp/kowan/koei/hakata-port/05.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※箱崎ふ頭では、4丁目・6丁目5番・1丁目27番と28番の地先の岸壁が保安上の制限区域で、立入りできません（福岡市）。フェンスの中には入らず、荷役の妨げにならないようにしてください。",
+    description: "※箱崎ふ頭では、4丁目・6丁目5番・1丁目27番と28番の地先の岸壁が保安上の制限区域で、立入りできません（福岡市）。フェンスの中には入らず、荷役の妨げにならないようにしてください。福岡市東区の都市港。",
   },
   // 箱崎ふ頭護岸
   "hakozaki-futo-gogan": {
@@ -178,7 +181,8 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.fukutsu.lg.jp/soshiki/nourin/suisan/sisei/sisetu/fukumagyokoukaihinnkouenn.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※福間漁港の南防波堤は、港内側が釣り禁止です（福津市）。釣りは海側で行い、ほかの波止や岸壁では現地の看板を確認してください。",
+    description: "※福間漁港の南防波堤は、港内側が釣り禁止です（福津市）。釣りは海側で行い、ほかの波止や岸壁では現地の看板を確認してください。福津市にある玄界灘に面した漁港。エギングやサビキ釣りが盛んなポイント。",
+    limitedAccess: true,
   },
   // 福間漁港堤防
   "fukuma-port-breakwater": {
@@ -188,7 +192,8 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.fukutsu.lg.jp/soshiki/nourin/suisan/sisei/sisetu/fukumagyokoukaihinnkouenn.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※福間漁港の南防波堤は、港内側が釣り禁止です（福津市）。釣りは海側で行い、ほかの波止や岸壁では現地の看板を確認してください。",
+    description: "※福間漁港の南防波堤は、港内側が釣り禁止です（福津市）。釣りは海側で行い、ほかの波止や岸壁では現地の看板を確認してください。春から秋はクロダイのウキフカセ、9〜12月はアオリイカのエギングが本命で、夏から晩秋にかけてはイナダをショアジギングで狙える回遊魚の実績も高い。足元のサビキではアジ、夜はメバルやカサゴの穴釣り、投げではマダイやサヨリと五目釣りも楽しめる。JR福間駅から車で約5分。",
+    limitedAccess: true,
   },
   // 三池港護岸
   "miike-kou-gogan-a12": {
@@ -198,7 +203,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.fukuoka.lg.jp/contents/kouwanka.html", "https://www.pref.fukuoka.lg.jp/uploaded/attachment/159819.pdf"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※三池港では、内港北岸壁、北岸壁8号、渠内4号岸壁、三井化学第二桟橋が立入制限の対象です。フェンスやゲートの中には入らず、護岸でも現地の表示を確認してください（福岡県）。",
+    description: "※三池港では、内港北岸壁、北岸壁8号、渠内4号岸壁、三井化学第二桟橋が立入制限の対象です。フェンスやゲートの中には入らず、護岸でも現地の表示を確認してください（福岡県）。大牟田市の有明海に面した護岸。世界遺産の三池港に隣接し、ハゼやチヌの釣りが干満差の大きい有明海で楽しめる。",
   },
   // 新門司マリーナ
   "shin-moji-marina-s8": {
@@ -284,7 +289,8 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "地域情報サイト（2024年7月、2026年2月更新）と釣りブログ（2025年4月）の2つ。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    notice: "※志賀島漁港と弘漁港は、港の中などが釣り禁止との情報があります（公式の公表は未確認）。砂浜の禁止は見つかっていません。漁港の岸壁では現地の看板を確認してください。",
+    description: "※志賀島漁港と弘漁港は、港の中などが釣り禁止との情報があります（公式の公表は未確認）。砂浜の禁止は見つかっていません。漁港の岸壁では現地の看板を確認してください。志賀島は福岡市の砂浜でキス釣りやアジのサビキが楽しめる釣り場。海の中道を通るドライブも楽しめる。",
+    limitedAccess: true,
   },
   // 奈多漁港堤防
   "nata-port-breakwater": {
@@ -296,7 +302,8 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "地域情報サイト（2025年2月）と釣りブログ（2025年4月）の2つ。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    notice: "※東側の高い堤防と、フェンスの先の堤防は立入禁止・釣り禁止との情報があります（公式の公表は未確認）。フェンスの中には入らず、ほかの場所でも現地の看板に従ってください。",
+    description: "※東側の高い堤防と、フェンスの先の堤防は立入禁止・釣り禁止との情報があります（公式の公表は未確認）。フェンスの中には入らず、ほかの場所でも現地の看板に従ってください。奈多漁港はアジ・イワシ・キスが狙える福岡・博多湾の釣り場。5〜11月はサビキ釣りで夕マヅメのアジ、初夏から秋はイワシやキスのちょい投げが安定して楽しめます。",
+    limitedAccess: true,
   },
   // 姪浜漁港
   "meinohama-gyokou-w6": {
@@ -334,7 +341,8 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "地域情報サイト（2024年5月、2026年10月更新）と釣りブログ（2025年4月）の2つ。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    notice: "※防波堤の先端の赤灯台は立入禁止で、フェンスもあるとの情報があります（公式の公表は未確認）。フェンスの先には入らず、手前でも現地の看板を確認してください。",
+    description: "※防波堤の先端の赤灯台は立入禁止で、フェンスもあるとの情報があります（公式の公表は未確認）。フェンスの先には入らず、手前でも現地の看板を確認してください。唐泊漁港堤防（福岡市西区）の釣果と釣り方ガイド。玄界灘に面した漁港で、冬（11〜3月）の投げ釣りカレイが看板ターゲット。秋はエギングでアオリイカ、春はウキフカセでクロダイやカゴ釣りでマダイも狙える。近くの活魚料理店で食事も楽しめる。",
+    limitedAccess: true,
   },
   // 神湊漁港
   "konominato-gyokou-a12": {
@@ -346,7 +354,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "地域情報サイト（2026年8月）、釣りブログ（2025年4月）、釣りサイト（2020年1月）の3つ。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    notice: "※神湊港の一部に釣り禁止・立入禁止の区域があるとの情報があります（公式の公表は未確認）。渡船の乗り場や漁船のそばでは釣らず、フェンスや看板の表示に従ってください。",
+    description: "※神湊港の一部に釣り禁止・立入禁止の区域があるとの情報があります（公式の公表は未確認）。渡船の乗り場や漁船のそばでは釣らず、フェンスや看板の表示に従ってください。宗像市、玄界灘に面した神湊漁港の釣り場。大島への渡船基地でもある港で、9〜12月は夕マヅメのエギングでアオリイカ、5〜11月は同じ時間帯のサビキでアジ、4〜11月は朝マヅメのフカセでクロダイが狙える。九州自動車道古賀ICから車で約25分、漁港には有料駐車場とトイレが整い、近くにコンビニもあるため長時間の釣行にも対応しやすい。渡船の発着があるので、船の通り道と係留設備の周辺では竿を出さないこと。",
   },
   // 神湊港護岸
   "konominato-kou-gogan-a13": {
@@ -358,7 +366,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "地域情報サイト（2026年8月）、釣りブログ（2025年4月）、釣りサイト（2020年1月）の3つ。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    notice: "※神湊港の一部に釣り禁止・立入禁止の区域があるとの情報があります（公式の公表は未確認）。渡船の乗り場や漁船のそばでは釣らず、フェンスや看板の表示に従ってください。",
+    description: "※神湊港の一部に釣り禁止・立入禁止の区域があるとの情報があります（公式の公表は未確認）。渡船の乗り場や漁船のそばでは釣らず、フェンスや看板の表示に従ってください。宗像市の神湊港は大島へのフェリー発着港。",
   },
   // 神湊漁港堤防
   "konominato-gyoko-teibo": {
@@ -370,7 +378,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "地域情報サイト（2026年8月）、釣りブログ（2025年4月）、釣りサイト（2020年1月）の3つ。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    notice: "※神湊港の一部に釣り禁止・立入禁止の区域があるとの情報があります（公式の公表は未確認）。渡船の乗り場や漁船のそばでは釣らず、フェンスや看板の表示に従ってください。",
+    description: "※神湊港の一部に釣り禁止・立入禁止の区域があるとの情報があります（公式の公表は未確認）。渡船の乗り場や漁船のそばでは釣らず、フェンスや看板の表示に従ってください。宗像市の神湊漁港は宗像大島への定期船が発着する港。大波止からのカゴ釣りでアジが好調、内波止では投げ釣りでカレイやキスの実績が高い。世界遺産・宗像大社に近く観光と合わせた釣行が可能。",
   },
   // 鐘崎漁港堤防
   "kanezaki-gyoko-teibo": {
@@ -382,7 +390,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つ（2026年11月更新、日付なし、2020年1月）の記述。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    notice: "※鐘崎漁港の一部に釣り禁止の場所があるとの情報があります（公式の公表は未確認）。南側の波止や、漁船が通る航路に向けた釣りは避け、現地の看板を確認してください。",
+    description: "※鐘崎漁港の一部に釣り禁止の場所があるとの情報があります（公式の公表は未確認）。南側の波止や、漁船が通る航路に向けた釣りは避け、現地の看板を確認してください。宗像市の鐘崎漁港は玄界灘に面した大規模漁港。秋のアオリイカシーズンは県内外から多くのアングラーが集結する。",
   },
   // 鐘崎漁港
   "kanezaki-gyokou": {
@@ -394,7 +402,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つ（2026年11月更新、日付なし、2020年1月）の記述。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    notice: "※鐘崎漁港の一部に釣り禁止の場所があるとの情報があります（公式の公表は未確認）。南側の波止や、漁船が通る航路に向けた釣りは避け、現地の看板を確認してください。",
+    description: "※鐘崎漁港の一部に釣り禁止の場所があるとの情報があります（公式の公表は未確認）。南側の波止や、漁船が通る航路に向けた釣りは避け、現地の看板を確認してください。鐘崎漁港は大型ヒラマサやマダイが狙える宗像・玄界灘の漁港。エギングのアオリイカやサビキ・ウキ釣りのアジ・マダイも楽しめます。中級者向け。",
   },
   // 鐘崎漁港西波止
   "kanezaki-gyokou-nishi-hato": {
@@ -406,7 +414,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つ（2026年11月更新、日付なし、2020年1月）の記述。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    notice: "※鐘崎漁港の一部に釣り禁止の場所があるとの情報があります（公式の公表は未確認）。南側の波止や、漁船が通る航路に向けた釣りは避け、現地の看板を確認してください。",
+    description: "※鐘崎漁港の一部に釣り禁止の場所があるとの情報があります（公式の公表は未確認）。南側の波止や、漁船が通る航路に向けた釣りは避け、現地の看板を確認してください。宗像市の鐘崎は玄界灘に突き出た好立地の漁港。西波止からはカゴ釣りでマダイが狙え、堤防周りではアオリイカの実績も高い。",
   },
   // 岡垣・波津漁港
   "hatsu-gyokou-okagaki-w6": {
@@ -416,7 +424,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["http://www.town.okagaki.lg.jp/s026/060/120/20200529124756.html", "https://www.turi-search.jp/2019/11/19/%E5%B2%A1%E5%9E%A3%E7%94%BA-%E6%B3%A2%E6%B4%A5%E6%BC%81%E6%B8%AF/", "https://fukuoka-fishing.com/entry/2025/04/15/114342"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※波津漁港には立入禁止区域があります（岡垣町）。範囲は公表されていないため、フェンスや看板のある波止には入らず、漁船が近づいたら竿を上げてください。",
+    description: "※波津漁港には立入禁止区域があります（岡垣町）。範囲は公表されていないため、フェンスや看板のある波止には入らず、漁船が近づいたら竿を上げてください。岡垣町の波津漁港。三里松原の松林を背景にした美しい釣り場。",
   },
   // 糸島・芥屋漁港
   "itoshima-keya-port": {
@@ -454,7 +462,7 @@ export const FUKUOKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "地域情報サイト（2024年5月）と釣りサイト（日付なし）の2つ。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    notice: "※防波堤の北側の一帯は、危険なため釣り禁止との情報があります（公式の公表は未確認）。正確な範囲は分からないため、現地の看板を確認し、表示のある場所では釣らないでください。",
+    description: "※防波堤の北側の一帯は、危険なため釣り禁止との情報があります（公式の公表は未確認）。正確な範囲は分からないため、現地の看板を確認し、表示のある場所では釣らないでください。野北漁港（糸島）はアジ・アオリイカが狙える釣り場。堤防外側は回遊魚の通り道で、サビキ釣りのアジ、ショアジギングでサワラやイナダが狙える。",
   },
   // 長井漁港
   "nagai-gyokou-yukuhashi-a12": {

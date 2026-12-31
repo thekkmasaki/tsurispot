@@ -14,42 +14,6 @@ export const FUKUI_ENTRIES: Record<string, PrefBanEntry> = {
     },
     description: "九頭竜川の河口から沖へ延びる、三国港の長い突堤（三国防波堤）です。福井県は、福井港の防波堤や護岸での釣りを禁止しており、三国防波堤は写真つきで危険な場所とされています。入口の柵や壁を越えて入ってはいけません。ここで釣りはできません。釣りをするときは、立入禁止になっていない場所を選んでください。",
   },
-  // 越前・河野漁港
-  "echizen-kouno-gyokou": {
-    fishingBan: {
-      scope: "full",
-      reason: "南越前町の河野漁港は、入口に立入禁止の看板があり、漁港の中で釣りはできないと、釣りサイトが2023年3月に写真つきで伝えています。ほかの釣りサイト2つも立入禁止としています。管理者の南越前町による公表は確認できていません。",
-      basis: "unofficial",
-      sourceUrls: ["https://www.fishing-shinnosuke.com/kouno2023/", "https://www.turi-portal.com/teibo/2028", "https://turihiroba.com/etizenncyou.html"],
-      sourceNote: "釣りサイト3つの記述です（写真つきの記事は2023年3月、ほかは2026年10月の掲載と日付なし）。南越前町の公表は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "越前海岸の南部、南越前町にある漁港です。入口に立入禁止の看板があり、漁港の中で釣りはできないとの情報があります。堤防や消波ブロックにも入らないでください。南越前町の公表は確認できていないため、最新の状況は町や現地の看板で確かめ、釣りをするときは立入禁止になっていない別の場所を選んでください。",
-  },
-  // 河野漁港
-  "kohno-gyoko-fukui": {
-    fishingBan: {
-      scope: "full",
-      reason: "南越前町の河野漁港は、入口に立入禁止の看板があり、漁港の中で釣りはできないと、釣りサイトが2023年3月に写真つきで伝えています。ほかの釣りサイト2つも立入禁止としています。管理者の南越前町による公表は確認できていません。",
-      basis: "unofficial",
-      sourceUrls: ["https://www.fishing-shinnosuke.com/kouno2023/", "https://www.turi-portal.com/teibo/2028", "https://turihiroba.com/etizenncyou.html"],
-      sourceNote: "釣りサイト3つの記述です（写真つきの記事は2023年3月、ほかは2026年10月の掲載と日付なし）。南越前町の公表は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "越前海岸の南部、南越前町にある漁港です。入口に立入禁止の看板があり、漁港の中で釣りはできないとの情報があります。堤防や消波ブロックにも入らないでください。南越前町の公表は確認できていないため、最新の状況は町や現地の看板で確かめ、釣りをするときは立入禁止になっていない別の場所を選んでください。",
-  },
-  // 甲楽城漁港
-  "kaburagi-gyoko": {
-    fishingBan: {
-      scope: "full",
-      reason: "南越前町の甲楽城漁港は、漁港全体が立入禁止で釣りはできないと、釣りサイト2つが伝えています。堤防には柵や看板があるとされます。管理者の南越前町による公表は確認できていません。",
-      basis: "unofficial",
-      sourceUrls: ["https://www.fishing-shinnosuke.com/kaburagi2023/", "http://namashiitake.com/kaburakigyokou"],
-      sourceNote: "釣りサイト2つ（2020年9月、2023年3月）の記述です。南越前町の公表は確認できていません",
-      confirmedAt: CONFIRMED,
-    },
-    description: "越前海岸の南部、南越前町にある小さな漁港です。漁港全体が立入禁止で、釣りはできないとの情報があります。堤防の入口には柵や看板が設けられているとされ、柵が開いているときでも中に入らないでください。南越前町の公表は確認できていないため、最新の状況は町や現地の看板で確かめ、釣りをするときは立入禁止になっていない別の場所を選んでください。",
-  },
   // 三国港
   "mikuni-kou-fukui": {
     fishingBan: {
@@ -114,6 +78,7 @@ export const FUKUI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※越前漁港では、福井県の図で赤色に示された防波堤等が立入禁止です。防波堤の上や消波ブロックには乗らず、漁の作業をしている場所では釣りを控えてください。越前がにで有名な漁港。磯場も近く多彩な釣りが楽しめる。",
+    limitedAccess: true,
   },
   // 越前港
   "echizen-kou": {
@@ -124,6 +89,7 @@ export const FUKUI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※越前漁港では、福井県の図で赤色に示された防波堤等が立入禁止です。防波堤の上や消波ブロックには乗らず、漁の作業をしている場所では釣りを控えてください。越前がにの水揚げで知られる福井県越前町厨の漁港。4月〜11月は朝マヅメのカゴ釣りでマダイ、日中のウキフカセでグレ（メジナ）が本命となり、6月〜11月は夕マヅメのサビキでアジ、9月〜11月はエギングでアオリイカも狙える。隣接する越前海岸の磯場は実績が高い一方で足場に注意が必要。JR武生駅・北陸道鯖江ICからいずれも車で約40分。",
+    limitedAccess: true,
   },
   // 越前・厨漁港
   "echizen-kuriya-gyokou": {
@@ -134,6 +100,7 @@ export const FUKUI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※越前漁港では、福井県の図で赤色に示された防波堤等が立入禁止です。防波堤の上や消波ブロックには乗らず、漁の作業をしている場所では釣りを控えてください。越前町の越前ガニ漁の中心港。冬の味覚「越前ガニ」の直売所もある。",
+    limitedAccess: true,
   },
   // 越前海岸・鷹巣漁港
   "echizen-takasu-gyokou-a12": {
@@ -167,6 +134,46 @@ export const FUKUI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※梅浦は越前漁港の一地区で、福井県の図に赤色で示された防波堤等は立入禁止です。防波堤の上や消波ブロックには乗らず、漁の作業をしている場所では釣りを控えてください。越前町の、日本海に面した漁港です。",
+    limitedAccess: true,
+  },
+  // 越前・河野漁港
+  "echizen-kouno-gyokou": {
+    fishingBan: {
+      scope: "partial",
+      reason: "南越前町の河野漁港は、入口に立入禁止の看板があり、漁港の中で釣りはできないと、釣りサイトが2023年3月に写真つきで伝えています。2026年の釣り大会の案内も、漁港内を立入禁止場所と呼び、釣りを控えるよう求めています。管理者の南越前町による公表は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://www.fishing-shinnosuke.com/kouno2023/", "https://www.turi-portal.com/teibo/2028", "https://turihiroba.com/etizenncyou.html", "https://www.minamiechizen.com/wp-content/uploads/2026/07/%E3%82%A8%E3%82%AE%E3%83%B3%E3%82%B02026.pdf"],
+      sourceNote: "釣りサイト3つの記述です（写真つきの記事は2023年3月、ほかは2026年10月の掲載と日付なし）。南越前町の公表は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※河野漁港の中は立入禁止で、釣りはできないとの情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。南越前町の日本海に面した漁港です。",
+    limitedAccess: true,
+  },
+  // 河野漁港
+  "kohno-gyoko-fukui": {
+    fishingBan: {
+      scope: "partial",
+      reason: "南越前町の河野漁港は、入口に立入禁止の看板があり、漁港の中で釣りはできないと、釣りサイトが2023年3月に写真つきで伝えています。2026年の釣り大会の案内も、漁港内を立入禁止場所と呼び、釣りを控えるよう求めています。管理者の南越前町による公表は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://www.fishing-shinnosuke.com/kouno2023/", "https://www.turi-portal.com/teibo/2028", "https://turihiroba.com/etizenncyou.html", "https://www.minamiechizen.com/wp-content/uploads/2026/07/%E3%82%A8%E3%82%AE%E3%83%B3%E3%82%B02026.pdf"],
+      sourceNote: "釣りサイト3つの記述です（写真つきの記事は2023年3月、ほかは2026年10月の掲載と日付なし）。南越前町の公表は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※河野漁港の中は立入禁止で、釣りはできないとの情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。越前海岸の南部にある漁港です。",
+    limitedAccess: true,
+  },
+  // 甲楽城漁港
+  "kaburagi-gyoko": {
+    fishingBan: {
+      scope: "partial",
+      reason: "南越前町の甲楽城漁港は、漁港全体が立入禁止で釣りはできないと、釣りサイト2つが伝えています。2026年の釣り大会の案内も、漁港内を立入禁止場所と呼び、釣りを控えるよう求めています。管理者の南越前町による公表は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://www.fishing-shinnosuke.com/kaburagi2023/", "http://namashiitake.com/kaburakigyokou", "https://www.minamiechizen.com/wp-content/uploads/2026/07/%E3%82%A8%E3%82%AE%E3%83%B3%E3%82%B02026.pdf"],
+      sourceNote: "釣りサイト2つ（2020年9月、2023年3月）の記述です。南越前町の公表は確認できていません",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※甲楽城漁港の中は立入禁止で、釣りはできないとの情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。越前海岸にある小さな漁港です。",
+    limitedAccess: true,
   },
   // 大飯・あかぐり海岸
   "ohi-akaguri-kaigan-fukui": {

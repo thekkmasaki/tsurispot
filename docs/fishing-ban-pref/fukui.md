@@ -6,8 +6,8 @@
 
 | 判定 | 公式で確認 | 未確認情報 | 計 |
 |---|---|---|---|
-| 全面禁止 | 1 | 3 | 4 |
-| 一部禁止 | 15 | 5 | 20 |
+| 全面禁止 | 1 | 0 | 1 |
+| 一部禁止 | 15 | 8 | 23 |
 | 釣り方・時間・期間の制限 | 2 | 0 | 2 |
 | 見つからない | | | 56 |
 
@@ -20,9 +20,6 @@
 | 釣り場 | slug | 判定 | 根拠 | 資料の日付 | 出典 | 残る疑問 |
 |---|---|---|---|---|---|---|
 | 三国港突堤 | mikuni-tottei | 全面禁止 | 公式 | 2026-12-23 | <https://www.pref.fukui.lg.jp/doc/fu-kouwan/index.html> | 2023年10月と2026年3月に転落事故の報道。突堤と三国防波堤が同じ構造物を指すことは釣り場サイトの説明による |
-| 越前・河野漁港 | echizen-kouno-gyokou | 全面禁止 | 未確認情報 | 2023-03-26〜2026-10-12 | <https://www.fishing-shinnosuke.com/kouno2023/> <https://www.turi-portal.com/teibo/2028> <https://turihiroba.com/etizenncyou.html> | turi-portal は2023年のブログと2024年10月の紹介記事を根拠にしており、独立の現地確認ではない。kohno-gyoko-fukui と echizen-kouno-gyokou は同じ漁港の重複とみた。本文にある隣の磯は、この情報の対象か不明。座標35.858,136.004は河野より北西の海側にずれている |
-| 河野漁港 | kohno-gyoko-fukui | 全面禁止 | 未確認情報 | 2023-03-26〜2026-10-12 | <https://www.fishing-shinnosuke.com/kouno2023/> <https://www.turi-portal.com/teibo/2028> <https://turihiroba.com/etizenncyou.html> | turi-portal は2023年のブログと2024年10月の紹介記事を根拠にしており、独立の現地確認ではない。kohno-gyoko-fukui と echizen-kouno-gyokou は同じ漁港の重複とみた。本文にある隣の磯は、この情報の対象か不明 |
-| 甲楽城漁港 | kaburagi-gyoko | 全面禁止 | 未確認情報 | 2020-09〜2025-03 | <https://www.fishing-shinnosuke.com/kaburagi2023/> <http://namashiitake.com/kaburakigyokou> | 2025年3月の回答の1つは、工事中で柵が外れていたが、工事後に戻るとみていた。解除の情報はなし |
 | 三国港 | mikuni-kou-fukui | 一部禁止 | 公式 | 2026-12-23 | <https://www.pref.fukui.lg.jp/doc/fu-kouwan/index.html> | 物揚場など、防波堤・護岸以外の扱いは書かれていない |
 | 三国港 九頭竜川河口 | mikuni-ko-kuzuryu-kakou | 一部禁止 | 公式 | 2026-12-23 | <https://www.pref.fukui.lg.jp/doc/fu-kouwan/index.html> | 物揚場など、防波堤・護岸以外の扱いは書かれていない |
 | 坂井・三国温泉堤防 | sakai-mikuni-onsen-teibu-a13 | 一部禁止 | 公式 | 2026-12-23 | <https://www.pref.fukui.lg.jp/doc/fu-kouwan/index.html> | どの堤防を指すかがはっきりしない。福井港の護岸なら全面禁止 |
@@ -34,6 +31,9 @@
 | 越前海岸・鷹巣漁港 | echizen-takasu-gyokou-a12 | 一部禁止 | 公式 | 2024-12-28 | <https://www.pref.fukui.lg.jp/doc/etizen/tachiirikinshi.html> | 登録済みの takasu-gyoko-fukui と同じ漁港。本文はテトラ帯の釣りを紹介しており、県の案内と食い違う |
 | 美浜・早瀬漁港 | mihama-hayase-gyokou | 一部禁止 | 未確認情報 | 2022-07〜2024-08 | <https://fishingroom.net/f220705/> <https://turihiroba.com/turiba2/fukuihayasegyokou.html> | 港内岸壁は清掃協力金500円との記述が1サイトにあり（未確認）。本文は「堤防の内側・外側で」と紹介しており食い違う。住所の「三方上中郡」は三方郡の誤り |
 | 越前海岸 梅浦漁港 | echizen-umeura-gyokou | 一部禁止 | 公式 | 2024-12-28 | <https://www.pref.fukui.lg.jp/doc/etizen/tachiirikinshi.html> <https://www.pref.fukui.lg.jp/doc/suisan/gyokou/0104etizentyou.html> | 県の漁港一覧で、越前漁港は梅浦・宿・新保・城ヶ谷・小樟・大樟・道口・厨の8地区と確認。図（001.jpg）は開けず、梅浦のどの施設が赤色かは未確認。本文は穴釣りを紹介しており、消波ブロックに乗らないよう求める県の案内と食い違う |
+| 越前・河野漁港 | echizen-kouno-gyokou | 一部禁止 | 未確認情報 | 2023-03-26〜2026-10-12 | <https://www.fishing-shinnosuke.com/kouno2023/> <https://www.turi-portal.com/teibo/2028> <https://turihiroba.com/etizenncyou.html> <https://www.minamiechizen.com/wp-content/uploads/2026/07/%E3%82%A8%E3%82%AE%E3%83%B3%E3%82%B02026.pdf> | turi-portal は2023年のブログと2024年10月の紹介記事を根拠にしており、独立の現地確認ではない。kohno-gyoko-fukui と echizen-kouno-gyokou は同じ漁港の重複とみた。本文にある隣の磯は、この情報の対象か不明。座標35.858,136.004は河野より北西の海側にずれている ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
+| 河野漁港 | kohno-gyoko-fukui | 一部禁止 | 未確認情報 | 2023-03-26〜2026-10-12 | <https://www.fishing-shinnosuke.com/kouno2023/> <https://www.turi-portal.com/teibo/2028> <https://turihiroba.com/etizenncyou.html> <https://www.minamiechizen.com/wp-content/uploads/2026/07/%E3%82%A8%E3%82%AE%E3%83%B3%E3%82%B02026.pdf> | turi-portal は2023年のブログと2024年10月の紹介記事を根拠にしており、独立の現地確認ではない。kohno-gyoko-fukui と echizen-kouno-gyokou は同じ漁港の重複とみた。本文にある隣の磯は、この情報の対象か不明 ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
+| 甲楽城漁港 | kaburagi-gyoko | 一部禁止 | 未確認情報 | 2020-09〜2025-03 | <https://www.fishing-shinnosuke.com/kaburagi2023/> <http://namashiitake.com/kaburakigyokou> <https://www.minamiechizen.com/wp-content/uploads/2026/07/%E3%82%A8%E3%82%AE%E3%83%B3%E3%82%B02026.pdf> | 2025年3月の回答の1つは、工事中で柵が外れていたが、工事後に戻るとみていた。解除の情報はなし ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
 | 大飯・あかぐり海岸 | ohi-akaguri-kaigan-fukui | 一部禁止 | 公式 | 案内図は2020年2月の掲載とみられる | <https://www.wakasa-ohi.co.jp/wakasa-ohi/wp-content/uploads/2020/02/%E9%87%A3%E3%82%8A%E5%A0%B4%E6%A1%88%E5%86%85.pdf> <https://www.wakasa-ohi.co.jp/?p=3296> | 施設（株式会社おおい）の公式サイト。「大島半島内」がどこまでかの図はなく、おおい町の公表は確認できていない。釣り場の座標35.481,135.634とキャンプ場の位置関係は未確認で、別の入り江なら対象外。海釣公園の休園は12/25〜2月末 |
 | 和田漁港 | wada-gyoko-takahama | 一部禁止 | 未確認情報 | 2026-06-30（観光協会） | <https://wakasa-takahama.jp/spot/wadafishingport/> <https://uosoku.com/home/hokuriku/fukui/wadag/> <https://www.fishing-shinnosuke.com/wada190908/> | 観光協会は釣り場としても紹介しており全面禁止ではない。釣具店（nakamura）は「漁港内やマリーナは釣禁止」とする。音海大波止と同じ扱いで、観光協会は unofficial とした。座標35.525,135.53は海上寄り |
 | 若狭高浜海釣り公園 | wakasa-takahama-umizuri | 一部禁止 | 未確認情報 | 2026年（4月4日に営業再開との記載） | <https://wakasa-takahama.jp/spot/umizuripark/> | 本文が「釣り桟橋からの釣りが楽しめる」としており食い違うので影響が大きい。施設の案内なので official に上げてもよいが、観光協会が運営者かは確認できず。17時までなので夜釣りは不可 |

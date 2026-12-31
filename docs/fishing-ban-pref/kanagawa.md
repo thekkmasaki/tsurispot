@@ -6,8 +6,8 @@
 
 | 判定 | 公式で確認 | 未確認情報 | 計 |
 |---|---|---|---|
-| 全面禁止 | 0 | 7 | 7 |
-| 一部禁止 | 2 | 16 | 18 |
+| 全面禁止 | 1 | 0 | 1 |
+| 一部禁止 | 2 | 22 | 24 |
 | 釣り方・時間・期間の制限 | 4 | 1 | 5 |
 | 見つからない | | | 70 |
 
@@ -19,15 +19,15 @@
 
 | 釣り場 | slug | 判定 | 根拠 | 資料の日付 | 出典 | 残る疑問 |
 |---|---|---|---|---|---|---|
-| 金田漁港 | kaneda-gyokou | 全面禁止 | 未確認情報 | 2026-04-29／2026-12 | <https://sotoneta.com/kaneda-port/> <https://bonjourphoto.yokohama/kaneda-port.html> <https://umi2ri.com/k/port/0000.html> |  |
-| 間口港 | maguchi-ko | 全面禁止 | 未確認情報 | 2026-04-29 | <https://sotoneta.com/maguchi-port/> <https://jpcmap.com/fishing/map/kanagawa/miura-peninsula/maguchi-fishing-port> |  |
-| 佐島漁港 | sajima-gyokou | 全面禁止 | 未確認情報 | 2026-01-23／2025-03-06 | <https://sotoneta.com/sajima-port/> <https://www.city.yokosuka.kanagawa.jp/voicebank/9215.html> | 釣り場サイト1つと市の回答だけが根拠。佐島漁港を名指しした公式の禁止は見つからない |
-| 走水港 | hashirimizu-ko | 全面禁止 | 未確認情報 | 2026-06-07／2026-07-18 | <https://sotoneta.com/hashirimizu-port/> <https://uosoku.com/home/kanto/kanagawa/miura/hashirimizukou/> <https://umi2ri.com/k/port/0000.html> |  |
-| 真鶴・岩漁港 | manazuru-iwa-gyokou-a9 | 全面禁止 | 未確認情報 | 2026-07-18／2026-04-18 | <https://uosoku.com/home/kanto/kanagawa/syounan/iwa/> <https://tsuricast.jp/kanagawa/sagamibay/manazuru/iwa-ko> | 岩海岸(iwa-beach)は別の場所 |
-| 岩港 | iwa-kou-manazuru | 全面禁止 | 未確認情報 | 2026-07-18／2026-04-18 | <https://uosoku.com/home/kanto/kanagawa/syounan/iwa/> <https://tsuricast.jp/kanagawa/sagamibay/manazuru/iwa-ko> | 岩海岸(iwa-beach)は別の場所 |
-| 小坪漁港 | kotsubo-gyoko6 | 全面禁止 | 未確認情報 | 2024-02-11／2026-06-29 | <https://oretsuri.com/zushi-tsuriba> <https://tsuribaannai.com/miurapeninsula/> <https://zushi-portal.jp/beach/zushi-hayama-fishing-spots> |  |
+| 小坪漁港 | kotsubo-gyoko6 | 全面禁止 | 公式 | 2024-02-11／2026-06-29 | <https://www.city.zushi.kanagawa.jp/_res/projects/default_project/_page_/001/012/924/plan.pdf> <https://oretsuri.com/zushi-tsuriba> <https://tsuribaannai.com/miurapeninsula/> <https://zushi-portal.jp/beach/zushi-hayama-fishing-spots> |  |
 | 久里浜港 | kurihama-ko6 | 一部禁止 | 公式 | 2025-06-03 | <https://www.city.yokosuka.kanagawa.jp/5820/sisetu/kurihamasotobouhatei-tatiiri.html> | 本文は「堤防が主な釣り場」。ほかの堤防の扱いは公式に見つからない |
 | 大津港（横須賀） | otsu-kou-yokosuka-a12 | 一部禁止 | 公式 | 2023-03-01／2026-05-07 | <https://www.city.yokosuka.kanagawa.jp/5820/minato/amenity_kouen/1gougogan.html> <https://www.city.yokosuka.kanagawa.jp/5820/minato/amenity_kouen/ootugogan.html> |  |
+| 金田漁港 | kaneda-gyokou | 一部禁止 | 未確認情報 | 2026-04-29／2026-12 | <https://sotoneta.com/kaneda-port/> <https://bonjourphoto.yokohama/kaneda-port.html> <https://umi2ri.com/k/port/0000.html> |  ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
+| 間口港 | maguchi-ko | 一部禁止 | 未確認情報 | 2026-04-29 | <https://sotoneta.com/maguchi-port/> <https://jpcmap.com/fishing/map/kanagawa/miura-peninsula/maguchi-fishing-port> |  ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
+| 佐島漁港 | sajima-gyokou | 一部禁止 | 未確認情報 | 2026-01-23／2025-03-06 | <https://sotoneta.com/sajima-port/> <https://www.city.yokosuka.kanagawa.jp/voicebank/9215.html> | 釣り場サイト1つと市の回答だけが根拠。佐島漁港を名指しした公式の禁止は見つからない ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
+| 走水港 | hashirimizu-ko | 一部禁止 | 未確認情報 | 2026-06-07／2026-07-18 | <https://sotoneta.com/hashirimizu-port/> <https://uosoku.com/home/kanto/kanagawa/miura/hashirimizukou/> <https://umi2ri.com/k/port/0000.html> |  ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
+| 真鶴・岩漁港 | manazuru-iwa-gyokou-a9 | 一部禁止 | 未確認情報 | 2026-07-18／2026-04-18 | <https://uosoku.com/home/kanto/kanagawa/syounan/iwa/> <https://tsuricast.jp/kanagawa/sagamibay/manazuru/iwa-ko> <https://www.town.manazuru.kanagawa.jp/material/files/group/38/10gikaihoukokukai.pdf> | 岩海岸(iwa-beach)は別の場所 ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
+| 岩港 | iwa-kou-manazuru | 一部禁止 | 未確認情報 | 2026-07-18／2026-04-18 | <https://uosoku.com/home/kanto/kanagawa/syounan/iwa/> <https://tsuricast.jp/kanagawa/sagamibay/manazuru/iwa-ko> <https://www.town.manazuru.kanagawa.jp/material/files/group/38/10gikaihoukokukai.pdf> | 岩海岸(iwa-beach)は別の場所 ／ 2回目の確認（2026-12-31、前の判断を見ずに原文から調べ直し）で、範囲を言い切れないため全面禁止から一部禁止に下げた。 |
 | 毘沙門港 | bishamon-ko | 一部禁止 | 未確認情報 | 2026-12-31／2026-07-18 | <https://bonjourphoto.yokohama/bisyamon-port.html> <https://uosoku.com/home/kanto/kanagawa/miura/bisyamonkou/> | 範囲が食い違うため一部禁止の扱いにした |
 | 長井漁港 | nagai-gyokou | 一部禁止 | 未確認情報 | 2026-03-28／2025-03-06 | <https://sotoneta.com/nagai-port/> <https://jpcmap.com/fishing/map/kanagawa/miura-peninsula/nagai-fishing-port> <https://www.city.yokosuka.kanagawa.jp/voicebank/9215.html> |  |
 | 鴨居港 | kamoi-ko | 一部禁止 | 未確認情報 | 2026-06-21／2026-07-18 | <https://sotoneta.com/kamoi-port/> <https://uosoku.com/home/kanto/kanagawa/miura/kamoikou/> <https://umi2ri.com/k/port/0000.html> |  |
