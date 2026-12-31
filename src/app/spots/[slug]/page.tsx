@@ -40,6 +40,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { trimDescription, buildSpotTitle } from "@/lib/utils/seo";
+import { buildStrikingSpotHeading, buildStrikingSpotTitle } from "@/lib/seo/striking-spot-heading";
 import { buildSpotMetaDescription } from "@/lib/seo/meta-description";
 import { isLowQualitySpot, isSitemapEligible } from "@/lib/seo-quality";
 import { getSpotAliasNames, getVisibleSpotAliases } from "@/lib/data/spot-aliases";
@@ -213,7 +214,10 @@ export async function generateMetadata({
   const latestCatch = await getSpotCatchSummary(slug);
   // 管理釣り場・釣り堀は「料金・営業時間」が主な検索意図。実釣果がある場合だけ従来の釣果型 title を使う。
   const fullBan = isFullyBanned(spot);
-  const title = spot.isManagedPond && !latestCatch && !fullBan ? buildManagedTitle(spot) : buildSpotTitle(spot, latestCatch);
+  // 「あと一歩」の釣り場は、検索される名前から始まる短い title で試す（対象外は null）
+  const title =
+    buildStrikingSpotTitle(spot, latestCatch) ??
+    (spot.isManagedPond && !latestCatch && !fullBan ? buildManagedTitle(spot) : buildSpotTitle(spot, latestCatch));
   // description: 実データ（釣れる魚上位・魚種数・定番釣法・設備・固有の導入文）を織り込み 120-158 字化。
   // 従来の属性列挙（93字）だと Bing「description 短すぎ」に該当したため実データ駆動へ組み立て直す。
   // 週報エリアに属し最新週報が新鮮なスポットだけ「最新釣果週報も掲載」を足す（実在する場合のみ）。
@@ -429,6 +433,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
   // 堤防・浜を LocalBusiness として二重定義していたブロック（Google評価転載の aggregateRating 含む）を削除。
   // speakable は WebPage（spotSpeakableJsonLd）側の1箇所に集約。
   const spotAliasNames = getSpotAliasNames(spot.slug, spot.name);
+  const strikingHeading = buildStrikingSpotHeading(spot);
   const visibleAliases = getVisibleSpotAliases(spot.slug, spot.name);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -767,16 +772,25 @@ export default async function SpotDetailPage({ params }: PageProps) {
         {/* スポット名 + お気に入り（最上段） */}
         <div className="flex items-start justify-between gap-3">
           <h1 className="min-w-0 font-display text-xl font-bold leading-tight text-pretty sm:text-2xl md:text-3xl">
-            {spot.name}<span className="font-medium text-muted-foreground">の釣り場</span>
-            {/* SEO-2: H1本体に主要語「釣り場」を明示（対象クエリ「◯◯ 釣り」「◯◯ 釣り場」の
-                キーワードがH1本体に無く「釣れる/穴釣り」等の補足に埋没していたのを是正）。
-                魚種・釣法は下記のmuted補足として残す。 */}
-            {spot.catchableFish.length > 0 && (
-              <span className="ml-2 text-sm font-medium text-muted-foreground sm:text-base">
-                — {spot.catchableFish.slice(0, 2).map((cf) => cf.fish.name).join("・")}
-                {spot.catchableFish[0]?.method && ` が ${spot.catchableFish[0].method} で釣れる`}
-                {SPOT_TYPE_LABELS[spot.spotType]}
-              </span>
+            {strikingHeading ? (
+              <>
+                {strikingHeading.main}
+                <span className="ml-2 text-sm font-medium text-muted-foreground sm:text-base">{strikingHeading.sub}</span>
+              </>
+            ) : (
+              <>
+                {spot.name}<span className="font-medium text-muted-foreground">の釣り場</span>
+                {/* SEO-2: H1本体に主要語「釣り場」を明示（対象クエリ「◯◯ 釣り」「◯◯ 釣り場」の
+                    キーワードがH1本体に無く「釣れる/穴釣り」等の補足に埋没していたのを是正）。
+                    魚種・釣法は下記のmuted補足として残す。 */}
+                {spot.catchableFish.length > 0 && (
+                  <span className="ml-2 text-sm font-medium text-muted-foreground sm:text-base">
+                    — {spot.catchableFish.slice(0, 2).map((cf) => cf.fish.name).join("・")}
+                    {spot.catchableFish[0]?.method && ` が ${spot.catchableFish[0].method} で釣れる`}
+                    {SPOT_TYPE_LABELS[spot.spotType]}
+                  </span>
+                )}
+              </>
             )}
           </h1>
           <div className="flex shrink-0 items-center gap-2">
