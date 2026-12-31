@@ -25,6 +25,7 @@ import type { PrefBanEntry } from "./types";
 // 京都府
 // 大阪府
 // 兵庫県
+import { HYOGO_ENTRIES } from "./hyogo";
 // 和歌山県
 // 鳥取県
 // 島根県
@@ -67,6 +68,7 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 京都府
   // 大阪府
   // 兵庫県
+  ...HYOGO_ENTRIES,
   // 和歌山県
   // 鳥取県
   // 島根県

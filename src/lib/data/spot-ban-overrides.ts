@@ -912,7 +912,6 @@ const UNIFY_1128_OVERRIDES: Record<string, SpotBanOverride> = {
       "reason": "釣りサイトによると、塩屋漁港の大波止は立入禁止で、釣りができるのは短波止・東波止など一部に限られます（2026年7月確認との記載あり）。大波止の全体か先端だけかはサイトにより異なります。神戸市の公式告知は見つかっていません。",
       "basis": "unofficial",
       "sourceUrls": [
-        "https://fishcast.jp/restrictions/hyogo",
         "https://fishingnavi-kansai.com/shioya-fishing-point-underwater/",
         "https://tsuriba-navi.com/shioya-gyoko/"
       ],
