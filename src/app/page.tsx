@@ -123,11 +123,11 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: "ツリスポ（つりすぽ）- 近くの釣りスポット検索｜釣り場が地図で見つかる",
-  description: `近くの釣りスポットを地図で簡単検索。全国${spotCount}箇所以上の釣り場と${fishCount}種以上の魚種図鑑を無料で掲載。堤防・漁港・磯の海釣りから渓流・湖の川釣りまで網羅。潮汐・水温・風速予報・混雑予想・今釣れる魚が一目でわかる。つりすぽで最高の1匹に出会おう。`,
+  description: `近くの釣りスポットを地図で簡単検索。全国${spotCount}箇所以上の釣り場と${fishCount}種以上の魚種図鑑を無料で掲載。堤防・漁港・磯の海釣りから渓流・湖の川釣りまで網羅。潮汐・天気・風の予報・混雑予想・今釣れる魚が一目でわかる。つりすぽで最高の1匹に出会おう。`,
   openGraph: {
     title: "ツリスポ（つりすぽ）- 近くの釣りスポットが地図で見つかる",
     description:
-      "近くの釣りスポットを地図で簡単検索。潮汐・水温・風速予報から混雑予想まで、釣りに必要な情報をすべて網羅。",
+      "近くの釣りスポットを地図で簡単検索。潮汐・天気・風の予報から混雑予想まで、釣りに必要な情報をすべて網羅。",
     type: "website",
     url: "https://tsurispot.com",
     siteName: "ツリスポ",
@@ -156,7 +156,7 @@ const homeDatasetJsonLd = {
   "@context": "https://schema.org",
   "@type": "Dataset",
   name: "ツリスポ - 日本の釣りスポット・魚種総合データベース",
-  description: `日本全国${fishingSpots.length}箇所以上の釣りスポットと${fishSpecies.length}種以上の魚種情報を収録した総合釣り情報データベース。位置情報・釣れる魚・潮汐・水温・風速予報・混雑予想・航空写真・おすすめタックルを網羅。`,
+  description: `日本全国${fishingSpots.length}箇所以上の釣りスポットと${fishSpecies.length}種以上の魚種情報を収録した総合釣り情報データベース。位置情報・釣れる魚・潮汐・天気・風の予報・混雑予想・航空写真・おすすめタックルを網羅。`,
   url: "https://tsurispot.com",
   license: "https://tsurispot.com/terms",
   creator: {
@@ -193,8 +193,7 @@ const homeDatasetJsonLd = {
     "難易度・設備情報",
     "混雑予想・おすすめタックル",
     "潮汐情報（満潮・干潮・月齢・潮回り）",
-    "海水温（リアルタイム海面水温）",
-    "風速・風向（14日間予報）",
+    "天気・風・波の予報（気象庁の地域ごとの予報）",
     "航空写真（国土地理院タイル）",
   ],
   measurementTechnique: "現地調査・公開情報の集約・専門家による監修",
@@ -325,7 +324,7 @@ export default async function Home() {
             </h1>
 
             <p className="hero-description mb-4 max-w-lg text-sm text-blue-100 sm:mb-5 sm:text-lg">
-              潮汐・水温・風速・混雑予想・航空写真まで、この1つで。
+              潮汐・天気・風・混雑予想・航空写真まで、この1つで。
               <br className="hidden sm:inline" />
               近くの釣り場で、最高の1匹に出会おう。
             </p>
