@@ -141,3 +141,12 @@ export function trackTideCalendar(params: { method: TideCalendarMethod; station:
     item_id: params.station,
   });
 }
+
+/** 現地の1タップ報告の完了をカスタムイベント `field_report` として送信（目標: 月300件） */
+export function trackFieldReport(params: { spotSlug: string; kind: string }) {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+  window.gtag("event", "field_report", {
+    item_id: params.spotSlug,
+    report_kind: params.kind,
+  });
+}

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getRequestUser, unauthorizedResponse } from "@/lib/app-link/request-user";
 import { dbConditionalPut, dbGet, dbIncr, dbPut, dbQuery } from "@/lib/dynamodb";
+import { notifyModeration } from "@/lib/moderation-notify";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { getPostMeta, type PostComment } from "@/lib/social-store";
 import { rejectInactiveUser } from "@/lib/user-status";
@@ -26,24 +27,6 @@ async function isTrustedReporter(tsuriId: string): Promise<boolean> {
   } catch {
     return false;
   }
-}
-
-/**
- * 運営向けモデレーション通知（Discord・ベストエフォート）。
- * 失敗しても通報処理自体は成功させる。
- */
-function notifyModeration(text: string): void {
-  const url =
-    process.env.DISCORD_MODERATION_WEBHOOK_URL || process.env.DISCORD_WEBHOOK_URL;
-  if (!url) return;
-  // fire-and-forget（レスポンスをブロックしない。App Runnerの常駐Nodeで完了する）
-  void fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ content: text, allowed_mentions: { parse: [] } }),
-  }).catch(() => {
-    /* 通知失敗は無視 */
-  });
 }
 
 function hasId(list: unknown, id: string): boolean {
