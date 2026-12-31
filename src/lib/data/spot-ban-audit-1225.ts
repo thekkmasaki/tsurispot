@@ -1429,7 +1429,7 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
     fishingBan: {
       scope: "partial",
       reason: "茨城県の鹿島港湾事務所が、波崎漁港で立入禁止の防波堤などに入った釣り人の転落事故が続いているとして、入らないよう求めています。波崎新港では沖へ伸びる東側の防波堤が立入禁止だと、釣りサイトが伝えています。",
-      sourceUrls: ["https://www.pref.ibaraki.jp/doboku/kako/tsuri.html", "https://fishcast.jp/spots/hasaki-shinko", "https://bonjourphoto.yokohama/hasaki-gyoko-shinko.html"],
+      sourceUrls: ["https://www.pref.ibaraki.jp/doboku/kako/tsuri.html", "https://bonjourphoto.yokohama/hasaki-gyoko-shinko.html"],
       confirmedAt: CONFIRMED,
     },
     notice: "※沖へ伸びる東側の防波堤など、立入禁止の防波堤には入れません。釣りは、柵や看板で規制されていない港内の岸壁に限ってください。",
@@ -1458,11 +1458,11 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "kamisu-nikkawahama6": {
     fishingBan: {
       scope: "partial",
-      reason: "茨城県の河川課が、鹿島灘の海岸に並ぶ突堤（ヘッドランド）の周辺を立入禁止、遊泳禁止としています。沖へ向かう強い流れが発生するためです。日川浜では夏の海水浴の期間は日中の釣りができないと、釣りサイトが伝えています。",
-      sourceUrls: ["https://www.pref.ibaraki.jp/doboku/kasen/coast/070000.html", "https://www.pref.ibaraki.jp/doboku/kasen/kanri/kaiganpato.html", "https://fishcast.jp/restrictions/ibaraki"],
+      reason: "茨城県の河川課が、鹿島灘の海岸に並ぶ突堤（ヘッドランド）の周辺を立入禁止、遊泳禁止としています。沖へ向かう強い流れが発生するためです。",
+      sourceUrls: ["https://www.pref.ibaraki.jp/doboku/kasen/coast/070000.html", "https://www.pref.ibaraki.jp/doboku/kasen/kanri/kaiganpato.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※砂浜から沖へ伸びる突堤（ヘッドランド）とその周辺は立入禁止です。釣りは突堤から離れた砂浜でしてください。夏の海水浴の期間は、日中の釣りができないとの情報もあります。",
+    notice: "※砂浜から沖へ伸びる突堤（ヘッドランド）とその周辺は立入禁止です。釣りは突堤から離れた砂浜でしてください。",
   },
   // 鹿島サーフ
   "kashima-surf-e8": {

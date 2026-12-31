@@ -1,4 +1,4 @@
-import { CatchableFish, FishingSpot, Region, SpotClosure, SpotRules } from "@/types";
+import { CatchableFish, FishingLimit, FishingSpot, Region, SpotClosure, SpotRules } from "@/types";
 import spotRegionOverrides from "./generated/spot-region-overrides.json";
 import { allRawSpots } from "./spots-registry";
 import { spotRulesBatch } from "./spots-rules-batch";
@@ -8,8 +8,9 @@ import { generateSpotIntro } from "../utils/spot-content-generator";
 import { mergeDescription } from "./spot-description-enrich";
 import { isSameSpotName } from "./spot-name-normalize";
 import { spotTipsAdd } from "./spot-tips-add";
+import { PREF_FISHING_LIMITS, PREF_LIMIT_DESCRIPTIONS, PREF_METHOD_FIXES } from "./spot-ban-pref";
 import { spotBanOverrides } from "./spot-ban-overrides";
-import { spotFishingLimits } from "./spot-fishing-limits";
+import { spotFishingLimits as baseFishingLimits } from "./spot-fishing-limits";
 import { BENCHMARK_1226_LIMITS } from "./spot-ban-benchmark-1226";
 import { RIVERS_1231_LIMITS } from "./spot-ban-rivers-1231";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
@@ -303,6 +304,17 @@ function applyBanOverrides(spots: FishingSpot[]): FishingSpot[] {
   });
 }
 
+/** 県ごとの確認（spot-ban-pref/）で見つかった制限を先に使う */
+const spotFishingLimits: Record<string, FishingLimit> = { ...baseFishingLimits, ...PREF_FISHING_LIMITS };
+
+/** 県ごとの確認で、制限と食い違う本文を差し替える */
+function applyPrefLimitDescriptions(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    const text = PREF_LIMIT_DESCRIPTIONS[spot.slug];
+    return text ? { ...spot, description: text } : spot;
+  });
+}
+
 /** 釣り方・時間・魚種の制限（spot-fishing-limits.ts）を付ける。釣り禁止とは別の表示になる */
 function applyFishingLimits(spots: FishingSpot[]): FishingSpot[] {
   return spots.map((spot) => {
@@ -432,7 +444,7 @@ function applyWeeklyEvidenceFixes(
  */
 function applyCastingBanFixes(spots: FishingSpot[]): FishingSpot[] {
   return spots.map((spot) => {
-    const fix = spotCastingBanFixes[spot.slug];
+    const fix = spotCastingBanFixes[spot.slug] ?? PREF_METHOD_FIXES[spot.slug];
     if (!fix) return spot;
     const catchableFish = spot.catchableFish.flatMap((cf) => {
       if (!Object.hasOwn(fix.methods, cf.fish.slug)) return [cf];
@@ -463,7 +475,7 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
       applyGuideVerification(applyWeeklyEvidenceFixes(
         applyWeeklyEvidenceFixes(
           applyPondVerifications(applyFacilityOverrides(
-            applyBatchRules(applyFishingLimits(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+            applyBatchRules(applyFishingLimits(applyPrefLimitDescriptions(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots))))))
           ))
         ),
         spotCatchVerificationFixes,

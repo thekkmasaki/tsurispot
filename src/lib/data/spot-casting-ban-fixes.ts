@@ -95,6 +95,13 @@ export const spotCastingBanFixes: Record<string, CastingBanFix> = {
     confirmedAt: CONFIRMED,
   },
 
+  // 葉山港: 港の全体で投げ釣りが禁止（spot-ban-benchmark-1226.ts）。釣れる魚に「カレイ: 投げ釣り」が残っていた
+  "hayama-port": {
+    methods: { karei: null },
+    sourceUrls: ["https://www.hayama-port.jp/facilities/", "https://www.pref.kanagawa.jp/docs/wk7/cnt/f11988/p36331.html"],
+    confirmedAt: "2026-12-31",
+  },
+
   // 海の公園: 「投げ釣りは危険なため禁止しております」（横浜市緑の協会）。ルアーの禁止は記載なし。
   "umi-no-koen": {
     methods: {
