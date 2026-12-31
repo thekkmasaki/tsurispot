@@ -125,3 +125,19 @@ export function trackPush(params: { action: PushSubscriptionAction }) {
     subscription_action: params.action,
   });
 }
+
+export type TideCalendarMethod = "apple" | "google" | "copy";
+
+/**
+ * 潮見表の「カレンダーに追加」のクリックをカスタムイベント `tide_calendar_add` として送信
+ *
+ * 登録が終わったかどうかはカレンダーアプリの中で決まるため、ここで分かるのは押した数まで。
+ * 登録後にサイトへ戻ってきた人数は utm_source=calendar で見る。
+ */
+export function trackTideCalendar(params: { method: TideCalendarMethod; station: string }) {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+  window.gtag("event", "tide_calendar_add", {
+    method: params.method,
+    item_id: params.station,
+  });
+}
