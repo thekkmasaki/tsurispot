@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-const pages = ["area-guide/shonan", "area-guide/sagami-bay", "area-guide/shimabara", "spots/enoshima-breakwater"];
+const pages = ["area/aichi-mikawa", "area/mie-yokkaichi-kuwana-k8", "area/tochigi-oashigawa-kanuma-s9"];
 test.setTimeout(600_000);
 for (const p of pages) {
   for (const [name, width] of [["sp", 390], ["pc", 1200]] as const) {
@@ -18,8 +18,8 @@ for (const p of pages) {
   }
 }
 test("redirects", async ({ request }) => {
-  for (const s of ["chiba", "shonan-coast", "hakata-bay", "seto-east"]) {
-    const r = await request.get(`/area-guide/${s}`, { maxRedirects: 0, timeout: 300_000 });
+  for (const s of ["aichi-gamagori-takeshima-a9", "aichi-mikawa-gamagori", "tokyo-hachijojima-s12", "tochigi-oashigawa-fc", "shiga-biwako-south", "ehime-sadamisaki"]) {
+    const r = await request.get(`/area/${s}`, { maxRedirects: 0, timeout: 300_000 });
     console.log("RESULT redirect", s, r.status(), r.headers()["location"]);
   }
 });
