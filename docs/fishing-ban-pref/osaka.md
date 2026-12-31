@@ -2,12 +2,12 @@
 
 禁止・制限の表示が出ていなかった海の釣り場を、公式の案内から順に確かめた記録。調べたのはAIで、管理者への問い合わせはしていない。
 
-調べた釣り場: 55か所
+調べた釣り場: 56か所
 
 | 判定 | 公式で確認 | 未確認情報 | 計 |
 |---|---|---|---|
 | 全面禁止 | 1 | 0 | 1 |
-| 一部禁止 | 15 | 13 | 28 |
+| 一部禁止 | 15 | 14 | 29 |
 | 釣り方・時間・期間の制限 | 3 | 0 | 3 |
 | 見つからない | | | 23 |
 
@@ -48,6 +48,7 @@
 | 忠岡高場護岸 | tadaoka-takaba-gogan-a12 | 一部禁止 | 未確認情報 | uosoku 2026-12-22更新、jpcmap 2026-11時点 | <https://tsurineta.69moons.com/fishing-point-tadaokatakaba/> <https://uosoku.com/home/kinki/oosaka/tadaokam/> <https://jpcmap.com/fishing/map/osaka/senshu/tadaoka-takaba> | 忠岡町・大阪府のページでは閉鎖の告知が見つからない。事実上の全面閉鎖だが、公式が無いため partial。すでに『投げ釣りは禁止』とだけ出ている tadaoka-terrace も同じ状況 |
 | 石津漁港 | ishizu-gyokou-a12 | 一部禁止 | 未確認情報 | uosoku 2026-09-29更新 | <https://jpcmap.com/fishing/map/osaka/senshu/ishizu-fishing-port> <https://uosoku.com/home/kinki/oosaka/ishiddug/> <https://tsuriyoho.com/regulations/osaka> | 2018年にも釣り禁止の看板の報告あり。事実上の全面禁止だが公式が無いため partial |
 | 此花区常吉護岸 | konohana-tsuneyoshi-gogan-a13 | 一部禁止 | 公式 | 位置図は令和8年8月版。市のページは2026-08-10更新との情報 | <https://www.city.osaka.lg.jp/port/page/0000062374.html> <https://www.city.osaka.lg.jp/port/cmsfiles/contents/0000062/62374/R808itizu.pdf> | 常吉の護岸そのものは一覧に無く、禁止かどうか確認できない。対象は防波堤 |
+| 忠岡テラス | tadaoka-terrace | 一部禁止 | 未確認情報 | uosoku 2026-12-22更新、jpcmap 2026-11時点 | <https://tsurineta.69moons.com/fishing-point-tadaokatakaba/> <https://uosoku.com/home/kinki/oosaka/tadaokam/> <https://jpcmap.com/fishing/map/osaka/senshu/tadaoka-takaba> | これまで「投げ釣りは禁止」だけが出ていた掲載。閉鎖の情報があるので、同じ場所の3件とそろえた |
 | 堺浜海釣りテラス | sakai-hama-fishing | 制限 | 公式 |  | <https://www.city.sakai.lg.jp/shisei/toshi/rinkai/umifureai/umizuriterasu.html> | まき餌はサビキだけ例外。サビキのまき餌の細かい扱いは市に要確認。気象警報のときは閉鎖することがある |
 | 海上釣堀・岬 | osaka-misaki-fuke-kaijo-tsuribori-misaki | 制限 | 公式 |  | <https://www.osaka-misaki.com/guide/> |  |
 | 泉南フィッシング・パーク SAZAN | osaka-sennan-sazan-fishing-park | 制限 | 公式 |  | <https://www.sazanfisher.com/beginner/> |  |

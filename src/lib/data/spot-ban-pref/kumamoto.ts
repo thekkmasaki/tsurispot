@@ -14,7 +14,7 @@ export const KUMAMOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述（1つは現地の写真つき、もう1つは2025年12月に更新）。漁港の管理者の案内では確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※下田漁港の赤灯の波止は、立入禁止・釣り禁止との情報があります。範囲は現地の看板で確かめ、柵や看板の先には入らないでください。天草諸島の下田温泉近くの港。東シナ海に面し、マダイやアオリイカの好漁場。",
+    description: "※下田漁港の赤灯の波止は、立入禁止・釣り禁止との情報があります。範囲は現地の看板で確かめ、柵や看板の先には入らないでください。天草諸島の下田温泉近くの港。東シナ海に面し、マダイやアオリイカの好漁場。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 天草・鬼池港
   "amakusa-oniike": {
@@ -26,7 +26,7 @@ export const KUMAMOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述（掲載日の記載なし、1つは2025年12月以降に更新）。港の管理者の案内では確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※鬼池港では、北側の岸壁の砂置き場が立入禁止との情報があります。フェリー乗り場の周りも含め、範囲は現地の看板で確かめてください。フェリー乗り場の駐車場とトイレを利用でき入場無料。",
+    description: "※鬼池港では、北側の岸壁の砂置き場が立入禁止との情報があります。フェリー乗り場の周りも含め、範囲は現地の看板で確かめてください。フェリー乗り場の駐車場とトイレを利用でき入場無料。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 熊本港堤防
   "kumamoto-port-breakwater": {
@@ -84,7 +84,7 @@ export const KUMAMOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://kami-amakusa.jp/wp-content/themes/gamma/library/images/fishing.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※樋合新港の係留所の付近は釣り禁止です。船が着いている所では竿を出さず、範囲は現地の看板で確かめてください。上天草市の樋合島南端にあり、天草五橋の3号橋から5号橋を望むロケーション。",
+    description: "※樋合新港の係留所の付近は釣り禁止です。船が着いている所では竿を出さず、範囲は現地の看板で確かめてください。上天草市の樋合島南端にあり、天草五橋の3号橋から5号橋を望むロケーション。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 合津港
   "aitsu-port": {
@@ -94,7 +94,7 @@ export const KUMAMOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://kami-amakusa.jp/wp-content/themes/gamma/library/images/fishing.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※合津港の係留所の付近は釣り禁止です。船が着いている所では竿を出さず、範囲は現地の看板で確かめてください。熊本県上天草市松島町合津7913-11にある場所です。",
+    description: "※合津港の係留所の付近は釣り禁止です。船が着いている所では竿を出さず、範囲は現地の看板で確かめてください。熊本県上天草市松島町合津7913-11にある場所です。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 八代港
   "yatsushiro-kou-w6": {
@@ -118,7 +118,7 @@ export const KUMAMOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "立入禁止は釣りサイト2つの記述（橋の入口の看板の写真つき、日付なし）。二輪車の通行止めは熊本県警の案内（2024年4月1日から）。",
       confirmedAt: CONFIRMED,
     },
-    description: "※熊本港の南側の岸壁へ渡る橋は、17時30分から翌朝7時まで立入禁止との情報があります。夜は中に残らず、堤防も現地の看板で確かめてください。熊本市西区の新港。",
+    description: "※熊本港の南側の岸壁へ渡る橋は、17時30分から翌朝7時まで立入禁止との情報があります。夜は中に残らず、堤防も現地の看板で確かめてください。熊本市西区の新港。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 八代外港
   "yatsushiro-gaiko": {
@@ -130,7 +130,7 @@ export const KUMAMOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "くまモンポートの立入制限は公式サイト（2026年10月30日）。釣り禁止・立入禁止の岸壁は釣りサイト2つの投稿（2017年と2020年）で、県の案内では確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※くまモンポート八代には、地震の被害で立入りが制限されている場所があります。外港の工場前などは釣り禁止・立入禁止との情報もあるので、現地の看板に従ってください。熊本県八代市港町にある場所です。",
+    description: "※くまモンポート八代には、地震の被害で立入りが制限されている場所があります。外港の工場前などは釣り禁止・立入禁止との情報もあるので、現地の看板に従ってください。熊本県八代市港町にある場所です。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 水俣港
   "minamata-kou": {
@@ -142,7 +142,7 @@ export const KUMAMOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述（1つは2026年12月に更新、もう1つは2018年5月の投稿）。県や水俣市の案内では確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※水俣港の南側の岸壁などに、立入禁止の区画があるとの情報があります。範囲は現地の看板で確かめ、柵や看板の先には入らないでください。不知火海に面した水俣の港。",
+    description: "※水俣港の南側の岸壁などに、立入禁止の区画があるとの情報があります。範囲は現地の看板で確かめ、柵や看板の先には入らないでください。不知火海に面した水俣の港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 天草 牛深漁港
   "ushibuka-gyokou-amakusa": {
@@ -178,7 +178,7 @@ export const KUMAMOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "立入禁止は釣りサイト2つの記述（橋の入口の看板の写真つき、日付なし）。二輪車の通行止めは熊本県警の案内（2024年4月1日から）。",
       confirmedAt: CONFIRMED,
     },
-    description: "※熊本港の南側の岸壁へ渡る橋は、17時30分から翌朝7時まで立入禁止との情報があります。夜は中に残らず、堤防も現地の看板で確かめてください。熊本市の有明海玄関口。干満差が大きいため潮位の確認が必須。",
+    description: "※熊本港の南側の岸壁へ渡る橋は、17時30分から翌朝7時まで立入禁止との情報があります。夜は中に残らず、堤防も現地の看板で確かめてください。熊本市の有明海玄関口。干満差が大きいため潮位の確認が必須。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 芦北・御立岬
   "ashikita-otachimisaki-s8": {
@@ -200,7 +200,7 @@ export const KUMAMOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述（1つは現地の写真つき、もう1つは2025年12月に更新）。漁港の管理者の案内では確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※下田漁港の赤灯の波止は、立入禁止・釣り禁止との情報があります。範囲は現地の看板で確かめ、柵や看板の先には入らないでください。天草市の西海岸にある温泉地の港。",
+    description: "※下田漁港の赤灯の波止は、立入禁止・釣り禁止との情報があります。範囲は現地の看板で確かめ、柵や看板の先には入らないでください。天草市の西海岸にある温泉地の港。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 水俣・湯の児フィッシングパーク
   "kumamoto-minamata-yunoko-fishingpark-bulk": {

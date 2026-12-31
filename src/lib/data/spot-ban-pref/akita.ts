@@ -47,7 +47,7 @@ export const AKITA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（場所を名指しするのは1つで日付なし、もう1つは2025年12月更新）。秋田県・能代市の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※能代港は、北防波堤と4万トン岸壁が立入禁止との情報があります（公式の公表は未確認）。フェンスやゲートの先には入らず、開いている岸壁でも現地の看板で確かめてください。米代川河口に位置する能代港。",
+    description: "※能代港は、北防波堤と4万トン岸壁が立入禁止との情報があります（公式の公表は未確認）。フェンスやゲートの先には入らず、開いている岸壁でも現地の看板で確かめてください。米代川河口に位置する能代港。入れる場所でも、作業中の人や船を優先してください。",
     limitedAccess: true,
   },
   // 船川港
@@ -178,7 +178,7 @@ export const AKITA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.yurihonjo.lg.jp/1001504/1002138/1002150/1003407.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※西目漁港の外側の防波堤は、2本とも全体が立入禁止です（由利本荘市）。防波堤では釣りができません。港の内側でも看板を確かめ、波や風が強い日は入らないでください。由利本荘市西目町の日本海に面した漁港。",
+    description: "※西目漁港の外側の防波堤は、2本とも全体が立入禁止です（由利本荘市）。防波堤では釣りができません。港の内側でも看板を確かめ、波や風が強い日は入らないでください。由利本荘市西目町の日本海に面した漁港。入れる場所でも、作業中の人や船を優先してください。",
     limitedAccess: true,
   },
   // 八森岩館漁港
@@ -276,7 +276,7 @@ export const AKITA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.yurihonjo.lg.jp/1001504/1002138/1002150/1003407.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※松ヶ崎漁港の外側の防波堤は、2本ともほぼ全体が立入禁止です（由利本荘市）。防波堤では釣りができません。港の内側でも看板を確かめ、波や風が強い日は入らないでください。由利本荘市北部の日本海沿いの港。",
+    description: "※松ヶ崎漁港の外側の防波堤は、2本ともほぼ全体が立入禁止です（由利本荘市）。防波堤では釣りができません。港の内側でも看板を確かめ、波や風が強い日は入らないでください。由利本荘市北部の日本海沿いの港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // にかほ市平沢漁港堤防
@@ -326,7 +326,7 @@ export const AKITA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.yurihonjo.lg.jp/1001504/1002138/1002150/1003407.html", "https://www.city.yurihonjo.lg.jp/1001506/1001553/1001595/1005249.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※道川漁港は、沖側と南側の防波堤が一年中、北側の護岸が11月から3月まで立入禁止です（由利本荘市）。それ以外の区域では釣りができます。現地の柵と看板で区域を確かめてください。冬のハタハタ接岸も名物。",
+    description: "※道川漁港は、沖側と南側の防波堤が一年中、北側の護岸が11月から3月まで立入禁止です（由利本荘市）。それ以外の区域では釣りができます。現地の柵と看板で区域を確かめてください。冬のハタハタ接岸も名物。工事や行事で入れる範囲が変わることもあります。",
   },
   // 男鹿半島船川港南堤防
   "oga-funakawa-south-breakwater-a13": {

@@ -22,7 +22,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/page/detail-43514.html", "https://www.pref.okayama.lg.jp/page/detail-2855.html", "https://www.pref.okayama.lg.jp/uploaded/life/1016478_9815378_misc.pdf", "https://hopeless-fishing.com/tamashima-echiku-point-map/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※玉島3号・4号埠頭とハーバーアイランドの埠頭岸壁は、釣りのための立入が禁止です（岡山県）。砂山なども立入禁止との情報があります。柵や看板のある所には入らないでください。朝マヅメはヒラメの実績もある。",
+    description: "※玉島3号・4号埠頭とハーバーアイランドの埠頭岸壁は、釣りのための立入が禁止です（岡山県）。砂山なども立入禁止との情報があります。柵や看板のある所には入らないでください。朝マヅメはヒラメの実績もある。工事や行事で入れる範囲が変わることもあります。",
   },
   // 岡山市岡山港（新岡山港）
   "okayama-shinko": {
@@ -46,7 +46,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つの記述（uosokuは2026年10月更新、hopeless-fishingは2022年1月更新、ブログは日付なし）。岡山県の公式な案内では確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※新岡山港では、フェリー乗り場の周辺と一部の岸壁・護岸が立入禁止・釣り禁止との情報があります。範囲ははっきりしないので、現地の看板や柵で確かめてください。新岡山港の東側護岸。",
+    description: "※新岡山港では、フェリー乗り場の周辺と一部の岸壁・護岸が立入禁止・釣り禁止との情報があります。範囲ははっきりしないので、現地の看板や柵で確かめてください。新岡山港の東側護岸。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 備前市鹿久居島
   "bizen-kakuijima": {
@@ -66,7 +66,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/uploaded/life/1073631_10408733_misc.pdf", "https://www.pref.okayama.lg.jp/page/803754.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※北木島の矢櫃（やびつ）の地先には、釣りを含む採捕がすべて禁止された区域があります。島のほかの場所は対象ではありません。範囲は岡山県の図で確かめてください。岡山県笠岡市北木島町にある場所です。",
+    description: "※北木島の矢櫃（やびつ）の地先には、釣りを含む採捕がすべて禁止された区域があります。島のほかの場所は対象ではありません。範囲は岡山県の図で確かめてください。岡山県笠岡市北木島町にある場所です。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 片上湾
   "katakami-bay": {
@@ -108,7 +108,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/page/detail-43514.html", "https://www.pref.okayama.lg.jp/page/detail-2855.html", "https://www.pref.okayama.lg.jp/uploaded/life/1016478_9815378_misc.pdf", "https://hopeless-fishing.com/tamashima-echiku-point-map/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※玉島港では、乙島の3号・4号埠頭とハーバーアイランドの埠頭岸壁が、釣りのための立入禁止です（岡山県）。ほかの護岸でも、柵や看板のある所には入らないでください。倉敷市玉島にある歴史ある港。",
+    description: "※玉島港では、乙島の3号・4号埠頭とハーバーアイランドの埠頭岸壁が、釣りのための立入禁止です（岡山県）。ほかの護岸でも、柵や看板のある所には入らないでください。倉敷市玉島にある歴史ある港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 倉敷市・玉島港E岸壁
   "kurashiki-tamashima-e-ganpeki": {
@@ -118,7 +118,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/page/detail-43514.html", "https://www.pref.okayama.lg.jp/page/detail-2855.html", "https://www.pref.okayama.lg.jp/uploaded/life/1016478_9815378_misc.pdf", "https://hopeless-fishing.com/tamashima-echiku-point-map/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※玉島3号・4号埠頭とハーバーアイランドの埠頭岸壁は、釣りのための立入が禁止です（岡山県）。砂山なども立入禁止との情報があります。柵や看板のある所には入らないでください。玉島港東側の広い岸壁。",
+    description: "※玉島3号・4号埠頭とハーバーアイランドの埠頭岸壁は、釣りのための立入が禁止です（岡山県）。砂山なども立入禁止との情報があります。柵や看板のある所には入らないでください。玉島港東側の広い岸壁。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 倉敷市・水島港西公共埠頭
   "kurashiki-mizushima-nishi-futou": {
@@ -151,7 +151,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つの記述（uosokuは2026年10月更新、hopeless-fishingは2022年1月更新、ブログは日付なし）。岡山県の公式な案内では確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※新岡山港では、フェリー乗り場の周辺と一部の岸壁・護岸が立入禁止・釣り禁止との情報があります。範囲ははっきりしないので、現地の看板や柵で確かめてください。小豆島行きフェリーが発着する新岡山港の南側堤防。",
+    description: "※新岡山港では、フェリー乗り場の周辺と一部の岸壁・護岸が立入禁止・釣り禁止との情報があります。範囲ははっきりしないので、現地の看板や柵で確かめてください。小豆島行きフェリーが発着する新岡山港の南側堤防。工事や行事で入れる範囲が変わることもあります。",
   },
   // 玉野市・日比港堤防
   "tamano-hibi-kou-teihou": {
@@ -161,7 +161,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/page/detail-43514.html", "https://www.pref.okayama.lg.jp/page/detail-2855.html", "https://www.pref.okayama.lg.jp/uploaded/life/1016478_9815378_misc.pdf", "https://uosoku.com/home/cyuu/okayama/hibi/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※日比港の水深10m岸壁は、釣りのための立入が禁止です（岡山県）。西側の防波堤と岸壁も立入禁止との情報があります。入れる範囲は現地の柵や看板で確かめてください。玉野市日比地区の漁港堤防。",
+    description: "※日比港の水深10m岸壁は、釣りのための立入が禁止です（岡山県）。西側の防波堤と岸壁も立入禁止との情報があります。入れる範囲は現地の柵や看板で確かめてください。玉野市日比地区の漁港堤防。出かける前に、管理者の最新の案内も確かめておくと安心です。",
     limitedAccess: true,
   },
   // 玉島港
@@ -172,7 +172,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/page/detail-43514.html", "https://www.pref.okayama.lg.jp/page/detail-2855.html", "https://www.pref.okayama.lg.jp/uploaded/life/1016478_9815378_misc.pdf", "https://hopeless-fishing.com/tamashima-echiku-point-map/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※玉島港では、乙島の3号・4号埠頭とハーバーアイランドの埠頭岸壁が、釣りのための立入禁止です（岡山県）。ほかの護岸でも、柵や看板のある所には入らないでください。倉敷市玉島の歴史ある港。",
+    description: "※玉島港では、乙島の3号・4号埠頭とハーバーアイランドの埠頭岸壁が、釣りのための立入禁止です（岡山県）。ほかの護岸でも、柵や看板のある所には入らないでください。倉敷市玉島の歴史ある港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 寄島漁港
   "yorishima-gyokou-w6": {
@@ -224,7 +224,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/uploaded/life/1073631_10408734_misc.pdf", "https://www.pref.okayama.lg.jp/page/803754.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※犬島海水浴場の西防波堤から西側の海には、釣りを含む採捕がすべて禁止された区域があります。島のほかの場所は対象ではありません。範囲は岡山県の図で確かめてください。岡山市東区に属する瀬戸内海の小島。",
+    description: "※犬島海水浴場の西防波堤から西側の海には、釣りを含む採捕がすべて禁止された区域があります。島のほかの場所は対象ではありません。範囲は岡山県の図で確かめてください。岡山市東区に属する瀬戸内海の小島。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 寄島港
   "yorishima-kou-c8": {
@@ -256,7 +256,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/page/detail-43514.html", "https://www.pref.okayama.lg.jp/page/detail-2855.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※水島港の西埠頭1号・2号岸壁は、釣りのための立入が禁止です（岡山県）。工場の専用岸壁にも入れません。柵や看板のある所には入らず、入れる場所か現地で確かめてください。倉敷市水島の工業地帯にある護岸。",
+    description: "※水島港の西埠頭1号・2号岸壁は、釣りのための立入が禁止です（岡山県）。工場の専用岸壁にも入れません。柵や看板のある所には入らず、入れる場所か現地で確かめてください。倉敷市水島の工業地帯にある護岸。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 玉島港護岸
   "tamashima-kou-gogan-a13": {
@@ -266,7 +266,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/page/detail-43514.html", "https://www.pref.okayama.lg.jp/page/detail-2855.html", "https://www.pref.okayama.lg.jp/uploaded/life/1016478_9815378_misc.pdf", "https://hopeless-fishing.com/tamashima-echiku-point-map/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※玉島港では、乙島の3号・4号埠頭とハーバーアイランドの埠頭岸壁が、釣りのための立入禁止です（岡山県）。ほかの護岸でも、柵や看板のある所には入らないでください。倉敷市玉島の瀬戸内海に面した護岸。",
+    description: "※玉島港では、乙島の3号・4号埠頭とハーバーアイランドの埠頭岸壁が、釣りのための立入禁止です（岡山県）。ほかの護岸でも、柵や看板のある所には入らないでください。倉敷市玉島の瀬戸内海に面した護岸。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 下津井港
   "shimotsui-kou-w6": {

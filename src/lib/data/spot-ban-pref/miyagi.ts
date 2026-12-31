@@ -44,7 +44,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト1つの、現地の立て看板を見たとする記述です（2025年12月1日更新）。七ヶ浜町・観光協会の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。宮城県七ヶ浜町花渕浜長須賀にある場所です。",
+    description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。宮城県七ヶ浜町花渕浜長須賀にある場所です。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 石巻漁港
   "ishinomaki-gyoko": {
@@ -92,7 +92,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※松島海岸の桟橋・岸壁など仙台塩釜港（松島港区）の中は釣り禁止です（宮城県）。港の区域の外でも、現地の看板と養殖施設に注意し、分からないときは釣りを控えてください。宮城県松島町松島町内にある場所です。",
+    description: "※松島海岸の桟橋・岸壁など仙台塩釜港（松島港区）の中は釣り禁止です（宮城県）。港の区域の外でも、現地の看板と養殖施設に注意し、分からないときは釣りを控えてください。宮城県松島町松島町内にある場所です。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 七ヶ浜町湊浜
@@ -124,7 +124,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※松島海岸の桟橋と岸壁は仙台塩釜港の中で、釣り禁止です（宮城県）。港の区域の外かどうかは、現地の看板で確かめてください。日本三景・松島の観光の中心で、遊覧船が発着する海岸です。",
+    description: "※松島海岸の桟橋と岸壁は仙台塩釜港の中で、釣り禁止です（宮城県）。港の区域の外かどうかは、現地の看板で確かめてください。日本三景・松島の観光の中心で、遊覧船が発着する海岸です。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 菖蒲田漁港
@@ -137,7 +137,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つの記述です（2025年12月〜2026年12月更新）。七ヶ浜町・漁協の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※菖蒲田漁港は、関係者以外立入禁止、または釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。七ヶ浜町の菖蒲田浜の西にある漁港です。",
+    description: "※菖蒲田漁港は、関係者以外立入禁止、または釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。七ヶ浜町の菖蒲田浜の西にある漁港です。工事や行事で入れる範囲が変わることもあります。",
     limitedAccess: true,
   },
   // 松島海岸桂島
@@ -160,7 +160,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト1つの、現地の立て看板を見たとする記述です（2025年12月1日更新）。七ヶ浜町・観光協会の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。七ヶ浜町の砂浜海岸。",
+    description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。七ヶ浜町の砂浜海岸。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 亘理荒浜漁港
   "watari-arahama-gyokou6": {
@@ -170,7 +170,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.town.watari.miyagi.jp/work/detail.php?content=1221"],
       confirmedAt: CONFIRMED,
     },
-    description: "※荒浜漁港の北側・西側の岸壁とフィッシャリーナの一帯は、関係者以外立入禁止です（亘理町）。釣りをするなら、区域の外にある東側の釣りデッキで、現地の看板に従ってください。阿武隈川河口に近い亘理町の漁港。",
+    description: "※荒浜漁港の北側・西側の岸壁とフィッシャリーナの一帯は、関係者以外立入禁止です（亘理町）。釣りをするなら、区域の外にある東側の釣りデッキで、現地の看板に従ってください。阿武隈川河口に近い亘理町の漁港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 渡波漁港
   "watanoha-gyokou6": {
@@ -193,7 +193,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※代ヶ崎の港と防波堤・護岸は仙台塩釜港の中で、釣り禁止です（宮城県）。磯で釣る前に、港の区域の外かどうかを現地の看板で確かめてください。七ヶ浜町東部の磯場。松島湾の入口に位置し潮通しが良い。",
+    description: "※代ヶ崎の港と防波堤・護岸は仙台塩釜港の中で、釣り禁止です（宮城県）。磯で釣る前に、港の区域の外かどうかを現地の看板で確かめてください。七ヶ浜町東部の磯場。松島湾の入口に位置し潮通しが良い。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 蛤浜
@@ -217,7 +217,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※松島海岸の桟橋・岸壁・港の護岸は仙台塩釜港（松島港区）の中で、釣り禁止です（宮城県）。磯に出る前に、港の区域の外かどうかと現地の看板を確かめてください。日本三景・松島の島々を望む磯場。",
+    description: "※松島海岸の桟橋・岸壁・港の護岸は仙台塩釜港（松島港区）の中で、釣り禁止です（宮城県）。磯に出る前に、港の区域の外かどうかと現地の看板を確かめてください。日本三景・松島の島々を望む磯場。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 仙台新港サーフ
   "sendai-shinkou-surf-e8": {
@@ -227,7 +227,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/senndaikoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※サーフの北側の南防波堤・向洋ふ頭は仙台塩釜港の施設で、立入禁止・釣り禁止です（宮城県）。砂浜でも港に近い側は避け、現地の看板に従ってください。宮城県仙台市宮城野区港にある場所です。",
+    description: "※サーフの北側の南防波堤・向洋ふ頭は仙台塩釜港の施設で、立入禁止・釣り禁止です（宮城県）。砂浜でも港に近い側は避け、現地の看板に従ってください。宮城県仙台市宮城野区港にある場所です。工事や行事で入れる範囲が変わることもあります。",
   },
   // 菖蒲田海水浴場周辺
   "shobutahama-beach-a10": {
@@ -239,7 +239,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト1つの、現地の立て看板を見たとする記述です（2025年12月1日更新）。七ヶ浜町・観光協会の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。七ヶ浜町の砂浜。",
+    description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。七ヶ浜町の砂浜。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 松島湾奥内海
   "matsushima-bay-port-a10": {
@@ -249,7 +249,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※松島海岸から高城川の河口近くまでの港（松島港区）の中は釣り禁止です（宮城県）。養殖いかだの周りでも竿を出さず、現地の看板を確かめてください。松島湾の奥深い水域。",
+    description: "※松島海岸から高城川の河口近くまでの港（松島港区）の中は釣り禁止です（宮城県）。養殖いかだの周りでも竿を出さず、現地の看板を確かめてください。松島湾の奥深い水域。工事や行事で入れる範囲が変わることもあります。",
   },
   // 名取川河口サーフ
   "natorigawa-surf-a10": {
@@ -259,7 +259,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgsin-sg/suyuriage.html", "https://www.pref.miyagi.jp/documents/25065/gyogyochoseikisoku_260109.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※河口の南導流堤と南防波堤は、侵入防止柵から先が立入禁止です（宮城県）。9〜12月は河口から1km以内のサケ釣りも禁止です。砂浜から、柵の先に入らずに釣ってください。仙台空港近くの名取川河口域のサーフ。",
+    description: "※河口の南導流堤と南防波堤は、侵入防止柵から先が立入禁止です（宮城県）。9〜12月は河口から1km以内のサケ釣りも禁止です。砂浜から、柵の先に入らずに釣ってください。仙台空港近くの名取川河口域のサーフ。出かける前に、管理者の最新の案内も確かめておくと安心です。",
     limitedAccess: true,
   },
   // 東松島市宮戸島
@@ -272,7 +272,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（2024年5月の現地情報、2025年12月・2026年12月の更新）。東松島市・漁協の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※宮戸島の里浜・月浜・大浜の各漁港は釣り禁止か立入禁止、室浜漁港も堤防の先は立入禁止との情報があります（公式の公表は未確認）。漁港では看板を確かめ、入れる場所だけで釣ってください。奥松島の宮戸島。",
+    description: "※宮戸島の里浜・月浜・大浜の各漁港は釣り禁止か立入禁止、室浜漁港も堤防の先は立入禁止との情報があります（公式の公表は未確認）。漁港では看板を確かめ、入れる場所だけで釣ってください。奥松島の宮戸島。入れる場所でも、作業中の人や船を優先してください。",
     limitedAccess: true,
   },
   // 塩釜市浦戸諸島桂島漁港
@@ -293,7 +293,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※吉田浜の港と防波堤は仙台塩釜港の中で、釣り禁止・立入禁止です（宮城県）。浜で釣る前に、港の区域の外かどうかを現地の看板で確かめてください。仙台湾に面した砂浜海岸。",
+    description: "※吉田浜の港と防波堤は仙台塩釜港の中で、釣り禁止・立入禁止です（宮城県）。浜で釣る前に、港の区域の外かどうかを現地の看板で確かめてください。仙台湾に面した砂浜海岸。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 塩釜市千賀の浦湾
@@ -304,7 +304,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※塩釜港の岸壁と防波堤は仙台塩釜港の中で、釣り禁止です（宮城県）。各ふ頭も関係者以外は立入禁止です。塩釜の市街地に面した、塩釜港のある入り江です。",
+    description: "※塩釜港の岸壁と防波堤は仙台塩釜港の中で、釣り禁止です（宮城県）。各ふ頭も関係者以外は立入禁止です。塩釜の市街地に面した、塩釜港のある入り江です。ごみは持ち帰り、車は決められた場所に止めてください。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // 亘理町鳥の海堤防
@@ -352,7 +352,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（2024年3月の現地情報ほか）。船会社にも同じ趣旨の案内がありますが、ページが開けず本文は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※女川港の観光桟橋・船着き場は釣り禁止との情報があります。桟橋では竿を出さないでください。町は、ごみや迷惑行為が続けば漁港内の釣りを制限することがあるとしています。女川駅前に再整備された桟橋公園。",
+    description: "※女川港の観光桟橋・船着き場は釣り禁止との情報があります。桟橋では竿を出さないでください。町は、ごみや迷惑行為が続けば漁港内の釣りを制限することがあるとしています。女川駅前に再整備された桟橋公園。工事や行事で入れる範囲が変わることもあります。",
     limitedAccess: true,
   },
   // 七ヶ浜町湊浜漁港
@@ -376,7 +376,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つの記述です（2025年5月の現地情報、2025年12月・2026年12月の更新）。東松島市・漁協の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※室浜漁港は、堤防の先端と港内の突堤が立入禁止との情報があります（公式の公表は未確認）。柵や看板のある所には入らず、開いている場所でも漁業の作業を優先してください。奥松島の室浜漁港は穏やかな入り江。",
+    description: "※室浜漁港は、堤防の先端と港内の突堤が立入禁止との情報があります（公式の公表は未確認）。柵や看板のある所には入らず、開いている場所でも漁業の作業を優先してください。奥松島の室浜漁港は穏やかな入り江。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // 石巻市渡波漁港外堤防
@@ -389,7 +389,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（2025年12月の情報と更新）。宮城県・石巻市の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※渡波漁港は、佐須側の堤防が封鎖されて立入禁止、港内も工事で入れない所が多いとの情報があります（公式の公表は未確認）。柵や看板のある所には入らないでください。渡波漁港の外堤防は石巻湾に面し潮通し良好。",
+    description: "※渡波漁港は、佐須側の堤防が封鎖されて立入禁止、港内も工事で入れない所が多いとの情報があります（公式の公表は未確認）。柵や看板のある所には入らないでください。渡波漁港の外堤防は石巻湾に面し潮通し良好。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // 松島町磯崎漁港
@@ -402,7 +402,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "2つ以上の釣りサイト（2025年12月・2026年12月更新）の記述です。公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※磯崎漁港は釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。松島町磯崎にある、カキの養殖が盛んな漁港です。",
+    description: "※磯崎漁港は釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。松島町磯崎にある、カキの養殖が盛んな漁港です。出かける前に、管理者の最新の案内も確かめておくと安心です。",
     limitedAccess: true,
   },
   // 塩釜市浦戸桂島磯
@@ -423,7 +423,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※花渕崎の北側にある小浜港・花渕港と防波堤は仙台塩釜港の中で、釣り禁止・立入禁止です（宮城県）。港や防波堤からは竿を出さず、磯でも現地の看板に従ってください。メバルやアイナメの型物が出る。",
+    description: "※花渕崎の北側にある小浜港・花渕港と防波堤は仙台塩釜港の中で、釣り禁止・立入禁止です（宮城県）。港や防波堤からは竿を出さず、磯でも現地の看板に従ってください。メバルやアイナメの型物が出る。入れる場所でも、作業中の人や船を優先してください。",
     limitedAccess: true,
   },
   // 志津川漁港

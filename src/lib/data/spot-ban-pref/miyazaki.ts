@@ -36,7 +36,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つの記述（1つは2025年12月に更新、日付のない記述）。港を管理する宮崎県の案内では確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※細島港の1号・2号・5号岸壁は、荷役の作業中と夜は立入禁止との情報があります。漁協近くの波止も含め、範囲は現地の看板で確かめてください。宮崎県日向市細島にある場所です。",
+    description: "※細島港の1号・2号・5号岸壁は、荷役の作業中と夜は立入禁止との情報があります。漁協近くの波止も含め、範囲は現地の看板で確かめてください。宮崎県日向市細島にある場所です。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 延岡新港
   "nobeoka-shinko": {
@@ -48,7 +48,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述（ゲートの看板の写真つき、1つは2026年11月に更新）。港を管理する宮崎県の案内では確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※延岡新港の埠頭は、17時（土日・祝日は終日）にゲートが閉まり立入禁止との情報があります。夜に行く前に、入れる場所を現地の看板で確かめてください。延岡市の日向灘に面した港です。",
+    description: "※延岡新港の埠頭は、17時（土日・祝日は終日）にゲートが閉まり立入禁止との情報があります。夜に行く前に、入れる場所を現地の看板で確かめてください。延岡市の日向灘に面した港です。工事や行事で入れる範囲が変わることもあります。",
   },
   // 富田漁港
   "tomita-fishing-port": {
@@ -58,7 +58,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyazaki.lg.jp/kense/koho/kenminnokoe/koe_page/20171001171548.html", "https://www.jfa.maff.go.jp/j/gyoko_gyozyo/g_zyoho_bako/gyoko_itiran/attach/pdf/sub81-295.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※富田漁港では、県の看板や柵がある防波堤は進入禁止です。柵や看板の先には入らず、入れる場所でも漁船や漁具のじゃまにならないようにしてください。宮崎市北部に位置する小規模ながら好釣果が多い漁港。",
+    description: "※富田漁港では、県の看板や柵がある防波堤は進入禁止です。柵や看板の先には入らず、入れる場所でも漁船や漁具のじゃまにならないようにしてください。宮崎市北部に位置する小規模ながら好釣果が多い漁港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 都農港
   "tsuno-port": {
@@ -80,7 +80,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "波止の場所は釣りサイト1つの記述です。",
       confirmedAt: CONFIRMED,
     },
-    description: "※目井津漁港（南郷）では、県の看板や柵がある防波堤は進入禁止です。漁港を囲む南側の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。日南海岸の南部に位置する南郷港。",
+    description: "※目井津漁港（南郷）では、県の看板や柵がある防波堤は進入禁止です。漁港を囲む南側の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。日南海岸の南部に位置する南郷港。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 延岡・土々呂港
   "totoro-kou-nobeoka-w6": {
@@ -102,7 +102,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つの記述（1つは2026年11月に更新）。港を管理する宮崎県の案内では確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※内海港の東側（外側）の防波堤は、立入禁止との情報があります。立入禁止の看板があるとされるので、看板の先には入らないでください。日南市の内海漁港。",
+    description: "※内海港の東側（外側）の防波堤は、立入禁止との情報があります。立入禁止の看板があるとされるので、看板の先には入らないでください。日南市の内海漁港。ごみは持ち帰り、車は決められた場所に止めてください。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // 日南・目井津港
@@ -114,7 +114,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "波止の場所は釣りサイト1つの記述です。",
       confirmedAt: CONFIRMED,
     },
-    description: "※目井津漁港（南郷）では、県の看板や柵がある防波堤は進入禁止です。漁港を囲む南側の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。日南市の目井津港。",
+    description: "※目井津漁港（南郷）では、県の看板や柵がある防波堤は進入禁止です。漁港を囲む南側の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。日南市の目井津港。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 大堂津港
   "oodotsu-kou": {
@@ -135,7 +135,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "波止の場所は釣りサイト1つの記述です。",
       confirmedAt: CONFIRMED,
     },
-    description: "※北浦漁港では、県の看板や柵がある防波堤は進入禁止です。宮野浦地区にある赤灯の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。延岡市北浦町の漁港。",
+    description: "※北浦漁港では、県の看板や柵がある防波堤は進入禁止です。宮野浦地区にある赤灯の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。延岡市北浦町の漁港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 日南市油津港
   "aburatsu-kou-nichinan": {
@@ -147,7 +147,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述（1つは2025年12月に更新、日付のない記述）。港を管理する宮崎県の案内では確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※油津港の外側の大きな波止は、立入禁止との情報があります。東側の埠頭は19時から翌朝7時までゲートが閉まるとされるので、現地の看板で確かめてください。日南市の太平洋に面した港。",
+    description: "※油津港の外側の大きな波止は、立入禁止との情報があります。東側の埠頭は19時から翌朝7時までゲートが閉まるとされるので、現地の看板で確かめてください。日南市の太平洋に面した港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 日南・南郷港
   "nango-kou-nichinan-w6": {
@@ -158,7 +158,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "波止の場所は釣りサイト1つの記述です。",
       confirmedAt: CONFIRMED,
     },
-    description: "※目井津漁港（南郷）では、県の看板や柵がある防波堤は進入禁止です。漁港を囲む南側の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。日南市南郷町の港。",
+    description: "※目井津漁港（南郷）では、県の看板や柵がある防波堤は進入禁止です。漁港を囲む南側の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。日南市南郷町の港。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 日南・鵜戸漁港
   "udo-gyokou-nichinan-w6": {
@@ -191,7 +191,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つの記述（1つは2026年11月に更新）。港を管理する宮崎県の案内では確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※内海港の東側（外側）の防波堤は、立入禁止との情報があります。立入禁止の看板があるとされるので、看板の先には入らないでください。宮崎市南部、青島の南に位置する内海漁港。",
+    description: "※内海港の東側（外側）の防波堤は、立入禁止との情報があります。立入禁止の看板があるとされるので、看板の先には入らないでください。宮崎市南部、青島の南に位置する内海漁港。工事や行事で入れる範囲が変わることもあります。",
     limitedAccess: true,
   },
   // 日南・油津港（堀川運河）
@@ -204,7 +204,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述（1つは2025年12月に更新、日付のない記述）。港を管理する宮崎県の案内では確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※油津港の外側の大きな波止は、立入禁止との情報があります。東側の埠頭は19時から翌朝7時までゲートが閉まるとされるので、現地の看板で確かめてください。日南市の油津港は宮崎港・細島港と並ぶ宮崎の主要港。",
+    description: "※油津港の外側の大きな波止は、立入禁止との情報があります。東側の埠頭は19時から翌朝7時までゲートが閉まるとされるので、現地の看板で確かめてください。日南市の油津港は宮崎港・細島港と並ぶ宮崎の主要港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 日南・南郷目井津港
   "miyazaki-nango-port-bulk": {
@@ -215,7 +215,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "波止の場所は釣りサイト1つの記述です。",
       confirmedAt: CONFIRMED,
     },
-    description: "※目井津漁港（南郷）では、県の看板や柵がある防波堤は進入禁止です。漁港を囲む南側の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。日南市南郷町、目井津・栄松エリアに近い港。",
+    description: "※目井津漁港（南郷）では、県の看板や柵がある防波堤は進入禁止です。漁港を囲む南側の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。日南市南郷町、目井津・栄松エリアに近い港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 串間・都井漁港
   "miyazaki-kushima-toi-port-bulk": {
@@ -247,7 +247,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "波止の場所は釣りサイト1つの記述です。",
       confirmedAt: CONFIRMED,
     },
-    description: "※目井津漁港（南郷）では、県の看板や柵がある防波堤は進入禁止です。漁港を囲む南側の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。日南市南郷の太平洋に面した漁港。",
+    description: "※目井津漁港（南郷）では、県の看板や柵がある防波堤は進入禁止です。漁港を囲む南側の波止は立入禁止との情報があるので、柵や看板の先には入らないでください。日南市南郷の太平洋に面した漁港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 市木漁港
   "ichiki-gyokou-a11": {
@@ -257,7 +257,7 @@ export const MIYAZAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyazaki.lg.jp/kense/koho/kenminnokoe/koe_page/20171001171548.html", "https://www.jfa.maff.go.jp/j/gyoko_gyozyo/g_zyoho_bako/gyoko_itiran/attach/pdf/sub81-295.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※市木漁港では、県の看板や柵がある防波堤は進入禁止です。柵や看板の先には入らず、入れる場所でも漁船や漁具のじゃまにならないようにしてください。串間市の太平洋に面した小さな漁港。",
+    description: "※市木漁港では、県の看板や柵がある防波堤は進入禁止です。柵や看板の先には入らず、入れる場所でも漁船や漁具のじゃまにならないようにしてください。串間市の太平洋に面した小さな漁港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 島野浦漁港
   "shimanoura-gyokou-a12": {

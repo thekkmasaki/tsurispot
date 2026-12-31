@@ -12,7 +12,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.kagawa.lg.jp/takamatsukokanri/port_takamatsu/kisou2nd3rd.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※玉藻公園の前にあたるフェリー乗り場、客船乗り場まわりの岸壁と桟橋は釣り禁止です（香川県）。釣りの前に、県のページの図と現地の表示で禁止区域を必ず確かめてください。JR高松駅から徒歩約10分。",
+    description: "※玉藻公園の前にあたるフェリー乗り場、客船乗り場まわりの岸壁と桟橋は釣り禁止です（香川県）。釣りの前に、県のページの図と現地の表示で禁止区域を必ず確かめてください。JR高松駅から徒歩約10分。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 坂出港番の州
   "sakaide-bannosu": {
@@ -76,7 +76,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場案内サイト2つの記述(禁止の日付なし)。公式は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※西波止の先端は、フェンスがあり立入禁止との情報があります。公式では確認できていないため、範囲は現地の看板で確かめ、柵の先には入らないでください。坂出市の海岸沿いにある小さな漁港。",
+    description: "※西波止の先端は、フェンスがあり立入禁止との情報があります。公式では確認できていないため、範囲は現地の看板で確かめ、柵の先には入らないでください。坂出市の海岸沿いにある小さな漁港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 東かがわ・引田港
   "hiketa-kou-w6": {
@@ -132,7 +132,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場案内サイト2つの記述(どちらも禁止の日付なし)。宇多津町の公式ページでは確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※公園の東側の護岸は立入禁止との情報があります。町の公式ページでは確認できていないため、範囲は現地の看板で確かめてください。駐車場は夜間に閉まるとされています。宇多津町の瀬戸大橋近くの海浜公園。",
+    description: "※公園の東側の護岸は立入禁止との情報があります。町の公式ページでは確認できていないため、範囲は現地の看板で確かめてください。駐車場は夜間に閉まるとされています。宇多津町の瀬戸大橋近くの海浜公園。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 番の州護岸
   "bannosu-gogan-a11": {

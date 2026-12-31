@@ -116,7 +116,7 @@ export const TOTTORI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/common/001404146.pdf", "https://www.pa.cgr.mlit.go.jp/pdf/hoan.pdf", "https://www.pref.tottori.lg.jp/secure/125627/R801_yugyosen_tourokuuketa_minasamahe.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※中野1号岸壁は立入が制限される国際埠頭施設で、県内の防波堤もすべて立入禁止です（国土交通省・鳥取県）。赤灯の波止など、釣り場として紹介される防波堤にも入らないでください。境港の東側に位置する中野港。",
+    description: "※中野1号岸壁は立入が制限される国際埠頭施設で、県内の防波堤もすべて立入禁止です（国土交通省・鳥取県）。赤灯の波止など、釣り場として紹介される防波堤にも入らないでください。境港の東側に位置する中野港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
     limitedAccess: true,
   },
   // 鳥取市・賀露みなと海鮮市場裏
@@ -127,7 +127,7 @@ export const TOTTORI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.tottori.lg.jp/secure/125627/R801_yugyosen_tourokuuketa_minasamahe.pdf", "https://sakai-port.com/pages/26/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※鳥取港を含め、県内の防波堤はすべて立入禁止です（鳥取県）。市場裏の護岸から先の防波堤には入らないでください。護岸で釣る前にも、立入禁止の表示がないか現地で確かめてください。賀露港の海鮮市場裏手の護岸。",
+    description: "※鳥取港を含め、県内の防波堤はすべて立入禁止です（鳥取県）。市場裏の護岸から先の防波堤には入らないでください。護岸で釣る前にも、立入禁止の表示がないか現地で確かめてください。賀露港の海鮮市場裏手の護岸。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 境港市・夢みなと公園護岸
@@ -159,7 +159,7 @@ export const TOTTORI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/common/001404146.pdf", "https://www.pa.cgr.mlit.go.jp/pdf/hoan.pdf", "https://www.pref.tottori.lg.jp/secure/125627/R801_yugyosen_tourokuuketa_minasamahe.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※竹内団地の竹内南1号岸壁は、立入が制限される国際埠頭施設です（国土交通省）。フェンスの中と防波堤は立入禁止です。工業団地の護岸で釣るときも、現地の表示を確かめてください。境港市の工業団地沿い護岸。",
+    description: "※竹内団地の竹内南1号岸壁は、立入が制限される国際埠頭施設です（国土交通省）。フェンスの中と防波堤は立入禁止です。工業団地の護岸で釣るときも、現地の表示を確かめてください。境港市の工業団地沿い護岸。入れる場所でも、作業中の人や船を優先してください。",
     limitedAccess: true,
   },
 };

@@ -14,7 +14,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（日付の記載なし）。公式の発表は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※七類港のフェリー乗り場のまわりの岸壁は、立入禁止・釣り禁止との情報があります。乗り場には近づかず、範囲は現地の看板で確かめてください。島根県松江市美保関町七類にある場所です。",
+    description: "※七類港のフェリー乗り場のまわりの岸壁は、立入禁止・釣り禁止との情報があります。乗り場には近づかず、範囲は現地の看板で確かめてください。島根県松江市美保関町七類にある場所です。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 松江市片江漁港
   "matsue-katae-port": {
@@ -26,7 +26,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（まとめは2026年10月で『一部禁止』とだけ記載）。公式の発表は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※片江漁港の西側の波止には、立入禁止の掲示があるとの情報があります。掲示のある波止には入らず、範囲は現地で確かめてください。松江市美保関町片江の漁港。境水道と美保湾の間に位置し、潮通しが非常に良い。",
+    description: "※片江漁港の西側の波止には、立入禁止の掲示があるとの情報があります。掲示のある波止には入らず、範囲は現地で確かめてください。松江市美保関町片江の漁港。境水道と美保湾の間に位置し、潮通しが非常に良い。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 浜田漁港マリン大橋下
   "hamada-marine-ohashi": {
@@ -38,7 +38,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "浜田市観光協会の観光案内による情報です。工事をする島根県などの発表は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※マリン大橋の橋脚の工事で、2027年2月26日まで一部が立入禁止です。工事の囲いの中には入らず、釣りができる場所は現地の案内で確かめてください。浜田市の浜田漁港・マリン大橋の橋脚周辺。",
+    description: "※マリン大橋の橋脚の工事で、2027年2月26日まで一部が立入禁止です。工事の囲いの中には入らず、釣りができる場所は現地の案内で確かめてください。浜田市の浜田漁港・マリン大橋の橋脚周辺。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 十六島鼻
   "upurui-hana": {
@@ -60,7 +60,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/common/001404145.pdf", "https://www.pa.cgr.mlit.go.jp/pdf/hoan.pdf", "https://uosoku.com/home/cyuu/shimane/misumi/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※三隅発電所の岸壁は関係者以外立入禁止です。発電所の長い防波堤（火電波止）も、陸からは立入禁止との情報があります。フェンスの中には入らないでください。島根県浜田市三隅町にある場所です。",
+    description: "※三隅発電所の岸壁は関係者以外立入禁止です。発電所の長い防波堤（火電波止）も、陸からは立入禁止との情報があります。フェンスの中には入らないでください。島根県浜田市三隅町にある場所です。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 浜田市・三隅港大堤防
@@ -71,7 +71,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/common/001404145.pdf", "https://www.pa.cgr.mlit.go.jp/pdf/hoan.pdf", "https://uosoku.com/home/cyuu/shimane/misumi/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※三隅発電所の岸壁は関係者以外立入禁止です。発電所の長い防波堤（火電波止）も、陸からは立入禁止との情報があります。フェンスの中には入らないでください。三隅火力発電所の温排水が流れ込む三隅港の大堤防。",
+    description: "※三隅発電所の岸壁は関係者以外立入禁止です。発電所の長い防波堤（火電波止）も、陸からは立入禁止との情報があります。フェンスの中には入らないでください。三隅火力発電所の温排水が流れ込む三隅港の大堤防。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 出雲市・河下港堤防
@@ -84,7 +84,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（日付の記載なし）。公式の発表は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※河下港は、砕石の積み場の前の岸壁など、立入禁止・釣り禁止の場所があるとの情報があります。範囲ははっきりしていないため、現地の看板で確かめてください。神戸川河口に位置する河下港。",
+    description: "※河下港は、砕石の積み場の前の岸壁など、立入禁止・釣り禁止の場所があるとの情報があります。範囲ははっきりしていないため、現地の看板で確かめてください。神戸川河口に位置する河下港。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 石見畳ヶ浦
   "iwami-tatamigaura-w6": {
@@ -132,7 +132,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（日付の記載なし）。公式の発表は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※河下港は、砕石の積み場の前の岸壁など、立入禁止・釣り禁止の場所があるとの情報があります。範囲ははっきりしていないため、現地の看板で確かめてください。出雲市大社町の漁港で日御碕方面への入口にある。",
+    description: "※河下港は、砕石の積み場の前の岸壁など、立入禁止・釣り禁止の場所があるとの情報があります。範囲ははっきりしていないため、現地の看板で確かめてください。出雲市大社町の漁港で日御碕方面への入口にある。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 波子海水浴場
   "hashiko-beach-shimane": {

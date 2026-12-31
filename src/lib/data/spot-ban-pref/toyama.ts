@@ -14,7 +14,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つ（釣りGOOD、2026年8月更新／富山の釣りブログ、2022年10月の投稿を紹介／釣り予報、2026年版）の記述です。同じ情報をもとにしている可能性があり、射水市や富山県、漁協の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※新湊漁港の西防波堤の灯台付近は、釣り禁止との情報があります（公式の公表は未確認）。範囲は現地の看板で確かめ、漁の作業をしている場所には入らないでください。富山県射水市の漁港。内川の街並みも美しい。",
+    description: "※新湊漁港の西防波堤の灯台付近は、釣り禁止との情報があります（公式の公表は未確認）。範囲は現地の看板で確かめ、漁の作業をしている場所には入らないでください。富山県射水市の漁港。内川の街並みも美しい。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 魚津漁港
   "uozu-port": {
@@ -24,7 +24,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.uozu.toyama.jp/attach/EDIT/082/082500.pdf", "https://www.pref.toyama.jp/documents/49583/sawasaki.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※魚津港の北地区では、防波堤や消波ブロックの上は立入禁止です。釣りは、展望広場の港側の護岸に設けられた「釣り可能エリア」でお願いします（魚津市の案内）。富山県魚津市村木定坊割2500にある場所です。",
+    description: "※魚津港の北地区では、防波堤や消波ブロックの上は立入禁止です。釣りは、展望広場の港側の護岸に設けられた「釣り可能エリア」でお願いします（魚津市の案内）。富山県魚津市村木定坊割2500にある場所です。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // 魚津補助港
@@ -35,7 +35,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.uozu.toyama.jp/attach/EDIT/082/082500.pdf", "https://www.pref.toyama.jp/documents/49583/sawasaki.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※魚津港の北地区では、防波堤や消波ブロックの上は立入禁止です。釣りは、展望広場の港側の護岸に設けられた「釣り可能エリア」でお願いします（魚津市の案内）。蜃気楼の街・魚津の補助港。",
+    description: "※魚津港の北地区では、防波堤や消波ブロックの上は立入禁止です。釣りは、展望広場の港側の護岸に設けられた「釣り可能エリア」でお願いします（魚津市の案内）。蜃気楼の街・魚津の補助港。工事や行事で入れる範囲が変わることもあります。",
     limitedAccess: true,
   },
   // 新湊漁港東堤防
@@ -46,7 +46,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.toyama.jp/documents/6155/tsuribasho2025.pdf", "https://www.pref.toyama.jp/1545/kendodukuri/dourokouwan/toyamashinkou/kj00006356.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※住所の海竜町にある富山新港の東防波堤と護岸は釣り禁止です（富山県）。新湊漁港の堤防とは別の場所です。釣りは県が指定した東港口護岸などでお願いします。富山湾の奥に位置する新湊漁港。",
+    description: "※住所の海竜町にある富山新港の東防波堤と護岸は釣り禁止です（富山県）。新湊漁港の堤防とは別の場所です。釣りは県が指定した東港口護岸などでお願いします。富山湾の奥に位置する新湊漁港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 滑川漁港
   "namerikawa-gyoko": {
@@ -91,7 +91,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.uozu.toyama.jp/attach/EDIT/082/082500.pdf", "https://www.pref.toyama.jp/documents/49583/sawasaki.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※魚津港の北地区では、防波堤や消波ブロックの上は立入禁止です。釣りは、展望広場の港側の護岸に設けられた「釣り可能エリア」でお願いします（魚津市の案内）。富山県魚津市港町にある場所です。",
+    description: "※魚津港の北地区では、防波堤や消波ブロックの上は立入禁止です。釣りは、展望広場の港側の護岸に設けられた「釣り可能エリア」でお願いします（魚津市の案内）。富山県魚津市港町にある場所です。出かける前に、管理者の最新の案内も確かめておくと安心です。",
     limitedAccess: true,
   },
   // 四方漁港
@@ -104,7 +104,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "北國新聞・富山新聞の報道（2025年ごろ）と、それを紹介したブログの情報です。新聞の記事は見出しだけを確認し、本文は読めていません。富山市の公式の公表も確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※四方漁港の長い防波堤は、倒れる危険があり富山市が立入禁止にしたとの情報があります（新聞の報道による）。防波堤には絶対に入らず、範囲は現地の看板で確かめてください。富山県富山市四方にある場所です。",
+    description: "※四方漁港の長い防波堤は、倒れる危険があり富山市が立入禁止にしたとの情報があります（新聞の報道による）。防波堤には絶対に入らず、範囲は現地の看板で確かめてください。富山県富山市四方にある場所です。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 伏木富山港（伏木外港）
   "fushiki-toyama-kou": {
@@ -136,7 +136,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.toyama.jp/1504/kendodukuri/dourokouwan/kouwan/kj00000353.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※富山港の1〜8号と10号の岸壁は、関係者以外立入禁止です（富山県）。柵や看板のある岸壁には入らず、立入禁止の表示がない場所を選んでください。富山市の中心港。",
+    description: "※富山港の1〜8号と10号の岸壁は、関係者以外立入禁止です（富山県）。柵や看板のある岸壁には入らず、立入禁止の表示がない場所を選んでください。富山市の中心港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 石田フィッシャリーナ
   "ishida-fisherina-toyama": {
@@ -153,7 +153,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://fisyarina.webes.jp/sanbashi_jyouhou.php", "https://www.jfa.maff.go.jp/j/keikaku/attach/pdf/230718-22.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※釣りができるのは釣り桟橋だけで、桟橋以外は釣り禁止です（黒部市の利用心得）。桟橋は無料で、夜間は閉まります。開く時間と休みの日を施設の案内で確かめてください。富山県富山市石田にある場所です。",
+    description: "※釣りができるのは釣り桟橋だけで、桟橋以外は釣り禁止です（黒部市の利用心得）。桟橋は無料で、夜間は閉まります。開く時間と休みの日を施設の案内で確かめてください。富山県富山市石田にある場所です。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // 高岡万葉埠頭
@@ -177,7 +177,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "富山県の観光サイト「とやま観光ナビ」の記事（2023年3月ごろの内容）です。区域を示した管理者の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※水橋漁港の堤防には立入禁止の区域があり、増えているとの情報があります（富山の観光サイト）。範囲は現地の看板で確かめ、柵や表示の先には入らないでください。富山市水橋地区の漁港。",
+    description: "※水橋漁港の堤防には立入禁止の区域があり、増えているとの情報があります（富山の観光サイト）。範囲は現地の看板で確かめ、柵や表示の先には入らないでください。富山市水橋地区の漁港。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 射水市・新湊漁港
@@ -200,7 +200,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.toyama.jp/1540/tatiirikinsi.html", "https://www.pref.toyama.jp/documents/57128/besshi.pdf", "https://www.pref.toyama.jp/1504/kendodukuri/dourokouwan/kouwan/kj00000353.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※伏木港の左岸・右岸・万葉ふ頭の主な岸壁は、関係者以外立入禁止です（富山県）。岸壁には入らず、立入禁止の表示がない場所を選んでください。富山県高岡市伏木湊町にある場所です。",
+    description: "※伏木港の左岸・右岸・万葉ふ頭の主な岸壁は、関係者以外立入禁止です（富山県）。岸壁には入らず、立入禁止の表示がない場所を選んでください。富山県高岡市伏木湊町にある場所です。工事や行事で入れる範囲が変わることもあります。",
   },
   // 富山港（東岩瀬）
   "toyama-kou-higashi-iwase-a11": {
@@ -210,7 +210,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.toyama.jp/1504/kendodukuri/dourokouwan/kouwan/kj00000353.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※富山港の1〜8号と10号の岸壁は、関係者以外立入禁止です（富山県）。柵や看板のある岸壁には入らず、立入禁止の表示がない場所を選んでください。富山市の主要港で旧北前船の港町。",
+    description: "※富山港の1〜8号と10号の岸壁は、関係者以外立入禁止です（富山県）。柵や看板のある岸壁には入らず、立入禁止の表示がない場所を選んでください。富山市の主要港で旧北前船の港町。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 海王丸パーク護岸（射水）
   "kaiomaru-park-gogan-imizu-a12": {
@@ -220,7 +220,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.toyama.jp/documents/6155/tsuribasho2025.pdf", "https://www.pref.toyama.jp/1545/kendodukuri/dourokouwan/toyamashinkou/kj00006356.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※海王丸パークの護岸は釣り禁止です（富山県）。すぐ隣の西波除堤だけは、3〜10月の土日祝日の日中に開放されます。それ以外の日や場所では竿を出さないでください。富山県射水市海王町にある場所です。",
+    description: "※海王丸パークの護岸は釣り禁止です（富山県）。すぐ隣の西波除堤だけは、3〜10月の土日祝日の日中に開放されます。それ以外の日や場所では竿を出さないでください。富山県射水市海王町にある場所です。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // 六渡寺海岸

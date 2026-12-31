@@ -12,7 +12,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.kochike.jp/column/184923/", "https://s.turihiroba.com/turiba2/kochiakigyokou.html", "https://uosoku.com/home/sikoku/kochi/akiko/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※安芸漁港の東波止は、先端部が立入禁止です（高知県の公式サイト）。途中にフェンスがあるので、その先へは入らないでください。釣りは手前までにし、現地の看板を確かめてください。高知県東部の港。",
+    description: "※安芸漁港の東波止は、先端部が立入禁止です（高知県の公式サイト）。途中にフェンスがあるので、その先へは入らないでください。釣りは手前までにし、現地の看板を確かめてください。高知県東部の港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 中土佐町久礼漁港
   "nakatosa-kure-port": {
@@ -104,7 +104,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件（日付の記載なし、2026年12月に確認）。高知県・黒潮町の公式の案内は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※上川口の港の西波止は、立入禁止との情報があります。西側の波止には入らないでください。ほかの場所でも、柵や看板のある所には入らず、現地の表示を確かめてください。黒潮町の太平洋に面した漁港。",
+    description: "※上川口の港の西波止は、立入禁止との情報があります。西側の波止には入らないでください。ほかの場所でも、柵や看板のある所には入らず、現地の表示を確かめてください。黒潮町の太平洋に面した漁港。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 海上釣堀 幸丸
   "kochi-susaki-kaijo-tsuribori-sachimaru": {

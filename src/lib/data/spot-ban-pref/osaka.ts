@@ -95,7 +95,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3件（うち1件は2026年9月更新）。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※ドラム缶と呼ばれる護岸と、沖向きのテトラ帯は立入禁止との情報があります（公式の公表は未確認）。フェンスや看板の先、企業の敷地には入らず、範囲は現地で確かめてください。泉佐野市の岸壁。関空も近い。",
+    description: "※ドラム缶と呼ばれる護岸と、沖向きのテトラ帯は立入禁止との情報があります（公式の公表は未確認）。フェンスや看板の先、企業の敷地には入らず、範囲は現地で確かめてください。泉佐野市の岸壁。関空も近い。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 泉大津人工島
   "izumiotsu-jinkoutou": {
@@ -142,7 +142,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.osaka.lg.jp/port/page/0000062374.html", "https://www.city.osaka.lg.jp/port/cmsfiles/contents/0000062/62374/R808itizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※南港の護岸と岸壁の多くは立入禁止です（大阪港湾局）。釣りは大阪南港魚つり園や、立入禁止としない区域だけにしてください。範囲は市の位置図と現地の看板で確かめられます。大阪市住之江区の南港にある岸壁です。",
+    description: "※南港の護岸と岸壁の多くは立入禁止です（大阪港湾局）。釣りは大阪南港魚つり園や、立入禁止としない区域だけにしてください。範囲は市の位置図と現地の看板で確かめられます。大阪市住之江区の南港にある岸壁です。工事や行事で入れる範囲が変わることもあります。",
     limitedAccess: true,
   },
   // 大阪北港ヨットハーバー護岸
@@ -153,7 +153,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.osaka.lg.jp/port/page/0000062374.html", "https://www.city.osaka.lg.jp/port/cmsfiles/contents/0000062/62374/R808itizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※北港白津から舞洲にかけての護岸は、大部分が立入禁止区域です（大阪港湾局）。入れるのは位置図で示された一部の区間だけなので、市の位置図と現地の看板で確かめてください。此花区の北港エリアにある護岸。",
+    description: "※北港白津から舞洲にかけての護岸は、大部分が立入禁止区域です（大阪港湾局）。入れるのは位置図で示された一部の区間だけなので、市の位置図と現地の看板で確かめてください。此花区の北港エリアにある護岸。入れる場所でも、作業中の人や船を優先してください。",
     limitedAccess: true,
   },
   // 大阪南港フェリーターミナル裏
@@ -212,7 +212,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.osaka.lg.jp/houbun/reiki/reiki_honbun/k201RG00001270.html", "https://www.pref.osaka.lg.jp/o150010010/kowan/bousai-kikikanri/hoantaisaku.html", "https://fishingnavi-kansai.com/osaka-fishinnavi-sakai/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※大浜5号岸壁と関連施設は関係者以外立入禁止です（大阪府）。埠頭の先端の東側も立ち入りが制限されているとの情報があります。フェンスや看板の先には入らないでください。堺市の歴史ある港。",
+    description: "※大浜5号岸壁と関連施設は関係者以外立入禁止です（大阪府）。埠頭の先端の東側も立ち入りが制限されているとの情報があります。フェンスや看板の先には入らないでください。堺市の歴史ある港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 谷川漁港
   "tanigawa-gyokou-osaka": {
@@ -224,7 +224,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件（うち1件は2025年10月更新）。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※立入禁止の場所があり、テトラ帯の一部は釣り禁止との情報があります（公式の公表は未確認）。範囲がはっきりしないので、現地の掲示を確かめてから竿を出してください。小規模だが魚影が濃い。",
+    description: "※立入禁止の場所があり、テトラ帯の一部は釣り禁止との情報があります（公式の公表は未確認）。範囲がはっきりしないので、現地の掲示を確かめてから竿を出してください。小規模だが魚影が濃い。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 大阪南港サンセット広場
   "nanko-sunset-plaza": {
@@ -256,7 +256,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://kishiwadatosen.com/wp-content/themes/def_sp/img/map.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※沖一文字は、陸側のフェンスから先が立入禁止です（岸和田渡船の案内図）。渡船で渡れる沖側の区間だけで釣り、フェンスは越えないでください。救命胴衣の着用が必要です。大阪府岸和田市（沖合）にある場所です。",
+    description: "※沖一文字は、陸側のフェンスから先が立入禁止です（岸和田渡船の案内図）。渡船で渡れる沖側の区間だけで釣り、フェンスは越えないでください。救命胴衣の着用が必要です。大阪府岸和田市（沖合）にある場所です。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 泉南里海公園
@@ -267,7 +267,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.osaka.lg.jp/documents/11573/sennankouen20kanrimanual20honpen.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※さとうみ磯浜はふだん立入禁止で、説明を受けた人の磯釣りだけが認められ、投げ釣りは禁止です（大阪府）。ほかの浜や護岸の扱いは、管理事務所か現地の看板で確かめてください。大阪湾に面した海浜公園です。",
+    description: "※さとうみ磯浜はふだん立入禁止で、説明を受けた人の磯釣りだけが認められ、投げ釣りは禁止です（大阪府）。ほかの浜や護岸の扱いは、管理事務所か現地の看板で確かめてください。大阪湾に面した海浜公園です。出かける前に、管理者の最新の案内も確かめておくと安心です。",
     limitedAccess: true,
   },
   // 忠岡・高場テトラ帯
@@ -315,7 +315,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3件（うち1件は2026年9月更新）。公式の公表は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※ドラム缶と呼ばれる護岸と、沖向きのテトラ帯は立入禁止との情報があります（公式の公表は未確認）。フェンスや看板の先、企業の敷地には入らず、範囲は現地で確かめてください。泉佐野市の工業地帯にある広い護岸。",
+    description: "※ドラム缶と呼ばれる護岸と、沖向きのテトラ帯は立入禁止との情報があります（公式の公表は未確認）。フェンスや看板の先、企業の敷地には入らず、範囲は現地で確かめてください。泉佐野市の工業地帯にある広い護岸。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 忠岡高場護岸
   "tadaoka-takaba-gogan-a12": {
@@ -339,7 +339,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3件（うち1件は2026年9月更新）。堺市・漁協の公式の告知は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※石津漁港は、港の全体が釣り禁止・立入禁止との情報があります（公式の公表は未確認）。港内では釣りをせず、範囲は現地の看板や漁協の案内で確かめてください。堺市西区の小規模な漁港。",
+    description: "※石津漁港は、港の全体が釣り禁止・立入禁止との情報があります（公式の公表は未確認）。港内では釣りをせず、範囲は現地の看板や漁協の案内で確かめてください。堺市西区の小規模な漁港。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 此花区常吉護岸
@@ -352,6 +352,18 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
     },
     description: "※常吉防波堤は陸に近い部分が立入禁止区域で、残りは渡船を使う場合だけ入れます（大阪港湾局）。荷役に使う岸壁も関係者以外立入禁止です。範囲は市の位置図と現地の看板で確かめてください。大阪市此花区の工業地帯にある護岸。",
     limitedAccess: true,
+  },
+  // 忠岡テラス
+  "tadaoka-terrace": {
+    fishingBan: {
+      scope: "partial",
+      reason: "釣りサイトや釣具情報によると、忠岡テラスと高場は施設の老朽化で安全を保てないため、2023年3月31日に入口の柵から閉鎖され、立入禁止になりました。2026年に更新された案内でも立入禁止とされています。町や大阪府の公式の告知は確認できていません。",
+      basis: "unofficial",
+      sourceUrls: ["https://tsurineta.69moons.com/fishing-point-tadaokatakaba/", "https://uosoku.com/home/kinki/oosaka/tadaokam/", "https://jpcmap.com/fishing/map/osaka/senshu/tadaoka-takaba"],
+      sourceNote: "釣りサイト3件（2023年3月の閉鎖の記述と、2026年11月・12月更新の記述）。公式の告知は確認できていない",
+      confirmedAt: CONFIRMED,
+    },
+    description: "※この護岸は2023年3月31日から入口の柵で閉鎖され、全体が立入禁止・釣り禁止との情報があります。再開の案内は見つかっていません。範囲は現地の看板で確かめ、柵の先には入らないでください。忠岡町の臨海部にある護岸です。",
   },
   // 堺浜海釣りテラス
   "sakai-hama-fishing": {

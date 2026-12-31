@@ -67,7 +67,7 @@ export const EHIME_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.ehime.jp/page/1092.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※東予港の国際埠頭には、許可のない人の立入が禁止された制限区域があります（愛媛県）。柵や看板のある岸壁には入らないでください。範囲は現地の表示で確かめてください。瀬戸内海に面した愛媛県東部の港。",
+    description: "※東予港の国際埠頭には、許可のない人の立入が禁止された制限区域があります（愛媛県）。柵や看板のある岸壁には入らないでください。範囲は現地の表示で確かめてください。瀬戸内海に面した愛媛県東部の港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 長浜港
   "nagahama-kou-ehime-w6": {
@@ -79,7 +79,7 @@ export const EHIME_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件（日付の記載なし、2026年12月に確認）。愛媛県・大洲市の公式の案内は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※長浜新港の外側の赤灯台の波止は、先端付近が立入禁止との情報があります。先端へは入らず、手前の岸壁などで釣りをしてください。範囲は現地の看板で確かめてください。大洲市長浜の港。",
+    description: "※長浜新港の外側の赤灯台の波止は、先端付近が立入禁止との情報があります。先端へは入らず、手前の岸壁などで釣りをしてください。範囲は現地の看板で確かめてください。大洲市長浜の港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 西条港・東予港
   "saijo-toyo-kou": {
@@ -156,7 +156,7 @@ export const EHIME_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.niihama-marina.com/info/riyou", "https://www.city.niihama.lg.jp/soshiki/kouwan/4536.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※マリンパーク新居浜のうち、新居浜マリーナの中は魚釣りが禁止です。釣りは、新居浜市が案内している親水護岸でしてください。範囲は現地の看板で確かめてください。新居浜市の整備された海浜公園。",
+    description: "※マリンパーク新居浜のうち、新居浜マリーナの中は魚釣りが禁止です。釣りは、新居浜市が案内している親水護岸でしてください。範囲は現地の看板で確かめてください。新居浜市の整備された海浜公園。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 伊方町・三崎漁港
   "ehime-ikata-misaki-bulk": {

@@ -23,7 +23,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.pref.ishikawa.lg.jp/suisanka/notohantoujishin/documents/fukkyu_261214.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※地震の被害で、輪島港の防波堤は国が立入禁止としていました（2024年2月時点）。今の範囲の公表は見つかりません。防波堤には入らず、看板と工事の囲いに従ってください。石川県輪島市新橋通にある場所です。",
+    description: "※地震の被害で、輪島港の防波堤は国が立入禁止としていました（2024年2月時点）。今の範囲の公表は見つかりません。防波堤には入らず、看板と工事の囲いに従ってください。石川県輪島市新橋通にある場所です。出かける前に、管理者の最新の案内も確かめておくと安心です。",
     limitedAccess: true,
   },
   // 七尾港
@@ -66,7 +66,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.hrr.mlit.go.jp/press/2025/3/260331notokouwan.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※矢田新埠頭では、地震の被害で先端の護岸や野積場の一部を国が立入禁止としていました（2024年2月時点）。今の範囲は不明です。看板と工事の囲いに従ってください。七尾湾に面した穏やかな港。",
+    description: "※矢田新埠頭では、地震の被害で先端の護岸や野積場の一部を国が立入禁止としていました（2024年2月時点）。今の範囲は不明です。看板と工事の囲いに従ってください。七尾湾に面した穏やかな港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 黒島漁港
   "kuroshima-gyoko": {
@@ -96,7 +96,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.hrr.mlit.go.jp/press/2025/3/260331notokouwan.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※飯田港の防波堤や護岸の多くは、地震の被害で国が立入禁止としていました（2024年2月時点）。岸壁の復旧工事も残っています。防波堤には入らず、看板と工事の囲いに従ってください。奥能登の秘境感を味わえる。",
+    description: "※飯田港の防波堤や護岸の多くは、地震の被害で国が立入禁止としていました（2024年2月時点）。岸壁の復旧工事も残っています。防波堤には入らず、看板と工事の囲いに従ってください。奥能登の秘境感を味わえる。入れる場所でも、作業中の人や船を優先してください。",
     limitedAccess: true,
   },
   // 七尾港 府中埠頭
@@ -117,7 +117,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.pref.ishikawa.lg.jp/suisanka/notohantoujishin/documents/fukkyu_261214.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※小木港の防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。復旧工事も続いています。防波堤には入らず、看板と工事の囲いに従ってください。能登半島の内浦側に位置する天然の良港。",
+    description: "※小木港の防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。復旧工事も続いています。防波堤には入らず、看板と工事の囲いに従ってください。能登半島の内浦側に位置する天然の良港。入れる場所でも、作業中の人や船を優先してください。",
     limitedAccess: true,
   },
   // 能登・宇出津港
@@ -139,7 +139,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.pref.ishikawa.lg.jp/suisanka/notohantoujishin/documents/fukkyu_261214.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※小木港の防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。復旧工事も続いています。防波堤には入らず、看板と工事の囲いに従ってください。イカの駅も近い。",
+    description: "※小木港の防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。復旧工事も続いています。防波堤には入らず、看板と工事の囲いに従ってください。イカの駅も近い。出かける前に、管理者の最新の案内も確かめておくと安心です。",
     limitedAccess: true,
   },
   // 能登・九十九湾
@@ -150,7 +150,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.pref.ishikawa.lg.jp/suisanka/notohantoujishin/documents/fukkyu_261214.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※九十九湾の越坂防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。物揚場の復旧工事も続いています。防波堤と工事の区域には入らないでください。能登町にあるリアス式海岸の入り江。",
+    description: "※九十九湾の越坂防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。物揚場の復旧工事も続いています。防波堤と工事の区域には入らないでください。能登町にあるリアス式海岸の入り江。出かける前に、管理者の最新の案内も確かめておくと安心です。",
     limitedAccess: true,
   },
   // 羽咋・滝港
@@ -161,7 +161,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://takikou.marina.projectdo.jp/rules.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※滝港マリーナの中は釣り禁止です（マリーナの利用のきまり）。マリーナの外で釣る場合も、立入禁止の看板や工事の囲いがないかを現地で確かめてください。羽咋市にある小さな漁港。",
+    description: "※滝港マリーナの中は釣り禁止です（マリーナの利用のきまり）。マリーナの外で釣る場合も、立入禁止の看板や工事の囲いがないかを現地で確かめてください。羽咋市にある小さな漁港。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 滝港
   "taki-kou-a9": {
@@ -171,7 +171,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://takikou.marina.projectdo.jp/rules.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※滝港マリーナの中は釣り禁止です（マリーナの利用のきまり）。マリーナの外で釣る場合も、立入禁止の看板や工事の囲いがないかを現地で確かめてください。志賀町の能登半島外浦に面した小港。",
+    description: "※滝港マリーナの中は釣り禁止です（マリーナの利用のきまり）。マリーナの外で釣る場合も、立入禁止の看板や工事の囲いがないかを現地で確かめてください。志賀町の能登半島外浦に面した小港。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 門前・黒島漁港
   "monzen-kuroshima-gyokou-a11": {
@@ -181,7 +181,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.ishikawa.lg.jp/suisanka/notohantoujishin/documents/fukkyu_261214.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※黒島漁港は地震の被害で、石川県が「利用不可」としています（2026年3月末時点）。立入禁止の表示や工事の範囲は公表が見つかりません。出かける前に輪島市か県に確かめてください。輪島市門前町の漁港。",
+    description: "※黒島漁港は地震の被害で、石川県が「利用不可」としています（2026年3月末時点）。立入禁止の表示や工事の範囲は公表が見つかりません。出かける前に輪島市か県に確かめてください。輪島市門前町の漁港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 金沢・金石港
   "kanazawa-kanaiwa-kou-a12": {
@@ -191,7 +191,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.ishikawa.lg.jp/kanazawakouwan/p04a.html", "https://www.pref.ishikawa.lg.jp/kanazawakouwan/p01c.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※金石西防波堤を含む金沢港の防波堤は立入禁止です（石川県）。防波堤には入らず、港の中でも立入禁止の看板や漁の作業の場所を避けてください。石川県金沢市金石新町にある場所です。",
+    description: "※金石西防波堤を含む金沢港の防波堤は立入禁止です（石川県）。防波堤には入らず、港の中でも立入禁止の看板や漁の作業の場所を避けてください。石川県金沢市金石新町にある場所です。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 輪島・舳倉島航路堤防

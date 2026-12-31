@@ -12,7 +12,7 @@ export const HIROSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.hiroshima.lg.jp/uploaded/attachment/680288.pdf", "https://www.pref.hiroshima.lg.jp/soshiki/88/1191291252783.html", "https://www.pref.hiroshima.lg.jp/soshiki/88/1191282911552.html", "https://ameblo.jp/salt-angler1990/entry-12709704410.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※下蒲刈島の尾ノ鼻と白崎鼻の地先は、まき餌釣りが一年中禁止です（委員会指示）。見戸代港の波止は柵があり立入禁止との情報があります。現地の看板も確かめてください。安芸灘大橋で本土と繋がる離島。",
+    description: "※下蒲刈島の尾ノ鼻と白崎鼻の地先は、まき餌釣りが一年中禁止です（委員会指示）。見戸代港の波止は柵があり立入禁止との情報があります。現地の看板も確かめてください。安芸灘大橋で本土と繋がる離島。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 尾道糸崎港
   "onomichi-itozaki-port": {
@@ -42,7 +42,7 @@ export const HIROSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.kure.lg.jp/soshiki/34/solas-seigen.html", "https://www.city.kure.lg.jp/soshiki/34/inst-hiro.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※阿賀マリノポリスのうち、阿賀マリノふ頭は柵とゲートがあり、関係者以外の立入が禁止です（呉市）。ふ頭の外の波止や護岸でも、看板や柵のある所には入らないでください。呉市阿賀に位置する長大な波止と護岸。",
+    description: "※阿賀マリノポリスのうち、阿賀マリノふ頭は柵とゲートがあり、関係者以外の立入が禁止です（呉市）。ふ頭の外の波止や護岸でも、看板や柵のある所には入らないでください。呉市阿賀に位置する長大な波止と護岸。工事や行事で入れる範囲が変わることもあります。",
   },
   // 呉市広港堤防
   "kure-hiro-port-teibo": {
@@ -74,7 +74,7 @@ export const HIROSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述（uosokuは2026年10月23日更新、もう1つは2023年6月30日の記事）。三原市・広島県の公式な案内では確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※須波港の船着き場の付近と、漁船が係留されている港の中は、釣り禁止・立入禁止との情報があります。範囲は現地の看板で確かめ、入れない場所では釣らないでください。三原市須波の漁港。",
+    description: "※須波港の船着き場の付近と、漁船が係留されている港の中は、釣り禁止・立入禁止との情報があります。範囲は現地の看板で確かめ、入れない場所では釣らないでください。三原市須波の漁港。工事や行事で入れる範囲が変わることもあります。",
     limitedAccess: true,
   },
   // 広島市草津港
@@ -120,7 +120,7 @@ export const HIROSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.hiroshima.lg.jp/site/hiroshimakennkouwann/1171008493527.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※広島港には、柵とゲートで囲まれた関係者以外立入禁止の岸壁があります（広島県）。フェリー乗り場のとなりの外国船用の埠頭には入れません。柵や看板のある所には入らないでください。広島市中心部に近い宇品港。",
+    description: "※広島港には、柵とゲートで囲まれた関係者以外立入禁止の岸壁があります（広島県）。フェリー乗り場のとなりの外国船用の埠頭には入れません。柵や看板のある所には入らないでください。広島市中心部に近い宇品港。ごみは持ち帰り、車は決められた場所に止めてください。",
   },
   // 呉港中央桟橋
   "kure-kou-chuou-w6": {
@@ -140,7 +140,7 @@ export const HIROSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.kure.lg.jp/soshiki/34/solas-seigen.html", "https://www.city.kure.lg.jp/soshiki/34/inst-kure.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※呉港のふ頭の岸壁は、関係者以外の立入が禁止されています（呉市）。桟橋や大和波止場のまわりで釣りができるかは公表されていないので、現地の看板で確かめてください。呉市中心部の大和ミュージアム前の護岸。",
+    description: "※呉港のふ頭の岸壁は、関係者以外の立入が禁止されています（呉市）。桟橋や大和波止場のまわりで釣りができるかは公表されていないので、現地の看板で確かめてください。呉市中心部の大和ミュージアム前の護岸。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 草津港護岸
   "kusatsu-kou-hiroshima-a11": {

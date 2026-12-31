@@ -32,7 +32,7 @@ export const TOKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.uchinoumipark.jp/899/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※鳴門ウチノ海総合公園の中は、護岸も含めて釣り禁止です（公園のお知らせ）。公園の外で釣るときも、養殖の施設や係留中の船に近づかず、現地の表示を確かめてください。鳴門海峡に近い穏やかな内海。",
+    description: "※鳴門ウチノ海総合公園の中は、護岸も含めて釣り禁止です（公園のお知らせ）。公園の外で釣るときも、養殖の施設や係留中の船に近づかず、現地の表示を確かめてください。鳴門海峡に近い穏やかな内海。出かける前に、管理者の最新の案内も確かめておくと安心です。",
   },
   // 徳島港沖洲
   "tokushima-okisu": {
@@ -99,7 +99,7 @@ export const TOKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場案内サイトの記述(看板の内容。日付なし)と、禁止情報のまとめサイトの記載。公式は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※港の波止の手前に、漁業関係者以外立入禁止の看板があるとの情報があります。公式では確認できていないため、範囲は現地の看板で確かめ、表示のある所には入らないでください。鳴門海峡のすぐ近くに位置する漁港。",
+    description: "※港の波止の手前に、漁業関係者以外立入禁止の看板があるとの情報があります。公式では確認できていないため、範囲は現地の看板で確かめ、表示のある所には入らないでください。鳴門海峡のすぐ近くに位置する漁港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 鳴門・ウチノ海
   "naruto-uchinoumi-w6": {
@@ -109,7 +109,7 @@ export const TOKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.uchinoumipark.jp/899/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※鳴門ウチノ海総合公園の中は、護岸も含めて釣り禁止です（公園のお知らせ）。公園の外で釣るときも、養殖の施設や係留中の船に近づかず、現地の表示を確かめてください。鳴門海峡の内側に広がる穏やかな内海。",
+    description: "※鳴門ウチノ海総合公園の中は、護岸も含めて釣り禁止です（公園のお知らせ）。公園の外で釣るときも、養殖の施設や係留中の船に近づかず、現地の表示を確かめてください。鳴門海峡の内側に広がる穏やかな内海。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 鳴門・北泊港
   "naruto-kitatomari-c8": {

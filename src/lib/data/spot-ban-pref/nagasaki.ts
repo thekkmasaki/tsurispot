@@ -33,7 +33,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.nagasaki.jp/doc/39451.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※厳原港の1号・3号・4号岸壁は、関係者以外立入禁止の制限区域です。フェンスやゲートの中には入らず、ほかの岸壁や防波堤でも現地の表示を確かめてください。対馬市厳原の主要港。",
+    description: "※厳原港の1号・3号・4号岸壁は、関係者以外立入禁止の制限区域です。フェンスやゲートの中には入らず、ほかの岸壁や防波堤でも現地の表示を確かめてください。対馬市厳原の主要港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 長崎港・水辺の森公園
   "nagasaki-mizubenomori-w6": {
@@ -100,7 +100,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3件（2026年4月更新の記事を含む）の情報。長崎県・平戸市・漁協の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※宮ノ浦漁港は、稚魚の放流のため港内での釣りが禁止で、東の防波堤も立入禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。平戸島の南部にある漁港です。",
+    description: "※宮ノ浦漁港は、稚魚の放流のため港内での釣りが禁止で、東の防波堤も立入禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。平戸島の南部にある漁港です。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // 平戸・春日港
@@ -113,7 +113,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件（2026年4月更新の記事と、SNSの情報をまとめたページ）の情報。長崎県・平戸市・漁協の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※春日の漁港は釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。平戸島の西側、春日の集落に近い小さな漁港です。",
+    description: "※春日の漁港は釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。平戸島の西側、春日の集落に近い小さな漁港です。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // 佐世保・俵ヶ浦
@@ -146,7 +146,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.nagasaki.jp/doc/39451.html", "https://www.pref.nagasaki.jp/fs/1/2/5/5/2/_/____________________________.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※福江港ターミナルの隣にある大波止岸壁の一部は、関係者以外立入禁止の制限区域です。岸壁で竿を出す前に、制限区域の外かどうかを現地の表示で確かめてください。五島列島・福江島の玄関口。",
+    description: "※福江港ターミナルの隣にある大波止岸壁の一部は、関係者以外立入禁止の制限区域です。岸壁で竿を出す前に、制限区域の外かどうかを現地の表示で確かめてください。五島列島・福江島の玄関口。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
   },
   // 佐世保・相浦港
   "sasebo-ainoura-kou-s8": {
@@ -166,7 +166,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.nagasaki.jp/doc/39451.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※比田勝港の国際ふ頭の岸壁（B）は、関係者以外立入禁止の制限区域です。フェンスやゲートの中には入らず、ほかの岸壁や防波堤でも現地の表示を確かめてください。対馬北端の比田勝港。",
+    description: "※比田勝港の国際ふ頭の岸壁（B）は、関係者以外立入禁止の制限区域です。フェンスやゲートの中には入らず、ほかの岸壁や防波堤でも現地の表示を確かめてください。対馬北端の比田勝港。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 平戸・前津吉港
   "nagasaki-hirado-maetsuyoshi-bulk": {
@@ -178,7 +178,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件（2026年4月更新の記事と、SNSの情報をまとめたページ）の情報。長崎県・平戸市・漁協の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※前津吉港は釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。平戸島の南部にある、フェリーも発着する港です。",
+    description: "※前津吉港は釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。平戸島の南部にある、フェリーも発着する港です。入れる場所でも、作業中の人や船を優先してください。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 平戸・根獅子漁港
@@ -191,7 +191,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件（2026年4月更新の記事と、SNSの情報をまとめたページ）の情報。長崎県・平戸市・漁協の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※根獅子の漁港は釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。平戸島の西海岸、根獅子の砂浜の隣にある漁港です。隣の砂浜は含まれないとされます。",
+    description: "※根獅子の漁港は釣り禁止との情報があります。管理者の公表は確認できていないので、現地の看板で確かめてください。平戸島の西海岸、根獅子の砂浜の隣にある漁港です。隣の砂浜は含まれないとされます。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // 鹿町漁港

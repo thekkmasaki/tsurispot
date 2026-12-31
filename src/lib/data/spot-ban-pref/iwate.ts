@@ -60,7 +60,7 @@ export const IWATE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（1つは2026年の更新、1つは日付なし）。岩手県の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※久慈港の外側の長い堤防は立入禁止との情報があります（公式の公表は未確認）。堤防には出ず、手前の岸壁で、柵や看板に従って釣ってください。久慈港の北側に延びる防波堤。",
+    description: "※久慈港の外側の長い堤防は立入禁止との情報があります（公式の公表は未確認）。堤防には出ず、手前の岸壁で、柵や看板に従って釣ってください。久慈港の北側に延びる防波堤。工事や行事で入れる範囲が変わることもあります。",
     limitedAccess: true,
   },
   // 宮古港藤原ふ頭
@@ -109,7 +109,7 @@ export const IWATE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.iwate.jp/engan/miya_doboku/1068766/1068769/1057757.html", "https://sanriku-travel.jp/archive/contents-1502", "https://www.pref.iwate.jp/engan/miya_doboku/1068762/1068763/1058063.html", "https://www.pref.iwate.jp/sangyoukoyou/suisan/suisanbutsu/saibai/1008494.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※浮桟橋は釣り禁止です（岩手県）。しおかぜ公園では約150mの海釣りエリアだけで釣り、ほかの場所では竿を出さないでください。9月〜2月末は河口側でのサケ釣りも禁止です。浄土ヶ浜にも近い。",
+    description: "※浮桟橋は釣り禁止です（岩手県）。しおかぜ公園では約150mの海釣りエリアだけで釣り、ほかの場所では竿を出さないでください。9月〜2月末は河口側でのサケ釣りも禁止です。浄土ヶ浜にも近い。工事や行事で入れる範囲が変わることもあります。",
     limitedAccess: true,
   },
   // 小袖漁港
@@ -122,7 +122,7 @@ export const IWATE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つの記述です（2016年、日付なし、2026年12月更新）。久慈市・漁協の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※小袖漁港は、堤防の先端と沖側が立入禁止との情報があります（公式の公表は未確認）。釣りは堤防の内側や港内の岸壁で、海女の実演や漁業の邪魔にならないようにしてください。根魚とカレイが中心。",
+    description: "※小袖漁港は、堤防の先端と沖側が立入禁止との情報があります（公式の公表は未確認）。釣りは堤防の内側や港内の岸壁で、海女の実演や漁業の邪魔にならないようにしてください。根魚とカレイが中心。ごみは持ち帰り、車は決められた場所に止めてください。",
     limitedAccess: true,
   },
   // 久喜漁港
@@ -148,7 +148,7 @@ export const IWATE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（1つは2026年の更新、1つは日付なし）。岩手県の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※久慈港南側のすわ緑地は釣り禁止、シーサイドパーク東の波止は立入禁止との情報があります（公式の公表は未確認）。柵や看板のある堤防には入らないでください。岩手県久慈市長内町にある場所です。",
+    description: "※久慈港南側のすわ緑地は釣り禁止、シーサイドパーク東の波止は立入禁止との情報があります（公式の公表は未確認）。柵や看板のある堤防には入らないでください。岩手県久慈市長内町にある場所です。入れる場所でも、作業中の人や船を優先してください。",
   },
   // 田老漁港
   "taro-gyokou6": {

@@ -445,7 +445,7 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
     fishingBan: {
       scope: "partial",
       reason: "名取川の河口にある閖上漁港では、宮城県が転落事故を防ぐため、南導流堤と南防波堤の侵入防止柵から先を立入禁止にしています。河口の岸からの釣りを禁止する記載はありません。",
-      sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgsin-sg/suyuriage.html", "https://fishcast.jp/restrictions/miyagi"],
+      sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgsin-sg/suyuriage.html"],
       confirmedAt: CONFIRMED,
     },
     notice: "※河口にある閖上漁港の南導流堤と南防波堤は、侵入防止柵から先が立入禁止です。柵の先には入らないでください。",
