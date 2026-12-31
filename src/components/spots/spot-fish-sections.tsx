@@ -35,7 +35,8 @@ export function SpotFishSections({ spotSlug, spotName, entries, lastConfirmed }:
               return (
                 <li key={`${r.method}-${i}`}>
                   <p>
-                    時期は{seasonRangeText(r.monthStart, r.monthEnd)}、釣り方は{r.method}です。
+                    {/* 釣り方が空の行がある（禁止の釣り方を外し、代わりを推測で埋めていない釣り場。spot-rule-source-fixes.ts） */}
+                    時期は{seasonRangeText(r.monthStart, r.monthEnd)}{r.method && `、釣り方は${r.method}`}です。
                     {r.recommendedTime && <>時間帯の目安は{explainTime(r.recommendedTime)}です。</>}
                   </p>
                   {explanation && (
