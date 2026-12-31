@@ -181,6 +181,7 @@ import {
   buildManagedMetaDescription,
   buildManagedLead,
   managedJsonLdExtras,
+  isParkingUnconfirmed,
 } from "@/lib/managed-pond";
 
 // Below-the-fold client components loaded lazily
@@ -1540,7 +1541,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           })()}
           <section>
             <h3 className="mb-4 flex items-center gap-2 text-lg font-bold"><ShoppingBag className="size-5" />持ち物チェックリスト</h3>
-            <PackingChecklist spotType={spot.spotType} hasConvenienceStore={spot.hasConvenienceStore} hasToilet={spot.hasToilet} hasFishingShop={spot.hasFishingShop} hasRentalRod={spot.hasRentalRod} difficulty={spot.difficulty} safetyLevel={spot.safetyLevel} isNightFishing={isNightFishing} />
+            <PackingChecklist facilitiesUnconfirmed={spot.isManagedPond} spotType={spot.spotType} hasConvenienceStore={spot.hasConvenienceStore} hasToilet={spot.hasToilet} hasFishingShop={spot.hasFishingShop} hasRentalRod={spot.hasRentalRod} difficulty={spot.difficulty} safetyLevel={spot.safetyLevel} isNightFishing={isNightFishing} />
           </section>
         </>}
         accessTab={<>
@@ -1563,7 +1564,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
                   <p className="text-sm text-muted-foreground">{spot.accessInfo}</p>
                 </div>
                 <Separator />
-                <ParkingGuideCard parkingGuide={spot.parkingGuide} hasParking={spot.hasParking} parkingDetail={spot.parkingDetail} spotName={spot.name} spotLatitude={spot.latitude} spotLongitude={spot.longitude} />
+                <ParkingGuideCard parkingGuide={spot.parkingGuide} hasParking={spot.hasParking} unconfirmed={isParkingUnconfirmed(spot)} parkingDetail={spot.parkingDetail} spotName={spot.name} spotLatitude={spot.latitude} spotLongitude={spot.longitude} />
                 <Separator />
                 {!fullBan && <div className="rounded-lg border border-sky-200 bg-sky-50 p-3">
                   <h4 className="mb-1 text-sm font-semibold text-sky-800"><Car className="mr-1 inline size-4" />レンタカーで行く</h4>

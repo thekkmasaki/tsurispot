@@ -66,6 +66,19 @@ function clean(text: string | undefined): string | undefined {
 }
 
 /** 営業時間（未確認表記は除外） */
+/**
+ * 駐車場の有無を確かめていない管理釣り場・釣り堀か。
+ * hasParking: false は「ない」と「未確認」の両方に使われている。
+ * 注記や説明文に「駐車場はない」と書いてあるものだけを「ない」と扱う。
+ */
+export function isParkingUnconfirmed(
+  spot: Pick<FishingSpot, "isManagedPond" | "hasParking" | "description" | "managementInfo">,
+): boolean {
+  if (!spot.isManagedPond || spot.hasParking) return false;
+  const text = [spot.description, ...(spot.managementInfo?.notes ?? [])].join("／");
+  return !/駐車場(は|が)?(なし|ない|なく|ありません)/.test(text);
+}
+
 export function openingHoursText(spot: ManagedInput): string | undefined {
   return clean(spot.managementInfo?.openingHours);
 }
