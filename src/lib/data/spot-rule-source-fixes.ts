@@ -25,6 +25,21 @@ export interface RuleSourceFix {
 
 const CONFIRMED = "2026-12-31";
 
+// 八戸のまき餌禁止: 県の指示は「共同漁業権の漁場の全域」で、県の区域図で赤いのは八太郎北防波堤の沖と、
+// 蕪島から鮫角灯台の南までの外海だけ。八戸港の中と白浜は塗られていない（2026-12-31に図を見て確認）。
+// 蕪島堤防と鮫角灯台の磯は区域に接するか中にあるので、禁止の登録のまま
+const HACHINOHE_SOURCES = [
+  "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/suisan_yugyo_makie.html",
+  "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/R5-makiekinnshi-minatomachi.pdf",
+  "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/tobu_samemati.pdf",
+  "https://www.pref.aomori.lg.jp/kenhou/files/20260304b0012.pdf",
+];
+const HACHINOHE_PORT_RULES = [
+  "青森県の区域図では、八戸港の中はまき餌釣りの禁止区域に入っていません。禁止区域は八太郎北防波堤の沖と、蕪島から鮫角灯台にかけての海です。区域は毎年見直されるので、青森県の公式ページで確かめてください",
+  "秋は、港の中でサケを狙うさお釣り・手釣りが禁止です（2026年は10月1日から12月31日）",
+];
+const HACHINOHE_SAKE_SOURCE = "https://www.pref.aomori.lg.jp/kenhou/files/20260909b0080.pdf";
+
 export const spotRuleSourceFixes: Record<string, RuleSourceFix> = {
   // 館山夕日桟橋: 館山市が上投げ・横投げを禁止。ちょい投げとルアーは下投げだけ可
   "tateyama-port": {
@@ -167,6 +182,126 @@ export const spotRuleSourceFixes: Record<string, RuleSourceFix> = {
     basis: "unofficial",
     rules: { castingAllowed: true },
     sourceUrls: ["https://toukaiturigu.co.jp/field_araiumiduri/", "https://uosoku.com/home/tokai/shizuoka/suruga/ara/"],
+    confirmedAt: CONFIRMED,
+  },
+  // 八戸港
+  "hachinohe-kou": {
+    basis: "official",
+    rules: {
+      chumAllowed: true,
+      verifiedAt: CONFIRMED,
+      otherRules: HACHINOHE_PORT_RULES,
+    },
+    description: [["ただし鮫町・白銀町・湊町など港を取り巻く地先は青森県海区漁業調整委員会指示で遊漁のまき餌釣りが禁止されているため、サビキ釣りやカゴ釣りは選べない。メタルジグ", "八戸港の中は、青森県のまき餌釣り禁止区域（八太郎北防波堤の沖と、蕪島から鮫角灯台にかけての海）には入っていない。メタルジグ"]],
+    sourceUrls: [...HACHINOHE_SOURCES, HACHINOHE_SAKE_SOURCE],
+    confirmedAt: CONFIRMED,
+  },
+  // 八戸港フェリーターミナル
+  "hachinohe-ferry-terminal": {
+    basis: "official",
+    rules: {
+      chumAllowed: true,
+      verifiedAt: CONFIRMED,
+      otherRules: HACHINOHE_PORT_RULES,
+    },
+    description: [["フェリーふ頭のある河原木地先は青森県海区漁業調整委員会指示により遊漁のまき餌釣りが禁止されているため、サビキ釣りやカゴ釣りは行えない。", "八戸港の中は、青森県のまき餌釣り禁止区域（八太郎北防波堤の沖と、蕪島から鮫角灯台にかけての海）には入っていない。"]],
+    sourceUrls: [...HACHINOHE_SOURCES, HACHINOHE_SAKE_SOURCE],
+    confirmedAt: CONFIRMED,
+  },
+  // 八戸港館鼻岸壁
+  "hachinohe-tatehana-ganpeki": {
+    basis: "official",
+    rules: {
+      chumAllowed: true,
+      verifiedAt: CONFIRMED,
+      otherRules: HACHINOHE_PORT_RULES,
+    },
+    description: [["館鼻のある湊町・新湊地先は青森県海区漁業調整委員会指示により遊漁のまき餌釣りが禁止されているため、サビキ釣りやカゴ釣りは行えない。", "八戸港の中は、青森県のまき餌釣り禁止区域（八太郎北防波堤の沖と、蕪島から鮫角灯台にかけての海）には入っていない。"]],
+    sourceUrls: [...HACHINOHE_SOURCES, HACHINOHE_SAKE_SOURCE],
+    confirmedAt: CONFIRMED,
+  },
+  // 八戸港中央埠頭
+  "hachinohe-chuo-futo": {
+    basis: "official",
+    rules: {
+      chumAllowed: true,
+      verifiedAt: CONFIRMED,
+      otherRules: HACHINOHE_PORT_RULES,
+    },
+    description: [["この一帯の地先は青森県海区漁業調整委員会指示により遊漁のまき餌釣りが禁止されているため、サビキ釣りやカゴ釣りは行えない。", "八戸港の中は、青森県のまき餌釣り禁止区域（八太郎北防波堤の沖と、蕪島から鮫角灯台にかけての海）には入っていない。"]],
+    sourceUrls: [...HACHINOHE_SOURCES, HACHINOHE_SAKE_SOURCE],
+    confirmedAt: CONFIRMED,
+  },
+  // 八戸新井田川河口
+  "hachinohe-niidagawa-kakou": {
+    basis: "official",
+    rules: {
+      chumAllowed: true,
+      verifiedAt: CONFIRMED,
+      otherRules: HACHINOHE_PORT_RULES,
+    },
+    description: [["河口が注ぐ八戸港内の湊町・新湊などの地先は青森県海区漁業調整委員会指示で遊漁のまき餌釣りが禁止されているため、海側へ移動して釣る場合はサビキ釣りやカゴ釣りが行えない点に注意したい。", "毎年秋は、河口と八戸港の中でサケを狙うさお釣りと手釣りが禁止される。"]],
+    sourceUrls: [...HACHINOHE_SOURCES, HACHINOHE_SAKE_SOURCE],
+    confirmedAt: CONFIRMED,
+  },
+  // 八戸港フェリーふ頭
+  "hachinohe-ferry-futo": {
+    basis: "official",
+    rules: {
+      chumAllowed: true,
+      verifiedAt: CONFIRMED,
+      otherRules: HACHINOHE_PORT_RULES,
+    },
+    description: [["所在地の河原木地先は青森県海区漁業調整委員会指示により遊漁のまき餌釣りが禁止されているため、サビキ釣りやカゴ釣りは行えない。", "八戸港の中は、青森県のまき餌釣り禁止区域（八太郎北防波堤の沖と、蕪島から鮫角灯台にかけての海）には入っていない。"]],
+    sourceUrls: [...HACHINOHE_SOURCES, HACHINOHE_SAKE_SOURCE],
+    confirmedAt: CONFIRMED,
+  },
+  // 白銀漁港
+  "shirogane-gyokou": {
+    basis: "official",
+    rules: {
+      chumAllowed: true,
+      verifiedAt: CONFIRMED,
+      otherRules: HACHINOHE_PORT_RULES,
+    },
+    description: [["白銀町地先は青森県海区漁業調整委員会指示により遊漁のまき餌釣りが全区域で禁止されているため、サビキ釣りやカゴ釣りは行えない。", "八戸港の中は、青森県のまき餌釣り禁止区域（八太郎北防波堤の沖と、蕪島から鮫角灯台にかけての海）には入っていない。"]],
+    sourceUrls: [...HACHINOHE_SOURCES, HACHINOHE_SAKE_SOURCE],
+    confirmedAt: CONFIRMED,
+  },
+  // 八戸港館鼻漁港
+  "hachinohe-tatehana-gyokou6": {
+    basis: "official",
+    rules: {
+      chumAllowed: true,
+      verifiedAt: CONFIRMED,
+      otherRules: HACHINOHE_PORT_RULES,
+    },
+    description: [["所在地の湊町地先は青森県海区漁業調整委員会指示により遊漁のまき餌釣りが全区域で禁止されているため、サビキ釣りやカゴ釣りは行えない点にだけ注意したい。", "八戸港の中は、青森県のまき餌釣り禁止区域（八太郎北防波堤の沖と、蕪島から鮫角灯台にかけての海）には入っていない。"]],
+    sourceUrls: [...HACHINOHE_SOURCES, HACHINOHE_SAKE_SOURCE],
+    confirmedAt: CONFIRMED,
+  },
+  // 八戸港白銀堤防
+  "hachinohe-shirogane-breakwater-a10": {
+    basis: "official",
+    rules: {
+      chumAllowed: true,
+      verifiedAt: CONFIRMED,
+      otherRules: HACHINOHE_PORT_RULES,
+    },
+    description: [["所在地の白銀町地先は青森県海区漁業調整委員会指示で遊漁のまき餌釣りが全区域禁止となっているため、サビキ釣りやカゴ釣りは使えない。", "八戸港の中は、青森県のまき餌釣り禁止区域（八太郎北防波堤の沖と、蕪島から鮫角灯台にかけての海）には入っていない。"]],
+    sourceUrls: [...HACHINOHE_SOURCES, HACHINOHE_SAKE_SOURCE],
+    confirmedAt: CONFIRMED,
+  },
+  // 八戸市白浜海岸
+  "hachinohe-shirahama-beach-a12": {
+    basis: "official",
+    rules: {
+      chumAllowed: true,
+      verifiedAt: CONFIRMED,
+      otherRules: ["青森県の区域図では、白浜はまき餌釣りの禁止区域に入っていません。禁止区域は蕪島から鮫角灯台にかけての海です。区域は毎年見直されるので、青森県の公式ページで確かめてください"],
+    },
+    description: [["所在地の鮫町地先は青森県海区漁業調整委員会指示により遊漁のまき餌釣りが禁止されているため、コマセを使う釣り方は選べないが、投げ釣り主体のこの浜では影響が小さい。", "青森県のまき餌釣り禁止区域は蕪島から鮫角灯台にかけての海で、県の区域図ではこの浜は入っていない。"]],
+    sourceUrls: HACHINOHE_SOURCES,
     confirmedAt: CONFIRMED,
   },
 };

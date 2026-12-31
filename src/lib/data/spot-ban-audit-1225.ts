@@ -10,6 +10,16 @@ import type { SpotBanOverride } from "./spot-ban-overrides";
  */
 const CONFIRMED = "2026-12-25";
 
+/**
+ * 夏井川河口（福島県いわき市）。県の原文を2026-12-31に確かめた。
+ * - 漁業調整規則 第39条第1項: 磐城舞子橋の橋脚上流端から下流部全域で、何人も水産動植物を採捕してはならない（期間・魚種の限定も例外も無い）
+ * - 同 第41条第1項: 河口中央から半径550m以内の海は、9月1日から翌年5月31日まで採捕禁止（漁業権に基づく採捕だけが例外）
+ * - 県立自然公園条例: 橋から海までの浜（両岸、約12ha）は、5月1日から8月31日まで立入禁止（区域は県のページの地図）
+ * 6月から8月の、立入禁止の浜の外から出す海釣りだけは対象の外。河口のページの話ではないので、新舞子海岸のページ（一部禁止）に書いてある。
+ */
+const NATSUI_MOUTH_REASON =
+  "福島県の漁業調整規則で、夏井川は磐城舞子橋の橋脚の上流端から下流の全域が、1年中、魚などの採捕禁止です。魚の種類や釣り方による例外はありません。橋から海までの浜は、コアジサシの保護のため、両岸とも毎年5月1日から8月31日まで立入禁止です。河口中央から半径550m以内の海も、9月1日から翌年5月31日まで採捕禁止です。3つの決まりが重なり、河口では1年を通して釣りができません。";
+
 export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   // 三重県
   // 尾鷲港堤防
@@ -332,13 +342,13 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "nakatsu-kou-w6": {
     fishingBan: {
       scope: "partial",
-      reason: "中津港の東側の埋め立て地は立入禁止と、釣りサイトのTSURI HACKが伝えています。別の釣りサイトも、港内に立入禁止区域があるとしています。港全体を釣り禁止とする案内は見つかっていません。",
+      reason: "中津港の東側の埋め立て地は立入禁止と、釣りサイトのTSURI HACKが伝えています。別の釣りサイトも、港内に立入禁止区域があるとしています。港の名前を挙げた釣り禁止の告知は見つかっていません。また大分県は、港湾区域の中で釣りができる場所は別府港の「オリアナ桟橋」だけだと案内しています（2020年3月、この港の名指しはありません）。",
       basis: "unofficial",
-      sourceUrls: ["https://tsurihack.com/1367", "https://uosoku.com/home/kyuu/ooita/nakatu/"],
-      sourceNote: "釣りサイト2件の情報です。港を管理する大分県による公式の公表は未確認です",
+      sourceUrls: ["https://tsurihack.com/1367", "https://uosoku.com/home/kyuu/ooita/nakatu/", "https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html"],
+      sourceNote: "立入禁止は釣りサイト2件の情報です。大分県の案内にこの港の名前は書かれていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※港の東側の埋め立て地は立入禁止と、釣りサイトが伝えています。柵や看板の先には入らず、荷役作業中の岸壁も避けてください。",
+    notice: "※港の東側の埋め立て地は立入禁止と、釣りサイトが伝えています。柵や看板の先には入らず、荷役作業中の岸壁も避けてください。大分県は、港湾で釣りができる場所として別府港の桟橋だけを挙げています。",
   },
 
   // 大阪府
@@ -1204,13 +1214,12 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   // 夏井川河口
   "natsuigawa-kakou-e8": {
     fishingBan: {
-      scope: "partial",
-      reason: "福島県の漁業調整規則で、夏井川は磐城舞子橋の橋脚の上流端から下流の全域が、1年中、魚などの採捕禁止です。河口中央から半径550m以内の海も、9月1日から翌年5月31日まで採捕禁止です。河口の海浜部約12haは、コアジサシの保護のため、毎年5月1日から8月31日まで立入禁止になります。",
+      scope: "full",
+      reason: NATSUI_MOUTH_REASON,
       sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/16035b/kisei-natsuigawa.html", "https://www.pref.fukushima.lg.jp/uploaded/attachment/593039.pdf"],
       confirmedAt: "2026-12-31",
     },
-    description: "いわき市を流れる夏井川の河口です。磐城舞子橋から下流の川の中は、1年中、釣りができません。河口から半径550m以内の海も、9月1日から翌年5月31日まで釣りができません。残りの6月から8月も、河口の海浜部（約12ha）は、コアジサシを守るため立入禁止です。シーバスやハゼも、この決まりの対象です。釣りをするなら、河口から離れた場所を選んでください。",
-    limitedAccess: true,
+    description: "いわき市を流れる夏井川の河口です。1年を通して、釣りはできません。川の中は、磐城舞子橋から下流が1年中、魚などの採捕禁止です。橋から海までの浜は、両岸とも5月1日から8月31日まで立入禁止です。河口から半径550m以内の海も、9月1日から翌年5月31日まで採捕禁止です。シーバスやハゼも、この決まりの対象です。",
   },
   // 小名浜港アクアマリン前
   "onahama-aquamarine-e8": {
@@ -1225,13 +1234,12 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   // いわき市夏井川河口左岸
   "iwaki-natsuigawa-left-a12": {
     fishingBan: {
-      scope: "partial",
-      reason: "福島県の漁業調整規則で、夏井川は磐城舞子橋の橋脚の上流端から下流の全域が、1年中、魚などの採捕禁止です。河口中央から半径550m以内の海も、9月1日から翌年5月31日まで採捕禁止です。河口の海浜部約12haは、コアジサシの保護のため、毎年5月1日から8月31日まで立入禁止になります。",
+      scope: "full",
+      reason: NATSUI_MOUTH_REASON,
       sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/16035b/kisei-natsuigawa.html", "https://www.pref.fukushima.lg.jp/uploaded/attachment/593039.pdf"],
       confirmedAt: "2026-12-31",
     },
-    description: "いわき市を流れる夏井川の河口の左岸です。磐城舞子橋から下流の川の中は、1年中、釣りができません。河口から半径550m以内の海も、9月1日から翌年5月31日まで釣りができません。残りの6月から8月も、河口の海浜部（約12ha）は、コアジサシを守るため立入禁止です。シーバスやハゼも、この決まりの対象です。釣りをするなら、河口から離れた場所を選んでください。",
-    limitedAccess: true,
+    description: "いわき市を流れる夏井川の河口の左岸です。1年を通して、釣りはできません。川の中は、磐城舞子橋から下流が1年中、魚などの採捕禁止です。橋から海までの浜は、両岸とも5月1日から8月31日まで立入禁止です。河口から半径550m以内の海も、9月1日から翌年5月31日まで採捕禁止です。シーバスやハゼも、この決まりの対象です。",
   },
   // いわき市小名浜港2号埠頭
   "onahama-nigo-wharf-a12": {
@@ -1256,13 +1264,12 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   // いわき市夏井川河口右岸
   "iwaki-natsuigawa-right-a13": {
     fishingBan: {
-      scope: "partial",
-      reason: "福島県の漁業調整規則で、夏井川は磐城舞子橋の橋脚の上流端から下流の全域が、1年中、魚などの採捕禁止です。河口中央から半径550m以内の海も、9月1日から翌年5月31日まで採捕禁止です。河口の海浜部約12haは、コアジサシの保護のため、毎年5月1日から8月31日まで立入禁止になります。",
+      scope: "full",
+      reason: NATSUI_MOUTH_REASON,
       sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/16035b/kisei-natsuigawa.html", "https://www.pref.fukushima.lg.jp/uploaded/attachment/593039.pdf"],
       confirmedAt: "2026-12-31",
     },
-    description: "いわき市を流れる夏井川の河口の右岸です。磐城舞子橋から下流の川の中は、1年中、釣りができません。河口から半径550m以内の海も、9月1日から翌年5月31日まで釣りができません。残りの6月から8月も、河口の海浜部（約12ha）は、コアジサシを守るため立入禁止です。シーバスやハゼも、この決まりの対象です。釣りをするなら、河口から離れた場所を選んでください。",
-    limitedAccess: true,
+    description: "いわき市を流れる夏井川の河口の右岸です。1年を通して、釣りはできません。川の中は、磐城舞子橋から下流が1年中、魚などの採捕禁止です。橋から海までの浜は、両岸とも5月1日から8月31日まで立入禁止です。河口から半径550m以内の海も、9月1日から翌年5月31日まで採捕禁止です。シーバスやハゼも、この決まりの対象です。",
   },
   // いわき市小名浜港アクアマリン裏堤防
   "iwaki-onahama-aquamarine-back-a13": {
