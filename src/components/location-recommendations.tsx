@@ -178,10 +178,10 @@ export function LocationRecommendations({
                   </div>
                   <div className="min-w-0">
                     <h3 className="truncate text-sm font-semibold group-hover:text-primary">
-                      {guide.name}釣り場ガイド
+                      {guide.name}の釣り場
                     </h3>
                     <p className="text-xs text-muted-foreground">
-                      ベスト: {guide.bestSeason}
+                      魚が多い時期: {guide.bestSeason}
                     </p>
                   </div>
                 </div>

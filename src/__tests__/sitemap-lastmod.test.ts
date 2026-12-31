@@ -12,6 +12,8 @@ vi.mock("@/lib/data/blog", () => ({ getAllBlogPosts: async () => [] }));
 vi.mock("@/lib/data/weekly-fish-latest", () => ({ getFishWithLatestCatches: async () => [] }));
 
 import sitemap from "@/app/sitemap";
+import { generateMetadata } from "@/app/area-guide/[slug]/page";
+import { AREA_GUIDE_REDIRECTS, AREA_NAME_DEFS } from "@/lib/data/area-name-defs";
 import { MIN_SPOTS_PER_PREF } from "@/lib/data/spot-features";
 import { fishingSpots } from "@/lib/data/spots";
 import { prefectures } from "@/lib/data/prefectures";
@@ -64,6 +66,31 @@ describe("sitemap.xml", () => {
       ).length;
       expect(count, e.url).toBeGreaterThanOrEqual(MIN_SPOTS_PER_PREF);
     }
+  });
+
+  it("地域の呼び名ページは全部載り、更新日が今日より先でなく、noindex でも転送元でもない", async () => {
+    const byUrl = new Map(entries.map((e) => [e.url, e]));
+    for (const d of AREA_NAME_DEFS) {
+      const url = `https://tsurispot.com/area-guide/${d.slug}`;
+      const e = byUrl.get(url);
+      expect(e, url).toBeDefined();
+      expect(ymd(e!.lastModified), url).toMatch(/^20\d\d-\d\d-\d\d$/);
+      expect(ymd(e!.lastModified) <= today, url).toBe(true);
+      const meta = await generateMetadata({ params: Promise.resolve({ slug: d.slug }) });
+      expect(meta.robots, url).toBeUndefined();
+      expect(meta.alternates?.canonical, url).toBe(url);
+    }
+    for (const from of Object.keys(AREA_GUIDE_REDIRECTS)) {
+      expect(byUrl.has(`https://tsurispot.com/area-guide/${from}`), from).toBe(false);
+    }
+  });
+
+  it("地域の呼び名ページのタイトルと説明文は、どれも重ならない", async () => {
+    const metas = await Promise.all(
+      AREA_NAME_DEFS.map((d) => generateMetadata({ params: Promise.resolve({ slug: d.slug }) })),
+    );
+    expect(new Set(metas.map((m) => m.title)).size).toBe(metas.length);
+    expect(new Set(metas.map((m) => m.description)).size).toBe(metas.length);
   });
 
   it("URL の重複がない", () => {

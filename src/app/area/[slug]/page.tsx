@@ -21,6 +21,8 @@ import { spotsLatestYmd } from "@/lib/content-dates";
 import { SpotCard } from "@/components/spots/spot-card";
 import { getSpotsNear, getIndexableCities } from "@/lib/data/city-origins";
 import { haversineKm } from "@/lib/geo/distance";
+import { MUNICIPALITY_NICKNAMES } from "@/lib/data/area-name-defs";
+import { areaDisplayName, getAreaNamesForSpots } from "@/lib/data/area-regions";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -34,6 +36,12 @@ function getRegionBySlug(slug: string) {
   // これが無いと /area/<ローカルslug> が notFound()→404 になり、スポット詳細の
   // エリアリンク（/area/${spot.region.slug}）が大量に404化する（GSC 404の最大要因）。
   return fishingSpots.find((s) => s.region.slug === slug)?.region;
+}
+
+/** 市の名前がそのまま呼び名の地域と重なるときは並べて出す（「田原市・渥美半島」） */
+function withNickname(prefecture: string, municipality: string): string {
+  const nickname = MUNICIPALITY_NICKNAMES[`${prefecture}|${municipality}`];
+  return nickname ? `${municipality}・${nickname}` : municipality;
 }
 
 // region.id はスポットファイル独自の localRegion と regions.ts で衝突することがある
@@ -152,7 +160,7 @@ export async function generateMetadata({
   const spots = areaSpots.length > 0 ? areaSpots : getSpotsForRegion(baseRegion);
   const muniName = getAreaMunicipalityName(baseRegion.slug);
   const region = muniName
-    ? { ...baseRegion, areaName: muniName, slug: getAreaRepSlug(baseRegion.slug) }
+    ? { ...baseRegion, areaName: withNickname(baseRegion.prefecture, muniName), slug: getAreaRepSlug(baseRegion.slug) }
     : baseRegion;
   const fishList = getCatchableFishFromSpots(spots);
   const topFishNames = fishList
@@ -248,9 +256,11 @@ export default async function AreaDetailPage({ params }: PageProps) {
   const spots = areaSpots.length > 0 ? areaSpots : getSpotsForRegion(baseRegion);
   const muniName = getAreaMunicipalityName(baseRegion.slug);
   const region = muniName
-    ? { ...baseRegion, areaName: muniName, slug: getAreaRepSlug(baseRegion.slug) }
+    ? { ...baseRegion, areaName: withNickname(baseRegion.prefecture, muniName), slug: getAreaRepSlug(baseRegion.slug) }
     : baseRegion;
   const catchableFish = getCatchableFishFromSpots(spots);
+  // この市区町村が入る地域の呼び名（湘南・三浦半島など）
+  const areaNames = getAreaNamesForSpots(spots);
   const description = generateAreaDescription(region, spots);
   const currentMonth = new Date().getMonth() + 1; // 1-12（ビルド時固定・既存の季節導線と同方式）
 
@@ -294,7 +304,7 @@ export default async function AreaDetailPage({ params }: PageProps) {
     url: `https://tsurispot.com/area/${region.slug}`,
     address: {
       "@type": "PostalAddress",
-      addressLocality: region.areaName,
+      addressLocality: muniName ?? region.areaName,
       addressRegion: region.prefecture,
       addressCountry: "JP",
     },
@@ -511,6 +521,20 @@ export default async function AreaDetailPage({ params }: PageProps) {
           </p>
         )}
       </div>
+
+      {areaNames.length > 0 && (
+        <p className="mb-6 text-sm leading-relaxed">
+          {region.areaName}を含む地域でまとめて見る：
+          {areaNames.map((d, i) => (
+            <span key={d.slug}>
+              {i > 0 && "、"}
+              <Link prefetch={false} href={`/area-guide/${d.slug}`} className="text-primary hover:underline">
+                {areaDisplayName(d)}の釣り場
+              </Link>
+            </span>
+          ))}
+        </p>
+      )}
 
       {/* Fish filter + Spots list (Client Component) */}
       <AreaSpotList

@@ -7,7 +7,8 @@ import { isFishListedAtSpot } from "@/lib/data/fish-aptitude";
 import { regions } from "@/lib/data/regions";
 import { getAllAreaGroups } from "@/lib/data/area-groups";
 import { prefectures } from "@/lib/data/prefectures";
-import { areaGuides } from "@/lib/data/area-guides";
+import { AREA_NAME_DEFS } from "@/lib/data/area-name-defs";
+import { getAreaRegion } from "@/lib/data/area-regions";
 import { monthlyGuides } from "@/lib/data/monthly-guides";
 import { getAllBlogPosts } from "@/lib/data/blog";
 import { MAIN_WEEKLY_AREA_SLUGS, listWeeklyPostsForArea } from "@/lib/weekly-report-areas";
@@ -131,7 +132,11 @@ function resolveLastmod(url: string, sentinel: unknown): string {
     case "fishing":
       return latestYmd(FISHING_METHODS_YMD);
     case "area-guide":
-      return latestYmd(fileYmd("src/lib/data/area-guides.ts"));
+      return latestYmd(
+        fileYmd("src/lib/data/area-name-defs.ts"),
+        fileYmd("src/app/area-guide/[slug]/page.tsx"),
+        seg[1] ? spotsLatestYmd(getAreaRegion(seg[1])?.spots ?? []) : undefined,
+      );
     case "seasonal":
       return latestYmd(fileYmd("src/lib/data/seasonal-guides.ts"), fileYmd("src/lib/data/seasonal-data.ts"));
     case "accommodations":
@@ -407,13 +412,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    // エリアガイド
+    // 地域の呼び名（湘南・房総など）。lastmod は定義・ページ・釣り場データのうち新しい日付
     { url: `${baseUrl}/area-guide`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.5 },
-    ...areaGuides.map((guide) => ({
+    ...AREA_NAME_DEFS.map((guide) => ({
       url: `${baseUrl}/area-guide/${guide.slug}`,
       lastModified: contentDate,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
     })),
     // 月別ガイド（日次ISRで年号・今月判定が更新されるため、月×地域ページと同じ月別lastmodを使う）
     { url: `${baseUrl}/monthly`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.5 },

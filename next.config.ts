@@ -3,6 +3,7 @@ import path from "node:path";
 import bundleAnalyzer from "@next/bundle-analyzer";
 import spotRedirects from "./src/lib/data/spot-redirects.json";
 import { dedupRedirects, fishingSpots } from "./src/lib/data/spots";
+import { AREA_GUIDE_REDIRECTS } from "./src/lib/data/area-name-defs";
 import { STATIC_HTML_CACHE_CONTROL, STATIC_HTML_ROUTES } from "./src/lib/cache/static-html-routes";
 
 const withBundleAnalyzer = bundleAnalyzer({
@@ -115,6 +116,12 @@ const nextConfig: NextConfig = {
       destination: '/monthly/:month',
       permanent: true,
     },
+    // 地域の呼び名ページの作り直しで統合したもの（県全体と同じ中身・同じ呼び名の重複）
+    ...Object.entries(AREA_GUIDE_REDIRECTS).map(([slug, destination]) => ({
+      source: `/area-guide/${slug}`,
+      destination,
+      permanent: true as const,
+    })),
     // 釣果週報の旧URL（/fishing-reports/*）は src/app/fishing-reports/[[...path]]/route.ts で301する。
     // ここで日本語クエリ付きの destination を書くと、Next がデコードしたまま Location に入れて500になる。
     // 重複除去で消失したslug → 正しいslugへ301リダイレクト
