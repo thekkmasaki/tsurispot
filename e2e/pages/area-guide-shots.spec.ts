@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-const pages = ["area-guide", "area-guide/shonan", "area-guide/miura", "area-guide/sagami-bay", "area/kanagawa-shonan", "prefecture/kanagawa", "area-guide/kanmon", "area-guide/biwako", "area-guide/tohoku", "area-guide/tokyo-bay"];
+const pages = ["area-guide/shonan", "area-guide/sagami-bay", "area-guide/tohoku", "area/kanagawa-shonan", "spots/enoshima-breakwater"];
 test.setTimeout(600_000);
 for (const p of pages) {
   for (const [name, width] of [["sp", 390], ["pc", 1200]] as const) {
@@ -7,7 +7,10 @@ for (const p of pages) {
       await page.setViewportSize({ width, height: 844 });
       const errs: string[] = [];
       page.on("pageerror", (e) => errs.push(e.message));
+      page.on("console", (m) => { if (m.type() === "error") console.log("CONSOLE", p, name, m.text().slice(0, 400).replace(/\n/g, " ")); });
       const res = await page.goto(`/${p}`, { waitUntil: "domcontentloaded", timeout: 300_000 });
+      await page.getByRole("button", { name: "同意する" }).click({ timeout: 8000 }).catch(() => {});
+      await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
       await page.waitForTimeout(3000);
       console.log("RESULT", p, name, res?.status(), await page.title(), "| overflow", await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "| err", errs.join(";").slice(0, 300));
       await page.screenshot({ path: `shots/${p.replace(/\//g, "_")}-${name}.png`, fullPage: true });
