@@ -19,6 +19,7 @@ import type { PrefBanEntry } from "./types";
 // 石川県
 // 福井県
 // 静岡県
+import { SHIZUOKA_ENTRIES } from "./shizuoka";
 // 愛知県
 // 三重県
 // 滋賀県
@@ -61,6 +62,7 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 石川県
   // 福井県
   // 静岡県
+  ...SHIZUOKA_ENTRIES,
   // 愛知県
   // 三重県
   // 滋賀県
