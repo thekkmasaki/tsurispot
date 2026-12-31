@@ -15,20 +15,6 @@ import { getSpotInlandFishery, type InlandFisheryCoop } from "./inland-fishery";
  */
 export type FishingTicketStatus = NonNullable<FishingSpot["fishingTicket"]>;
 
-/**
- * 漁協の遊漁規則があると確かめた湖（2026-12-25 確認）。
- * 出典: 山梨県の漁場図・遊漁規則の一覧 https://www.pref.yamanashi.jp/shokusui/gyojyouzuyuugyokisoku.html
- */
-const CONFIRMED_LAKES: Record<string, string> = {
-  motosuko6: "本栖湖漁業協同組合",
-  yamanakako6: "山中湖漁業協同組合",
-  "yamanakako-asahigaoka-wand-a13": "山中湖漁業協同組合",
-  saiko6: "西湖漁業協同組合",
-  "saiko-nenba-hama-a13": "西湖漁業協同組合",
-  shojiko6: "精進湖漁業協同組合",
-  "shojiko-kodaki-fuji-a13": "精進湖漁業協同組合",
-};
-
 /** 川・湖の漁協が増やしていて、遊漁券の対象になることが多い魚 */
 const TICKET_FISH = new Set([
   "アユ", "ヤマメ", "イワナ", "アマゴ", "ニジマス", "ワカサギ", "ヒメマス", "サクラマス", "サツキマス", "ブラウントラウト",
@@ -52,7 +38,6 @@ export function getFishingTicketStatus(spot: FishingSpot): FishingTicketStatus |
   const fishery = getSpotInlandFishery(spot.slug);
   if (fishery?.kind === "coop") return "required";
   if (!spot.isFree || fishery?.kind === "outside") return undefined;
-  if (CONFIRMED_LAKES[spot.slug]) return "required";
 
   if (spot.rules?.fishingLicenseRequired === true) return "required";
   if (spot.rules?.fishingLicenseRequired === false) return undefined;
@@ -86,8 +71,6 @@ function ticketFeeDetail(spot: FishingSpot, status: FishingTicketStatus): string
     return `${shortName}の遊漁券が必要です。${seasonYear}年の日券: ${dayTickets(fishery.coop)}`;
   }
   if (spot.feeDetail) return spot.feeDetail;
-  const coop = CONFIRMED_LAKES[spot.slug];
-  if (coop) return `遊漁券が必要です（${coop}の区域）。料金は年ごとに変わるため、漁協の案内で確認してください`;
   if (status === "required") return "遊漁券が必要です。料金と買える場所は、管轄の漁協か現地の案内で確認してください";
   return "入場料はかかりませんが、川や湖の多くは漁協の遊漁券が必要です。必要かどうかと料金は、管轄の漁協か現地の看板で確認してください";
 }
