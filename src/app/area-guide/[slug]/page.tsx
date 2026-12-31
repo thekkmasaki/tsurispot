@@ -170,12 +170,17 @@ function CompareRow({
           name
         )}
         <span className="block text-xs font-normal text-muted-foreground">{count}か所</span>
+        {/* スマホでは右端の「制限」まで1画面に収めるため、海の様子と種類を名前の下に出す */}
+        <span className="mt-1 block text-xs leading-relaxed font-normal text-muted-foreground sm:hidden">
+          {text && <span className="block">{text}</span>}
+          {terrain}
+        </span>
       </th>
-      <td className="min-w-40 px-3 py-3 text-xs leading-relaxed sm:text-sm">
+      <td className="hidden min-w-40 px-3 py-3 text-xs leading-relaxed sm:table-cell sm:text-sm">
         {text && <span className="mb-1 block">{text}</span>}
         <span className={text ? "text-muted-foreground" : undefined}>{terrain}</span>
       </td>
-      <td className="min-w-32 px-3 py-3 text-xs sm:text-sm">{topFish.join("・")}</td>
+      <td className="min-w-20 px-3 py-3 text-xs sm:min-w-32 sm:text-sm">{topFish.join("・")}</td>
       <td className="px-3 py-3 text-right tabular-nums">{easyCount}</td>
       <td className="px-3 py-3 text-right tabular-nums">{restrictedCount}</td>
     </tr>
@@ -368,7 +373,9 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
               <thead className="bg-muted/50 text-xs">
                 <tr>
                   <th className="px-3 py-2 text-left font-medium">{isHub ? "地域" : "市町村"}</th>
-                  <th className="px-3 py-2 text-left font-medium">{isHub ? "海の様子と釣り場" : "釣り場の種類"}</th>
+                  <th className="hidden px-3 py-2 text-left font-medium sm:table-cell">
+                    {isHub ? "海の様子と釣り場" : "釣り場の種類"}
+                  </th>
                   <th className="px-3 py-2 text-left font-medium">多い魚</th>
                   <th className="px-3 py-2 text-right font-medium whitespace-nowrap">家族向け</th>
                   <th className="px-3 py-2 text-right font-medium whitespace-nowrap">制限</th>
