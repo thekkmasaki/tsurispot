@@ -4,6 +4,24 @@ export interface ContactPrefill {
   message?: string;
 }
 
+/**
+ * /contact へのリンク先を作る。引き継ぐ値は `?` ではなく `#` の後ろに置く。
+ *
+ * 釣り場ごとに `/contact?category=…&spot=…` を張っていたため、中身が同じURLが釣り場の数だけでき、
+ * GSC「クロール済み - インデックス未登録」の見られる例1,000件のうち848件を占めていた（2026-12-31）。
+ * Google は `#` より後ろを別のURLとして扱わないので、これで全部が /contact の1ページにまとまる。
+ * robots.txt では塞がない: すでに知られたURLの canonical（/contact）を読めなくなるため。
+ */
+export function contactHref(params: Record<string, string>): string {
+  return `/contact#${new URLSearchParams(params).toString()}`;
+}
+
+/** 開いたURLから引き継ぐ値を読む。`?` の形の古いリンク（共有・ブックマーク）も使えるようにしておく */
+export function readContactParams(search: string, hash: string): URLSearchParams {
+  const fromHash = hash.replace(/^#/, "");
+  return new URLSearchParams(fromHash.includes("=") ? fromHash : search);
+}
+
 const SLUG_RE = /^[a-z0-9-]{1,100}$/;
 
 export function getContactPrefill(params: URLSearchParams): ContactPrefill {
