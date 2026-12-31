@@ -4,7 +4,7 @@ on:
   push:
     branches: [tmp/fishcast-screens]
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-24.04
@@ -27,9 +27,12 @@ jobs:
           node tmp-shots/shots.mjs
       - if: always()
         run: tail -60 dev.log
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: shots
-          path: tmp-shots/out/
-          retention-days: 3
+      - name: 画像を一時的なブランチに置く
+        if: always()
+        run: |
+          mkdir /tmp/s && cp tmp-shots/out/* /tmp/s/ && cd /tmp/s
+          git init -q -b tmp/fishcast-shots && git config user.email dev@tsurispot.jp && git config user.name thekkmasaki
+          git add -A && git commit -qm "画面の見本（一時的。確認後に消す）"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tmp/fishcast-shots
+        env:
+          GH_TOKEN: ${{ github.token }}

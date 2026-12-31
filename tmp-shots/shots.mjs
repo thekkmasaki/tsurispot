@@ -1,5 +1,6 @@
 import { chromium } from "@playwright/test";
 import fs from "node:fs";
+import { execSync } from "node:child_process";
 fs.mkdirSync("tmp-shots/out", { recursive: true });
 const B = "http://localhost:3000";
 const opt = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "ja-JP", timezoneId: "Asia/Tokyo",
@@ -23,12 +24,12 @@ async function shot(name, path, text, n = 1) {
       await p.waitForTimeout(1500);
     }
     for (let i = 0; i < n; i++) {
-      await p.screenshot({ path: `tmp-shots/out/${name}${n > 1 ? "-" + (i + 1) : ""}.png` });
+      await p.screenshot({ type: "jpeg", quality: 72, path: `tmp-shots/out/${name}${n > 1 ? "-" + (i + 1) : ""}.jpg` });
       await p.evaluate(() => window.scrollBy(0, 720)); await p.waitForTimeout(700);
     }
     const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     log.push(`${name} ${res.status()} はみ出し=${over} エラー=${errs.join(" | ") || "なし"}`);
-  } catch (e) { log.push(`${name} 失敗 ${String(e).slice(0, 300)}`); await p.screenshot({ path: `tmp-shots/out/${name}-NG.png` }).catch(() => {}); }
+  } catch (e) { log.push(`${name} 失敗 ${String(e).slice(0, 300)}`); await p.screenshot({ type: "jpeg", quality: 72, path: `tmp-shots/out/${name}-NG.jpg` }).catch(() => {}); }
   await p.close();
 }
 await shot("01-906-駐車場", "/spots/tai-port-maizuru", /料金は要確認/);
@@ -52,13 +53,13 @@ try {
   await p.goto(B + "/spots/tai-port-maizuru", { timeout: 180000 });
   await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(2000);
   await p.reload(); await p.waitForTimeout(5000);
-  await c2.setOffline(true);
+  execSync("fuser -k 3000/tcp || true"); await p.waitForTimeout(2000); // 開発サーバーを止めて、本当につながらない状態にする
   await p.goto(B + "/spots/tai-port-maizuru", { waitUntil: "domcontentloaded", timeout: 30000 }); await p.waitForTimeout(3000);
-  await p.screenshot({ path: "tmp-shots/out/14-925-圏外で見た釣り場.png" });
+  await p.screenshot({ type: "jpeg", quality: 72, path: "tmp-shots/out/14-925-圏外で見た釣り場.jpg" });
   log.push("圏外 前に見たページ: " + (await p.title()));
   await p.goto(B + "/spots/obama-port", { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {}); await p.waitForTimeout(2000);
-  await p.screenshot({ path: "tmp-shots/out/15-925-圏外で初めてのページ.png" });
+  await p.screenshot({ type: "jpeg", quality: 72, path: "tmp-shots/out/15-925-圏外で初めてのページ.jpg" });
   log.push("圏外 初めてのページ: " + (await p.title()));
-} catch (e) { log.push("圏外 失敗 " + String(e).slice(0, 300)); await p.screenshot({ path: "tmp-shots/out/14-NG.png" }).catch(() => {}); }
+} catch (e) { log.push("圏外 失敗 " + String(e).slice(0, 300)); await p.screenshot({ type: "jpeg", quality: 72, path: "tmp-shots/out/14-NG.jpg" }).catch(() => {}); }
 await browser.close();
 fs.writeFileSync("tmp-shots/out/log.txt", log.join("\n")); console.log(log.join("\n"));
