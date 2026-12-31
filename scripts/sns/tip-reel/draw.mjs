@@ -8,8 +8,8 @@ const FONT = `font-family="'M PLUS 1', 'Noto Sans CJK JP', IPAGothic, sans-serif
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const ease = (x) => { const c = clamp(x); return c * c * (3 - 2 * c); };
-const f1 = (n) => Number(n.toFixed(1));
+export const ease = (x) => { const c = clamp(x); return c * c * (3 - 2 * c); };
+export const f1 = (n) => Number(n.toFixed(1));
 
 /** [[秒, 値...], ...] を滑らかに補間する。範囲の外は端の値 */
 export function track(keys, t) {
@@ -31,7 +31,7 @@ export function text(s, x, y, size, { fill = "#fff", stroke = N, sw = 0.2, max =
 }
 
 // ── 魚（左向き・長さ約200・中心が原点） ──
-const eye = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#F4E9C6" stroke="${N}" stroke-width="2.5"/><circle cx="${x - r * 0.1}" cy="${y}" r="${r * 0.58}" fill="#111"/><circle cx="${x - r * 0.32}" cy="${y - r * 0.28}" r="${r * 0.2}" fill="#fff"/>`;
+export const eye = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#F4E9C6" stroke="${N}" stroke-width="2.5"/><circle cx="${x - r * 0.1}" cy="${y}" r="${r * 0.58}" fill="#111"/><circle cx="${x - r * 0.32}" cy="${y - r * 0.28}" r="${r * 0.2}" fill="#fff"/>`;
 const tailWag = (inner, x, w) => `<g transform="translate(${x} 0) scale(${f1(1 - Math.abs(w) * 0.25)} 1) rotate(${f1(w * 9)}) translate(${-x} 0)">${inner}</g>`;
 const ROCKFISH = (body, belly, fin, spots, eyeR, w, pect) => `
   ${tailWag(`<path d="M72 -13 L104 -30 Q113 0 104 30 L72 13Z" fill="${fin}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>`, 72, w)}
@@ -44,7 +44,7 @@ const ROCKFISH = (body, belly, fin, spots, eyeR, w, pect) => `
   <path d="M-36 -26 Q-24 0 -36 26" fill="none" stroke="${N}" stroke-width="2.5" opacity=".5"/>
   <path d="M-28 8 Q${-6 + pect} 2 ${4 + pect} 24 Q-8 40 -28 26Z" fill="${fin}" stroke="${N}" stroke-width="3"/>
   ${eye(-62, -12, eyeR)}`;
-const FISH = {
+export const FISH = {
   mebaru: (w) => ROCKFISH("#8A7B5E", "#CDBE98", "#5E5340", `<g fill="#5E5340" opacity=".55"><path d="M-20 -44 L-6 -46 L-8 8 L-18 6Z"/><path d="M14 -42 L28 -38 L24 10 L12 10Z"/><path d="M46 -30 L58 -24 L56 8 L46 8Z"/></g>`, 17, w, 4),
   kasago: (w) => ROCKFISH("#B5533C", "#E9C5A4", "#8C3B2B", `<g fill="#F0CDB0" opacity=".75"><circle cx="-14" cy="-26" r="8"/><circle cx="14" cy="-14" r="10"/><circle cx="42" cy="-20" r="7"/><circle cx="50" cy="2" r="8"/><circle cx="-4" cy="2" r="6"/><circle cx="24" cy="12" r="6"/></g>`, 14, w, 12),
   aji: (w) => `
@@ -92,7 +92,7 @@ const FISH = {
   <path d="M-40 2 Q-14 -4 -10 12 Q-22 24 -40 16Z" fill="#C7BE7A" stroke="${N}" stroke-width="2.5"/>${eye(-70, -9, 12)}`,
   bait: (w) => `${tailWag(`<path d="M66 0 L98 -22 L98 22Z" fill="#9FC2D2"/>`, 66, w)}<path d="M-90 0 Q-20 -34 72 0 Q-20 34 -90 0Z" fill="#CFE3EC"/><path d="M-86 -3 Q-20 -30 70 -2Z" fill="#7FB0C6"/><circle cx="-58" cy="-3" r="7" fill="#111"/>`,
 };
-const RIG = {
+export const RIG = {
   jig: () => `<circle cx="0" cy="0" r="13" fill="#8D99A3" stroke="${N}" stroke-width="3"/><path d="M12 2 Q40 -8 66 6 Q40 14 12 8Z" fill="#FF9BB0" stroke="${N}" stroke-width="2.5"/>`,
   bait: () => `<circle cx="0" cy="-46" r="15" fill="#6F7B86" stroke="${N}" stroke-width="3"/><path d="M0 -32 V0" stroke="#fff" stroke-width="2.5"/><path d="M0 -6 q16 4 12 24 q-6 14 -18 4 M-6 2 q-6 10 4 16" fill="none" stroke="#F08C6C" stroke-width="9" stroke-linecap="round"/>`,
   lure: () => `<path d="M-52 0 Q0 -24 56 -2 Q0 20 -52 0Z" fill="#F2F6F8" stroke="${N}" stroke-width="3"/><path d="M-50 -2 Q0 -22 54 -3Z" fill="#2F9E73"/><circle cx="-34" cy="-3" r="5" fill="#111"/><path d="M-10 10 q-2 16 8 12 M34 7 q-2 16 8 12" fill="none" stroke="#66727D" stroke-width="3.5"/>`,
@@ -149,7 +149,7 @@ function mark(m, t) {
 
 // ── 背景（水の中） ──
 const FLOOR = 1500;
-function water(env, t) {
+export function water(env, t) {
   const n = env.night ? track(env.night, t)[0] : 0;
   const top = mix("#5CC3E6", "#16395C", n), mid = mix("#1F83B8", "#0C2745", n), bot = mix("#0F5480", "#071829", n);
   const rays = Array.from({ length: 5 }, (_, i) => { const x = 60 + i * 250 + Math.sin(t * 0.5 + i) * 40; return `<path d="M${f1(x)} 0 L${f1(x + 110)} 0 L${f1(x - 70)} 1300 L${f1(x - 290)} 1300Z" fill="#fff" opacity="${f1((0.05 + 0.025 * Math.sin(t + i * 1.7)) * (1 - n) * 100) / 100}"/>`; }).join("");
