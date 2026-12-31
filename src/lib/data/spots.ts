@@ -1,4 +1,4 @@
-import { CatchableFish, FishingSpot, Region, SpotClosure, SpotRules } from "@/types";
+import { CatchableFish, FishingLimit, FishingSpot, Region, SpotClosure, SpotRules } from "@/types";
 import spotRegionOverrides from "./generated/spot-region-overrides.json";
 import { allRawSpots } from "./spots-registry";
 import { spotRulesBatch } from "./spots-rules-batch";
@@ -8,10 +8,10 @@ import { generateSpotIntro } from "../utils/spot-content-generator";
 import { mergeDescription } from "./spot-description-enrich";
 import { isSameSpotName } from "./spot-name-normalize";
 import { spotTipsAdd } from "./spot-tips-add";
-import { spotBanOverrides } from "./spot-ban-overrides";
-import { spotFishingLimits } from "./spot-fishing-limits";
-import { BENCHMARK_1226_LIMITS } from "./spot-ban-benchmark-1226";
 import { PREF_FISHING_LIMITS, PREF_LIMIT_DESCRIPTIONS, PREF_METHOD_FIXES } from "./spot-ban-pref";
+import { spotBanOverrides } from "./spot-ban-overrides";
+import { spotFishingLimits as baseFishingLimits } from "./spot-fishing-limits";
+import { BENCHMARK_1226_LIMITS } from "./spot-ban-benchmark-1226";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
 import { applyPondVerifications } from "./managed-pond-verification";
@@ -303,12 +303,21 @@ function applyBanOverrides(spots: FishingSpot[]): FishingSpot[] {
   });
 }
 
+/** 県ごとの確認（spot-ban-pref/）で見つかった制限を先に使う */
+const spotFishingLimits: Record<string, FishingLimit> = { ...baseFishingLimits, ...PREF_FISHING_LIMITS };
+
+/** 県ごとの確認で、制限と食い違う本文を差し替える */
+function applyPrefLimitDescriptions(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    const text = PREF_LIMIT_DESCRIPTIONS[spot.slug];
+    return text ? { ...spot, description: text } : spot;
+  });
+}
+
 /** 釣り方・時間・魚種の制限（spot-fishing-limits.ts）を付ける。釣り禁止とは別の表示になる */
 function applyFishingLimits(spots: FishingSpot[]): FishingSpot[] {
-  return spots.map((original) => {
-    const text = PREF_LIMIT_DESCRIPTIONS[original.slug];
-    const spot = text ? { ...original, description: text } : original;
-    const limit = PREF_FISHING_LIMITS[spot.slug] ?? spotFishingLimits[spot.slug] ?? BENCHMARK_1226_LIMITS[spot.slug];
+  return spots.map((spot) => {
+    const limit = spotFishingLimits[spot.slug] ?? BENCHMARK_1226_LIMITS[spot.slug];
     if (!limit) return spot;
     if (!limit.forbidden?.includes("night")) return { ...spot, fishingLimit: limit };
     // 夜に入れない場所で「夜 20:00〜23:00」や夜釣りの心得を出さない
@@ -465,7 +474,7 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
       applyGuideVerification(applyWeeklyEvidenceFixes(
         applyWeeklyEvidenceFixes(
           applyPondVerifications(applyFacilityOverrides(
-            applyBatchRules(applyFishingLimits(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
+            applyBatchRules(applyFishingLimits(applyPrefLimitDescriptions(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots))))))
           ))
         ),
         spotCatchVerificationFixes,
