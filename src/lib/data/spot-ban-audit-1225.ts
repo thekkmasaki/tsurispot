@@ -1458,11 +1458,11 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "kamisu-nikkawahama6": {
     fishingBan: {
       scope: "partial",
-      reason: "茨城県の河川課が、鹿島灘の海岸に並ぶ突堤（ヘッドランド）の周辺を立入禁止、遊泳禁止としています。沖へ向かう強い流れが発生するためです。日川浜では夏の海水浴の期間は日中の釣りができないと、釣りサイトが伝えています。",
+      reason: "茨城県の河川課が、鹿島灘の海岸に並ぶ突堤（ヘッドランド）の周辺を立入禁止、遊泳禁止としています。沖へ向かう強い流れが発生するためです。",
       sourceUrls: ["https://www.pref.ibaraki.jp/doboku/kasen/coast/070000.html", "https://www.pref.ibaraki.jp/doboku/kasen/kanri/kaiganpato.html"],
       confirmedAt: CONFIRMED,
     },
-    notice: "※砂浜から沖へ伸びる突堤（ヘッドランド）とその周辺は立入禁止です。釣りは突堤から離れた砂浜でしてください。夏の海水浴の期間は、日中の釣りができないとの情報もあります。",
+    notice: "※砂浜から沖へ伸びる突堤（ヘッドランド）とその周辺は立入禁止です。釣りは突堤から離れた砂浜でしてください。",
   },
   // 鹿島サーフ
   "kashima-surf-e8": {
