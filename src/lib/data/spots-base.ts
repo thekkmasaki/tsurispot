@@ -1709,7 +1709,7 @@ export const _baseSpots: FishingSpot[] = [
       },
     ],
     safetyLevel: "safe",
-    safetyNotes: ["柵付きの公共桟橋で安全", "混雑時はキャスト時に周囲確認"],
+    safetyNotes: ["柵付きの公共桟橋で安全", "混雑時は隣の人との間隔をあけ、仕掛けがからまないようにする"],
     youtubeLinks: [
       { label: "豊浜釣り桟橋でサビキ", searchQuery: "豊浜釣り桟橋 サビキ アジ イワシ 南知多", description: "南知多の豊浜釣り桟橋でアジやイワシをサビキ釣り。柵付きで安心。" },
     ],

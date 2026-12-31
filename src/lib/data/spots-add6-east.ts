@@ -2816,7 +2816,6 @@ export const eastAdd6Spots: FishingSpot[] = [
     region: localRegion("re6013"), spotType: "river", difficulty: "intermediate",
     isFree: false, hasParking: true, parkingDetail: "湖畔に駐車場あり",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
-    feeDetail: "遊漁券: 日券700円",
     mainImageUrl: "", images: [], rating: 3.7, reviewCount: 0,
     catchableFish: [
       { fish: fish("wakasagi"), monthStart: 11, monthEnd: 3, peakSeason: true, catchDifficulty: "easy", recommendedTime: "日中", method: "ワカサギ釣り" },

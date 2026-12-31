@@ -30,7 +30,7 @@ describe("採点表で見つかった見逃しの直し（2026-12-26）", () => 
 
   it("釣れる場所や時期が限られる釣り場に「初心者向け」「安全」と出さない", () => {
     const limited = entries.filter(([, o]) => o.limitedAccess);
-    expect(limited.length).toBe(12);
+    expect(limited.length).toBe(11);
     for (const [slug, o] of limited) {
       expect(o.fishingBan.scope, slug).toBe("partial");
       const spot = bySlug.get(slug)!;

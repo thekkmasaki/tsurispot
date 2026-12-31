@@ -4261,6 +4261,13 @@
    "kind": "海釣り施設",
    "status": "closed",
    "summary": "上越市が令和6年度をもって廃止と告知（2024年度は休止）。サイト側は spot-closures.ts で一覧から外した（2026-12-31 点検）。"
+  },
+  "shinojima-tsuri-tengoku": {
+   "name": "篠島釣り天国",
+   "pref": "愛知県",
+   "kind": "海上釣り堀",
+   "status": "closed",
+   "summary": "2025-12-25閉店（篠島観光協会の案内を引用したサイトと、中日新聞の見出しで確認）。サイト側は spot-closures.ts で一覧から外した（2026-12-31 点検）。"
   }
  }
 }
