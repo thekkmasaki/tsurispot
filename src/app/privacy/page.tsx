@@ -28,7 +28,7 @@ export default function PrivacyPage() {
             プライバシーポリシー
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            最終更新日: 2026年11月19日
+            最終更新日: 2026年12月31日
           </p>
         </div>
       </section>
@@ -64,6 +64,9 @@ export default function PrivacyPage() {
                     アクセスログ情報（IPアドレス、ブラウザの種類、アクセス日時、参照元URL等）
                   </li>
                   <li>Cookie及び類似技術により取得される情報</li>
+                  <li>
+                    釣り場ページの「1タップ報告」を押したときの、重複と連打を防ぐための情報（IPアドレスをハッシュ値に変換したものと、報告した釣り場・種類・日付。「釣りができた」「駐車できた」は2日、「釣り禁止の看板があった」は30日で失効し、その後自動的に削除されます。連打を防ぐための回数の記録には、IPアドレスを約20分間使います）
+                  </li>
                 </ul>
                 <p className="font-medium text-foreground">ユーザーが任意で提供する情報</p>
                 <ul className="ml-4 list-disc space-y-1.5">
