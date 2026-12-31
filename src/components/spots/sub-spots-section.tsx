@@ -12,10 +12,12 @@ function formatKm(km: number): string {
 interface SubSpotsSectionProps {
   spotName: string;
   subSpots: SubSpot<FishingSpot>[];
+  /** slug → 日付つきの釣果で確かめられた魚の名前 */
+  recordedFish: ReadonlyMap<string, readonly string[]>;
 }
 
-/** 「○○港はどこで釣れる？」堤防・岸壁ごとに、禁止の情報と釣れる魚を並べて選べるようにする */
-export function SubSpotsSection({ spotName, subSpots }: SubSpotsSectionProps) {
+/** 「○○港はどこで釣れる？」堤防・岸壁ごとに、禁止の情報と釣果の記録がある魚を並べて選べるようにする */
+export function SubSpotsSection({ spotName, subSpots, recordedFish }: SubSpotsSectionProps) {
   if (subSpots.length === 0) return null;
   return (
     <section id="sub-spots" className="mb-6" aria-labelledby="sub-spots-heading">
@@ -25,7 +27,7 @@ export function SubSpotsSection({ spotName, subSpots }: SubSpotsSectionProps) {
       </h2>
       <ul className="divide-y rounded-xl border">
         {subSpots.map((s, i) => {
-          const fish = [...new Set(s.catchableFish.map((cf) => cf.fish.name))].slice(0, 4);
+          const fish = (recordedFish.get(s.slug) ?? []).slice(0, 4);
           return (
             <li key={s.slug}>
               <TrackedSpotLink
@@ -41,7 +43,7 @@ export function SubSpotsSection({ spotName, subSpots }: SubSpotsSectionProps) {
                   <span className="ml-2 text-xs text-muted-foreground">{SPOT_TYPE_LABELS[s.spotType]}・{formatKm(s.distanceKm)}</span>
                   {s.fishingBan && <span className="block text-xs font-bold text-red-700">{banShortLabel(s.fishingBan)}</span>}
                   {s.fishingBan?.scope !== "full" && fish.length > 0 && (
-                    <span className="block text-xs text-muted-foreground">釣れる魚: {fish.join("・")}</span>
+                    <span className="block text-xs text-muted-foreground">釣果の記録がある魚: {fish.join("・")}</span>
                   )}
                 </span>
                 <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

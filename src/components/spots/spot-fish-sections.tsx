@@ -2,24 +2,24 @@ import Link from "next/link";
 import { Lightbulb } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { FishLikeButton } from "@/components/spots/fish-like-button";
-import { LastConfirmedLabel } from "@/components/spots/last-confirmed-label";
 import { explainMethod, explainTime } from "@/lib/fishing-term-helper";
-import { formatCatchMonthDay, type SpotWeeklyCatchRow } from "@/lib/spot-catch-summary";
-import { fishAnchorId, seasonRangeText, type FishEntry } from "@/lib/spot-fish-entries";
+import { formatConfirmedMonth } from "@/lib/data/last-confirmed-catch";
+import { formatCatchMonthDay } from "@/lib/spot-catch-summary";
+import { fishAnchorId, seasonRangeText } from "@/lib/spot-fish-entries";
+import type { FishRecordEntry } from "@/lib/spot-fish-records";
 
 interface SpotFishSectionsProps {
   spotSlug: string;
   spotName: string;
-  entries: FishEntry<SpotWeeklyCatchRow>[];
-  /** 最終確認の月。比較の対象外のページでは null（lib/last-confirmed-ab.ts） */
-  lastConfirmed: Map<string, string> | null;
+  /** 日付つきの釣果で確かめられた魚だけ（lib/spot-fish-records.ts） */
+  entries: FishRecordEntry[];
 }
 
 /**
- * 「沼津港のアジ」のように、魚ごとに時期・釣り方・時間帯・日付つきの釣果をまとめた欄。
+ * 「沼津港のアジ」のように、魚ごとに釣果の記録がある月・時期・釣り方をまとめた欄。
  * 「○○港 アジ」で探した人が、ページを移らずに答えを読めるようにする（#fish-aji で直接開ける）。
  */
-export function SpotFishSections({ spotSlug, spotName, entries, lastConfirmed }: SpotFishSectionsProps) {
+export function SpotFishSections({ spotSlug, spotName, entries }: SpotFishSectionsProps) {
   return (
     <div className="space-y-2">
       {entries.map((e) => (
@@ -28,7 +28,10 @@ export function SpotFishSections({ spotSlug, spotName, entries, lastConfirmed }:
             <h4 className="min-w-0 font-bold">{spotName}の{e.name}</h4>
             {e.peak && <Badge variant="secondary" className="shrink-0 text-xs">旬あり</Badge>}
           </div>
-          {lastConfirmed && <LastConfirmedLabel month={lastConfirmed.get(e.slug)} />}
+          <p className="mt-1">
+            この釣り場で釣果の記録があるのは{e.recordedMonths.map((m) => `${m}月`).join("・")}で、
+            <span className="font-medium">いちばん新しい記録は{formatConfirmedMonth(e.latestMonth)}です。</span>
+          </p>
           <ul className="mt-1.5 space-y-1.5">
             {e.rows.map((r, i) => {
               const explanation = explainMethod(r.method);
@@ -36,7 +39,7 @@ export function SpotFishSections({ spotSlug, spotName, entries, lastConfirmed }:
                 <li key={`${r.method}-${i}`}>
                   <p>
                     {/* 釣り方が空の行がある（禁止の釣り方を外し、代わりを推測で埋めていない釣り場。spot-rule-source-fixes.ts） */}
-                    時期は{seasonRangeText(r.monthStart, r.monthEnd)}{r.method && `、釣り方は${r.method}`}です。
+                    時期の目安は{seasonRangeText(r.monthStart, r.monthEnd)}{r.method && `、釣り方は${r.method}`}です。
                     {r.recommendedTime && <>時間帯の目安は{explainTime(r.recommendedTime)}です。</>}
                   </p>
                   {explanation && (
