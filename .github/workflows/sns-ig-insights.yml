@@ -1,0 +1,37 @@
+name: SNS インスタの成績の記録
+
+# 毎日フォロワー数を Redis に残し、木曜に1週間のまとめを Discord に送る（読み取りだけ）。
+# 数字は公開の実行ログに出さない。詳細: scripts/sns/insights/run.mjs
+on:
+  schedule:
+    - cron: '20 3,9 * * *'   # JST 12:20・18:20（GitHub の定時実行は遅れたり抜けたりするので2回）
+  workflow_dispatch:
+    inputs:
+      report:
+        description: '曜日に関係なくまとめを Discord に送る'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sns-ig-insights
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+      UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/sns/insights/run.mjs ${{ inputs.report && '--report' || '' }}

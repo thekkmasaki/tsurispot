@@ -13,10 +13,10 @@ export async function call(url, params, method = "POST") {
   return json;
 }
 
-export async function postInstagramReel({ userId, token, videoUrl, caption }) {
+export async function postInstagramReel({ userId, token, videoUrl, caption, thumbOffset = 3000 }) {
   const host = igHost(token);
   const { id: creationId } = await call(`${host}/${userId}/media`, {
-    media_type: "REELS", video_url: videoUrl, caption, share_to_feed: "true", thumb_offset: "3000", access_token: token,
+    media_type: "REELS", video_url: videoUrl, caption, share_to_feed: "true", thumb_offset: String(thumbOffset), access_token: token,
   });
   // 動画の取り込み完了を待つ（最大6分）
   for (let i = 0; i < 36; i++) {

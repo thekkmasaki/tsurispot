@@ -31,6 +31,9 @@ on:
       fish:
         description: '魚種slugを固定（例: tachiuo）。空なら自動選定'
         required: false
+      tip:
+        description: '夜のリール（釣りの「なぜ」）の台本slug（scripts/sns/tip-reel/tips.mjs）。空なら使わない'
+        required: false
       platforms:
         description: '投稿先'
         default: 'instagram,threads,x'
@@ -122,7 +125,7 @@ jobs:
         run: |
           npx playwright install chromium --with-deps
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-color-emoji
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-color-emoji fonts-mplus
 
       - name: BGM取得（非公開バケット。曲は再配布禁止のためリポジトリに置かない）
         run: |
@@ -139,6 +142,7 @@ jobs:
             [ "${{ inputs.dry_run }}" = "true" ] && ARGS+=(--dry-run)
             [ -n "${{ inputs.pref }}" ] && ARGS+=(--pref "${{ inputs.pref }}")
             [ -n "${{ inputs.fish }}" ] && ARGS+=(--fish "${{ inputs.fish }}")
+            [ -n "${{ inputs.tip }}" ] && ARGS+=(--tip "${{ inputs.tip }}")
             ARGS+=(--platforms "${{ inputs.platforms }}")
           fi
           [ -n "${{ needs.gate.outputs.date }}" ] && ARGS+=(--date "${{ needs.gate.outputs.date }}")
