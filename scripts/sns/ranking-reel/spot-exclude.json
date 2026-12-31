@@ -4254,6 +4254,13 @@
    "kind": "管理釣り場",
    "status": "seasonal_closed_winter",
    "summary": "公式の告知でマス釣りは2026-09-01に終了。施設は冬季休業で再開は2月20日の予定（2026-12-25 投稿前の確認）"
+  },
+  "joetsu-kaiyou-fishing-center": {
+   "name": "上越海洋フィッシングセンター",
+   "pref": "新潟県",
+   "kind": "海釣り施設",
+   "status": "closed",
+   "summary": "上越市が令和6年度をもって廃止と告知（2024年度は休止）。サイト側は spot-closures.ts で一覧から外した（2026-12-31 点検）。"
   }
  }
 }

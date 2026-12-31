@@ -125,7 +125,7 @@ function localAddress(s: FishingSpot): string {
 
 /**
  * 住所がその市町村のものか。「蒲郡市」「四日市市」のように名前に郡・市を含む市があるため、
- * 先頭一致か「◯◯郡」の直後だけを認める（extractMunicipality は蒲郡市を「市竹島町」と読む）。
+ * 先頭一致か「◯◯郡」の直後だけを認める。
  */
 export function isInMunicipality(s: FishingSpot, municipality: string): boolean {
   const a = localAddress(s);
@@ -387,6 +387,26 @@ export function summarizeForHub(r: AreaRegion) {
     easyCount: r.spots.filter(isEasySpot).length,
     restrictedCount: r.restricted.length,
   };
+}
+
+/**
+ * hub の比較表で、2つ以上の地域に入っている釣り場の数（「東伊豆と南伊豆に3か所」）。
+ * 表の数を足すと hub 全体の数より多くなる理由を、ページで説明するために使う。
+ */
+export function getHubOverlaps(def: AreaNameDef): { names: string[]; count: number }[] {
+  const namesBySpot = new Map<string, string[]>();
+  for (const c of getAreaChildren(def)) {
+    for (const s of c.spots) namesBySpot.set(s.slug, [...(namesBySpot.get(s.slug) ?? []), c.def.name]);
+  }
+  const groups = new Map<string, { names: string[]; count: number }>();
+  for (const names of namesBySpot.values()) {
+    if (names.length < 2) continue;
+    const key = names.join("|");
+    const g = groups.get(key) ?? { names, count: 0 };
+    g.count++;
+    groups.set(key, g);
+  }
+  return [...groups.values()].sort((a, b) => b.count - a.count);
 }
 
 /** この呼び名を含む hub */

@@ -17,12 +17,14 @@ import { RIVERS_TOCHIGI_TOKYO_LIMITS } from "./spot-ban-rivers-tochigi-tokyo";
 import { RIVERS_NAGANO_YAMANASHI_LIMITS } from "./spot-ban-rivers-nagano-yamanashi";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
+import { spotAddressFixes } from "./spot-address-fixes";
 import { applyPondVerifications } from "./managed-pond-verification";
 import { spotWeeklyEvidenceFixes, type WeeklyEvidenceFix } from "./spot-weekly-evidence-fixes";
 import { spotCatchVerificationFixes } from "./spot-catch-verification";
 import { applyGuideVerification } from "./spot-guide-verification";
 import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
+import { spotRuleSourceFixes } from "./spot-rule-source-fixes";
 import { spotLocationFixes } from "./spot-location-fixes";
 import { spotClosures } from "./spot-closures";
 import { isFullyBanned, withoutFishingAdvice } from "../full-ban";
@@ -365,6 +367,14 @@ function applyFacilityOverrides(spots: FishingSpot[]): FishingSpot[] {
   });
 }
 
+/** 文字が崩れていた住所を、確かめた住所に差し替える（spot-address-fixes.ts） */
+function applyAddressFixes(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    const address = spotAddressFixes[spot.slug];
+    return address ? { ...spot, address } : spot;
+  });
+}
+
 /** 月の集合を、いちばん長い空白を外した連続範囲（年またぎ可）にする。11か月以上なら通年 */
 export function monthsToRange(months: Iterable<number>): { monthStart: number; monthEnd: number } {
   const set = new Set(months);
@@ -463,6 +473,20 @@ function applyCastingBanFixes(spots: FishingSpot[]): FishingSpot[] {
   });
 }
 
+/** 禁止の登録と本文・釣り方の食い違いを、元の情報で確かめて直す（spot-rule-source-fixes.ts） */
+function applyRuleSourceFixes(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    const fix = spotRuleSourceFixes[spot.slug];
+    if (!fix) return spot;
+    const catchableFish = spot.catchableFish.map((cf) =>
+      fix.methods && Object.hasOwn(fix.methods, cf.fish.slug) ? { ...cf, method: fix.methods[cf.fish.slug] } : cf,
+    );
+    const description = (fix.description ?? []).reduce((text, [from, to]) => text.replace(from, to), spot.description);
+    const rules = fix.rules && spot.rules ? { ...spot.rules, ...fix.rules } : spot.rules;
+    return { ...spot, catchableFish, description, rules };
+  });
+}
+
 /**
  * 県のまき餌規制・遊漁券と食い違う案内を直してから、本文を補う。
  * 本文は「釣れる魚」の釣り方から組み立てるので、必ず釣り方を直した後に通す。
@@ -478,16 +502,16 @@ function enrichWithRuleFixes(spots: FishingSpot[]): FishingSpot[] {
 export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
   enrichWithRuleFixes(
     // 週報の記録・実際の釣果で足した釣り方にも、投げ釣り禁止の直しが当たるように外側で当てる
-    applyCastingBanFixes(
+    applyRuleSourceFixes(applyCastingBanFixes(
       applyGuideVerification(applyWeeklyEvidenceFixes(
         applyWeeklyEvidenceFixes(
-          applyPondVerifications(applyFacilityOverrides(
+          applyPondVerifications(applyAddressFixes(applyFacilityOverrides(
             applyBatchRules(applyFishingLimits(applyPrefLimitDescriptions(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots))))))
-          ))
+          )))
         ),
         spotCatchVerificationFixes,
       ))
-    )
+    ))
   )
 );
 

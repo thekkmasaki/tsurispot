@@ -22,6 +22,17 @@ function muniKeyOf(spot: FishingSpot): string | null {
 
 const regionSlugSet = new Set(regions.map((r) => r.slug));
 
+// 市区町村ごとに1件ずつで同数になる slug のうち、名前順で選ぶと別の市になるもの
+const MUNI_KEY_OVERRIDES: Record<string, string> = {
+  "aichi-mikawa-gamagori": "愛知県|蒲郡市",
+};
+
+// 名前が正しく出ていた既存ページのURLを、住所の読み取りを直したあとも代表のまま残す
+const REP_SLUG_OVERRIDES: Record<string, string> = {
+  "栃木県|鹿沼市": "tochigi-oashigawa-kanuma-s9",
+  "東京都|八丈町": "tokyo-hachijojima-s9",
+};
+
 // 市区町村キー → その市区町村の全スポット（評価降順）
 const spotsByMuni = new Map<string, FishingSpot[]>();
 // region.slug → その region が属する主市区町村キー（region内スポットの最頻）
@@ -52,6 +63,8 @@ const repSlugByMuni = new Map<string, string>();
         bestN = n;
       }
     }
+    const override = MUNI_KEY_OVERRIDES[slug];
+    if (override && mc.has(override)) best = override;
     if (best) muniKeyBySlug.set(slug, best);
   }
 
@@ -78,7 +91,8 @@ const repSlugByMuni = new Map<string, string>();
       if (b[1] !== a[1]) return b[1] - a[1];
       return a[0].localeCompare(b[0]);
     });
-    repSlugByMuni.set(k, cands[0][0]);
+    const keep = REP_SLUG_OVERRIDES[k];
+    repSlugByMuni.set(k, keep && own.some(([slug]) => slug === keep) ? keep : cands[0][0]);
   }
 
   // スポットを評価降順で安定ソート（一覧表示の見栄え）

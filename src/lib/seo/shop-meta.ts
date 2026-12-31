@@ -17,6 +17,7 @@
 import type { TackleShop } from "@/types";
 import { getShopHoursTraits, is24HourShop } from "@/lib/shop-hours";
 import { composeMetaDescription, firstSentence } from "@/lib/seo/meta-description";
+import { matchIrregularMunicipality } from "@/lib/geo/municipality";
 
 /** SERP で切れずに表示できる title の目安（全角 32 字。layout の template が「| ツリスポ（つりすぽ）」を後置する）。 */
 export const SHOP_TITLE_MAX = 32;
@@ -46,8 +47,12 @@ export function pickTitle(
  */
 export function extractCity(address: string, prefecture?: string): string {
   let rest = address.replace(/^〒?\s*\d{3}-?\d{4}\s*/, "").trim();
+  // 県名は1回だけ外す（「宮崎県北諸県郡」の「北諸県」まで県名として外さない）
   if (prefecture && rest.startsWith(prefecture)) rest = rest.slice(prefecture.length);
-  rest = rest.replace(/^(?:東京都|北海道|京都府|大阪府|.{2,3}県)/, "").trim();
+  else rest = rest.replace(/^(?:東京都|北海道|京都府|大阪府|.{2,3}県)/, "");
+  rest = rest.trim();
+  const irregular = matchIrregularMunicipality(rest);
+  if (irregular) return irregular;
   const m = rest.match(/^(?:.{1,6}郡)?(.{1,8}?[市区町村])/);
   if (!m) return "";
   let city = m[1];
