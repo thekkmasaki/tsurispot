@@ -412,7 +412,7 @@ function fishText(s: FishingSpot, match?: RegExp): string {
 }
 
 /** これより近い釣り場は同じ場所の別名とみなし、おすすめに並べない（片瀬漁港が2つの名前で載っているなど） */
-const SAME_PLACE_KM = 0.3;
+const SAME_PLACE_KM = 0.7;
 
 function pickSpread<T>(items: T[], spotOf: (x: T) => FishingSpot): T[] {
   const out: T[] = [];
@@ -523,6 +523,9 @@ function centroid(r: AreaRegion): { lat: number; lng: number } {
   };
 }
 
+/** これより遠い呼び名は「近く」に出さない（沖縄に薩摩半島が並ぶのを防ぐ） */
+const NEARBY_MAX_KM = 250;
+
 /** 近い呼び名（中心どうしの直線距離順。hub と、自分の親子は除く） */
 export function getNearbyAreas(slug: string, limit = 5): AreaNameDef[] {
   const self = getAreaRegion(slug);
@@ -533,6 +536,7 @@ export function getNearbyAreas(slug: string, limit = 5): AreaNameDef[] {
       const o = centroid(getAreaRegion(d.slug)!);
       return { d, km: haversineKm(c.lat, c.lng, o.lat, o.lng) };
     })
+    .filter((x) => x.km <= NEARBY_MAX_KM)
     .sort((a, b) => a.km - b.km)
     .slice(0, limit)
     .map((x) => x.d);
