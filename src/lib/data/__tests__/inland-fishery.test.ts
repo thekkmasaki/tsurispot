@@ -13,6 +13,9 @@ import { YAMANASHI_SPOT_LINKS } from "@/lib/data/inland-fishery/yamanashi";
 import { CHUGOKU_SPOT_LINKS } from "@/lib/data/inland-fishery/chugoku";
 import { SHIKOKU_SPOT_LINKS } from "@/lib/data/inland-fishery/shikoku";
 import { KYUSHU_SPOT_LINKS } from "@/lib/data/inland-fishery/kyushu";
+import { NARA_SPOT_LINKS } from "@/lib/data/inland-fishery/nara";
+import { HYOGO_SPOT_LINKS } from "@/lib/data/inland-fishery/hyogo";
+import { WAKAYAMA_MIE_OSAKA_SPOT_LINKS } from "@/lib/data/inland-fishery/wakayama-mie-osaka";
 
 /**
  * 漁協データの整合性。出典は一次情報だけ（漁協・自治体・内水面漁連・水産庁）という運用を、
@@ -54,7 +57,7 @@ describe("内水面漁協データ", () => {
   });
 
   it("県ごとの対応表で同じ slug を二重に登録していない・使われない漁協がない", () => {
-    const all = [KYOTO_SPOT_LINKS, SAITAMA_SPOT_LINKS, GUNMA_SPOT_LINKS, TOCHIGI_SPOT_LINKS, TOKYO_SPOT_LINKS, GIFU_SPOT_LINKS, SHIGA_SPOT_LINKS, NAGANO_SPOT_LINKS, YAMANASHI_SPOT_LINKS, CHUGOKU_SPOT_LINKS, SHIKOKU_SPOT_LINKS, KYUSHU_SPOT_LINKS].flatMap((l) => Object.keys(l));
+    const all = [KYOTO_SPOT_LINKS, SAITAMA_SPOT_LINKS, GUNMA_SPOT_LINKS, TOCHIGI_SPOT_LINKS, TOKYO_SPOT_LINKS, GIFU_SPOT_LINKS, SHIGA_SPOT_LINKS, NAGANO_SPOT_LINKS, YAMANASHI_SPOT_LINKS, CHUGOKU_SPOT_LINKS, SHIKOKU_SPOT_LINKS, KYUSHU_SPOT_LINKS, NARA_SPOT_LINKS, HYOGO_SPOT_LINKS, WAKAYAMA_MIE_OSAKA_SPOT_LINKS].flatMap((l) => Object.keys(l));
     expect(new Set(all).size).toBe(all.length);
     const used = new Set(Object.values(inlandFisherySpotLinks).flatMap((l) => ("coopId" in l ? [l.coopId] : [])));
     expect(inlandFisheryCoops.map((c) => c.id).filter((id) => !used.has(id))).toEqual([]);

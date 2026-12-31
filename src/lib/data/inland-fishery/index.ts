@@ -11,6 +11,9 @@ import { YAMANASHI_COOPS, YAMANASHI_SPOT_LINKS } from "./yamanashi";
 import { CHUGOKU_COOPS, CHUGOKU_SPOT_LINKS } from "./chugoku";
 import { SHIKOKU_COOPS, SHIKOKU_SPOT_LINKS } from "./shikoku";
 import { KYUSHU_COOPS, KYUSHU_SPOT_LINKS } from "./kyushu";
+import { NARA_COOPS, NARA_SPOT_LINKS } from "./nara";
+import { HYOGO_COOPS, HYOGO_SPOT_LINKS } from "./hyogo";
+import { WAKAYAMA_MIE_OSAKA_COOPS, WAKAYAMA_MIE_OSAKA_SPOT_LINKS } from "./wakayama-mie-osaka";
 
 export type { InlandFisheryCoop, InlandFisherySpotLink } from "./types";
 
@@ -28,6 +31,9 @@ const PREFECTURES: { coops: InlandFisheryCoop[]; links: Record<string, InlandFis
   { coops: CHUGOKU_COOPS, links: CHUGOKU_SPOT_LINKS },
   { coops: SHIKOKU_COOPS, links: SHIKOKU_SPOT_LINKS },
   { coops: KYUSHU_COOPS, links: KYUSHU_SPOT_LINKS },
+  { coops: NARA_COOPS, links: NARA_SPOT_LINKS },
+  { coops: HYOGO_COOPS, links: HYOGO_SPOT_LINKS },
+  { coops: WAKAYAMA_MIE_OSAKA_COOPS, links: WAKAYAMA_MIE_OSAKA_SPOT_LINKS },
 ];
 
 export const inlandFisheryCoops: InlandFisheryCoop[] = PREFECTURES.flatMap((p) => p.coops);
