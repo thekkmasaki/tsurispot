@@ -14,7 +14,7 @@ async function shot(name, path, text, n = 1) {
   const p = await ctx.newPage();
   const errs = [];
   p.on("pageerror", (e) => errs.push(e.message.slice(0, 200)));
-  p.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|ERR_FAILED|ClientFetchError/.test(m.text())) cons.add(m.text().slice(0, 300)); });
+  p.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|ERR_FAILED|ClientFetchError/.test(m.text())) cons.add(m.text().slice(0, 6000)); });
   try {
     const res = await p.goto(B + path, { waitUntil: "domcontentloaded", timeout: 180000 });
     await p.waitForTimeout(4000);
@@ -36,21 +36,16 @@ async function shot(name, path, text, n = 1) {
   } catch (e) { log.push(`${name} 失敗 ${String(e).slice(0, 300)}`); await p.screenshot({ type: "jpeg", quality: 72, path: `tmp-shots/out/${name}-NG.jpg` }).catch(() => {}); }
   await p.close();
 }
-await shot("01-906-駐車場", "/spots/tai-port-maizuru", /料金は要確認/);
-await shot("02b-906-駐車場の案内", "/spots/tai-port-maizuru", /駐車場の案内|駐車場（料金は要確認）/);
-await shot("06b-919-都道府県別", "/fishing-bans", "都道府県別の件数");
-await shot("02-911-川の遊漁料", "/spots/arakawa-yorii-nagatoro", /遊漁料|遊漁券/, 2);
-await shot("03-911-川の釣り禁止", "/spots/tone-ozeki-gyoda-ora-a12", null, 2);
-await shot("04-901-禁止の近くの釣り場", "/spots/tateyama-jieitai-breakwater", null, 2);
-await shot("05-910-公式に釣りができる", "/fishing-spots/official-ok", null, 3);
-await shot("06-919-全国の釣り禁止", "/fishing-bans", null, 3);
-await shot("07-904-プライバシー", "/privacy", "ログインした方の情報", 2);
-await shot("08-912-英語", "/en/fishing-rules", null, 3);
-await shot("09-912-簡体字", "/zh-cn/fishing-rules", null, 3);
-await shot("10-912-繁体字", "/zh-tw/fishing-rules", null, 2);
-await shot("11-924-施設の方へ", "/spots/fish-on-ozenji", /の関係者の方へ/);
-await shot("12-924-問い合わせ", "/contact?from=facility&spot=fish-on-ozenji", /お問い合わせ内容|メッセージ/, 2);
-await shot("13-900-1タップ報告", "/spots/tai-port-maizuru", /看板|現地の/);
+const q = await ctx.newPage();
+q.on("console", (m) => { if (/hydrat/i.test(m.text())) cons.add("HYD " + m.text().slice(0, 7000)); });
+await q.goto(B + "/spots/fish-on-ozenji", { waitUntil: "domcontentloaded", timeout: 180000 }); await q.waitForTimeout(6000);
+await q.addStyleTag({ content: "nextjs-portal,.fixed{display:none!important}" });
+const box = q.locator("section", { has: q.getByRole("heading", { name: /の関係者の方へ/ }) }).last();
+await box.scrollIntoViewIfNeeded(); await box.screenshot({ type: "jpeg", quality: 85, path: "tmp-shots/out/11-924-施設の方へ.jpg" });
+await q.goto(B + "/contact?from=facility&spot=fish-on-ozenji", { waitUntil: "domcontentloaded", timeout: 180000 }); await q.waitForTimeout(4000);
+await q.addStyleTag({ content: "nextjs-portal{display:none!important}" });
+await q.getByText("施設の情報の更新").first().evaluate((e) => e.scrollIntoView({ block: "center" })); await q.waitForTimeout(800);
+await q.screenshot({ type: "jpeg", quality: 72, path: "tmp-shots/out/12-924-問い合わせ-0.jpg" });
 await ctx.close();
 // 圏外の表示（Service Worker を使う）
 const c2 = await browser.newContext(opt);
