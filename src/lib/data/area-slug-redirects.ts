@@ -8,6 +8,9 @@ export const AREA_SLUG_REDIRECTS: Record<string, string> = {
   "aichi-gamagori-mikawawan-central-s12": "aichi-mikawa",
   "aichi-mikawa-gamagori": "aichi-mikawa",
   "aichi-nishio-isshiki-s11": "aichi-mikawa",
-  // 八丈町が「八丈島八丈町」と2つに割れていた分
-  "tokyo-hachijojima-s9": "tokyo-hachijojima-s12",
+  // 名前が「八丈島八丈町」「〒322-02 栃木県鹿沼市」のように崩れ、正しいページと分かれていた分
+  "tokyo-hachijojima-s12": "tokyo-hachijojima-s9",
+  "tochigi-oashigawa-fc": "tochigi-oashigawa-kanuma-s9",
+  "shiga-biwako-south": "shiga-biwako-south-k8",
+  "ehime-sadamisaki": "ehime-sadamisaki-ikata-c8",
 };

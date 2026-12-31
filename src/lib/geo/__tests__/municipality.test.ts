@@ -65,6 +65,16 @@ describe("名前の途中に市・町・村・郡がある市町村", () => {
     }
   });
 
+  it.each([
+    ["〒796-0801 愛媛県〒796-0801, 1700-2 三崎 伊方町", "愛媛県", "伊方町"],
+    ["〒447-0878 愛知県184Tkappaビル, 2F, 184 松本町 碧南市", "愛知県", "碧南市"],
+    ["〒520-0047 滋賀県〒520-0047 滋賀 県 大津 市 浜大津 5 丁目 3-10 浜大津 大津市", "滋賀県", "大津市"],
+    ["〒322-02 栃木県鹿沼市下沢1037", "栃木県", "鹿沼市"],
+    ["〒Ha682-0722 鳥取県湯梨浜町", "鳥取県", "湯梨浜町"],
+  ])("崩れた住所でも市町村名だけを取る: %s", (address, prefecture, expected) => {
+    expect(extractMunicipality(address, prefecture)).toBe(expected);
+  });
+
   it("管理釣り場の表でも同じ名前になる", () => {
     const spot = { address: "〒510-0011 三重県四日市市霞", region: { prefecture: "三重県", areaName: "-" } };
     expect(pondMunicipality(spot as Parameters<typeof pondMunicipality>[0])).toBe("四日市市");
@@ -74,6 +84,7 @@ describe("名前の途中に市・町・村・郡がある市町村", () => {
     const cut = IRREGULAR_MUNICIPALITIES.map((n) => n.slice(0, -1)).filter((n) => /[市町村]$/.test(n));
     for (const g of getAllAreaGroups()) {
       expect(g.municipalityName, g.slug).not.toMatch(/^市(?!川|原|貝)/);
+      expect(g.municipalityName, g.slug).not.toMatch(/[\s\d,〒A-Za-z]/);
       expect(cut, g.slug).not.toContain(g.municipalityName);
     }
   });

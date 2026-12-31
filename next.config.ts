@@ -123,7 +123,7 @@ const nextConfig: NextConfig = {
       destination,
       permanent: true as const,
     })),
-    // 市の名前の読み取りを直してまとまった市区町村ページ（蒲郡市・八丈町）
+    // 市の名前の読み取りを直してまとまった市区町村ページ（蒲郡市・八丈町など）
     ...Object.entries(AREA_SLUG_REDIRECTS).map(([slug, destination]) => ({
       source: `/area/${slug}`,
       destination: `/area/${destination}`,

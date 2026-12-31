@@ -38,6 +38,8 @@ export function extractMunicipality(address: string, prefecture: string): string
   if (!address) return null;
   // 郵便番号を除去
   let s = address.replace(/〒?\s*\d{3}-?\d{4}/, "").trim();
+  // 桁の欠けた郵便番号（「〒322-02 栃木県鹿沼市」「〒Ha 鳥取県湯梨浜町」）も除去
+  s = s.replace(/^〒[^\s〒]*\s+/, "");
   // 先頭の都道府県を除去
   if (prefecture && s.startsWith(prefecture)) s = s.slice(prefecture.length);
   else s = s.replace(/^.{2,3}[都道府県]/, ""); // prefが一致しない場合の保険
@@ -49,5 +51,8 @@ export function extractMunicipality(address: string, prefecture: string): string
   s = s.replace(/^.{1,4}?郡(?=.+?[町村])/, "");
   // 先頭から最初の「市/区/町/村」までを基礎自治体名とする（非貪欲＝政令市は市で止まる）
   const m = s.match(/^(.+?[市区町村])/);
-  return m ? m[1] : null;
+  if (!m) return null;
+  // 語順が崩れた住所（「愛媛県〒796-0801, 1700-2 三崎 伊方町」）は、末尾に置かれた市町村名を使う
+  if (/[\s\d,、〒A-Za-z]/.test(m[1])) return s.match(/\s([^\s\d,A-Za-z]+[市区町村])$/)?.[1] ?? null;
+  return m[1];
 }
