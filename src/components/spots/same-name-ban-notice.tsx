@@ -17,7 +17,7 @@ export function SameNameBanNotice({ spotName, bans }: { spotName: string; bans: 
             <Link prefetch={false} href={`/spots/${b.slug}`} className="inline-flex min-h-[44px] items-center font-medium underline underline-offset-2 sm:min-h-0">
               {b.name}
             </Link>
-            {b.fishingBan && <span className="ml-1.5">（{banShortLabel(b.fishingBan)}）</span>}
+            {b.fishingBan && <span>: {banShortLabel(b.fishingBan)}</span>}
           </li>
         ))}
       </ul>

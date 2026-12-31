@@ -28,13 +28,13 @@ describe("同じ名前の近くの釣り場の禁止情報", () => {
 });
 
 describe("「○○は釣り禁止ですか？」への答え", () => {
-  it("一部禁止の釣り場は、全面禁止ではないことと理由を最初に答える", () => {
+  it("一部禁止の釣り場は、場所によることと理由を最初に答える", () => {
     const partial = fishingSpots.filter((s) => s.fishingBan?.scope === "partial" && !s.isManagedPond);
     expect(partial.length).toBeGreaterThan(300);
     for (const s of partial) {
       const [first] = generateImprovedFAQs(s);
       expect(first.question, s.slug).toBe(`${s.name}は釣り禁止ですか？`);
-      expect(first.answer, s.slug).toMatch(/^全面禁止ではありませんが/);
+      expect(first.answer, s.slug).toMatch(/^場所によります。/);
       expect(first.answer, s.slug).toContain(s.fishingBan!.reason);
     }
   });

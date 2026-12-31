@@ -949,14 +949,14 @@ function generateFullBanFAQs(spot: FishingSpot): { question: string; answer: str
   ];
 }
 
-/** 一部禁止の釣り場の「○○は釣り禁止ですか？」。全面禁止でないことと、禁止の内容を先に答える */
+/** 一部禁止の釣り場の「○○は釣り禁止ですか？」。「全面禁止ではない」とは言い切らない（川奈港のように、管理者が堤防を全て禁止と案内する所があるため） */
 function partialBanFAQ(spot: FishingSpot): { question: string; answer: string } | null {
   const ban = spot.fishingBan;
   if (!ban || ban.scope === "full") return null;
   const [y, m, d] = ban.confirmedAt.split("-").map(Number);
   const lead = isUnofficialBan(ban)
-    ? `全面禁止ではありませんが、一部に立入禁止・釣り禁止の場所があるとの情報があります（公式の公表は未確認）。`
-    : `全面禁止ではありませんが、釣りが禁止されている区域や条件があります。`;
+    ? `場所によります。一部に立入禁止・釣り禁止の場所があるとの情報があります（公式の公表は未確認）。`
+    : `場所によります。釣りが禁止されている区域や条件があります。`;
   return {
     question: `${spot.name}は釣り禁止ですか？`,
     answer: `${lead}${ban.reason}（${y}年${m}月${d}日時点の情報）現地の看板と管理者の案内に従ってください。`,
