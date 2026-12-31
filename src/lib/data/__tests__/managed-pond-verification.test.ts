@@ -80,6 +80,19 @@ describe("管理釣り場・釣り堀の公式確認（managed-pond-verification
     expect(closed("miyagi-sendai-akiu-fishing-area", "2027-01-13")).toBe(false);
   });
 
+  it("西日本と東海の釣り場の、冬休みと年末年始を休みと判定する", () => {
+    const closed = (slug: string, ymd: string) => isClosedOn(bySlug.get(slug)!.managementInfo?.closedDays, ymd);
+    // 近江あまごの里: 12〜3月は冬季休業
+    expect(closed("shiga-takashima-omi-amagonosato", "2027-01-09")).toBe(true);
+    expect(closed("shiga-takashima-omi-amagonosato", "2027-04-10")).toBe(false);
+    // 安威川: 秋は12/13で終わり、春は3/6から
+    expect(closed("osaka-ibaraki-aigawa-masu-amago", "2027-01-09")).toBe(true);
+    expect(closed("osaka-ibaraki-aigawa-masu-amago", "2027-03-07")).toBe(false);
+    // 地蔵原: 年末年始の長い休み
+    expect(closed("oita-kokonoe-jizobaru-tsuribori-center", "2027-01-08")).toBe(true);
+    expect(closed("oita-kokonoe-jizobaru-tsuribori-center", "2027-01-09")).toBe(false);
+  });
+
   it("「公式の営業カレンダーで告知」と添えてあっても、定休曜日を読む", () => {
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-06")).toBe(true);
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-07")).toBe(false);
