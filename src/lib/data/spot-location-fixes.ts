@@ -2418,4 +2418,8 @@ export const spotLocationFixes: Readonly<Record<string, SpotLocationFix>> = {
   "yuza-nishihama-gyokou-e8": { latitude: 39.0695, longitude: 139.8727, basis: "月光川河口の左岸、西浜の前の港の岸壁", sourceUrl: "https://maps.gsi.go.jp/#14/39.0765/139.8727/&base=std&ls=std&disp=1" },
   // 遊佐町西浜サーフ: 39.003, 139.823 から約8.0km
   "yuza-nishihama-surf6": { latitude: 39.0649, longitude: 139.8706, basis: "西浜の前、吹浦の港の南どなりの砂浜", sourceUrl: "https://maps.gsi.go.jp/#14/39.0765/139.8727/&base=std&ls=std&disp=1" },
+  // 播磨町新島: 34.718, 134.868 から約3.1km
+  "harima-niijima": { latitude: 34.6952, longitude: 134.8481, basis: "新島（地図の表示）の南側の護岸", sourceUrl: "https://maps.gsi.go.jp/#15/34.6990/134.8500/&base=std&ls=std&disp=1" },
+  // 本荘人工島（播磨新島）: 34.71, 134.86 から約2.0km
+  "honjo-jinkoutou": { latitude: 34.6952, longitude: 134.8481, basis: "新島（地図の表示）の南側の護岸", sourceUrl: "https://maps.gsi.go.jp/#15/34.6990/134.8500/&base=std&ls=std&disp=1" },
 };
