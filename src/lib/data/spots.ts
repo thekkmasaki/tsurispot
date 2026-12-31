@@ -330,19 +330,10 @@ function applyFishingLimits(spots: FishingSpot[]): FishingSpot[] {
       RIVERS_1231_LIMITS[spot.slug] ??
       RIVERS_TOCHIGI_TOKYO_LIMITS[spot.slug] ??
       RIVERS_NAGANO_YAMANASHI_LIMITS[spot.slug] ??
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-      RIVERS_WEST_LIMITS[spot.slug];
-=======
-      RIVERS_KANTO_TOKAI_LIMITS[spot.slug];
->>>>>>> feature/rivers-kanto-tokai
-=======
-      RIVERS_TOHOKU_S_LIMITS[spot.slug];
->>>>>>> feature/rivers-tohoku-s
-=======
+      RIVERS_WEST_LIMITS[spot.slug] ??
+      RIVERS_KANTO_TOKAI_LIMITS[spot.slug] ??
+      RIVERS_TOHOKU_S_LIMITS[spot.slug] ??
       RIVERS_TOHOKU_N_LIMITS[spot.slug];
->>>>>>> feature/rivers-tohoku-n
     if (!limit) return spot;
     if (!limit.forbidden?.includes("night")) return { ...spot, fishingLimit: limit };
     // 夜に入れない場所で「夜 20:00〜23:00」や夜釣りの心得を出さない
