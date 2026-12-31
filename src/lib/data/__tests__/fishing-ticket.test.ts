@@ -3,18 +3,19 @@ import { fishingSpots } from "@/lib/data/spots";
 import { toListSpot } from "@/lib/data/list-spot";
 import { feeShortLabel } from "@/lib/fee-label";
 import { getSpotDetails } from "@/lib/mcp/tools/spots";
+import { getSpotInlandFishery } from "@/lib/data/inland-fishery";
 
 const bySlug = (slug: string) => fishingSpots.find((s) => s.slug === slug)!;
 const withTicket = fishingSpots.filter((s) => s.fishingTicket);
 
 // 2026-12-25 点検: 本栖湖・山中湖など、遊漁券が必要な湖や川に「無料」のバッジが出ていた件の再発防止
 describe("川・湖の遊漁券と「無料」", () => {
-  it("県の案内で漁協の区域と確かめた湖は「遊漁券が必要」にする", () => {
+  it("漁協の区域と確かめた富士五湖は「遊漁券が必要」にする", () => {
     for (const slug of ["motosuko6", "yamanakako6", "saiko6", "shojiko6"]) {
       const spot = bySlug(slug);
       expect(spot.isFree, slug).toBe(false);
       expect(spot.fishingTicket, slug).toBe("required");
-      expect(spot.feeDetail, slug).toMatch(/遊漁券が必要です（.+漁業協同組合の区域）/);
+      expect(spot.feeDetail, slug).toMatch(/^.+湖漁協の遊漁券が必要です。2026年の日券: .*\d円/);
     }
     expect(feeShortLabel(bySlug("motosuko6"))).toBe("遊漁券が必要");
   });
@@ -30,7 +31,10 @@ describe("川・湖の遊漁券と「無料」", () => {
   it("海・管理釣り場・遊漁券が不要な場所・琵琶湖は変えない", () => {
     expect(withTicket.every((s) => s.spotType === "river" || s.spotType === "lake")).toBe(true);
     expect(withTicket.some((s) => s.isManagedPond)).toBe(false);
-    expect(withTicket.some((s) => s.region.prefecture === "滋賀県")).toBe(false);
+    // 滋賀県で遊漁券がいるのは、漁協の区域と確かめた川と余呉湖だけ。琵琶湖・瀬田川・内湖には出さない
+    const shiga = withTicket.filter((s) => s.region.prefecture === "滋賀県");
+    expect(shiga.every((s) => getSpotInlandFishery(s.slug)?.kind === "coop")).toBe(true);
+    expect(shiga.filter((s) => /琵琶湖|瀬田川|西の湖|南湖/.test(s.name)).map((s) => s.slug)).toEqual([]);
     for (const slug of ["toyohiragawa-trout", "kinokawa-lower-unagi", "yuragawa-kakou"]) {
       expect(bySlug(slug).fishingTicket, slug).toBeUndefined();
     }

@@ -25,7 +25,8 @@ const TOBU_RULES = `${DOC}r8tobugyokyou.pdf`;
 const KYO8_RULES = `${DOC}11no8_recreational_fishing_rules.pdf`;
 
 const KYO9_RULES = `${DOC}12no9_recreational_fishing_rules.pdf`;
-const EDOGAWA_RULES = "https://www.sangyo-rodo.metro.tokyo.lg.jp/documents/d/sangyo-rodo/11-yugyo_1";
+const EDOGAWA_RULES = "https://www.sangyo-rodo.metro.tokyo.lg.jp/documents/d/sangyo-rodo/2026-07-07-170929-337";
+const TOKYO_PLAN_DRAFT = "https://www.sangyo-rodo.metro.tokyo.lg.jp/documents/d/sangyo-rodo/125faa69049361e2912b1149a110f8f9_4";
 const CHIBA_RIGHTS = "https://www.pref.chiba.lg.jp/suisan/gyogyou/documents/gyogyoukengaiyou3.pdf";
 
 // 公式サイトが見つからない漁協は、県の「遊漁券取扱店」（電話番号と買える店の一覧）を案内先にする
@@ -259,6 +260,7 @@ export const SAITAMA_COOPS: InlandFisheryCoop[] = [
     name: "埼玉南部漁業協同組合・東京東部漁業協同組合",
     shortName: "埼玉南部漁協・東京東部漁協",
     prefecture: "埼玉県",
+    alsoPrefectures: ["東京都"],
     officialUrl: TICKET_SHOPS,
     jurisdiction: {
       text: "笹目橋（戸田市早瀬・板橋区高島平）から芝川水門（川口市領家・北区志茂）までの荒川。2つの漁協が共同で管理。",
@@ -418,8 +420,8 @@ export const SAITAMA_COOPS: InlandFisheryCoop[] = [
     alsoPrefectures: ["埼玉県"],
     officialUrl: EDOGAWA_RULES,
     jurisdiction: {
-      text: "埼玉県内は茨城県境から東京都境までの江戸川（幸手市・春日部市・吉川市・三郷市）。東京都が免許した漁業権で、埼玉県側は埼玉東部漁協が受け持つ。",
-      source: GROUND_OTHER,
+      text: "関宿水閘門から行徳可動堰までの江戸川と、旧江戸川の上流側（旧向卯水門跡のあたりより上流）。東京都が免許した漁業権で、埼玉県側（茨城県境から東京都境まで）は埼玉東部漁協が受け持つ。",
+      source: TOKYO_PLAN_DRAFT,
     },
     fees: [
       { label: "手釣・竿釣 日券", price: "300円", source: EDOGAWA_RULES },
@@ -431,7 +433,7 @@ export const SAITAMA_COOPS: InlandFisheryCoop[] = [
     rules: [
       { text: "日没から日の出までは釣り禁止", source: EDOGAWA_RULES },
       { text: "全長制限: こい18cm・うなぎ26cm（以下は採捕禁止）", source: EDOGAWA_RULES },
-      { text: "小学生以下の遊漁料は無料", source: EDOGAWA_RULES },
+      { text: "小学生以下の遊漁料は無料。中学生は半額", source: EDOGAWA_RULES },
     ],
     seasonYear: "2026",
     verifiedAt: VERIFIED,

@@ -605,7 +605,7 @@ export const freshwaterSpotsMajor: FishingSpot[] = [
     latitude: 36.2467, longitude: 137.6244, address: "〒390-1516 長野県松本市安曇上高地",
     accessInfo: "上高地はマイカー規制のため沢渡駐車場からバスまたはタクシー。松本ICから沢渡まで約1時間。",
     region: lr("r4095"), spotType: "river", difficulty: "advanced",
-    isFree: false, feeDetail: "遊漁券（日券）大人1,000円",
+    isFree: false, feeDetail: "1年中、釣り禁止の区域です",
     hasParking: false, parkingDetail: "沢渡駐車場（有料600円/日）からバスで上高地へ",
     hasToilet: true, hasConvenienceStore: false, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "/images/spots/wikimedia/azusagawa-kamikochi-trout.webp", imageAttribution: "Photo: くろふね / Wikimedia Commons (CC BY 3.0)", images: ["/images/spots/wikimedia/azusagawa-kamikochi-trout.webp"],
