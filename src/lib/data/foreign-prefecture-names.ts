@@ -1,0 +1,67 @@
+/** 外国語の釣りルールページ（/en・/zh-cn・/zh-tw の fishing-rules）で使う地方名・県名。キーは prefectures.ts の slug / regionGroup */
+export type ForeignLang = "en" | "zh-Hans" | "zh-Hant";
+
+type Names = Record<ForeignLang, string>;
+
+const n = (en: string, hans: string, hant: string): Names => ({ en, "zh-Hans": hans, "zh-Hant": hant });
+
+export const FOREIGN_REGION_NAMES: Record<string, Names> = {
+  北海道: n("Hokkaido", "北海道", "北海道"),
+  東北: n("Tohoku", "东北", "東北"),
+  関東: n("Kanto", "关东", "關東"),
+  中部: n("Chubu", "中部", "中部"),
+  近畿: n("Kinki (Kansai)", "近畿（关西）", "近畿（關西）"),
+  中国: n("Chugoku", "中国地方（本州西部）", "中國地方（本州西部）"),
+  四国: n("Shikoku", "四国", "四國"),
+  "九州・沖縄": n("Kyushu and Okinawa", "九州、冲绳", "九州、沖繩"),
+};
+
+export const FOREIGN_PREFECTURE_NAMES: Record<string, Names> = {
+  hokkaido: n("Hokkaido", "北海道", "北海道"),
+  aomori: n("Aomori", "青森县", "青森縣"),
+  iwate: n("Iwate", "岩手县", "岩手縣"),
+  miyagi: n("Miyagi", "宫城县", "宮城縣"),
+  akita: n("Akita", "秋田县", "秋田縣"),
+  yamagata: n("Yamagata", "山形县", "山形縣"),
+  fukushima: n("Fukushima", "福岛县", "福島縣"),
+  ibaraki: n("Ibaraki", "茨城县", "茨城縣"),
+  tochigi: n("Tochigi", "栃木县", "栃木縣"),
+  gunma: n("Gunma", "群马县", "群馬縣"),
+  saitama: n("Saitama", "埼玉县", "埼玉縣"),
+  chiba: n("Chiba", "千叶县", "千葉縣"),
+  tokyo: n("Tokyo", "东京都", "東京都"),
+  kanagawa: n("Kanagawa", "神奈川县", "神奈川縣"),
+  niigata: n("Niigata", "新潟县", "新潟縣"),
+  toyama: n("Toyama", "富山县", "富山縣"),
+  ishikawa: n("Ishikawa", "石川县", "石川縣"),
+  fukui: n("Fukui", "福井县", "福井縣"),
+  yamanashi: n("Yamanashi", "山梨县", "山梨縣"),
+  nagano: n("Nagano", "长野县", "長野縣"),
+  gifu: n("Gifu", "岐阜县", "岐阜縣"),
+  shizuoka: n("Shizuoka", "静冈县", "靜岡縣"),
+  aichi: n("Aichi", "爱知县", "愛知縣"),
+  mie: n("Mie", "三重县", "三重縣"),
+  shiga: n("Shiga", "滋贺县", "滋賀縣"),
+  kyoto: n("Kyoto", "京都府", "京都府"),
+  osaka: n("Osaka", "大阪府", "大阪府"),
+  hyogo: n("Hyogo", "兵库县", "兵庫縣"),
+  nara: n("Nara", "奈良县", "奈良縣"),
+  wakayama: n("Wakayama", "和歌山县", "和歌山縣"),
+  tottori: n("Tottori", "鸟取县", "鳥取縣"),
+  shimane: n("Shimane", "岛根县", "島根縣"),
+  okayama: n("Okayama", "冈山县", "岡山縣"),
+  hiroshima: n("Hiroshima", "广岛县", "廣島縣"),
+  yamaguchi: n("Yamaguchi", "山口县", "山口縣"),
+  tokushima: n("Tokushima", "德岛县", "德島縣"),
+  kagawa: n("Kagawa", "香川县", "香川縣"),
+  ehime: n("Ehime", "爱媛县", "愛媛縣"),
+  kochi: n("Kochi", "高知县", "高知縣"),
+  fukuoka: n("Fukuoka", "福冈县", "福岡縣"),
+  saga: n("Saga", "佐贺县", "佐賀縣"),
+  nagasaki: n("Nagasaki", "长崎县", "長崎縣"),
+  kumamoto: n("Kumamoto", "熊本县", "熊本縣"),
+  oita: n("Oita", "大分县", "大分縣"),
+  miyazaki: n("Miyazaki", "宫崎县", "宮崎縣"),
+  kagoshima: n("Kagoshima", "鹿儿岛县", "鹿兒島縣"),
+  okinawa: n("Okinawa", "冲绳县", "沖繩縣"),
+};

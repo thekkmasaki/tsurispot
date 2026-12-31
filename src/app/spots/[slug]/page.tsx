@@ -101,6 +101,7 @@ import { CatchReportForm } from "@/components/spots/catch-report-form";
 import { CatchlogFormPromo } from "@/components/promo/catchlog-promo";
 import { getSpotContributionsAsync } from "@/lib/data/spot-contributions";
 import { SpotContributionList } from "@/components/spots/spot-contribution-list";
+import { FacilityOwnerNote } from "@/components/spots/facility-owner-note";
 import { SpotEeatFooter } from "@/components/spots/spot-eeat-footer";
 import { LastConfirmedLabel, LastConfirmedNote } from "@/components/spots/last-confirmed-label";
 import { getLastConfirmedMonths } from "@/lib/data/last-confirmed-catch";
@@ -1004,7 +1005,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
       {/* 釣り禁止の告知はファーストビューに出す。広告より前に置く。 */}
       {spot.fishingBan && (
         <div className="mt-4">
-          <FishingBanNotice ban={spot.fishingBan} spotName={spot.name} />
+          <FishingBanNotice ban={spot.fishingBan} spot={spot} />
         </div>
       )}
       {spot.fishingLimit && !fullBan && (
@@ -2178,6 +2179,11 @@ export default async function SpotDetailPage({ params }: PageProps) {
           );
         })()}
       </CollapsibleSection>
+
+      {/* 折りたたみの中に入れると施設の方が見つけられないので、外に出す */}
+      {(spot.isManagedPond || spot.managementInfo?.organizationName) && (
+        <FacilityOwnerNote spotSlug={spot.slug} spotName={spot.name} />
+      )}
 
       {/* モバイル広告C: 関連スポット一覧の後・FAQ の前（以前は関連コラムの後。フッター前広告との間隔を空けるため上げた） */}
       <div className="lg:hidden my-6"><NativeAdBreak media={AD_MEDIA_MOBILE} /></div>

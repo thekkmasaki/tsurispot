@@ -1,10 +1,11 @@
-import Link from "next/link";
 import { Ban, AlertTriangle, ExternalLink, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { getSpotBySlug } from "@/lib/data/spots";
-import type { FishingBan } from "@/types";
+import { TrackedSpotLink } from "@/components/spots/tracked-spot-link";
+import { pickBanAlternatives } from "@/lib/ban-alternatives";
+import { recommendableSpots } from "@/lib/data/spots";
+import type { FishingBan, FishingSpot } from "@/types";
 import { banShortLabel, isUnofficialBan } from "@/lib/fishing-ban-label";
 
 /** "2026-08-17" → "2026年8月17日" */
@@ -32,16 +33,15 @@ function hostOf(url: string): string {
  */
 export function FishingBanNotice({
   ban,
-  spotName,
+  spot,
 }: {
   ban: FishingBan;
-  spotName: string;
+  spot: FishingSpot;
 }) {
+  const spotName = spot.name;
   const isFull = ban.scope === "full";
   const unofficial = isUnofficialBan(ban);
-  const alternatives = (ban.alternativeSpotSlugs ?? [])
-    .map((slug) => getSpotBySlug(slug))
-    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const alternatives = pickBanAlternatives(spot, recommendableSpots);
 
   return (
     <Card
@@ -134,22 +134,40 @@ export function FishingBanNotice({
 
         {alternatives.length > 0 && (
           <div className="mt-4 rounded-md bg-white/70 p-3">
-            <p className="mb-2 text-sm font-semibold text-slate-800">
-              近くの釣りができるスポット
+            <p className="text-sm font-semibold text-slate-800">
+              近くの別の釣り場（禁止の情報が登録されていない場所）
             </p>
-            <ul className="space-y-1.5">
-              {alternatives.map((spot) => (
-                <li key={spot.slug}>
-                  <Link
-                    href={`/spots/${spot.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900"
-                  >
-                    <MapPin className="size-4 shrink-0" />
-                    {spot.name}
-                  </Link>
-                </li>
-              ))}
+            <ul className="mt-1.5 divide-y divide-slate-200">
+              {alternatives.map(({ spot: alt, distanceKm, staffed }, i) => {
+                const notes = [
+                  `約${distanceKm < 10 ? distanceKm.toFixed(1) : Math.round(distanceKm)}km`,
+                  alt.region.prefecture !== spot.region.prefecture && alt.region.prefecture,
+                  staffed && "管理者のいる施設",
+                  alt.hasToilet && "トイレあり",
+                ].filter(Boolean);
+                return (
+                  <li key={alt.slug}>
+                    <TrackedSpotLink
+                      href={`/spots/${alt.slug}`}
+                      contentType="nearby_spot"
+                      itemId={alt.slug}
+                      linkPlacement="spot_ban_alternative"
+                      position={i}
+                      className="flex min-h-[44px] items-center gap-1.5 py-1.5 text-sm text-blue-700 hover:text-blue-900"
+                    >
+                      <MapPin className="size-4 shrink-0" aria-hidden="true" />
+                      <span>
+                        <span className="font-medium underline underline-offset-2">{alt.name}</span>
+                        <span className="ml-2 text-xs text-slate-600">{notes.join("・")}</span>
+                      </span>
+                    </TrackedSpotLink>
+                  </li>
+                );
+              })}
             </ul>
+            <p className="mt-1.5 text-xs text-slate-600">
+              釣りができることを保証するものではありません。現地の看板と案内に従ってください。
+            </p>
           </div>
         )}
 
