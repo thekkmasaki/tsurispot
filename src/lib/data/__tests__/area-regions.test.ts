@@ -3,9 +3,12 @@ import { AREA_GUIDE_REDIRECTS, AREA_NAME_DEFS, MUNICIPALITY_NICKNAMES } from "..
 import {
   AREA_LIMITS,
   areaDisplayName,
+  getAreaChildren,
   getAreaNamesForSpot,
   getAreaPicks,
   getAreaRegion,
+  getExtraPrefectureRegions,
+  getHubOverlaps,
   getNearbyAreas,
   getParentAreas,
   isInMunicipality,
@@ -214,5 +217,28 @@ describe("一覧・転送・市の見出し", () => {
       expect(g, key).toBeDefined();
       expect(getAreaMunicipalityName(g!.slug)).toBe(name);
     }
+  });
+});
+
+describe("表の数と全体の数", () => {
+  it("市町村の行を足すと、ページ全体の数と同じになる", () => {
+    for (const d of LEAVES) {
+      const r = getAreaRegion(d.slug)!;
+      const sum = r.municipalities.reduce((n, m) => n + m.spots.length, 0);
+      expect(sum, d.slug).toBe(r.spots.length);
+    }
+  });
+
+  it("地域の行を足して全体より多い分は、両方に入ると説明した数と同じになる", () => {
+    for (const d of HUBS) {
+      const rows = [...getAreaChildren(d), ...getExtraPrefectureRegions(d).map((e) => e.region)];
+      const sum = rows.reduce((n, r) => n + r.spots.length, 0);
+      const explained = getHubOverlaps(d).reduce((n, o) => n + o.count * (o.names.length - 1), 0);
+      expect(sum - explained, d.slug).toBe(getAreaRegion(d.slug)!.spots.length);
+    }
+  });
+
+  it("どの釣り場も、同じ親ページの中では3つ以上の地域に入らない（説明文が2つの地域と書いているため）", () => {
+    for (const d of HUBS) for (const o of getHubOverlaps(d)) expect(o.names.length, d.slug).toBe(2);
   });
 });

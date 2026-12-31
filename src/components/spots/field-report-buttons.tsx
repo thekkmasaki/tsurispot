@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Ban, Car, Check, Fish } from "lucide-react";
+import { Ban, Camera, Car, Check, Fish } from "lucide-react";
 import { trackFieldReport } from "@/lib/analytics";
 import { FIELD_REPORT_LABELS, type FieldReportKind } from "@/lib/field-report";
 import { cn } from "@/lib/utils";
@@ -83,6 +83,15 @@ export function FieldReportButtons({ spotSlug, kinds }: { spotSlug: string; kind
       <p role="status" className="mt-2 text-xs text-emerald-700 empty:hidden">
         {done.length > 0 ? "報告を受け取りました。ありがとうございます。" : ""}
       </p>
+      {done.length > 0 && (
+        <a
+          href="#spot-photo-upload"
+          className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline"
+        >
+          <Camera className="size-4 shrink-0" aria-hidden="true" />
+          {done.includes("ban_sign") ? "看板の写真があれば載せる（ログインが必要）" : "足場や駐車場の写真があれば載せる（ログインが必要）"}
+        </a>
+      )}
       {error && (
         <p role="alert" className="mt-2 text-xs text-red-600">
           {error}

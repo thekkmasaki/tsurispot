@@ -15,6 +15,7 @@ import {
   getAreaPicks,
   getAreaRegion,
   getExtraPrefectureRegions,
+  getHubOverlaps,
   getNearbyAreas,
   getParentAreas,
   summarizeForHub,
@@ -197,6 +198,7 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
   const isHub = def.kind === "hub";
   const children = getAreaChildren(def);
   const extras = getExtraPrefectureRegions(def);
+  const overlaps = getHubOverlaps(def);
   const picks = getAreaPicks(r);
   const parents = getParentAreas(slug);
   const nearby = getNearbyAreas(slug);
@@ -417,6 +419,13 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
               </tbody>
             </table>
           </div>
+          {overlaps.length > 0 && (
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              2つの地域に入る釣り場があります（
+              {overlaps.map((o) => `${o.names.join("と")}に${o.count}か所`).join("、")}
+              ）。両方の行で数えているので、表の数を足すと全体の{spots.length}か所より多くなります。
+            </p>
+          )}
         </section>
 
         {picks.length > 0 && (
