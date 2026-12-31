@@ -40,6 +40,9 @@ jobs:
         run: npm ci
 
       - name: 型チェック
+        env:
+          # 釣り場のデータが増え、既定の上限ではメモリ不足で止まることがある（2026-12-31、exit 134）
+          NODE_OPTIONS: "--max-old-space-size=8192"
         run: npx tsc --noEmit
 
       - name: Lint
