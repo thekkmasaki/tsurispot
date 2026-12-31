@@ -232,6 +232,11 @@ export function WindShelterClient({ prefectures }: { prefectures: PrefectureOpti
   // 自分で風向きを選んでいる間は、予報は使わない
   const day = direction ? null : date && dates.includes(date) ? date : (dates[0] ?? null);
   const areaDays = useMemo(() => (forecast && day ? areaDaysOn(forecast, day) : []), [forecast, day]);
+  // 風向きを自分で選ぶ使い方では予報で候補を外さないので、荒れる日があることを別に伝える
+  const roughDates = useMemo(
+    () => (forecast ? dates.filter((d) => areaDaysOn(forecast, d).some((a) => a.tooRough)) : []),
+    [forecast, dates],
+  );
   const result = useMemo(() => {
     if (!current) return null;
     if (direction) return spotsForDirection(current.payload.spots, direction);
@@ -345,6 +350,16 @@ export function WindShelterClient({ prefectures }: { prefectures: PrefectureOpti
                 安全を保証するものではありません。波・うねり・突風は地形では防げません。出かける前に警報・注意報と波の予報を確かめ、現地で危ないと感じたら引き返してください。
               </p>
 
+              {direction && roughDates.length > 0 && (
+                <p className="mt-2 flex items-start gap-1.5 rounded-md bg-amber-50 p-2 text-xs leading-relaxed text-amber-950">
+                  <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                  <span>
+                    {roughDates.map((d) => dayLabel(d, current.today)).join("、")}
+                    は、強い風かしけの予報の地域があります。上の日にちを押して、行く地域の予報を確かめてください。
+                  </span>
+                </p>
+              )}
+
               {result.sheltered.length + result.fromLand.length > 0 && (
                 <button
                   type="button"
@@ -375,7 +390,9 @@ export function WindShelterClient({ prefectures }: { prefectures: PrefectureOpti
                     ? "県内のすべての地域で強い風かしけの予報のため、釣り場は出していません。日を改めてください。"
                     : someRough
                       ? "強い風かしけの予報の地域を除くと、当てはまる釣り場はありませんでした。"
-                      : "当てはまる釣り場は見つかりませんでした。別の日や、となりの県も見てみてください。"}
+                      : direction
+                        ? "当てはまる釣り場は見つかりませんでした。となりの県も見てみてください。"
+                        : "当てはまる釣り場は見つかりませんでした。時間で風向きが変わる予報のときは、上の「風向きを自分で選ぶ」で、釣りをする時間の風向きから探せます。"}
                 </p>
               )}
 
