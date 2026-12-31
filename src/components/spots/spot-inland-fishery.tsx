@@ -2,12 +2,12 @@ import { Ticket, CalendarRange, ScrollText, ExternalLink, Info } from "lucide-re
 import { Card, CardContent } from "@/components/ui/card";
 import type { SpotInlandFishery } from "@/lib/data/inland-fishery";
 
-/** 出典リンクの表示名。同じ県のサイトの別資料が並んでも区別できるよう、PDF はファイル名も出す */
+/** 出典リンクの表示名。同じ県のサイトの別資料が並んでも区別できるよう、PDF はファイル名も出す（日本語のファイル名は読める字に戻す） */
 function hostOf(url: string): string {
   try {
     const u = new URL(url);
     const host = u.hostname.replace(/^www\./, "");
-    const file = u.pathname.split("/").pop() ?? "";
+    const file = decodeURIComponent(u.pathname.split("/").pop() ?? "");
     return /\.pdf$/i.test(file) ? `${host}（${file}）` : host;
   } catch {
     return url;
@@ -20,10 +20,10 @@ function SourceLink({ href, children }: { href: string; children: React.ReactNod
       href={href}
       target="_blank"
       rel="noopener noreferrer nofollow"
-      className="inline-flex items-center gap-0.5 text-muted-foreground underline-offset-2 hover:underline"
+      className="inline-flex max-w-full items-center gap-0.5 text-muted-foreground underline-offset-2 hover:underline"
     >
-      {children}
-      <ExternalLink className="size-3" />
+      <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
+      <ExternalLink className="size-3 shrink-0" />
     </a>
   );
 }
@@ -38,7 +38,7 @@ export function SpotInlandFisheryCard({ fishery }: { fishery: SpotInlandFishery 
       <Card className="border-sky-200 bg-sky-50/40">
         <CardContent className="flex items-start gap-2 p-4 text-sm sm:p-5">
           <Info className="mt-0.5 size-4 shrink-0 text-sky-600" />
-          <div className="space-y-1">
+          <div className="min-w-0 space-y-1">
             <p className="font-bold">内水面の漁協の遊漁券は不要な場所です</p>
             <p className="text-xs text-muted-foreground sm:text-sm">{fishery.link.reason.text}</p>
             <p className="text-xs">
@@ -58,8 +58,8 @@ export function SpotInlandFisheryCard({ fishery }: { fishery: SpotInlandFishery 
       <CardContent className="space-y-3 p-4 sm:p-5">
         <div className="flex items-start gap-2">
           <Ticket className="mt-0.5 size-5 shrink-0 text-emerald-600" />
-          <div>
-            <p className="text-sm font-bold sm:text-base">遊漁券が必要です（{coop.shortName}{coop.withoutFisheryRight ? "が管理する釣り場" : "の漁業権の区域"}）</p>
+          <div className="min-w-0">
+            <p className="text-sm font-bold sm:text-base">{link.riverFishOnly && "川の魚を釣るときは、"}遊漁券が必要です（{coop.shortName}{coop.withoutFisheryRight ? "が管理する釣り場" : "の漁業権の区域"}）</p>
             <p className="text-xs text-muted-foreground sm:text-sm">
               管轄：
               <a href={coop.officialUrl} target="_blank" rel="noopener noreferrer nofollow" className="font-medium text-primary hover:underline">
