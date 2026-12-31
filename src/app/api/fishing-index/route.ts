@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { getSpotBySlug } from "@/lib/data/spots";
-import { fetchSpotForecast, type SpotForecast } from "@/lib/weather/open-meteo";
+import { toDayDigests } from "@/lib/weather/day-digest";
+import { fetchSpotWeather } from "@/lib/weather/jma-forecast";
 import {
   calcFishingIndex,
   type FishingIndexResult,
@@ -40,7 +41,7 @@ interface SpotIndexPayload {
   slug: string;
   name: string;
   prefecture: string;
-  /** 7日分のスコア（天気取得失敗時は null） */
+  /** 今日と明日のスコア（天気取得失敗時は空） */
   scores: (number | null)[];
   dates: string[];
   today: FishingIndexResult | null;
@@ -66,7 +67,7 @@ function sanitizeSlugs(input: unknown, cap: number): string[] {
 }
 
 export async function POST(request: Request) {
-  // 認証不要APIかつ外部API(Open-Meteo)への増幅があるため、IPレート制限をかける
+  // 認証不要APIかつ外部（気象庁）への問い合わせがあるため、IPレート制限をかける
   // （通常利用はクライアントの30分sessionStorageキャッシュで1回/30分）
   if (!(await checkRateLimit(getClientIp(request), "FISHING_INDEX", 30, 600))) {
     return NextResponse.json(
@@ -101,36 +102,26 @@ export async function POST(request: Request) {
     return NextResponse.json({ spots: [], clusters: [], dates: [] });
   }
 
-  // 座標は2桁丸めで正規化してあるので、近接スポットは同一URL → Next fetch キャッシュ共有
-  const coordKey = (lat: number, lng: number) =>
-    `${lat.toFixed(2)},${lng.toFixed(2)}`;
-  const uniqueCoords = new Map<string, { lat: number; lng: number }>();
-  for (const s of spots) {
-    uniqueCoords.set(coordKey(s.latitude, s.longitude), {
-      lat: s.latitude,
-      lng: s.longitude,
-    });
-  }
-  const forecastByCoord = new Map<string, SpotForecast | null>();
-  await Promise.all(
-    Array.from(uniqueCoords.entries()).map(async ([key, c]) => {
-      forecastByCoord.set(key, await fetchSpotForecast(c.lat, c.lng));
+  // 予報は地域ごとに使い回すので、同じ地域の釣り場が並んでも問い合わせは増えない
+  const today = todayJST();
+  const digests = await Promise.all(
+    spots.map(async (spot) => {
+      const weather = await fetchSpotWeather(spot);
+      return weather ? toDayDigests(weather, spot.latitude, spot.longitude, today) : [];
     }),
   );
 
-  const payload: SpotIndexPayload[] = spots.map((spot) => {
-    const forecast = forecastByCoord.get(
-      coordKey(spot.latitude, spot.longitude),
-    );
+  const payload: SpotIndexPayload[] = spots.map((spot, i) => {
+    const days = digests[i];
     // 満干時刻は最寄り観測地点の気象庁データから。
     // フル表示スポット以外（湖・池・非河口の河川）には海の満干時刻を流さない（潮回りのみ）
     const tideCode =
       getTideDisplayMode(spot) === "full"
         ? (getTideStationForSpot(spot)?.code ?? null)
         : null;
-    if (!forecast || forecast.days.length === 0) {
+    if (days.length === 0) {
       // 天気APIが落ちていても潮回り・満干は手元データで出せるので返す
-      const t = getTideInfoForDate(tideCode, todayJST());
+      const t = getTideInfoForDate(tideCode, today);
       return {
         slug: spot.slug,
         name: spot.name,
@@ -147,16 +138,16 @@ export async function POST(request: Request) {
         },
       };
     }
-    const results = forecast.days.map((d) =>
+    const results = days.map((d) =>
       calcFishingIndex(getTideInfoForDate(tideCode, d.date), d),
     );
-    const closed = forecast.days.map((d) => isSpotClosedOn(spot, d.date));
+    const closed = days.map((d) => isSpotClosedOn(spot, d.date));
     return {
       slug: spot.slug,
       name: spot.name,
       prefecture: spot.region.prefecture,
       scores: results.map((r) => r.score),
-      dates: forecast.days.map((d) => d.date),
+      dates: days.map((d) => d.date),
       today: results[0] ?? null,
       weatherOk: true,
       ...(closed.some(Boolean)

@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { redis } from "@/lib/redis";
 import { getSpotBySlug } from "@/lib/data/spots";
-import { fetchSpotForecast } from "@/lib/weather/open-meteo";
+import { todayJST } from "@/lib/activity";
+import { toDayDigests } from "@/lib/weather/day-digest";
+import { fetchSpotWeather } from "@/lib/weather/jma-forecast";
 import { calcFishingIndex } from "@/lib/weather/fishing-index";
 import { getTideDisplayMode, getTideStationForSpot } from "@/lib/tide/nearest-station";
 import { getTideInfoForDate } from "@/lib/tide/tide-info";
@@ -95,8 +97,10 @@ export async function POST(req: NextRequest) {
     Array.from(allSlugs).map(async (slug) => {
       const spot = getSpotBySlug(slug);
       if (!spot) return;
-      const forecast = await fetchSpotForecast(spot.latitude, spot.longitude);
-      const today = forecast?.days[0];
+      const weather = await fetchSpotWeather(spot);
+      const today = weather
+        ? toDayDigests(weather, spot.latitude, spot.longitude, todayJST()).find((d) => d.date === todayJST())
+        : undefined;
       // 定休日の施設は「今日が勝負」と通知しない（score null = 判定対象外）
       if (!today || isSpotClosedOn(spot, today.date)) {
         scoreBySlug.set(slug, {

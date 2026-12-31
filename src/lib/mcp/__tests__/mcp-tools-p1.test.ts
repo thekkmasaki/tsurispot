@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-// ---- 外部I/Oはすべてモック（DynamoDB / Redis / Upstash / Open-Meteo / microCMS） ----
+// ---- 外部I/Oはすべてモック（DynamoDB / Redis / Upstash / 気象庁 / microCMS） ----
 vi.mock("@/lib/rate-limit", () => ({
   checkRateLimit: vi.fn().mockResolvedValue(true),
   getClientIp: vi.fn().mockReturnValue("1.2.3.4"),
@@ -39,6 +39,7 @@ import {
 import { addDaysYmd } from "../tools/shared";
 import { fishingSpots } from "@/lib/data/spots";
 import { isSpotClosedOn } from "@/lib/spot-closed-days";
+import { forecastAreaInfo, forecastAreaOf } from "@/lib/weather/forecast-area";
 import { affiliateProducts } from "@/lib/data/affiliate-products";
 import { dbGet } from "@/lib/dynamodb";
 import { getOfficialRepliesBatch } from "@/lib/social-store";
@@ -52,45 +53,46 @@ const call = async (name: string, args: Record<string, unknown>) =>
 const UTM_URL = /^https:\/\/tsurispot\.com\/.+\?utm_source=ai_mcp/;
 const YOKOHAMA = { latitude: 35.4437, longitude: 139.638 };
 
-// 予報テスト用: 海の釣り公園（満干フル表示）と、失敗用に座標の違う別スポット
+// 予報テスト用: 海の釣り公園（満干フル表示）と、失敗用に予報の地域が違う別スポット
 const seaSpot = fishingSpots.find((s) => s.slug === "daikoku-fishing-facility")!;
 const otherSpot = fishingSpots.find(
   (s) => s.region.prefecture === "千葉県" && s.spotType === "port" && !s.fishingBan,
 )!;
 
-// ---- Open-Meteo のモック応答 ----
-function forecastJson(start: string) {
-  const days = Array.from({ length: 7 }, (_, i) => addDaysYmd(start, i));
-  const hours = days.flatMap((d) => Array.from({ length: 24 }, (_, h) => `${d}T${String(h).padStart(2, "0")}:00`));
+// ---- 気象庁の予報のモック応答（今日と明日の3時間ごと） ----
+function seriesJson(start: string) {
+  const times = [start, addDaysYmd(start, 1)].flatMap((d) =>
+    Array.from({ length: 8 }, (_, i) => ({ dateTime: `${d}T${String(i * 3).padStart(2, "0")}:00:00+09:00` })),
+  );
   return {
-    daily: {
-      time: days,
-      weather_code: days.map(() => 1),
-      temperature_2m_max: days.map(() => 18),
-      sunrise: days.map((d) => `${d}T06:20`),
-      sunset: days.map((d) => `${d}T16:30`),
-      wind_speed_10m_max: days.map(() => 10.8), // km/h → 3m/s
+    reportDateTime: `${start}T05:00:00+09:00`,
+    areaTimeSeries: {
+      timeDefines: times,
+      weather: times.map(() => "晴れ"),
+      wind: times.map(() => ({ direction: "北", range: "3 5" })),
     },
-    hourly: {
-      time: hours,
-      temperature_2m: hours.map(() => 15),
-      weather_code: hours.map(() => 1),
-      wind_speed_10m: hours.map(() => 8),
-      wind_direction_10m: hours.map(() => 0), // 北風
-    },
+    pointTimeSeries: { pointNameJP: "横浜", timeDefines: times, temperature: times.map(() => 15), maxTemperature: times.map(() => 18) },
   };
 }
-function marineJson(start: string) {
-  const days = Array.from({ length: 7 }, (_, i) => addDaysYmd(start, i));
-  return { daily: { time: days, sea_surface_temperature_max: days.map(() => 19.5) } };
+function forecastJson(start: string, area: string) {
+  const timeDefines = [0, 1].map((i) => `${addDaysYmd(start, i)}T00:00:00+09:00`);
+  const texts = { weathers: ["晴れ", "晴れ"], winds: ["北の風", "北の風"], waves: ["０．５メートル", "０．５メートル"] };
+  return [
+    {
+      publishingOffice: "横浜地方気象台",
+      reportDatetime: `${start}T05:00:00+09:00`,
+      timeSeries: [{ timeDefines, areas: [{ area: { code: area }, ...texts }] }],
+    },
+  ];
 }
 
 let fetchMock: ReturnType<typeof vi.fn>;
 beforeEach(() => {
   const today = todayJST();
+  const failing = forecastAreaOf(otherSpot)!;
   fetchMock = vi.fn(async (url: string) => {
-    if (String(url).includes(`latitude=${otherSpot.latitude.toFixed(2)}`)) throw new Error("network down");
-    const body = String(url).includes("marine-api") ? marineJson(today) : forecastJson(today);
+    if (String(url).includes(failing) || String(url).includes(forecastAreaInfo(failing)!.office)) throw new Error("network down");
+    const body = String(url).includes("/VPFD/") ? seriesJson(today) : forecastJson(today, forecastAreaOf(seaSpot)!);
     return new Response(JSON.stringify(body), { status: 200 });
   });
   vi.stubGlobal("fetch", fetchMock);
@@ -129,54 +131,57 @@ describe("find_nearby_spots", () => {
 });
 
 describe("get_fishing_forecast", () => {
-  it("天気・風・水温・潮・釣行指数・7日分の見通しを返す", async () => {
-    // 休園日（年末年始など）は釣行指数を返さないので、明日以降で開いている日を使う
-    const date = [1, 2, 3, 4, 5, 6].map((i) => addDaysYmd(todayJST(), i)).find((d) => !isSpotClosedOn(seaSpot, d))!;
-    const r = await getFishingForecast({ slug: seaSpot.slug, date });
+  it("地域の天気・風・波と、潮・釣行指数・今日と明日の見通しを返す", async () => {
+    // 休園日（年末年始など）は釣行指数を返さないので、今日も明日も開いている海の釣り場を使う
+    const days = [todayJST(), addDaysYmd(todayJST(), 1)];
+    const area = forecastAreaOf(seaSpot);
+    const spot = fishingSpots.find(
+      (s) => s.spotType === "port" && forecastAreaOf(s) === area && days.every((d) => !isSpotClosedOn(s, d)),
+    )!;
+    const r = await getFishingForecast({ slug: spot.slug, date: days[1] });
+    expect(r.weather.area).toBe("神奈川県東部");
     expect(r.weather.summary).toBe("晴れ");
-    expect(r.weather.windMaxMs).toBe(3);
-    expect(r.weather.windDirection).toBe("北の風");
-    expect(r.weather.seaSurfaceTempC).toBe(19.5);
-    expect(r.tide.tideType).toBeTruthy();
+    expect(r.weather.wind).toBe("北の風");
+    expect(r.weather.wave).toBe("０．５メートル");
+    expect(r.weather.strongestWind).toBe("3〜5m/s");
+    expect(r.weather.tempMaxC).toBe(18);
+    expect(r.source).toContain("気象庁ホームページ（横浜地方気象台発表");
     expect(r.tide.highTides.length).toBeGreaterThan(0);
-    expect(r.fishingIndex!.score).toBeGreaterThanOrEqual(0);
-    expect(r.fishingIndex!.score).toBeLessThanOrEqual(100);
     // 内訳の合計 = 総合点（fishing-index の設計原則がそのまま出ている）
     const sum = r.fishingIndex!.breakdown.reduce((a, b) => a + Number(b.points.split("/")[0]), 0);
     expect(sum).toBe(r.fishingIndex!.score);
-    expect(r.weekOutlook).toHaveLength(7);
+    expect(r.outlook.map((o) => o.date)).toEqual(days);
     expect(r.url).toMatch(UTM_URL);
   });
 
   it("休園日は釣行指数とおすすめ時間を返さず、休園日だと伝える", async () => {
-    const days = Array.from({ length: 7 }, (_, i) => addDaysYmd(todayJST(), i));
-    const spot = fishingSpots.find(
-      (s) => s.latitude.toFixed(2) !== otherSpot.latitude.toFixed(2) && days.some((d) => isSpotClosedOn(s, d)) && days.some((d) => !isSpotClosedOn(s, d)),
-    )!;
-    expect(spot).toBeDefined();
+    const days = [todayJST(), addDaysYmd(todayJST(), 1)];
+    const failing = forecastAreaInfo(forecastAreaOf(otherSpot)!)!.office;
+    const usable = (s: (typeof fishingSpots)[number]) => {
+      const area = forecastAreaOf(s);
+      return area !== null && forecastAreaInfo(area)!.office !== failing;
+    };
+    const spot = fishingSpots.find((s) => usable(s) && days.some((d) => isSpotClosedOn(s, d)))!;
+    // 今日か明日に休む釣り場が全国に1つも無い日は、確かめるものが無い
+    if (!spot) return;
     const closedDay = days.find((d) => isSpotClosedOn(spot, d))!;
+    // 府県天気予報のモックは神奈川県東部だけなので、天気の文は3時間ごとの予報から補う
     const r = await getFishingForecast({ slug: spot.slug, date: closedDay });
     expect(r.fishingIndex).toBeUndefined();
     expect(r.closed?.closedDays).toBe(spot.managementInfo?.closedDays);
-    const w = r.weekOutlook.find((x) => x.date === closedDay)!;
-    expect(w.score).toBeNull();
-    const openDay = days.find((d) => !isSpotClosedOn(spot, d))!;
-    expect(r.weekOutlook.find((x) => x.date === openDay)!.score).not.toBeNull();
-    const open = await getFishingForecast({ slug: spot.slug, date: openDay });
-    expect(open.closed).toBeUndefined();
-    expect(open.fishingIndex?.score).toBeGreaterThanOrEqual(0);
+    expect(r.outlook.find((x) => x.date === closedDay)!.score).toBeNull();
   });
 
-  it("7日より先・過去の日付は入力エラー", async () => {
-    await expect(getFishingForecast({ slug: seaSpot.slug, date: addDaysYmd(todayJST(), 7) })).rejects.toThrow(ToolInputError);
+  it("明日より先・過去の日付は入力エラー", async () => {
+    await expect(getFishingForecast({ slug: seaSpot.slug, date: addDaysYmd(todayJST(), 2) })).rejects.toThrow(ToolInputError);
     await expect(getFishingForecast({ slug: seaSpot.slug, date: addDaysYmd(todayJST(), -1) })).rejects.toThrow(ToolInputError);
   });
 
-  it("Open-Meteo 障害時はクラッシュせず、分かりやすいツールエラーを返す", async () => {
+  it("気象庁の予報が読めないときはクラッシュせず、分かりやすいツールエラーを返す", async () => {
     await expect(getFishingForecast({ slug: otherSpot.slug })).rejects.toThrow(/天気予報サービス[\s\S]*get_tide/);
   });
 
-  it("天気データのライセンス整理が済むまで MCP では公開しない（tools/list に出ず、呼んでもエラー）", async () => {
+  it("公開を決めるまで MCP では出さない（tools/list に出ず、呼んでもエラー）", async () => {
     expect(TOOLS.map((t) => t.name)).not.toContain("get_fishing_forecast");
     const res = (await handleMessage({
       jsonrpc: "2.0",

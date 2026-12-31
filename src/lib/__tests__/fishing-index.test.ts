@@ -1,27 +1,23 @@
 import { describe, it, expect } from "vitest";
 import { calcFishingIndex, fishingIndexLabel } from "@/lib/weather/fishing-index";
-import type { DayWeatherDigest } from "@/lib/weather/open-meteo";
-import type { HourlyWeatherData, TideInfo } from "@/lib/weather/calculations";
+import type { DayWeatherDigest } from "@/lib/weather/day-digest";
+import type { HourCondition, TideInfo } from "@/lib/weather/calculations";
 
-function hourly(code = 1, windKmh = 10): HourlyWeatherData[] {
-  return Array.from({ length: 24 }, () => ({
-    temp: 28,
-    weatherCode: code,
-    windSpeed: windKmh,
-    windDirection: 180,
-  }));
+function hourly(wet = false, windMin = 0, windMax: number | null = 2): HourCondition[] {
+  return Array.from({ length: 24 }, () => ({ wet, windMin, windMax }));
 }
 
 function day(overrides: Partial<DayWeatherDigest> = {}): DayWeatherDigest {
   return {
     date: "2026-08-16",
-    weatherCode: 1,
+    weather: "晴れ",
+    kind: "sun",
     tempMax: 30,
-    windMaxMs: 2.5,
+    windMin: 0,
+    windMax: 2,
     sunrise: "05:00",
     sunset: "18:30",
     hourly: hourly(),
-    seaTempC: 24,
     ...overrides,
   };
 }
@@ -45,9 +41,9 @@ describe("calcFishingIndex", () => {
   it("内訳の合計が必ず総合点に一致する（③の信頼性の要）", () => {
     for (const d of [
       day(),
-      day({ seaTempC: null }),
-      day({ weatherCode: 61, windMaxMs: 8, tempMax: 35 }),
-      day({ weatherCode: 95, windMaxMs: 12, seaTempC: 30 }),
+      day({ tempMax: null }),
+      day({ weather: "雨", kind: "rain", windMin: 6, windMax: 9, tempMax: 35 }),
+      day({ weather: "雨 で 雷を伴う", kind: "thunder", windMin: 20, windMax: null }),
     ]) {
       const r = calcFishingIndex(tide(), d);
       const sum = r.breakdown.reduce((a, b) => a + b.value, 0);
@@ -59,27 +55,17 @@ describe("calcFishingIndex", () => {
     const good = calcFishingIndex(tide(), day());
     const bad = calcFishingIndex(
       tide(),
-      day({ weatherCode: 95, windMaxMs: 15, tempMax: 36, seaTempC: 31 }),
+      day({ kind: "thunder", windMin: 15, windMax: 19, tempMax: 36 }),
     );
     expect(good.score).toBeGreaterThan(bad.score);
     expect(good.score).toBeLessThanOrEqual(100);
     expect(bad.score).toBeGreaterThanOrEqual(0);
   });
 
-  it("水温が取れないと配点プロファイルが切り替わる（天気が20点満点になる）", () => {
-    const marine = calcFishingIndex(tide(), day());
-    const inland = calcFishingIndex(tide(), day({ seaTempC: null }));
-    expect(marine.profile).toBe("marine");
-    expect(marine.breakdown).toHaveLength(5);
-    expect(inland.profile).toBe("no-sea-temp");
-    expect(inland.breakdown).toHaveLength(4);
-    const weatherRow = inland.breakdown.find((b) => b.key === "weather")!;
-    expect(weatherRow.max).toBe(20);
-    // どちらのプロファイルも満点は100
-    const maxSum = (r: typeof marine) =>
-      r.breakdown.reduce((a, b) => a + b.max, 0);
-    expect(maxSum(marine)).toBe(100);
-    expect(maxSum(inland)).toBe(100);
+  it("配点は4項目で、満点は100", () => {
+    const r = calcFishingIndex(tide(), day());
+    expect(r.breakdown.map((b) => b.key)).toEqual(["tide", "twilight", "wind", "weather"]);
+    expect(r.breakdown.reduce((a, b) => a + b.max, 0)).toBe(100);
   });
 
   it("潮回りのスコアが潮の配点に反映される（大潮35点・長潮7点）", () => {
@@ -104,25 +90,28 @@ describe("calcFishingIndex", () => {
 
   it("マヅメ帯の雨で減点される", () => {
     const rainMorning = hourly();
-    for (let h = 4; h <= 6; h++) rainMorning[h].weatherCode = 61;
+    for (let h = 4; h <= 6; h++) rainMorning[h].wet = true;
     const r = calcFishingIndex(tide(), day({ hourly: rainMorning }));
     const tw = r.breakdown.find((b) => b.key === "twilight")!;
     expect(tw.value).toBe(20);
     expect(tw.reason).toContain("朝マヅメが雨予報");
   });
 
-  it("風は無風20点から線形減点", () => {
-    const calm = calcFishingIndex(tide(), day({ windMaxMs: 0 }));
-    const windy = calcFishingIndex(tide(), day({ windMaxMs: 12 }));
-    expect(calm.breakdown.find((b) => b.key === "wind")!.value).toBe(20);
-    expect(windy.breakdown.find((b) => b.key === "wind")!.value).toBe(0);
+  it("風は予報の幅で段階的に減点し、幅のまま見せる", () => {
+    const wind = (windMin: number, windMax: number | null) =>
+      calcFishingIndex(tide(), day({ windMin, windMax })).breakdown.find((b) => b.key === "wind")!;
+    expect([wind(0, 2), wind(3, 5), wind(6, 9), wind(10, 14), wind(20, null)].map((w) => w.value)).toEqual([20, 12, 5, 0, 0]);
+    expect(wind(6, 9).label).toContain("6〜9m/s");
+    expect(wind(20, null).label).toContain("20m/s以上");
+    expect(wind(15, 19).reason).toContain("中止");
   });
 
-  it("hourly 24時間分があればベスト時間帯を返す", () => {
-    const r = calcFishingIndex(tide(), day());
-    expect(r.best).not.toBeNull();
-    const none = calcFishingIndex(tide(), day({ hourly: [] }));
-    expect(none.best).toBeNull();
+  it("予報の無い時間はベスト時間帯に選ばない", () => {
+    const fromNoon = hourly().map((h, i) => (i < 12 ? null : h));
+    const r = calcFishingIndex(tide(), day({ hourly: fromNoon }));
+    expect(r.best!.startHour).toBeGreaterThanOrEqual(12);
+    expect(calcFishingIndex(tide(), day({ hourly: hourly().map(() => null) })).best).toBeNull();
+    expect(calcFishingIndex(tide(), day({ hourly: [] })).best).toBeNull();
   });
 });
 
