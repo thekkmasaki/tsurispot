@@ -585,7 +585,6 @@ export const spotFacilityOverrides: Record<string, SpotFacilityOverride> = {
     latitude: 32.905,
     longitude: 131.327,
     isFree: false,
-    feeDetail: "大野川水系は大野川漁協（大分内共第3号）の漁業権区域。うなぎを除く全魚種 1日2,200円（大分県が掲載する遊漁規則）",
     managementInfo: {
       organizationName: "白水ため池（通称 白水ダム）: 富士緒井路土地改良区／遊漁: 大野川漁業協同組合",
       fishingFee: "うなぎを除く全魚種 1日2,200円",

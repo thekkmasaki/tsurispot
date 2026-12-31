@@ -127,11 +127,11 @@ export const freshwaterSpotsAdd4: FishingSpot[] = [
   },
   {
     id: "fw-543", name: "穴吹川上流", slug: "tokushima-anabukigawa-upper-stream",
-    description: "徳島県美馬市を流れる穴吹川の上流域。四国有数の清流として知られる透明度の高い流れで、3〜9月はアマゴをルアーやテンカラで狙う渓流釣り、6〜10月はアユの友釣りが楽しめる。水が澄むぶん魚の警戒心も強く、朝マヅメと夕マヅメの時間帯が勝負どころとなる。遊漁券は日券2,000円（穴吹川漁協）。河川敷に駐車スペースとトイレがあり、徳島道脇町ICから約30分。夏場は川遊びの利用者で賑わうため、釣りは早朝に済ませるのが現実的だ。美しい渓谷美の中で竿を出せる貴重なフィールドで、剣山方面への登山と組み合わせた遠征にも向く。",
+    description: "徳島県美馬市を流れる穴吹川の上流域。四国有数の清流として知られる透明度の高い流れで、3〜9月はアマゴをルアーやテンカラで狙う渓流釣り、6〜10月はアユの友釣りが楽しめる。水が澄むぶん魚の警戒心も強く、朝マヅメと夕マヅメの時間帯が勝負どころとなる。漁協の漁業権はなくなり、遊漁券はいらない。河川敷に駐車スペースとトイレがあり、徳島道脇町ICから約30分。夏場は川遊びの利用者で賑わうため、釣りは早朝に済ませるのが現実的だ。美しい渓谷美の中で竿を出せる貴重なフィールドで、剣山方面への登山と組み合わせた遠征にも向く。",
     latitude: 33.9689, longitude: 134.0342, address: "徳島県美馬市穴吹町口山",
     accessInfo: "徳島自動車道脇町ICから約30分。",
     region: lr("r5205"), spotType: "river", difficulty: "intermediate",
-    isFree: false, feeDetail: "遊漁券 大人2,000円（日券）",
+    isFree: true, feeDetail: "漁協の漁業権がなくなり、2026年の漁期から遊漁券はいりません",
     hasParking: true, parkingDetail: "河川敷駐車スペースあり",
     hasToilet: true, hasConvenienceStore: false, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: [],
@@ -144,7 +144,7 @@ export const freshwaterSpotsAdd4: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:30", springSunset: "18:25", summerSunrise: "04:55", summerSunset: "19:15", autumnSunrise: "05:40", autumnSunset: "17:15", winterSunrise: "06:55", winterSunset: "16:55", tip: "夏は川遊び客で混雑するため、釣りは早朝に済ませたい。" },
-    safetyLevel: "caution", safetyNotes: ["遊漁券必要（穴吹川漁協）", "夏場は川遊び客との共存に注意"],
+    safetyLevel: "caution", safetyNotes: ["夏場は川遊び客との共存に注意"],
   },
   {
     id: "fw-544", name: "由良川上流（美山町）", slug: "kyoto-yuragawa-miyama-stream",
@@ -208,7 +208,7 @@ export const freshwaterSpotsAdd4: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:45", springSunset: "18:30", summerSunrise: "05:15", summerSunset: "19:20", autumnSunrise: "05:55", autumnSunset: "17:20", winterSunrise: "07:10", winterSunset: "17:10", tip: "霧島連山の火山性地質で水質が独特。硫黄泉エリアは魚がいないので注意。" },
-    safetyLevel: "caution", safetyNotes: ["遊漁券必要（川内川漁協）", "火山活動情報に注意"],
+    safetyLevel: "caution", safetyNotes: ["遊漁券必要（川内川上流漁協）", "火山活動情報に注意"],
   },
   {
     id: "fw-547", name: "徳山ダム（徳山湖）", slug: "gifu-tokuyama-dam-lake",
@@ -386,7 +386,7 @@ export const freshwaterSpotsAdd4: FishingSpot[] = [
   },
   {
     id: "fw-555", name: "矢部川上流（八女市）", slug: "fukuoka-yabegawa-stream",
-    description: "矢部川上流は福岡県八女市の鮎釣り場です。八女茶の産地・星野村を流れる清流で、6〜10月は日中の友釣りでアユ、3〜9月は朝マヅメのルアーでヤマメが狙えます。4〜11月はウキ釣りでオイカワも手軽。入川には矢部川漁協の遊漁券（日券 大人1,500円）が必要で、増水時は入川禁止です。河川沿いに駐車スペースとトイレがあり、九州自動車道八女ICから約40分です。",
+    description: "矢部川上流は福岡県八女市の鮎釣り場です。八女茶の産地・星野村を流れる清流で、6〜10月は日中の友釣りでアユ、3〜9月は朝マヅメのルアーでヤマメが狙えます。4〜11月はウキ釣りでオイカワも手軽。入川には矢部川漁協の遊漁券が必要で、増水時は入川禁止です。河川沿いに駐車スペースとトイレがあり、九州自動車道八女ICから約40分です。",
     latitude: 33.2083, longitude: 130.7208, address: "福岡県八女市星野村",
     accessInfo: "九州自動車道八女ICから約40分。",
     region: lr("r5218"), spotType: "river", difficulty: "intermediate",
@@ -535,7 +535,7 @@ export const freshwaterSpotsAdd4: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:35", springSunset: "18:25", summerSunrise: "04:55", summerSunset: "19:15", autumnSunrise: "05:40", autumnSunset: "17:15", winterSunrise: "07:00", winterSunset: "16:55", tip: "蒜山ジャージーソフトクリームは釣行後の定番グルメ。高原の涼しさが魅力。" },
-    safetyLevel: "caution", safetyNotes: ["遊漁券必要（旭川漁協）", "熊出没の可能性あり"],
+    safetyLevel: "caution", safetyNotes: ["遊漁券必要（旭川北漁協）", "熊出没の可能性あり"],
   },
   {
     id: "fw-562", name: "面河川上流（面河渓）", slug: "ehime-omogogawa-upper-stream",
@@ -556,6 +556,6 @@ export const freshwaterSpotsAdd4: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:35", springSunset: "18:25", summerSunrise: "05:00", summerSunset: "19:15", autumnSunrise: "05:45", autumnSunset: "17:15", winterSunrise: "07:00", winterSunset: "17:00", tip: "石鎚山の清流は透明度が極めて高い。ステルスアプローチが必須。" },
-    safetyLevel: "caution", safetyNotes: ["遊漁券必要（面河漁協）", "渓谷部は足場が危険", "冬季は路面凍結に注意"],
+    safetyLevel: "caution", safetyNotes: ["遊漁券必要（面河川漁協）", "渓谷部は足場が危険", "冬季は路面凍結に注意"],
   },
 ];
