@@ -16,6 +16,7 @@ import { FUKUSHIMA_ENTRIES } from "./fukushima";
 // 茨城県
 import { IBARAKI_ENTRIES } from "./ibaraki";
 // 千葉県
+import { CHIBA_ENTRIES } from "./chiba";
 // 東京都
 import { TOKYO_ENTRIES } from "./tokyo";
 // 神奈川県
@@ -68,6 +69,7 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 茨城県
   ...IBARAKI_ENTRIES,
   // 千葉県
+  ...CHIBA_ENTRIES,
   // 東京都
   ...TOKYO_ENTRIES,
   // 神奈川県
