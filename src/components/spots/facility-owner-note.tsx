@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { contactHref } from "@/lib/contact-prefill";
 import { Building2 } from "lucide-react";
 
 /** 施設・管理者の方が、掲載内容を無料で直せる窓口への案内 */
@@ -14,7 +15,7 @@ export function FacilityOwnerNote({ spotSlug, spotName }: { spotSlug: string; sp
       </p>
       <Link
         prefetch={false}
-        href={`/contact?from=facility&spot=${encodeURIComponent(spotSlug)}`}
+        href={contactHref({ from: "facility", spot: spotSlug })}
         className="mt-2 inline-flex min-h-[44px] items-center rounded-lg border px-4 text-sm font-medium text-primary hover:bg-primary/5"
       >
         変更を連絡する

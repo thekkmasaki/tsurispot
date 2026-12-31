@@ -6,6 +6,7 @@ import { ClosedSpotPage, buildClosedSpotMetadata } from "@/components/spots/clos
 import { SpotCategoryBadge } from "@/components/spots/spot-category-badge";
 import { getSpotCategory, getSpotCategoryDetail } from "@/lib/spot-category";
 import Link from "next/link";
+import { contactHref } from "@/lib/contact-prefill";
 import nextDynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import {
@@ -64,6 +65,8 @@ import { SafetyWarning } from "@/components/spots/safety-warning";
 import { FieldReportSection } from "@/components/spots/field-report-section";
 import { AccessNotesNotice } from "@/components/spots/access-notes-notice";
 import { FishingBanNotice } from "@/components/spots/fishing-ban-notice";
+import { SameNameBanNotice } from "@/components/spots/same-name-ban-notice";
+import { findSameNameBans } from "@/lib/same-name-bans";
 import { FishingLimitNotice } from "@/components/spots/fishing-limit-notice";
 import { banShortLabel } from "@/lib/fishing-ban-label";
 import { isFullyBanned } from "@/lib/full-ban";
@@ -178,6 +181,7 @@ import {
   buildManagedMetaDescription,
   buildManagedLead,
   managedJsonLdExtras,
+  isParkingUnconfirmed,
 } from "@/lib/managed-pond";
 
 // Below-the-fold client components loaded lazily
@@ -527,6 +531,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
   const fishNames = spot.catchableFish.map((cf) => cf.fish.name).join("、");
 
   // 改善版FAQ（スポット固有の実用的アドバイス付き）
+  const sameNameBans = findSameNameBans(spot, fishingSpots);
   const improvedFaqs = generateImprovedFAQs(spot);
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -1009,6 +1014,11 @@ export default async function SpotDetailPage({ params }: PageProps) {
           <FishingBanNotice ban={spot.fishingBan} spot={spot} />
         </div>
       )}
+      {sameNameBans.length > 0 && (
+        <div className="mt-4">
+          <SameNameBanNotice spotName={spot.name} bans={sameNameBans} />
+        </div>
+      )}
       {spot.fishingLimit && !fullBan && (
         <div className="mt-4">
           <FishingLimitNotice limit={spot.fishingLimit} />
@@ -1303,7 +1313,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
               <p className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
                 この釣り場は現在釣りが禁止されているため、釣果報告は受け付けていません。
                 規制が解除されているなど情報に誤りがある場合は、
-                <Link prefetch={false} href={`/contact?category=spot-correction&spot=${slug}`} className="mx-1 underline underline-offset-2 hover:text-red-950">
+                <Link prefetch={false} href={contactHref({ category: "spot-correction", spot: slug })} className="mx-1 underline underline-offset-2 hover:text-red-950">
                   お問い合わせ
                 </Link>
                 からお知らせください。
@@ -1531,7 +1541,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           })()}
           <section>
             <h3 className="mb-4 flex items-center gap-2 text-lg font-bold"><ShoppingBag className="size-5" />持ち物チェックリスト</h3>
-            <PackingChecklist spotType={spot.spotType} hasConvenienceStore={spot.hasConvenienceStore} hasToilet={spot.hasToilet} hasFishingShop={spot.hasFishingShop} hasRentalRod={spot.hasRentalRod} difficulty={spot.difficulty} safetyLevel={spot.safetyLevel} isNightFishing={isNightFishing} />
+            <PackingChecklist facilitiesUnconfirmed={spot.isManagedPond} spotType={spot.spotType} hasConvenienceStore={spot.hasConvenienceStore} hasToilet={spot.hasToilet} hasFishingShop={spot.hasFishingShop} hasRentalRod={spot.hasRentalRod} difficulty={spot.difficulty} safetyLevel={spot.safetyLevel} isNightFishing={isNightFishing} />
           </section>
         </>}
         accessTab={<>
@@ -1554,7 +1564,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
                   <p className="text-sm text-muted-foreground">{spot.accessInfo}</p>
                 </div>
                 <Separator />
-                <ParkingGuideCard parkingGuide={spot.parkingGuide} hasParking={spot.hasParking} parkingDetail={spot.parkingDetail} spotName={spot.name} spotLatitude={spot.latitude} spotLongitude={spot.longitude} />
+                <ParkingGuideCard parkingGuide={spot.parkingGuide} hasParking={spot.hasParking} unconfirmed={isParkingUnconfirmed(spot)} parkingDetail={spot.parkingDetail} spotName={spot.name} spotLatitude={spot.latitude} spotLongitude={spot.longitude} />
                 <Separator />
                 {!fullBan && <div className="rounded-lg border border-sky-200 bg-sky-50 p-3">
                   <h4 className="mb-1 text-sm font-semibold text-sky-800"><Car className="mr-1 inline size-4" />レンタカーで行く</h4>
@@ -2200,7 +2210,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           previewText={`${faqJsonLd.mainEntity.length}件のQ&A`}
         >
           <div className="space-y-3">
-            {faqJsonLd.mainEntity.slice(0, 6).map((q: { name: string; acceptedAnswer: { text: string } }, i: number) => (
+            {faqJsonLd.mainEntity.slice(0, 7).map((q: { name: string; acceptedAnswer: { text: string } }, i: number) => (
               <Card key={i} className="gap-0 py-0">
                 <CardContent className="p-4">
                   <h3 className="mb-2 text-sm font-bold">

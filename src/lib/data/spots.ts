@@ -15,6 +15,10 @@ import { BENCHMARK_1226_LIMITS } from "./spot-ban-benchmark-1226";
 import { RIVERS_1231_LIMITS } from "./spot-ban-rivers-1231";
 import { RIVERS_TOCHIGI_TOKYO_LIMITS } from "./spot-ban-rivers-tochigi-tokyo";
 import { RIVERS_NAGANO_YAMANASHI_LIMITS } from "./spot-ban-rivers-nagano-yamanashi";
+import { RIVERS_WEST_LIMITS } from "./spot-ban-rivers-west";
+import { RIVERS_KANTO_TOKAI_LIMITS } from "./spot-ban-rivers-kanto-tokai";
+import { RIVERS_TOHOKU_S_LIMITS } from "./spot-ban-rivers-tohoku-s";
+import { RIVERS_TOHOKU_N_LIMITS } from "./spot-ban-rivers-tohoku-n";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
 import { spotAddressFixes } from "./spot-address-fixes";
@@ -327,7 +331,11 @@ function applyFishingLimits(spots: FishingSpot[]): FishingSpot[] {
       BENCHMARK_1226_LIMITS[spot.slug] ??
       RIVERS_1231_LIMITS[spot.slug] ??
       RIVERS_TOCHIGI_TOKYO_LIMITS[spot.slug] ??
-      RIVERS_NAGANO_YAMANASHI_LIMITS[spot.slug];
+      RIVERS_NAGANO_YAMANASHI_LIMITS[spot.slug] ??
+      RIVERS_WEST_LIMITS[spot.slug] ??
+      RIVERS_KANTO_TOKAI_LIMITS[spot.slug] ??
+      RIVERS_TOHOKU_S_LIMITS[spot.slug] ??
+      RIVERS_TOHOKU_N_LIMITS[spot.slug];
     if (!limit) return spot;
     if (!limit.forbidden?.includes("night")) return { ...spot, fishingLimit: limit };
     // 夜に入れない場所で「夜 20:00〜23:00」や夜釣りの心得を出さない

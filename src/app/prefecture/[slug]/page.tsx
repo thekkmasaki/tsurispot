@@ -404,7 +404,7 @@ export default async function PrefecturePage({ params }: PageProps) {
   const prefMethodMap = new Map<string, number>();
   for (const spot of spots) {
     for (const cf of spot.catchableFish) {
-      prefMethodMap.set(cf.method, (prefMethodMap.get(cf.method) || 0) + 1);
+      if (cf.method) prefMethodMap.set(cf.method, (prefMethodMap.get(cf.method) || 0) + 1);
     }
   }
   const prefTopMethods = Array.from(prefMethodMap.entries())

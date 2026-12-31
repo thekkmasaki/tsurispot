@@ -18,10 +18,10 @@ describe("spot-content-generator", () => {
     expect(intro1).toBe(intro2);
   });
 
-  it("generateImprovedFAQs: 最大6問、question/answer非空", () => {
+  it("generateImprovedFAQs: 一部禁止の案内を入れて最大7問、question/answer非空", () => {
     const faqs = generateImprovedFAQs(sampleSpot);
     expect(faqs.length).toBeGreaterThan(0);
-    expect(faqs.length).toBeLessThanOrEqual(6);
+    expect(faqs.length).toBeLessThanOrEqual(7);
     faqs.forEach((faq) => {
       expect(faq.question).toBeTruthy();
       expect(faq.answer).toBeTruthy();

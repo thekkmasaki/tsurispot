@@ -92,15 +92,18 @@ export function buildMatrixDescription(d: {
   topMethods: string[];
   waterTemp?: string;
   isPeak: boolean;
+  /** その魚の最盛期（例 ["5月", "6月"]）。最盛期でない月の説明に使う */
+  peakMonths?: string[];
 }): string {
   const spots = joinNames(d.topSpotNames, 2);
   const methods = joinNames(d.topMethods, 2);
+  const peaks = d.peakMonths?.includes(d.monthName) ? "" : joinNames(d.peakMonths ?? [], 3);
   return composeMetaDescription(
     [
       `${d.prefName}で${d.monthName}に${d.fishName}が釣れる釣り場${d.spotCount}件を掲載。`,
       d.isPeak
         ? `${d.monthName}は最盛期で数釣りのチャンスです。`
-        : `${d.monthName}は${d.fishName}の狙い目シーズンです。`,
+        : `${peaks ? `最盛期は${peaks}ですが、` : ""}${d.monthName}も釣れる時期に入っている釣り場を集めました。`,
       spots ? `実績ポイントは${spots}などが有力。` : false,
       methods ? `釣り方は${methods}が中心です。` : false,
       d.waterTemp
@@ -219,6 +222,12 @@ export function buildSpotMetaDescription(spot: {
     facilitySentence = "初心者でも足場が安定して楽しめる釣り場です。";
   }
 
+  const partialBanSentence = spot.fishingBan
+    ? isUnofficialBan(spot.fishingBan)
+      ? "一部に立入禁止・釣り禁止との情報があります（公式の公表は未確認）。"
+      : "釣りが禁止されている区域や条件があります。"
+    : false;
+
   return composeMetaDescription(
     [
       // 実在する最新釣果があれば最優先（SERP で「いつ・何が」が一目でわかる）
@@ -227,7 +236,9 @@ export function buildSpotMetaDescription(spot: {
       lc
         ? `${spot.region.prefecture}${spot.region.areaName}の釣り場で、釣れる魚・釣り方・最新釣果を掲載。`
         : `${spot.name}（${spot.region.prefecture}${spot.region.areaName}）の釣果情報・釣れる魚・釣り方。`,
-      lc ? false : firstSentence(spot.description, 40) || false,
+      // 一部禁止の釣り場は、検索結果の説明でも必ず知らせる（「無料で楽しめます」だけが出ないようにする）
+      partialBanSentence,
+      lc || partialBanSentence ? false : firstSentence(spot.description, 40) || false,
       top3 && topMethod
         ? `釣れる魚は${top3}など${fishCount}種で、${topMethod}が定番。`
         : top3

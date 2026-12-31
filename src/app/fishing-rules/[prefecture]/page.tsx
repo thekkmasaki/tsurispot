@@ -27,11 +27,15 @@ import {
   getFishingRuleByPrefSlug,
   COMMON_RULES,
 } from "@/lib/data/fishing-rules-data";
+import { buildNoTicketAnswer, getNoTicketGroups } from "@/lib/data/inland-fishery/no-ticket";
+import { NoTicketSection } from "@/components/fishing-rules/no-ticket-section";
 import { fishingSpots, recommendableSpots } from "@/lib/data/spots";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { getPrefectureRestrictedSpots } from "@/lib/data/prefecture-restricted-spots";
 import { PrefectureRulesOverview } from "@/components/rules/prefecture-rules-overview";
+import { TakoRuleSection } from "@/components/rules/tako-rule-section";
+import { getTakoRule, takoAnswer } from "@/lib/data/tako-rules";
 import {
   buildRestrictedCountHeading,
   buildRestrictedCountSentence,
@@ -133,7 +137,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const closedSeasonFish = (rule?.closedSeasons ?? []).slice(0, 3).map((cs) => cs.fish);
   if (closedSeasonFish.length > 0) details.push(`${closedSeasonFish.join("・")}の禁漁期間`);
   const riverNames = (rule?.yugyokenRivers ?? []).slice(0, 2);
-  if (riverNames.length > 0) details.push(`遊漁券が必要な河川（${riverNames.join("・")}など）`);
+  if (riverNames.length > 0) details.push(`遊漁券が必要な川・湖（${riverNames.join("・")}など）`);
   const detailText = details.length > 0 ? details.join("、") : "禁漁期間・遊漁券・サイズ制限などの釣りルール";
 
   const baseDescription = `${pref.name}の${detailText}を2026年最新版でまとめ。${hasSea ? "タコ・貝類の漁業権など海釣りのルールも網羅。" : ""}${prefSpotCount > 0 ? `${pref.name}の釣り場${prefSpotCount}箇所の情報も掲載。` : ""}違反すると罰則の対象になる場合もあるため、必ず事前にチェックしましょう。`;
@@ -178,6 +182,8 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
   const rule = getFishingRuleByPrefSlug(prefSlug);
   const hasSea = Boolean(rule?.seaRules);
   const restrictedSpots = getPrefectureRestrictedSpots(pref.name);
+
+  const takoRule = getTakoRule(prefSlug);
 
   // この都道府県のスポット取得
   const prefSpots = recommendableSpots
@@ -259,9 +265,15 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
 
   if (rule && rule.yugyokenRivers.length > 0) {
     faqItems.push({
-      question: `${pref.name}で遊漁券が必要な河川は？`,
-      answer: `${pref.name}では${rule.yugyokenRivers.join("、")}などの河川で遊漁券が必要です。${COMMON_RULES.yugyoken}`,
+      question: `${pref.name}で遊漁券が必要な川や湖は？`,
+      answer: `${pref.name}では${rule.yugyokenRivers.join("、")}などで遊漁券が必要です。${COMMON_RULES.yugyoken}`,
     });
+  }
+
+  const noTicketGroups = getNoTicketGroups(pref.name);
+  const noTicketAnswer = buildNoTicketAnswer(pref.name, noTicketGroups);
+  if (noTicketAnswer) {
+    faqItems.push({ question: `${pref.name}に遊漁券がいらない川や湖はありますか？`, answer: noTicketAnswer });
   }
 
   if (rule && rule.closedSeasons.length > 0) {
@@ -285,10 +297,16 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
   }
 
   // 海面ルールのFAQ
+  if (takoRule) {
+    faqItems.push({
+      question: `${pref.name}でタコ釣りは禁止ですか？`,
+      answer: `${takoAnswer(takoRule)}${takoRule.note ?? ""}`,
+    });
+  }
   if (rule?.seaRules) {
     if (rule.seaRules.fishingRightsNotes.length > 0) {
       faqItems.push({
-        question: `${pref.name}の海でタコや貝を採ってもいいですか？`,
+        question: `${pref.name}の海で貝や海藻を採ってもいいですか？`,
         answer: `${pref.name}では${rule.seaRules.fishingRightsNotes[0]} 漁業権を侵害すると罰則の対象となるため、事前に確認が必要です。`,
       });
     }
@@ -359,6 +377,8 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
 
         <div className="space-y-8">
           <PrefectureRulesOverview prefName={pref.name} rule={rule} restricted={restrictedSpots} />
+
+          {takoRule && <TakoRuleSection prefName={pref.name} rule={takoRule} />}
 
           {/* 共通注意事項 */}
           <section>
@@ -574,7 +594,7 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
               <div className="mb-4 flex items-center gap-2">
                 <FileText className="h-5 w-5 text-primary" />
                 <h2 className="text-xl font-bold sm:text-2xl">
-                  遊漁券が必要な主な河川
+                  遊漁券が必要な主な川・湖
                 </h2>
               </div>
               <Card>
@@ -590,12 +610,14 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
                     ))}
                   </div>
                   <p className="mt-3 text-xs text-muted-foreground">
-                    ※ 上記以外の河川でも遊漁券が必要な場合があります。各漁協にご確認ください。
+                    ※ 上記以外の川や湖でも遊漁券が必要な場合があります。各漁協にご確認ください。
                   </p>
                 </CardContent>
               </Card>
             </section>
           )}
+
+          <NoTicketSection prefName={pref.name} groups={noTicketGroups} />
 
           {/* 禁漁期間 */}
           {rule && rule.closedSeasons.length > 0 && (
