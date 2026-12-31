@@ -58,7 +58,8 @@ describe("管理釣り場SEO/GEO", () => {
     const lead = buildManagedLead(sample);
     expect(lead).toContain("料金:");
     expect(lead).toContain("営業時間: 7:00〜17:00");
-    expect(lead).toContain("2026年11月17日時点");
+    // 確認日が必ず付く（「…に公式サイトで確認」または前回調査の「…時点」）
+    expect(lead).toMatch(/\d{4}年\d{1,2}月\d{1,2}日(?:時点|に公式サイトで確認)/);
   });
 
   it("営業時間の構造化データは単純な表記だけ変換する", () => {
