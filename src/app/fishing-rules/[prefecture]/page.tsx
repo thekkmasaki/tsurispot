@@ -27,6 +27,8 @@ import {
   getFishingRuleByPrefSlug,
   COMMON_RULES,
 } from "@/lib/data/fishing-rules-data";
+import { buildNoTicketAnswer, getNoTicketGroups } from "@/lib/data/inland-fishery/no-ticket";
+import { NoTicketSection } from "@/components/fishing-rules/no-ticket-section";
 import { fishingSpots, recommendableSpots } from "@/lib/data/spots";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
@@ -262,6 +264,12 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
       question: `${pref.name}で遊漁券が必要な河川は？`,
       answer: `${pref.name}では${rule.yugyokenRivers.join("、")}などの河川で遊漁券が必要です。${COMMON_RULES.yugyoken}`,
     });
+  }
+
+  const noTicketGroups = getNoTicketGroups(pref.name);
+  const noTicketAnswer = buildNoTicketAnswer(pref.name, noTicketGroups);
+  if (noTicketAnswer) {
+    faqItems.push({ question: `${pref.name}に遊漁券がいらない川や湖はありますか？`, answer: noTicketAnswer });
   }
 
   if (rule && rule.closedSeasons.length > 0) {
@@ -596,6 +604,8 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
               </Card>
             </section>
           )}
+
+          <NoTicketSection prefName={pref.name} groups={noTicketGroups} />
 
           {/* 禁漁期間 */}
           {rule && rule.closedSeasons.length > 0 && (

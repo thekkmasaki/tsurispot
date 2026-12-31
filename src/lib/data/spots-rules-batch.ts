@@ -1500,7 +1500,7 @@ export const spotRulesBatch: Record<string, SpotRules> = {
     fishingLicenseRequired: false,
     otherRules: [
       "霞ヶ浦・北浦では茨城県霞ケ浦北浦海区漁業調整規則により、まき餌（コマセ）釣りが全面禁止されています。（出典: 茨城県）",
-      "バス・ギルのリリース禁止（茨城県条例）",
+      "釣ったブラックバスやブルーギルは、その場で放してもかまいません。生きたまま湖の外へ持ち出すことは禁止です。（出典: 茨城県）",
     ],
   },
   "hinuma": {
@@ -1935,15 +1935,15 @@ export const spotRulesBatch: Record<string, SpotRules> = {
     lureAllowed: true,
     chumAllowed: true,
     nightFishing: true,
-    fishingLicenseRequired: false,
-    otherRules: ["都市河川のため遊漁券不要", "増水時は危険"],
+    fishingLicenseRequired: true,
+    otherRules: ["増水時は危険"],
   },
   "hase-dam-mahoroba": {
     castingAllowed: true,
     lureAllowed: true,
     chumAllowed: false,
-    fishingLicenseRequired: true,
-    otherRules: ["遊漁券は周辺で購入可"],
+    fishingLicenseRequired: false,
+    otherRules: [],
   },
   "kitayamagawa-dorokyo": {
     castingAllowed: true,
@@ -2003,10 +2003,9 @@ export const spotRulesBatch: Record<string, SpotRules> = {
     // 公式ソースで確定できなかった。断定を避け、確認を促す注記にとどめる。
     chumAllowed: true,
     nightFishing: true,
-    fishingLicenseRequired: false,
+    fishingLicenseRequired: true,
     otherRules: [
       "涸沼川河口は海面と内水面の境界にあたり、まき餌（コマセ）釣りに適用される規則が場所によって異なります。茨城県の海面ではまき餌釣りが原則禁止（鹿島港魚釣園とふれあい公園の2箇所のみ可）、霞ヶ浦・北浦では全面禁止です。涸沼水系での可否は茨城県にご確認ください。",
-      "河口部のため遊漁券不要",
     ],
   },
   "ashiya-kou-fukuoka": {

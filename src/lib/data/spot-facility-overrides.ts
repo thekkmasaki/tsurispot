@@ -92,7 +92,7 @@ const INVESTIGATION_03 = "2026-11-21";
 const TONEGAWA_LOWER: SpotFacilityOverride = {
   isFree: false,
   feeDetail:
-    "漁業権の対象魚種を釣るには遊漁承認証（遊漁券）が必要。佐原漁協（内共第10号）1日200円・1年1,000円、北総・笹川・中利根漁協（内共第11号）1日300円・1年2,000円（千葉県の案内）",
+    "佐原漁協の遊漁券が必要です（内共第10号。1日200円・1年1,000円）。香取市一ノ分目から下流は、北総・笹川・中利根漁協の区域（内共第11号）で、1日300円・1年2,000円です（千葉県の案内）",
   managementInfo: {
     organizationName: "佐原漁業協同組合ほか（利根川 内共第10号・第11号）",
     fishingFee: "内共第10号 1日200円・1年1,000円／内共第11号 1日300円・1年2,000円",
@@ -537,7 +537,7 @@ export const spotFacilityOverrides: Record<string, SpotFacilityOverride> = {
   },
   "choshigawa-river-mie": {
     isFree: false,
-    feeDetail: "アユ・アマゴ（あめご）を釣るには銚子川漁協の遊漁承認証（遊漁券）が必要（三重県の案内）。料金は漁協に確認",
+    feeDetail: "銚子川漁協の遊漁券が必要です（対象はアユ・アマゴ。三重県の案内）。料金は漁協に確認",
     managementInfo: {
       organizationName: "銚子川漁業協同組合（三重内共第16号 あゆ漁業・あめご漁業）",
       licensingInfo: "漁業権の区域で漁業権の対象魚種を釣るには、遊漁料を納めて遊漁承認証を受ける必要がある",
@@ -585,7 +585,6 @@ export const spotFacilityOverrides: Record<string, SpotFacilityOverride> = {
     latitude: 32.905,
     longitude: 131.327,
     isFree: false,
-    feeDetail: "大野川水系は大野川漁協（大分内共第3号）の漁業権区域。うなぎを除く全魚種 1日2,200円（大分県が掲載する遊漁規則）",
     managementInfo: {
       organizationName: "白水ため池（通称 白水ダム）: 富士緒井路土地改良区／遊漁: 大野川漁業協同組合",
       fishingFee: "うなぎを除く全魚種 1日2,200円",
