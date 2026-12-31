@@ -107,6 +107,25 @@ describe("管理釣り場・釣り堀の公式確認（managed-pond-verification
     expect(closed("osaka-konohana-chiisana-tsuriboriya", "2027-01-15")).toBe(false);
   });
 
+  it("冬は休む釣り場と、工事で長く休む釣り場を、休みと判定する", () => {
+    const closed = (slug: string, ymd: string) => isClosedOn(bySlug.get(slug)!.managementInfo?.closedDays, ymd);
+    // 段戸湖: 2027/1/1から2028年秋ごろまで工事で休業
+    expect(closed("aichi-shitara-dandoko-lure-fly", "2027-05-02")).toBe(true);
+    // 養沢: 12/5〜2月末は休業、3月から無休
+    expect(closed("yozawa-kebari-senyo", "2027-02-10")).toBe(true);
+    expect(closed("yozawa-kebari-senyo", "2027-03-02")).toBe(false);
+    // 平谷湖: 冬は休業、春からは水曜休み
+    expect(closed("nagano-hirayako-fishing-spot", "2027-01-16")).toBe(true);
+    expect(closed("nagano-hirayako-fishing-spot", "2027-07-14")).toBe(true);
+    expect(closed("nagano-hirayako-fishing-spot", "2027-07-15")).toBe(false);
+    // 氷川国際: 冬も営業し、1/5までは年末年始の休み
+    expect(closed("tokyo-okutama-hikawa-kokusai-masu-tsuriba", "2027-01-05")).toBe(true);
+    expect(closed("tokyo-okutama-hikawa-kokusai-masu-tsuriba", "2027-01-16")).toBe(false);
+    // 日進のプール: 冬だけ営業
+    expect(closed("aichi-nisshin-sogo-undokoen-pool-fishing", "2027-01-16")).toBe(false);
+    expect(closed("aichi-nisshin-sogo-undokoen-pool-fishing", "2027-05-16")).toBe(true);
+  });
+
   it("「公式の営業カレンダーで告知」と添えてあっても、定休曜日を読む", () => {
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-06")).toBe(true);
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-07")).toBe(false);
