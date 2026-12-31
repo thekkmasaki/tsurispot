@@ -9,19 +9,23 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ ...opt, serviceWorkers: "block" });
 // 外のサイトには何も送らない
 await ctx.route("**/*", (r) => (new URL(r.request().url()).hostname === "localhost" ? r.continue() : r.abort()));
-const log = [];
+const log = []; const cons = new Set();
 async function shot(name, path, text, n = 1) {
   const p = await ctx.newPage();
   const errs = [];
   p.on("pageerror", (e) => errs.push(e.message.slice(0, 200)));
+  p.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|ERR_FAILED|ClientFetchError/.test(m.text())) cons.add(m.text().slice(0, 300)); });
   try {
     const res = await p.goto(B + path, { waitUntil: "domcontentloaded", timeout: 180000 });
     await p.waitForTimeout(4000);
+    await p.addStyleTag({ content: "nextjs-portal{display:none!important}" });
+    await p.getByRole("button", { name: "拒否" }).click({ timeout: 2000 }).catch(() => {});
     if (text) {
       const el = p.getByText(text).first();
       await el.waitFor({ state: "attached", timeout: 15000 });
       await el.evaluate((e) => { for (let x = e; x; x = x.parentElement) if (x.tagName === "DETAILS") x.open = true; window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 110); });
-      await p.waitForTimeout(1500);
+      await p.waitForTimeout(2500);
+      await el.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await p.waitForTimeout(1200);
     }
     for (let i = 0; i < n; i++) {
       await p.screenshot({ type: "jpeg", quality: 72, path: `tmp-shots/out/${name}${n > 1 ? "-" + (i + 1) : ""}.jpg` });
@@ -33,6 +37,8 @@ async function shot(name, path, text, n = 1) {
   await p.close();
 }
 await shot("01-906-駐車場", "/spots/tai-port-maizuru", /料金は要確認/);
+await shot("02b-906-駐車場の案内", "/spots/tai-port-maizuru", /駐車場の案内|駐車場（料金は要確認）/);
+await shot("06b-919-都道府県別", "/fishing-bans", "都道府県別の件数");
 await shot("02-911-川の遊漁料", "/spots/arakawa-yorii-nagatoro", /遊漁料|遊漁券/, 2);
 await shot("03-911-川の釣り禁止", "/spots/tone-ozeki-gyoda-ora-a12", null, 2);
 await shot("04-901-禁止の近くの釣り場", "/spots/tateyama-jieitai-breakwater", null, 2);
@@ -62,4 +68,5 @@ try {
   log.push("圏外 初めてのページ: " + (await p.title()));
 } catch (e) { log.push("圏外 失敗 " + String(e).slice(0, 300)); await p.screenshot({ type: "jpeg", quality: 72, path: "tmp-shots/out/14-NG.jpg" }).catch(() => {}); }
 await browser.close();
+log.push("コンソールのエラー:\n" + [...cons].join("\n---\n"));
 fs.writeFileSync("tmp-shots/out/log.txt", log.join("\n")); console.log(log.join("\n"));
