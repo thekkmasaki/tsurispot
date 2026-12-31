@@ -32,7 +32,7 @@ jobs:
           key: gsi-dem-${{ github.run_id }}
           restore-keys: gsi-dem-
       - run: pip install numpy pillow scipy
-      - run: python3 scripts/wind-shelter/terrain_profile.py scripts/wind-shelter/points.json profiles.json tiles
+      - run: python3 scripts/wind-shelter/terrain_shelter.py scripts/wind-shelter/shelter-points.json shelter.json tiles
       - uses: actions/cache/save@v4
         if: always()
         with:
@@ -40,12 +40,12 @@ jobs:
           key: gsi-dem-${{ github.run_id }}
       - name: 集計値だけを作業ブランチに置く
         run: |
-          gzip -9 -n profiles.json
+          gzip -9 -n shelter.json
           mkdir -p scripts/wind-shelter/out
-          mv profiles.json.gz scripts/wind-shelter/out/
+          mv shelter.json.gz scripts/wind-shelter/out/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add scripts/wind-shelter/out/profiles.json.gz
+          git add scripts/wind-shelter/out/shelter.json.gz
           git commit -m "WIP: 釣り場まわりの地形の集計値" || exit 0
           git pull --rebase origin feature/wind-shelter-dem
           git push origin HEAD:feature/wind-shelter-dem
