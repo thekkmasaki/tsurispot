@@ -364,6 +364,11 @@ export default function FishingRulesPage() {
                   毎年、立入禁止の防波堤からの転落事故が後を絶ちません。自分の命を守るためにもルールを厳守してください。
                 </p>
               </div>
+
+              <Link prefetch={false} href="/fishing-spots/official-ok" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                公式に釣りができる海の釣り場を見る
+                <ChevronRight className="size-4" />
+              </Link>
             </div>
           </section>
 

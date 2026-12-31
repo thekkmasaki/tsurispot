@@ -293,6 +293,12 @@ export default function UmigyoPage() {
       {/* 漁港マナーセクション */}
       <section className="mx-auto w-full max-w-5xl px-4 pb-12 sm:px-6 sm:pb-16">
         <PortMannerSection />
+        <p className="mt-4 text-center text-sm">
+          <Link prefetch={false} href="/fishing-spots/official-ok" className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
+            公式に釣りができる海の釣り場を見る
+            <ChevronRight className="size-4" />
+          </Link>
+        </p>
       </section>
 
       {/* 自治体向けCTA */}
