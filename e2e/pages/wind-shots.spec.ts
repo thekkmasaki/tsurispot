@@ -1,5 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { test } from "@playwright/test";
+import { prefectures } from "../../src/lib/data/prefectures";
+import { areaDaysOn, forecastDates, spotsForForecast } from "../../src/lib/wind-shelter";
 test.setTimeout(900_000);
 test("wind", async ({ page, request }) => {
   const errs: string[] = [];
@@ -11,6 +13,18 @@ test("wind", async ({ page, request }) => {
     const unknown = j.spots.filter((s: { forecastArea: string | null }) => !s.forecastArea);
     writeFileSync(`shots/api-${p}.json`, JSON.stringify({ status: r.status(), forecast: j.forecast, n: j.spots.length, unknown: unknown.map((s: { name: string }) => s.name) }, null, 1));
   }
+  const table: string[] = [];
+  for (const p of prefectures) {
+    const j = await (await request.get(`/api/wind-shelter/${p.slug}`, { timeout: 60_000 })).json();
+    if (j.spots.length === 0) continue;
+    const unknown = j.spots.filter((s: { forecastArea: string | null }) => !s.forecastArea).map((s: { name: string }) => s.name);
+    const cells = j.forecast ? forecastDates(j.forecast, "2026-12-31").map((d: string) => {
+      const a = areaDaysOn(j.forecast, d); const r = spotsForForecast(j.spots, a);
+      return `${d.slice(5)} 強風${a.filter((x) => x.tooRough).length}/${a.length} 候補${r.sheltered.length}+${r.fromLand.length}`;
+    }) : ["予報なし"];
+    table.push([p.name, j.spots.length, ...cells, unknown.length ? `不明:${unknown.join("、")}` : ""].join("\t"));
+  }
+  writeFileSync("shots/table.tsv", table.join("\n"));
   const nf = await request.get("/api/wind-shelter/nowhere");
   writeFileSync("shots/api-404.txt", String(nf.status()));
   for (const [name, width] of [["sp", 390], ["pc", 1200]] as const) {
@@ -19,7 +33,7 @@ test("wind", async ({ page, request }) => {
     await page.getByRole("button", { name: "同意する" }).click({ timeout: 8000 }).catch(() => {});
     await page.addStyleTag({ content: "nextjs-portal,nav.fixed,div.fixed{display:none!important}" });
     await page.waitForTimeout(3000);
-    for (const p of ["shizuoka", "kanagawa", "osaka"]) {
+    for (const p of ["shizuoka", "kanagawa", "wakayama"]) {
       await page.locator("#wind-prefecture").selectOption(p);
       await page.getByRole("group", { name: "日にち" }).waitFor({ timeout: 60_000 }).catch(() => {});
       await page.waitForTimeout(1500);
