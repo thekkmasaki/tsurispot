@@ -91,6 +91,10 @@ export const spotTypeOverrides: Record<string, Partial<Record<SpotType, Aptitude
   kinmedai: { rocky: 2, port: 0, breakwater: 1 },
   hatahata: { port: 4, breakwater: 4, beach: 3, surf: 2 },
   hokke: { rocky: 3 },
+  chika: { port: 4, breakwater: 4, rocky: 1, beach: 1, surf: 1 },
+  nishin: { port: 4, breakwater: 4, rocky: 2, beach: 1, surf: 1 },
+  komai: { port: 4, breakwater: 4, beach: 3, surf: 3, rocky: 1 },
+  sake: { surf: 4, beach: 4, port: 3, breakwater: 3, rocky: 2, river: 0 }, // 川は採捕禁止なので 0
   akamutsu: { rocky: 1, port: 1, breakwater: 1 },
   madara: { surf: 2, rocky: 2, port: 1, breakwater: 1 },
   kue: { rocky: 4, breakwater: 2, port: 1 },
