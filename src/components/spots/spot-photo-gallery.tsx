@@ -231,7 +231,7 @@ function SpotPhotoUploader({ spotSlug, spotName, onUploaded }: { spotSlug: strin
           {spotName}の写真を募集中！
         </p>
         <p className="mt-0.5 text-xs text-muted-foreground">
-          釣り場の雰囲気が伝わる写真をお持ちの方はぜひお寄せください。あなたの写真が釣り仲間の参考になります。（ご自身で撮った写真のみ。人の顔や車のナンバーが写らないようにお願いします）
+          足場・看板・駐車場・トイレの写真が、とくに役に立ちます。（ご自身で撮った写真のみ。人の顔や車のナンバーが写らないようにお願いします）
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
           写真にはあなたのニックネームが表示されます（プロフィール非公開の方は名前を出しません）。このスポットで最初の1枚には「一番乗り」の印が付きます。
