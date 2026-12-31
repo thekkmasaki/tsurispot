@@ -126,7 +126,7 @@ export const officialOkSpots: readonly OfficialOkSpot[] = [
     prefecture: "北海道",
     city: "苫小牧市",
     category: "managed-area",
-    summary: "苫小牧港の西港区で、港の管理者が「釣り可能」としている場所です。",
+    summary: "苫小牧港の西港区で、港の管理者が「釣り可能」としている場所です。波消しブロックの上は立入禁止です。",
     hours: "公式ページに時間の記載なし",
     sources: [
       { url: "https://www.jptmk.com/040citizens/07fishing.html", publisher: "苫小牧港管理組合" },
@@ -254,6 +254,7 @@ export const officialOkSpots: readonly OfficialOkSpot[] = [
     summary: "館山港で釣り場として開けている桟橋です。2号防波堤はまだ開放されていません。",
     hours: "時間の決まりはなし",
     fee: "無料",
+    requirements: "歩道側・先端部と、桟橋を降りての釣りは禁止。上投げ・横投げは禁止",
     sources: [
       { url: "https://www.mlit.go.jp/kowan/content/002026827.pdf", publisher: "国土交通省" },
       { url: "https://www.mlit.go.jp/kowan/content/001757369.pdf", publisher: "国土交通省" },
@@ -343,7 +344,7 @@ export const officialOkSpots: readonly OfficialOkSpot[] = [
     summary: "運河沿いで釣りができる公園です。",
     hours: "一年中",
     fee: "無料",
-    requirements: "釣り可能エリアと「釣り遊びのご案内」のルールを公式ページで確認",
+    requirements: "投げ釣りは禁止（下手投げはできる）。釣り可能エリアは公式ページで確認",
     sources: [
       { url: "https://www.tptc.co.jp/park/02_05", publisher: "東京港埠頭株式会社（海上公園の管理者）" },
     ],
@@ -415,27 +416,12 @@ export const officialOkSpots: readonly OfficialOkSpot[] = [
     summary: "釣りができる公園です。",
     hours: "一年中",
     fee: "無料",
-    requirements: "釣り可能エリアと「釣り遊びのご案内」のルールを公式ページで確認",
+    requirements: "投げ釣りは禁止（下手投げはできる）。釣り可能エリアは公式ページで確認",
     sources: [
       { url: "https://www.tptc.co.jp/park/03_04", publisher: "東京港埠頭株式会社（海上公園の管理者）" },
     ],
     confirmedAt: "2026-12-31",
     slug: "shinkiba-park",
-  },
-  {
-    name: "夢の島緑道公園",
-    prefecture: "東京都",
-    city: "江東区",
-    category: "managed-area",
-    summary: "公園の東側の海沿いで釣りができます。",
-    hours: "一年中",
-    fee: "無料",
-    requirements: "釣り可能エリアと「釣り遊びのご案内」のルールを公式ページで確認",
-    sources: [
-      { url: "https://www.tptc.co.jp/park/03_03", publisher: "東京港埠頭株式会社（海上公園の管理者）" },
-    ],
-    confirmedAt: "2026-12-31",
-    slug: "shinkiba-yumenoshima-a13",
   },
   {
     name: "城南島海浜公園 みなと広場",
