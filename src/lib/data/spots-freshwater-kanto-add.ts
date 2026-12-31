@@ -505,7 +505,7 @@ export const freshwaterSpotsKantoAdd: FishingSpot[] = [
   // ===== 新潟県 追加 =====
   {
     id: "fw-124", name: "三面川", slug: "miomotegawa-river",
-    description: "新潟県村上市を流れる日本海に注ぐ河川。サケの遡上で全国的に有名で「鮭の町」村上のシンボル。サケ釣りのほか、アユ・イワナの渓流釣りも楽しめる。鮭の酒びたしは村上の名物。",
+    description: "新潟県村上市を流れる日本海に注ぐ河川。サケの遡上で全国的に有名で「鮭の町」村上のシンボル。アユ・イワナの渓流釣りが楽しめる。鮭の酒びたしは村上の名物。",
     latitude: 38.2256, longitude: 139.4956, address: "〒958-0842 新潟県村上市三之町7-9",
     accessInfo: "日本海東北自動車道村上瀬波温泉ICから約5分。JR村上駅から徒歩約15分。",
     region: lr("r754"), spotType: "river", difficulty: "intermediate",

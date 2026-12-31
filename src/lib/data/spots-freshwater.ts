@@ -1728,7 +1728,7 @@ export const freshwaterSpots: FishingSpot[] = [
   },
   {
     id: "fw-070", name: "荒川（村上エリア）", slug: "arakawa-murakami",
-    description: "新潟県村上市を流れる荒川は日本有数のサケ・サクラマスの遡上河川。秋のサーモンフィッシングは全国から釣り人が集まる。イワナ・ヤマメの渓流釣りやアユの友釣りも盛ん。",
+    description: "新潟県村上市を流れる荒川は日本有数のサケ・サクラマスの遡上河川。川でサケをとることは、1年中禁止です。イワナ・ヤマメの渓流釣りやアユの友釣りも盛ん。",
     latitude: 38.2167, longitude: 139.5083, address: "〒959-3124 新潟県村上市金屋",
     accessInfo: "日本海東北自動車道荒川胎内ICから約15分。JR羽越本線村上駅から車で約10分。",
     region: lr("r696"), spotType: "river", difficulty: "advanced",

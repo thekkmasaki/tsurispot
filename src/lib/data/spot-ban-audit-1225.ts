@@ -1184,11 +1184,12 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "samegawa-kakou6": {
     fishingBan: {
       scope: "partial",
-      reason: "福島県の漁業調整規則で、鮫川の河口中央から半径550m以内の海では、9月1日から翌年5月31日まで魚などをとることが禁止されています。川の中でも、沼部ポンプ場の取水堰から常磐線の鮫川鉄橋までは4月1日から11月30日まで採捕が禁止です。どちらも釣りを除く決まりはありません。",
+      reason: "福島県の漁業調整規則で、鮫川は河口に近い送電線（北茨城線の4号と5号の鉄塔の間）から下流の全域が、1年中、魚などの採捕禁止です。沼部ポンプ場の取水堰から常磐線の鮫川鉄橋までも、4月1日から11月30日まで採捕禁止です。河口中央から半径550m以内の海は、9月1日から翌年5月31日まで採捕禁止です。どれも、釣りを除く決まりはありません。",
       sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/36490a/suisanjouhou04.html"],
-      confirmedAt: CONFIRMED,
+      confirmedAt: "2026-12-31",
     },
-    notice: "※鮫川の河口中央から半径550m以内の海では、9月1日から翌年5月31日まで釣りを含む採捕が禁止です。常磐線の鮫川鉄橋から沼部ポンプ場の取水堰までの川の中も、4月1日から11月30日まで禁止です。",
+    description: "いわき市の南を流れる鮫川の河口です。河口に近い送電線から下流の川の中は、1年中、釣りができません。その上流の、常磐線の鉄橋から沼部ポンプ場の堰までも、4月1日から11月30日まで禁止です。河口から半径550m以内の海は、9月1日から翌年5月31日まで釣りができません。シーバスやハゼも、この決まりの対象です。",
+    limitedAccess: true,
   },
   // いわきサンマリーナ
   "iwaki-sunmarina": {
@@ -1204,11 +1205,12 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "natsuigawa-kakou-e8": {
     fishingBan: {
       scope: "partial",
-      reason: "福島県の漁業調整規則で、夏井川の河口中央から半径550m以内の海では、9月1日から翌年5月31日まで魚などをとることが禁止されています。県はコアジサシの保護のため、河口の海浜部約12haを毎年5月1日から8月31日まで立入禁止にしています。許可なく入ると罰則があります。",
-      sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/16035b/kisei-natsuigawa.html", "https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/36490a/suisanjouhou04.html"],
-      confirmedAt: CONFIRMED,
+      reason: "福島県の漁業調整規則で、夏井川は磐城舞子橋の橋脚の上流端から下流の全域が、1年中、魚などの採捕禁止です。河口中央から半径550m以内の海も、9月1日から翌年5月31日まで採捕禁止です。河口の海浜部約12haは、コアジサシの保護のため、毎年5月1日から8月31日まで立入禁止になります。",
+      sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/16035b/kisei-natsuigawa.html", "https://www.pref.fukushima.lg.jp/uploaded/attachment/593039.pdf"],
+      confirmedAt: "2026-12-31",
     },
-    notice: "※夏井川の河口中央から半径550m以内の海では、9月1日から翌年5月31日まで釣りを含む採捕が禁止です。5月1日から8月31日は、河口の海浜部（約12ha）がコアジサシ保護のため立入禁止になります。",
+    description: "いわき市を流れる夏井川の河口です。磐城舞子橋から下流の川の中は、1年中、釣りができません。河口から半径550m以内の海も、9月1日から翌年5月31日まで釣りができません。残りの6月から8月も、河口の海浜部（約12ha）は、コアジサシを守るため立入禁止です。シーバスやハゼも、この決まりの対象です。釣りをするなら、河口から離れた場所を選んでください。",
+    limitedAccess: true,
   },
   // 小名浜港アクアマリン前
   "onahama-aquamarine-e8": {
@@ -1224,11 +1226,12 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "iwaki-natsuigawa-left-a12": {
     fishingBan: {
       scope: "partial",
-      reason: "福島県の漁業調整規則で、夏井川の河口中央から半径550m以内の海では、9月1日から翌年5月31日まで魚などをとることが禁止されています。河口の海浜部約12haは、コアジサシの保護のため毎年5月1日から8月31日まで立入禁止です。左岸のどこまでが立入禁止かは、現地の看板と県の図で確認してください。",
-      sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/16035b/kisei-natsuigawa.html", "https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/36490a/suisanjouhou04.html"],
-      confirmedAt: CONFIRMED,
+      reason: "福島県の漁業調整規則で、夏井川は磐城舞子橋の橋脚の上流端から下流の全域が、1年中、魚などの採捕禁止です。河口中央から半径550m以内の海も、9月1日から翌年5月31日まで採捕禁止です。河口の海浜部約12haは、コアジサシの保護のため、毎年5月1日から8月31日まで立入禁止になります。",
+      sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/16035b/kisei-natsuigawa.html", "https://www.pref.fukushima.lg.jp/uploaded/attachment/593039.pdf"],
+      confirmedAt: "2026-12-31",
     },
-    notice: "※夏井川の河口中央から半径550m以内の海では、9月1日から翌年5月31日まで釣りを含む採捕が禁止です。5月1日から8月31日は、河口の海浜部（約12ha）がコアジサシ保護のため立入禁止になります。",
+    description: "いわき市を流れる夏井川の河口の左岸です。磐城舞子橋から下流の川の中は、1年中、釣りができません。河口から半径550m以内の海も、9月1日から翌年5月31日まで釣りができません。残りの6月から8月も、河口の海浜部（約12ha）は、コアジサシを守るため立入禁止です。シーバスやハゼも、この決まりの対象です。釣りをするなら、河口から離れた場所を選んでください。",
+    limitedAccess: true,
   },
   // いわき市小名浜港2号埠頭
   "onahama-nigo-wharf-a12": {
@@ -1254,11 +1257,12 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "iwaki-natsuigawa-right-a13": {
     fishingBan: {
       scope: "partial",
-      reason: "福島県の漁業調整規則で、夏井川の河口中央から半径550m以内の海では、9月1日から翌年5月31日まで魚などをとることが禁止されています。河口の海浜部約12haは、コアジサシの保護のため毎年5月1日から8月31日まで立入禁止です。右岸のどこまでが立入禁止かは、現地の看板と県の図で確認してください。",
-      sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/16035b/kisei-natsuigawa.html", "https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/36490a/suisanjouhou04.html"],
-      confirmedAt: CONFIRMED,
+      reason: "福島県の漁業調整規則で、夏井川は磐城舞子橋の橋脚の上流端から下流の全域が、1年中、魚などの採捕禁止です。河口中央から半径550m以内の海も、9月1日から翌年5月31日まで採捕禁止です。河口の海浜部約12haは、コアジサシの保護のため、毎年5月1日から8月31日まで立入禁止になります。",
+      sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/16035b/kisei-natsuigawa.html", "https://www.pref.fukushima.lg.jp/uploaded/attachment/593039.pdf"],
+      confirmedAt: "2026-12-31",
     },
-    notice: "※夏井川の河口中央から半径550m以内の海では、9月1日から翌年5月31日まで釣りを含む採捕が禁止です。5月1日から8月31日は、河口の海浜部（約12ha）がコアジサシ保護のため立入禁止になります。",
+    description: "いわき市を流れる夏井川の河口の右岸です。磐城舞子橋から下流の川の中は、1年中、釣りができません。河口から半径550m以内の海も、9月1日から翌年5月31日まで釣りができません。残りの6月から8月も、河口の海浜部（約12ha）は、コアジサシを守るため立入禁止です。シーバスやハゼも、この決まりの対象です。釣りをするなら、河口から離れた場所を選んでください。",
+    limitedAccess: true,
   },
   // いわき市小名浜港アクアマリン裏堤防
   "iwaki-onahama-aquamarine-back-a13": {
@@ -1274,11 +1278,12 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "nittakawa-kakou-e8": {
     fishingBan: {
       scope: "partial",
-      reason: "福島県の漁業調整規則で、新田川の河口中央から半径550m以内の海では、9月1日から翌年5月31日まで魚などをとることが禁止されています。サケだけでなく、シーバスなどほかの魚も対象で、釣りを除く決まりはありません。6月から8月の河口での釣りの禁止は見つかっていません。",
-      sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/sec/36490a/suisanjouhou04.html"],
-      confirmedAt: CONFIRMED,
+      reason: "福島県の漁業調整規則で、新田川は鮭川橋の橋脚の上流端から下流の全域が、1年中、魚などの採捕禁止です。河口中央から半径550m以内の海も、9月1日から翌年5月31日まで採捕禁止です。サケだけでなく、シーバスやハゼも対象です。漁協の遊漁規則も、新桜井橋から下流を9月20日から12月31日まで釣り禁止にしています。",
+      sourceUrls: ["https://www.pref.fukushima.lg.jp/sec/36490a/gyogyoukisoku47.html", "https://www.pref.fukushima.lg.jp/uploaded/attachment/593030.pdf", "https://www.pref.fukushima.lg.jp/uploaded/attachment/770991.pdf"],
+      confirmedAt: "2026-12-31",
     },
-    notice: "※新田川の河口中央から半径550m以内の海では、9月1日から翌年5月31日まで釣りを含む採捕が禁止です。サケ以外の魚も対象です。",
+    description: "南相馬市を流れる新田川の河口です。鮭川橋から下流の川の中は、1年中、釣りができません。河口から半径550m以内の海も、9月1日から翌年5月31日まで釣りができません。シーバスやハゼも、この決まりの対象です。河口のまわりで釣りができるのは、海の6月から8月だけです。新田川のアユとヤマメは、放射性物質の検査の結果により、国が出荷を制限し、県が採捕の自粛を求めています（2026年11月13日現在）。",
+    limitedAccess: true,
   },
   // 浪江町請戸川河口
   "namie-ukedo-river-a11": {
