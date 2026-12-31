@@ -14,8 +14,13 @@ const NOT_SIMPLY_FREE =
   /釣りはできません|1年中、(すべての魚の)?採捕|遊漁券が必要です|控えるように求めている場所です/;
 
 export interface NoTicketGroup {
+  /** 理由の先頭2文。禁漁期間などの細かい決まりは各釣り場のページに任せる */
   reason: SourcedText;
   spots: Pick<FishingSpot, "slug" | "name">[];
+}
+
+function headSentences(text: string, count = 2): string {
+  return (text.match(/[^。]+。/g) ?? [text]).slice(0, count).join("");
 }
 
 export function getNoTicketGroups(prefName: string): NoTicketGroup[] {
@@ -25,8 +30,8 @@ export function getNoTicketGroups(prefName: string): NoTicketGroup[] {
     const link = inlandFisherySpotLinks[spot.slug];
     if (!link || !("outside" in link)) continue;
     if (NOT_SIMPLY_FREE.test(link.reason.text)) continue;
-    const key = link.reason.text;
-    const group = groups.get(key) ?? { reason: link.reason, spots: [] };
+    const key = headSentences(link.reason.text);
+    const group = groups.get(key) ?? { reason: { text: key, source: link.reason.source }, spots: [] };
     group.spots.push({ slug: spot.slug, name: spot.name });
     groups.set(key, group);
   }

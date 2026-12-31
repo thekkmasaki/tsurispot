@@ -135,7 +135,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const closedSeasonFish = (rule?.closedSeasons ?? []).slice(0, 3).map((cs) => cs.fish);
   if (closedSeasonFish.length > 0) details.push(`${closedSeasonFish.join("・")}の禁漁期間`);
   const riverNames = (rule?.yugyokenRivers ?? []).slice(0, 2);
-  if (riverNames.length > 0) details.push(`遊漁券が必要な河川（${riverNames.join("・")}など）`);
+  if (riverNames.length > 0) details.push(`遊漁券が必要な川・湖（${riverNames.join("・")}など）`);
   const detailText = details.length > 0 ? details.join("、") : "禁漁期間・遊漁券・サイズ制限などの釣りルール";
 
   const baseDescription = `${pref.name}の${detailText}を2026年最新版でまとめ。${hasSea ? "タコ・貝類の漁業権など海釣りのルールも網羅。" : ""}${prefSpotCount > 0 ? `${pref.name}の釣り場${prefSpotCount}箇所の情報も掲載。` : ""}違反すると罰則の対象になる場合もあるため、必ず事前にチェックしましょう。`;
@@ -261,8 +261,8 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
 
   if (rule && rule.yugyokenRivers.length > 0) {
     faqItems.push({
-      question: `${pref.name}で遊漁券が必要な河川は？`,
-      answer: `${pref.name}では${rule.yugyokenRivers.join("、")}などの河川で遊漁券が必要です。${COMMON_RULES.yugyoken}`,
+      question: `${pref.name}で遊漁券が必要な川や湖は？`,
+      answer: `${pref.name}では${rule.yugyokenRivers.join("、")}などで遊漁券が必要です。${COMMON_RULES.yugyoken}`,
     });
   }
 
@@ -582,7 +582,7 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
               <div className="mb-4 flex items-center gap-2">
                 <FileText className="h-5 w-5 text-primary" />
                 <h2 className="text-xl font-bold sm:text-2xl">
-                  遊漁券が必要な主な河川
+                  遊漁券が必要な主な川・湖
                 </h2>
               </div>
               <Card>
@@ -598,7 +598,7 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
                     ))}
                   </div>
                   <p className="mt-3 text-xs text-muted-foreground">
-                    ※ 上記以外の河川でも遊漁券が必要な場合があります。各漁協にご確認ください。
+                    ※ 上記以外の川や湖でも遊漁券が必要な場合があります。各漁協にご確認ください。
                   </p>
                 </CardContent>
               </Card>

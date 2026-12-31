@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { prefectures } from "@/lib/data/prefectures";
+import { getFishingRuleByPrefName } from "@/lib/data/fishing-rules-data";
 import { getSpotBySlug } from "@/lib/data/spots";
 import { buildNoTicketAnswer, getNoTicketGroups } from "@/lib/data/inland-fishery/no-ticket";
 
@@ -13,6 +14,22 @@ describe("遊漁券がいらない川・湖の一覧", () => {
         expect(g.reason.source).toMatch(/^https?:\/\//);
         for (const s of g.spots) expect(getSpotBySlug(s.slug)?.fishingBan?.scope, s.slug).not.toBe("full");
       }
+    }
+  });
+
+  it("「遊漁券が必要な主な川・湖」と、いらない理由が食い違わない", () => {
+    // 川の名前そのものが漁業権の区域に入っていないと確かめた所
+    const outsideRivers: Record<string, RegExp> = {
+      北海道: /石狩川|十勝川|天塩川|釧路川|尻別川/,
+      滋賀県: /琵琶湖/,
+      大阪府: /淀川|大和川/,
+      徳島県: /吉野川/,
+      香川県: /土器川/,
+      福岡県: /遠賀川/,
+      佐賀県: /松浦川/,
+    };
+    for (const [pref, re] of Object.entries(outsideRivers)) {
+      expect(getFishingRuleByPrefName(pref)!.yugyokenRivers.join("、"), pref).not.toMatch(re);
     }
   });
 

@@ -31,7 +31,7 @@ export function NoTicketSection({ prefName, groups }: { prefName: string; groups
       <Card>
         <CardContent className="space-y-4 p-4 sm:p-6">
           <p className="text-sm leading-relaxed text-muted-foreground">
-            川や湖の漁協の漁業権の区域に入っていないと、県などの資料で確かめた釣り場です。同じ川でも上流は遊漁券が必要なことがあります。
+            川や湖の漁協の漁業権の区域に入っていないと、県などの資料で確かめた釣り場です。同じ川でも上流は遊漁券が必要なことがあります。禁漁期間や禁止区間は、各釣り場のページに載せています。
           </p>
           {groups.map((g) => (
             <div key={g.reason.text} className="border-t pt-3">
