@@ -9,7 +9,7 @@ import type { FishingSpot } from "../../types";
 // castingAllowed=false で禁止とみなす釣法。
 // 「投げ釣り禁止（ちょい投げはOK）」のような明示許可が otherRules にある場合は
 // ちょい投げ系を除外しない。
-const CASTING_METHODS = ["投げ釣り", "ちょい投げ", "ちょい投げ釣り", "遠投カゴ釣り"];
+const CASTING_METHODS = ["投げ釣り", "ちょい投げ", "ちょい投げ釣り", "遠投カゴ釣り", "サーフキャスティング"];
 const CHOI_NAGE_METHODS = new Set(["ちょい投げ", "ちょい投げ釣り"]);
 
 // lureAllowed=false で禁止とみなす釣法
@@ -25,7 +25,7 @@ const LURE_METHODS = [
 ];
 
 // chumAllowed=false（コマセ禁止）で禁止とみなす釣法
-const CHUM_METHODS = ["サビキ釣り", "フカセ釣り", "カゴ釣り", "遠投カゴ釣り"];
+const CHUM_METHODS = ["サビキ釣り", "フカセ釣り", "ウキフカセ", "ウキフカセ釣り", "カゴ釣り", "遠投カゴ釣り"];
 
 // otherRules の文言 → 禁止釣法のマッピング（実データの語彙に合わせた保守的な辞書）
 const OTHER_RULE_PATTERNS: { pattern: RegExp; methods: string[] }[] = [
@@ -75,6 +75,25 @@ export function getForbiddenMethods(spot: FishingSpot): Set<string> {
     }
   }
   return forbidden;
+}
+
+/**
+ * 全国共通の定型文から、このスポットで禁止の釣り方を勧める文を外す（文は「。」区切り。禁止を伝える文は残す）。
+ * 2026-12-28: 投げ釣り禁止の大井ふ頭で、季節の表が「投げ釣りシーズンの開幕」、コツが「遠投すれば」と書いていた。
+ */
+export function withoutForbiddenMethodText(spot: FishingSpot, text: string): string {
+  const forbidden = getForbiddenMethods(spot);
+  if (forbidden.size === 0) return text;
+  const words: RegExp[] = [];
+  if (forbidden.has("ちょい投げ")) words.push(/ちょい投げ/);
+  if (forbidden.has("投げ釣り")) words.push(/投げ釣り|遠投|サーフキャスティング/);
+  if (forbidden.has("サビキ釣り")) words.push(/(?<!ジグ)サビキ|フカセ|カゴ釣り|コマセ|アミエビ/);
+  if (forbidden.has("夜釣り")) words.push(/夜釣り|ナイトゲーム/);
+  const recommends = (t: string) => words.some((w) => w.test(t)) && !/禁止|できません|できない|不可|行えません/.test(t);
+  if (!text.split("。").some(recommends)) return text;
+  const kept = text.split("。").filter((t) => t.trim().length > 0 && !recommends(t));
+  if (kept.length === 0) return "";
+  return kept.join("。") + (text.endsWith("。") ? "。" : "");
 }
 
 /** 夜釣りができない釣り場か（ルールまたは出典つきの制限で確認できたものだけ） */
