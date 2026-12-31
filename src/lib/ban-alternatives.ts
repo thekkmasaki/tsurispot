@@ -33,7 +33,7 @@ export function isSafeBanAlternative(spot: FishingSpot): boolean {
 
 /**
  * 釣り禁止の釣り場のページに出す「近くの釣り場」を選ぶ。
- * 順番: 手で選んだ代替（curatedSlugs）→ 管理者のいる施設を1つ → 近い順。
+ * 選ぶ順: 手で選んだ代替（curatedSlugs）→ 管理者のいる施設を1つ → 近い場所。手で選んだ代替のあとは近い順に並べる。
  */
 export function pickBanAlternatives(
   spot: FishingSpot,
@@ -59,5 +59,7 @@ export function pickBanAlternatives(
   };
   if (!picked.some((e) => e.staffed)) add(entries.find((e) => e.staffed));
   entries.forEach(add);
-  return picked;
+  return picked.sort(
+    (a, b) => Number(curated.has(b.spot.slug)) - Number(curated.has(a.spot.slug)) || a.distanceKm - b.distanceKm,
+  );
 }
