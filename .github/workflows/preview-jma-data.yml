@@ -1,0 +1,23 @@
+name: 気象庁データの形を確認（一時）
+on:
+  push:
+    branches: [preview/jma-data]
+jobs:
+  data:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          mkdir -p jma/ts jma/fc && cd jma
+          B=https://www.jma.go.jp/bosai
+          curl -sf -o page.html $B/forecast/ || true
+          curl -sf -o area.json $B/common/const/area.json
+          curl -sf -o week_area.json $B/forecast/const/week_area.json
+          curl -sf -o week_area05.json $B/forecast/const/week_area05.json
+          for c in $(jq -r '.class10s|keys[]' area.json); do curl -sf -o ts/$c.json $B/jmatile/data/wdist/VPFD/$c.json || echo "NG $c" >> ng.txt; sleep 0.3; done
+          for c in $(jq -r '.offices|keys[]' area.json); do curl -sf -o fc/$c.json $B/forecast/data/forecast/$c.json || echo "NG $c" >> ng.txt; sleep 0.3; done
+          grep -oE '<script[^>]+src="[^"]+"' page.html | head -20 > scripts.txt; grep -o 'TELOPS.\{0,12000\}' page.html | head -1 > telops.txt || true
+          cd .. && git config user.name tsurispot && git config user.email dev@tsurispot.jp
+          git checkout -q --orphan preview/jma-out && git rm -rfq --cached . && git add -f jma && git commit -qm "一時: 気象庁データの形" && git push -qf origin preview/jma-out
