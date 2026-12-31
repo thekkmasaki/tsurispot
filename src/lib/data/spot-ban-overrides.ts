@@ -998,8 +998,7 @@ const UNIFY_1128_OVERRIDES: Record<string, SpotBanOverride> = {
       "basis": "unofficial",
       "sourceUrls": [
         "https://ameblo.jp/salt-angler1990/entry-12427661120.html",
-        "https://suzuki-shounika.com/fishing-prohibited-at-numazu-port/",
-        "https://fishcast.jp/spots/numazu-port"
+        "https://suzuki-shounika.com/fishing-prohibited-at-numazu-port/"
       ],
       "sourceNote": "釣りサイト・ブログ",
       "confirmedAt": "2026-11-28"
