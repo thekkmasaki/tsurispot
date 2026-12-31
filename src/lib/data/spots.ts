@@ -13,6 +13,7 @@ import { spotFishingLimits } from "./spot-fishing-limits";
 import { BENCHMARK_1226_LIMITS } from "./spot-ban-benchmark-1226";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
+import { applyPondVerifications } from "./managed-pond-verification";
 import { spotWeeklyEvidenceFixes, type WeeklyEvidenceFix } from "./spot-weekly-evidence-fixes";
 import { spotCatchVerificationFixes } from "./spot-catch-verification";
 import { applyGuideVerification } from "./spot-guide-verification";
@@ -460,9 +461,9 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
     applyCastingBanFixes(
       applyGuideVerification(applyWeeklyEvidenceFixes(
         applyWeeklyEvidenceFixes(
-          applyFacilityOverrides(
+          applyPondVerifications(applyFacilityOverrides(
             applyBatchRules(applyFishingLimits(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots)))))
-          )
+          ))
         ),
         spotCatchVerificationFixes,
       ))
