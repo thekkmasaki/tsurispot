@@ -2170,7 +2170,7 @@ export const eastAdd6Spots: FishingSpot[] = [
   },
   {
     id: "se6105", name: "名取川河口", slug: "natorigawa-kakou6",
-    description: "仙台空港近くを流れる名取川の河口部で、シーバス（スズキ）の人気ポイント。初夏から晩秋（5〜11月）の夕マヅメにルアーで実績が高い。夏から秋（7〜11月）はちょい投げでハゼの数釣りが楽しめ、カレイの投げ釣りやクロダイのウキフカセも狙える。河口付近に駐車スペースがあり、トイレ・コンビニも近く、ファミリーでも訪れやすい無料の釣り場。仙台東部道路名取ICから約5分とアクセス良好。",
+    description: "仙台空港近くを流れる名取川の河口部で、シーバス（スズキ）の人気ポイント。初夏から晩秋（5〜11月）の夕マヅメにルアーで実績が高い。夏から秋（7〜11月）はちょい投げでハゼの数釣りが楽しめ、カレイの投げ釣りやクロダイのウキフカセも狙える。河口付近に駐車スペースがあり、トイレ・コンビニも近く、ファミリーでも訪れやすい釣り場。仙台東部道路名取ICから約5分とアクセス良好。",
     latitude: 38.163, longitude: 140.938,
     address: "〒981-1504 宮城県名取市杉ヶ袋",
     accessInfo: "仙台空港から車で約10分。仙台東部道路名取ICから約5分。",
@@ -2246,7 +2246,7 @@ export const eastAdd6Spots: FishingSpot[] = [
   },
   {
     id: "se6109", name: "鳴瀬川河口", slug: "narusegawa-kakou6",
-    description: "鳴瀬川河口はハゼとシーバスが狙える宮城県東松島市の汽水域。広い干潟が広がるハゼ釣りの名所で、夏から秋はちょい投げで数釣りが楽しめる。秋はルアーでシーバス、春から秋は投げ釣りでカレイも狙える。駐車場・トイレ完備で料金は無料、初心者やファミリーの釣行にも好適。アクセス・仕掛け・最新の釣果情報をまとめてチェック。",
+    description: "鳴瀬川河口はハゼとシーバスが狙える宮城県東松島市の汽水域。広い干潟が広がるハゼ釣りの名所で、夏から秋はちょい投げで数釣りが楽しめる。秋はルアーでシーバス、春から秋は投げ釣りでカレイも狙える。駐車場・トイレ完備で、初心者やファミリーの釣行にも好適。アクセス・仕掛け・最新の釣果情報をまとめてチェック。",
     latitude: 38.358, longitude: 141.153,
     address: "〒981-0503 宮城県東松島市大曲",
     accessInfo: "JR野蒜駅から車で約10分。三陸道鳴瀬奥松島ICから約15分。",
@@ -3107,7 +3107,7 @@ export const eastAdd6Spots: FishingSpot[] = [
   },
   {
     id: "se6153", name: "最上川河口", slug: "mogamigawa-kakou6",
-    description: "日本三大急流の一つ・最上川の河口部で、山形県酒田市に位置するシーバス（スズキ）の名ポイント。初夏から晩秋（5〜11月）の夕マヅメにルアーで実績が高い。夏から秋（7〜11月）はちょい投げでハゼ、上流寄りでは友釣りのアユ、クロダイのウキフカセも楽しめる。秋にはサケの遡上も見られる東北有数の河口フィールド。河口付近に駐車スペースがあり、トイレ・コンビニも近い無料の釣り場。JR酒田駅から車で約15分。",
+    description: "日本三大急流の一つ・最上川の河口部で、山形県酒田市に位置するシーバス（スズキ）の名ポイント。初夏から晩秋（5〜11月）の夕マヅメにルアーで実績が高い。夏から秋（7〜11月）はちょい投げでハゼ、上流寄りでは友釣りのアユ、クロダイのウキフカセも楽しめる。秋にはサケの遡上も見られる東北有数の河口フィールド。河口付近に駐車スペースがあり、トイレ・コンビニも近い釣り場。JR酒田駅から車で約15分。",
     latitude: 38.928, longitude: 139.838,
     address: "〒998-0013 山形県酒田市入船町",
     accessInfo: "JR酒田駅から車で約15分。日本海東北道酒田ICから約10分。",
@@ -3877,7 +3877,7 @@ export const eastAdd6Spots: FishingSpot[] = [
     region: localRegion("re6020"), spotType: "river", difficulty: "beginner",
     isFree: false, hasParking: true, parkingDetail: "南湖公園駐車場あり",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
-    feeDetail: "遊漁券: 日券500円",
+    feeDetail: "料金は確かめられていません。現地の案内を見てください",
     mainImageUrl: "", images: [], rating: 3.6, reviewCount: 0,
     catchableFish: [
       { fish: fish("herabuna"), monthStart: 4, monthEnd: 11, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝", method: "ヘラブナ釣り" },
