@@ -14,6 +14,7 @@ import type { PrefBanEntry } from "./types";
 // 千葉県
 // 東京都
 // 神奈川県
+import { KANAGAWA_ENTRIES } from "./kanagawa";
 // 新潟県
 // 富山県
 // 石川県
@@ -56,6 +57,7 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 千葉県
   // 東京都
   // 神奈川県
+  ...KANAGAWA_ENTRIES,
   // 新潟県
   // 富山県
   // 石川県
