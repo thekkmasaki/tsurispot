@@ -18,6 +18,7 @@ import type { PrefBanEntry } from "./types";
 // 富山県
 // 石川県
 // 福井県
+import { FUKUI_ENTRIES } from "./fukui";
 // 静岡県
 // 愛知県
 // 三重県
@@ -60,6 +61,7 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 富山県
   // 石川県
   // 福井県
+  ...FUKUI_ENTRIES,
   // 静岡県
   // 愛知県
   // 三重県

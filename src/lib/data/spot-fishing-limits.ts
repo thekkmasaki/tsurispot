@@ -161,7 +161,7 @@ export const spotFishingLimits: Record<string, FishingLimit> = {
   // 三国港（サンセットビーチ前）
   "mikuni-ko-sunset-beach": {
     label: "隣の砂浜からの投げ釣りは禁止",
-    reason: "三国港のとなりの三国サンセットビーチでは、ビーチからの投げ釣りが禁止事項に入っていると、観光サイトのるるぶとウォーカープラスが2026年版で伝えています。港側の堤防や護岸の釣り規制は、今回の確認では見つかっていません。現地の看板を確認してください。",
+    reason: "三国港のとなりの三国サンセットビーチでは、ビーチからの投げ釣りが禁止事項に入っていると、観光サイトのるるぶとウォーカープラスが2026年版で伝えています。港側では、福井県が防波堤と護岸での釣りを禁止しています。現地の看板を確認してください。",
     basis: "unofficial",
     sourceUrls: ["https://rurubu.jp/andmore/spot/80017544/beach", "https://summer.walkerplus.com/odekake/detail/ar0518s53736/data.html"],
     sourceNote: "観光サイト（るるぶ・ウォーカープラス）の2026年版の海水浴場情報です。坂井市や管理者の公式の公表は確認できていません。投げ釣りの禁止が海水浴の期間だけか一年中かも書かれていません",
