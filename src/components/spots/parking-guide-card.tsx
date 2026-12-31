@@ -11,16 +11,21 @@ interface ParkingGuideCardProps {
   spotLongitude: number;
 }
 
-/** parkingDetailテキストから料金種別を推論 */
+/**
+ * parkingDetailテキストから料金種別を推論。
+ * 料金に触れていない書き方（「港内に駐車場あり」など）は「料金は要確認」にする。
+ * 以前は「無料」に落としていたため、料金を確かめていない約3,250か所を無料と言い切っていた（2026-12-31）。
+ */
 function inferFee(parkingDetail?: string): "free" | "paid" | "conditional" | "unknown" {
-  if (!parkingDetail) return "free";
-  const text = parkingDetail.toLowerCase();
-  if (/無料/.test(text)) return "free";
-  // 「料金は公式サイトに記載なし」を既定の「無料」に落とすと、確かめていない料金を無料と言い切ってしまう
-  if (/料金[^。）)]*(記載なし|不明|要確認)/.test(text)) return "unknown";
-  if (/有料|円/.test(text)) return "paid";
-  if (/夏季|期間|時期|シーズン/.test(text)) return "conditional";
-  return "free";
+  if (!parkingDetail) return "unknown";
+  const mentionsFree = /無料/.test(parkingDetail);
+  // 「料金は公式サイトに記載なし」
+  if (!mentionsFree && /料金[^。）)]*(記載なし|不明|要確認)/.test(parkingDetail)) return "unknown";
+  const mentionsPaid = /有料|円/.test(parkingDetail);
+  // 「夏季1,000円、他季無料」のように両方あるもの。「有料（冬は無料）」は有料として出す
+  if (mentionsFree && mentionsPaid) return /^有料/.test(parkingDetail) ? "paid" : "conditional";
+  if (mentionsFree) return "free";
+  return mentionsPaid ? "paid" : "unknown";
 }
 
 /** parkingDetailテキストから台数を推論 */
@@ -253,7 +258,8 @@ export function getParkingBadgeText(
   const details: string[] = [];
   if (fee === "free") details.push("無料");
   else if (fee === "paid") details.push("有料");
-  else if (fee === "unknown") details.push("料金は要確認");
+  else if (fee === "conditional") details.push("条件付き無料");
+  else details.push("料金は要確認");
   if (capacity) details.push(`${capacity}台`);
   if (details.length > 0) parts.push(`（${details.join("・")}）`);
   return parts.join("");
