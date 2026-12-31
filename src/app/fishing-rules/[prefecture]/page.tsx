@@ -34,6 +34,8 @@ import { InArticleAd } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { getPrefectureRestrictedSpots } from "@/lib/data/prefecture-restricted-spots";
 import { PrefectureRulesOverview } from "@/components/rules/prefecture-rules-overview";
+import { TakoRuleSection } from "@/components/rules/tako-rule-section";
+import { getTakoRule, takoAnswer } from "@/lib/data/tako-rules";
 import {
   buildRestrictedCountHeading,
   buildRestrictedCountSentence,
@@ -181,6 +183,8 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
   const hasSea = Boolean(rule?.seaRules);
   const restrictedSpots = getPrefectureRestrictedSpots(pref.name);
 
+  const takoRule = getTakoRule(prefSlug);
+
   // この都道府県のスポット取得
   const prefSpots = recommendableSpots
     .filter((s) => s.region.prefecture === pref.name)
@@ -293,10 +297,16 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
   }
 
   // 海面ルールのFAQ
+  if (takoRule) {
+    faqItems.push({
+      question: `${pref.name}でタコ釣りは禁止ですか？`,
+      answer: `${takoAnswer(takoRule)}${takoRule.note ?? ""}`,
+    });
+  }
   if (rule?.seaRules) {
     if (rule.seaRules.fishingRightsNotes.length > 0) {
       faqItems.push({
-        question: `${pref.name}の海でタコや貝を採ってもいいですか？`,
+        question: `${pref.name}の海で貝や海藻を採ってもいいですか？`,
         answer: `${pref.name}では${rule.seaRules.fishingRightsNotes[0]} 漁業権を侵害すると罰則の対象となるため、事前に確認が必要です。`,
       });
     }
@@ -367,6 +377,8 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
 
         <div className="space-y-8">
           <PrefectureRulesOverview prefName={pref.name} rule={rule} restricted={restrictedSpots} />
+
+          {takoRule && <TakoRuleSection prefName={pref.name} rule={takoRule} />}
 
           {/* 共通注意事項 */}
           <section>

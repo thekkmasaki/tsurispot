@@ -936,10 +936,10 @@ function generateFullBanFAQs(spot: FishingSpot): { question: string; answer: str
   const asOf = `${y}年${m}月${d}日時点`;
   const lead = isUnofficialBan(ban)
     ? `${spot.name}には、釣り禁止との情報があります（公式の公表は未確認）。現地の掲示やフェンスに従い、立ち入らないでください。`
-    : `いいえ、${spot.name}では釣りが禁止されています。`;
+    : `はい、${spot.name}では釣りが禁止されています。`;
   return [
     {
-      question: `${spot.name}で釣りはできますか？`,
+      question: `${spot.name}は釣り禁止ですか？`,
       answer: `${lead}${ban.reason}（${asOf}の情報）`,
     },
     {
@@ -947,6 +947,20 @@ function generateFullBanFAQs(spot: FishingSpot): { question: string; answer: str
       answer: `${spot.region.prefecture}の釣り場はツリスポの都道府県ページで探せます。釣りに行く前に、現地の看板と管理者の案内を必ず確認してください。`,
     },
   ];
+}
+
+/** 一部禁止の釣り場の「○○は釣り禁止ですか？」。全面禁止でないことと、禁止の内容を先に答える */
+function partialBanFAQ(spot: FishingSpot): { question: string; answer: string } | null {
+  const ban = spot.fishingBan;
+  if (!ban || ban.scope === "full") return null;
+  const [y, m, d] = ban.confirmedAt.split("-").map(Number);
+  const lead = isUnofficialBan(ban)
+    ? `全面禁止ではありませんが、一部に立入禁止・釣り禁止の場所があるとの情報があります（公式の公表は未確認）。`
+    : `全面禁止ではありませんが、釣りが禁止されている区域や条件があります。`;
+  return {
+    question: `${spot.name}は釣り禁止ですか？`,
+    answer: `${lead}${ban.reason}（${y}年${m}月${d}日時点の情報）現地の看板と管理者の案内に従ってください。`,
+  };
 }
 
 /**
@@ -1076,7 +1090,9 @@ export function generateImprovedFAQs(spot: FishingSpot): { question: string; ans
     });
   }
 
-  return faqs.slice(0, 6).map((f) => ({ ...f, answer: withoutForbiddenMethodText(spot, withoutPrefectureChumText(spot, f.answer)) }));
+  const general = faqs.slice(0, 6).map((f) => ({ ...f, answer: withoutForbiddenMethodText(spot, withoutPrefectureChumText(spot, f.answer)) }));
+  const banFaq = partialBanFAQ(spot);
+  return banFaq ? [banFaq, ...general] : general;
 }
 
 /**

@@ -8,6 +8,7 @@ import {
   prefectureFishingRules,
   type PrefectureFishingRule,
 } from "@/lib/data/fishing-rules-data";
+import { getTakoRule, TAKO_RULES_CONFIRMED_AT, takoAnswer } from "@/lib/data/tako-rules";
 import { getPrefectureRestrictedSpots } from "@/lib/data/prefecture-restricted-spots";
 import { getSpotInlandFishery } from "@/lib/data/inland-fishery";
 import { type ToolDef, ToolInputError, RULES_NOTICE, str, findSpot, siteUrl } from "./shared";
@@ -24,6 +25,7 @@ function findPrefRule(q: string): PrefectureFishingRule | undefined {
 
 function prefRuleSummary(rule: PrefectureFishingRule, scope: "sea" | "inland" | "both") {
   const sea = rule.seaRules;
+  const tako = getTakoRule(rule.prefSlug);
   return {
     prefecture: rule.prefName,
     authority: rule.authority,
@@ -43,6 +45,12 @@ function prefRuleSummary(rule: PrefectureFishingRule, scope: "sea" | "inland" | 
         ? undefined
         : {
             fishingRights: sea.fishingRightsNotes.slice(0, 5),
+            octopus: tako && {
+              answer: takoAnswer(tako),
+              note: tako.note,
+              sources: tako.sources.map((s) => s.url),
+              confirmedAt: TAKO_RULES_CONFIRMED_AT,
+            },
             chum: sea.chumRegulation,
             closedSeasons: sea.closedSeasons.slice(0, 8),
             sizeLimits: sea.sizeLimits.slice(0, 10),
