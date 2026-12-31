@@ -241,7 +241,7 @@ describe("所在地データの整合性", () => {
   const KNOWN_REGION_MISMATCHES = new Set([
     // 2026-11-20: 座標（国土地理院の逆ジオコーダ）と住所の突き合わせで 73 件中 68 件を解消した
     // （generated/spot-region-overrides.json）。残りは県境の川で判断が要るものと、移す先のエリアが無いもの。
-    "arakawa-iwabuchi-suimon6", "kagoshima-sendaigawa-upper-stream", "sakaiminato-gaiko",
+    "arakawa-iwabuchi-suimon6", "kagoshima-sendaigawa-upper-stream",
     "tone-ozeki-gyoda-ora-a12", "tone-river-mouth",
   ]);
 

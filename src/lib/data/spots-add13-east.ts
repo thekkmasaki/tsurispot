@@ -311,7 +311,7 @@ export const eastAdd13Spots: FishingSpot[] = [
     address: "〒328-0015 栃木県栃木市万町",
     accessInfo: "JR栃木駅から徒歩約10分",
     region: localRegion("rs13104"), spotType: "river", difficulty: "beginner",
-    isFree: true, hasParking: true, parkingDetail: "蔵の街駐車場利用（有料）",
+    isFree: false, feeDetail: "1年中、釣り禁止の区域です", hasParking: true, parkingDetail: "蔵の街駐車場利用（有料）",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "/images/spots/placeholder.svg", images: [], rating: 3.3, reviewCount: 0,
     catchableFish: [

@@ -4,6 +4,7 @@ import bundleAnalyzer from "@next/bundle-analyzer";
 import spotRedirects from "./src/lib/data/spot-redirects.json";
 import { dedupRedirects, fishingSpots } from "./src/lib/data/spots";
 import { AREA_GUIDE_REDIRECTS } from "./src/lib/data/area-name-defs";
+import { AREA_SLUG_REDIRECTS } from "./src/lib/data/area-slug-redirects";
 import { STATIC_HTML_CACHE_CONTROL, STATIC_HTML_ROUTES } from "./src/lib/cache/static-html-routes";
 
 const withBundleAnalyzer = bundleAnalyzer({
@@ -120,6 +121,12 @@ const nextConfig: NextConfig = {
     ...Object.entries(AREA_GUIDE_REDIRECTS).map(([slug, destination]) => ({
       source: `/area-guide/${slug}`,
       destination,
+      permanent: true as const,
+    })),
+    // 市の名前の読み取りを直してまとまった市区町村ページ（蒲郡市・八丈町など）
+    ...Object.entries(AREA_SLUG_REDIRECTS).map(([slug, destination]) => ({
+      source: `/area/${slug}`,
+      destination: `/area/${destination}`,
       permanent: true as const,
     })),
     // 釣果週報の旧URL（/fishing-reports/*）は src/app/fishing-reports/[[...path]]/route.ts で301する。
