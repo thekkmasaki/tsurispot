@@ -681,7 +681,6 @@ export const spotFacilityOverrides: Record<string, SpotFacilityOverride> = {
   },
   "watarase-yusuichi": {
     isFree: false,
-    feeDetail: "釣りには下都賀漁業協同組合の釣り券が必要です（渡良瀬遊水地アクリメーション振興財団）",
     rules: {
       nightFishing: false,
       fishingLicenseRequired: true,
