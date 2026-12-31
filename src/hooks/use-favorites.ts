@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { useSession } from "next-auth/react";
+import { keepSpotOffline } from "@/lib/offline-spot";
 import { trackFavorite } from "@/lib/analytics";
 import { recordAction } from "@/hooks/use-activity";
 
@@ -105,6 +106,7 @@ export function useFavorites() {
         }).catch(() => {});
         syncToServer(next);
         trackFavorite({ action: "add", slug });
+        keepSpotOffline(slug);
         recordAction(); // お気に入り追加は活動カレンダーの「動いた」(Lv2)
       }
     },
@@ -153,6 +155,7 @@ export function useFavorites() {
         }).catch(() => {});
         syncToServer(next);
         trackFavorite({ action: "add", slug });
+        keepSpotOffline(slug);
         recordAction(); // お気に入り追加は活動カレンダーの「動いた」(Lv2)
       }
     },
