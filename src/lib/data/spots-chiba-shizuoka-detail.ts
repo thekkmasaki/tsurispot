@@ -85,7 +85,7 @@ export const chibaShizuokaDetailSpots: FishingSpot[] = [
     address: "〒260-0024 千葉県千葉市中央区中央港1丁目6",
     accessInfo: "JR千葉みなと駅から徒歩約10分。京葉道路穴川ICから約20分。千葉ポートパーク駐車場利用可。",
     region: lr("r1050"), spotType: "port", difficulty: "beginner",
-    isFree: true, hasParking: true, parkingDetail: "千葉ポートパーク駐車場（無料）",
+    isFree: true, hasParking: true, parkingDetail: "千葉ポートパーク駐車場（無料とされる。6〜9月は9時〜21時、10〜5月は9時〜19時）",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: [], rating: 3.6, reviewCount: 134, googleRating: 4.1, googleReviewCount: 37,
     catchableFish: [
@@ -149,7 +149,7 @@ export const chibaShizuokaDetailSpots: FishingSpot[] = [
     address: "〒261-0012 千葉県千葉市美浜区磯辺2丁目8",
     accessInfo: "JR検見川浜駅から徒歩約20分。京葉道路幕張ICから約15分。",
     region: lr("r1050"), spotType: "breakwater", difficulty: "beginner",
-    isFree: true, hasParking: true, parkingDetail: "検見川の浜駐車場（500円/日）",
+    isFree: true, hasParking: true, parkingDetail: "稲毛ヨットハーバー駐車場（普通車1回500円、7時30分〜22時）",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: [], rating: 3.5, reviewCount: 96, googleRating: 3.7, googleReviewCount: 111,
     catchableFish: [
@@ -162,7 +162,7 @@ export const chibaShizuokaDetailSpots: FishingSpot[] = [
           { fish: fish("madako"), monthStart: 6, monthEnd: 10, peakSeason: false, catchDifficulty: "medium", recommendedTime: "日中", method: "タコエギ" },
     ], bestTimes: btMorning, tackleRecommendations: [],
     gearGuides: [gearSabiki, gearChoinage, gearNage, gearRock, gearMebaring, gearEging, gearKago, gearTakoegi, gearJig],
-    safetyLevel: "safe", safetyNotes: ["突堤は幅広で安全", "強風時はウネリに注意"],
+    safetyLevel: "safe", safetyNotes: ["突堤には柵で閉じられた所がある", "強風時はウネリに注意"],
     youtubeLinks: [{ label: "検見川浜 サビキ", searchQuery: "検見川浜 突堤 サビキ釣り アジ", description: "検見川浜突堤での釣り動画" }],
   },
 
