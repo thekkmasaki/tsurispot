@@ -8,7 +8,7 @@ const M = await mk(390, true), D = await mk(1280, false);
 for (const c of [M, D]) await c.route("**/*", (r) => (new URL(r.request().url()).hostname === "localhost" ? r.continue() : r.abort()));
 const log = [];
 async function run(ctx, name, path, marks, grep) {
-  const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message.slice(0, 200)));
+  const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message.slice(0, 1800)));
   try {
     const res = await p.goto(B + path, { waitUntil: "domcontentloaded", timeout: 240000 }); await p.waitForTimeout(4000);
     await p.addStyleTag({ content: "nextjs-portal{display:none!important}" });
@@ -35,13 +35,7 @@ async function run(ctx, name, path, marks, grep) {
   } catch (e) { log.push(name + " 失敗 " + String(e).slice(0, 300)); }
   log.push(name + " エラー=" + (errs.join(" | ") || "なし")); await p.close();
 }
-await run(M, "01-numazu", "/spots/numazu-port", ["#field-guide", "日付つきの釣果", "駐車場・トイレなど", "#sub-spots", "釣果の記録がある魚", "そのほかの魚（目安）"], ["沼津港のアジ", "魚種別の釣り方"]);
-await run(D, "02-numazu-pc", "/spots/numazu-port", ["#field-guide", "釣果の記録がある魚"], []);
-await run(M, "03-kozu", "/spots/kozu-kaigan6", ["釣果の記録がある魚"], []);
-await run(M, "04-honmoku", "/spots/honmoku-fishing", ["釣果の記録がある魚", "そのほかの魚（目安）"], []);
-await run(M, "05-akigawa", "/spots/akigawa-akiruno", ["釣果の記録がある魚"], []);
-await run(M, "06-manase", "/spots/manase-gyoko", ["#field-guide", "のよくある質問"], ["釣果の記録がある魚", "ボウズ確率"]);
-await run(M, "07-otaru", "/spots/otaru-ko", ["#sub-spots"], []);
-await run(M, "08-fullban", "/spots/kashima-port", ["#sub-spots"], ["釣果の記録がある魚", "釣れる魚", "魚種別の釣り方"]);
-await run(M, "09-hash", "/spots/numazu-port#fish-aji", ["沼津港のアジ"], []);
+await run(M, "03-kozu", "/spots/kozu-kaigan6", [], []);
+await run(M, "07-otaru", "/spots/otaru-ko", [], []);
+await run(M, "09-numazu", "/spots/numazu-port", [], []);
 await browser.close(); fs.writeFileSync("tmp-shots/out/log.txt", log.join("\n"));

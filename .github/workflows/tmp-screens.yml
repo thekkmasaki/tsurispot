@@ -2,7 +2,7 @@
 name: tmp-screens
 on:
   push:
-    branches: [tmp/release-0101-screens]
+    branches: [tmp/release-0101-tz]
 permissions:
   contents: write
 jobs:
@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 40
     env:
       NODE_OPTIONS: --max-old-space-size=8192
+      TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
@@ -31,8 +32,8 @@ jobs:
         if: always()
         run: |
           mkdir /tmp/s && cp tmp-shots/out/* /tmp/s/ && cd /tmp/s
-          git init -q -b tmp/release-0101-shots && git config user.email dev@tsurispot.jp && git config user.name thekkmasaki
+          git init -q -b tmp/release-0101-tzout && git config user.email dev@tsurispot.jp && git config user.name thekkmasaki
           git add -A && git commit -qm "画面の見本（一時的。確認後に消す）"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tmp/release-0101-shots
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tmp/release-0101-tzout
         env:
           GH_TOKEN: ${{ github.token }}
