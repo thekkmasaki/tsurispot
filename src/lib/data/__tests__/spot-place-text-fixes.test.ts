@@ -11,7 +11,8 @@ describe("場所を直した釣り場の説明文と交通（spot-place-text-fix
       expect(spot, slug).toBeDefined();
       for (const [from, to] of fix.description ?? []) {
         expect(spot!.description, `${slug}: 直す前の文が残っている`).not.toContain(from);
-        if (to) expect(spot!.description, `${slug}: 直した文が入っていない`).toContain(to);
+        // 禁止や制限の案内で本文ごと差し替わったページには、直した文が無くてよい
+        if (to && !spot!.fishingBan && !spot!.fishingLimit) expect(spot!.description, `${slug}: 直した文が入っていない`).toContain(to);
       }
       if (fix.accessInfo) expect(spot!.accessInfo, slug).toBe(fix.accessInfo);
     }
