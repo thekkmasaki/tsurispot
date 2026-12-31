@@ -10,12 +10,12 @@ const withTicket = fishingSpots.filter((s) => s.fishingTicket);
 
 // 2026-12-25 点検: 本栖湖・山中湖など、遊漁券が必要な湖や川に「無料」のバッジが出ていた件の再発防止
 describe("川・湖の遊漁券と「無料」", () => {
-  it("県の案内で漁協の区域と確かめた湖は「遊漁券が必要」にする", () => {
+  it("漁協の区域と確かめた富士五湖は「遊漁券が必要」にする", () => {
     for (const slug of ["motosuko6", "yamanakako6", "saiko6", "shojiko6"]) {
       const spot = bySlug(slug);
       expect(spot.isFree, slug).toBe(false);
       expect(spot.fishingTicket, slug).toBe("required");
-      expect(spot.feeDetail, slug).toMatch(/遊漁券が必要です（.+漁業協同組合の区域）/);
+      expect(spot.feeDetail, slug).toMatch(/^.+湖漁協の遊漁券が必要です。2026年の日券: .*\d円/);
     }
     expect(feeShortLabel(bySlug("motosuko6"))).toBe("遊漁券が必要");
   });
