@@ -43,9 +43,11 @@ import { MIE_ENTRIES } from "./mie";
 // 京都府
 import { KYOTO_ENTRIES } from "./kyoto";
 // 大阪府
+import { OSAKA_ENTRIES } from "./osaka";
 // 兵庫県
 import { HYOGO_ENTRIES } from "./hyogo";
 // 和歌山県
+import { WAKAYAMA_ENTRIES } from "./wakayama";
 // 鳥取県
 import { TOTTORI_ENTRIES } from "./tottori";
 // 島根県
@@ -67,14 +69,19 @@ import { KOCHI_ENTRIES } from "./kochi";
 // 福岡県
 import { FUKUOKA_ENTRIES } from "./fukuoka";
 // 佐賀県
+import { SAGA_ENTRIES } from "./saga";
 // 長崎県
 import { NAGASAKI_ENTRIES } from "./nagasaki";
 // 熊本県
+import { KUMAMOTO_ENTRIES } from "./kumamoto";
 // 大分県
 import { OITA_ENTRIES } from "./oita";
 // 宮崎県
+import { MIYAZAKI_ENTRIES } from "./miyazaki";
 // 鹿児島県
+import { KAGOSHIMA_ENTRIES } from "./kagoshima";
 // 沖縄県
+import { OKINAWA_ENTRIES } from "./okinawa";
 
 export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 北海道
@@ -117,9 +124,11 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 京都府
   ...KYOTO_ENTRIES,
   // 大阪府
+  ...OSAKA_ENTRIES,
   // 兵庫県
   ...HYOGO_ENTRIES,
   // 和歌山県
+  ...WAKAYAMA_ENTRIES,
   // 鳥取県
   ...TOTTORI_ENTRIES,
   // 島根県
@@ -141,14 +150,19 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 福岡県
   ...FUKUOKA_ENTRIES,
   // 佐賀県
+  ...SAGA_ENTRIES,
   // 長崎県
   ...NAGASAKI_ENTRIES,
   // 熊本県
+  ...KUMAMOTO_ENTRIES,
   // 大分県
   ...OITA_ENTRIES,
   // 宮崎県
+  ...MIYAZAKI_ENTRIES,
   // 鹿児島県
+  ...KAGOSHIMA_ENTRIES,
   // 沖縄県
+  ...OKINAWA_ENTRIES,
 };
 
 /** 釣り禁止（全面・一部）の分。spot-ban-overrides.ts の一覧に合流する */
