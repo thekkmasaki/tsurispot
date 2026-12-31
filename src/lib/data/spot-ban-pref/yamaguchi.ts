@@ -56,6 +56,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※仙崎漁港では、道の駅センザキッチン側の波止が立入禁止との情報があります。ほかの波止や岸壁も、現地の看板で範囲を確かめてください。長門市仙崎の港。「金子みすゞ」の故郷として知られる仙崎は、日本海に面した漁業の盛んな港町。",
+    limitedAccess: true,
   },
   // 光市室積港堤防
   "hikari-murozumi-port": {
@@ -131,6 +132,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※笠戸島では、本浦漁港の右側の波止と、落漁港のフェンスの内側が立入禁止とされています。ほかの場所も現地の表示を確かめてください。下松市の笠戸島漁港。笠戸大橋で本土と繋がる島で車でアクセス可能。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 周南市徳山港堤防
   "shunan-tokuyama-port-teibo": {
@@ -208,6 +210,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※角島の港では、港の内側や一部の波止が釣り禁止・立入禁止との情報があります。元山港のほかは夜釣りも禁止とされます。範囲は現地の看板で確かめてください。山口県下関市豊北町角島にある場所です。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 岩国・由宇港
   "yuu-kou-iwakuni-w6": {
@@ -220,6 +223,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※由宇港の北側の赤い灯台の波止と南側の岸壁などは、関係者以外立入禁止との情報があります。表示のある場所には入らず、範囲は現地で確かめてください。岩国市由宇町の港。錦帯橋観光と合わせて立ち寄れる。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 周南・徳山港
   "tokuyama-kou-w6": {
@@ -230,6 +234,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※晴海埠頭の1〜7号・9号岸壁は国際埠頭で、フェンスなどで区切られた中は関係者以外立入禁止です。晴海親水公園の護岸も工事で立入禁止との報道があります。現地の表示に従ってください。周南市の工業港。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 豊北町・特牛港
   "houhoku-kottoi-kou": {
@@ -255,6 +260,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※仙崎漁港では、道の駅センザキッチン側の波止が立入禁止との情報があります。ほかの波止や岸壁も、現地の看板で範囲を確かめてください。無料駐車場とトイレがあり、コンビニと釣具店も近い。JR仙崎駅から徒歩約10分、中国自動車道美祢ICから約50分でアクセスできる。",
+    limitedAccess: true,
   },
   // 防府市・三田尻港
   "mitajiri-kou-w6": {
@@ -276,6 +282,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※晴海埠頭の1〜7号・9号岸壁は国際埠頭で、フェンスなどで区切られた中は関係者以外立入禁止です。晴海親水公園の護岸も工事で立入禁止との報道があります。現地の表示に従ってください。周南コンビナートに隣接する晴海埠頭。",
+    limitedAccess: true,
   },
   // 上関港
   "kaminoseki-kou-yamaguchi": {
@@ -288,6 +295,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※室津港の波止は、フェンスから先が立入禁止、港の内側も釣り禁止との情報があります。上関大橋のまわりも現地の看板で範囲を確かめてください。山口県熊毛郡上関町室津にある場所です。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 上関・室津港
   "kaminoseki-murotsu-w6": {
@@ -300,6 +308,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※室津港の波止は、フェンスから先が立入禁止、港の内側も釣り禁止との情報があります。上関大橋のまわりも現地の看板で範囲を確かめてください。上関町の室津港。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 下松市・笠戸島
   "kasadojima-kudamatsu-w6": {
@@ -312,6 +321,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※笠戸島では、本浦漁港の右側の波止と、落漁港のフェンスの内側が立入禁止とされています。ほかの場所も現地の表示を確かめてください。下松市沖に浮かぶ笠戸島。笠戸大橋で本土と繋がっておりアクセスが良い。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 下関・吉母漁港
   "yoshimo-gyokou-w6": {
@@ -406,6 +416,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※伊保田港のとなりの西浦の波止は立入禁止との情報があります。フェンスやロープの先には入らず、港の範囲も現地の看板で確かめてください。周防大島の東端にある漁港。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 角島・元山漁港
   "tsunoshima-motoyama-a9": {
@@ -418,6 +429,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※元山港の外側の大きな波止と港の内側は、釣り禁止・立入禁止との情報があります。角島のほかの場所は夜釣りも禁止とされます。範囲は現地の看板で確かめてください。山口県下関市豊北町角島にある場所です。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 下松漁港
   "kudamatsu-gyokou-a11": {
@@ -430,6 +442,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※笠戸島では、本浦漁港の右側の波止と、落漁港のフェンスの内側が立入禁止とされています。ほかの場所も現地の表示を確かめてください。山口県下松市・笠戸湾に面した漁港。JR下松駅から車で約15分。トイレはないため事前に済ませておきたい。",
+    limitedAccess: true,
   },
   // 上関漁港
   "kaminoseki-gyokou-a13": {
@@ -442,6 +455,7 @@ export const YAMAGUCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※室津港の波止は、フェンスから先が立入禁止、港の内側も釣り禁止との情報があります。上関大橋のまわりも現地の看板で範囲を確かめてください。光市と柳井市の間にある上関町の漁港。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 通漁港堤防
   "kayoi-gyokou-teihou-a13": {

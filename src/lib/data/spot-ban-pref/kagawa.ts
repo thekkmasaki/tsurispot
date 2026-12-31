@@ -23,6 +23,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※番の州地区の南東側に並ぶ石油・化学会社の桟橋と岸壁は、外航船の接岸中は立入禁止です（坂出市）。工場の敷地にも入れません。番の州公園や瀬戸大橋記念公園の側は、市の図の区域に入っていません。香川県坂出市番の州町10-8にある場所です。",
+    limitedAccess: true,
   },
   // 高松市サンポート高松護岸
   "takamatsu-sunport-gokan": {
@@ -43,6 +44,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※林田地区の北側にある林田A号岸壁と全農岸壁は、外航船の接岸中は立入禁止です（坂出市）。対象は北側の岸壁です。フェンスやゲートが閉まっている所には入らず、現地の看板で範囲を確かめてください。坂出市の林田防波堤。",
+    limitedAccess: true,
   },
   // 仁尾マリーナ護岸
   "nio-marina-gokan": {
@@ -65,6 +67,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※林田地区の北側にある林田A号岸壁と全農岸壁は、外航船の接岸中は立入禁止です（坂出市）。対象は北側の岸壁です。フェンスやゲートが閉まっている所には入らず、現地の看板で範囲を確かめてください。瀬戸大橋のたもとに位置する林田港の堤防。",
+    limitedAccess: true,
   },
   // 白方漁港
   "shirakata-gyokou-kagawa": {
@@ -77,6 +80,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※西波止の先端は、フェンスがあり立入禁止との情報があります。公式では確認できていないため、範囲は現地の看板で確かめ、柵の先には入らないでください。坂出市の海岸沿いにある小さな漁港。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 東かがわ・引田港
   "hiketa-kou-w6": {
@@ -109,6 +113,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※朝日地区のコンテナターミナルと大型船用の岸壁は、関係者以外立入禁止の制限区域です（香川県）。フェンスやゲートの中では釣りができません。範囲は県のページの図と現地の表示で確かめてください。高松港の東側、朝日町の埠頭一帯。常夜灯まわりは夜にメバルやアジが寄り、夏から秋にはタチウオやマダコも上がる。水深はそこそこあり、コンテナ作業エリアには立ち入らない配慮が必要。",
+    limitedAccess: true,
   },
   // 荘内半島・箱漁港
   "shonai-hako-gyokou-a11": {
@@ -121,6 +126,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※漁協事務所の脇の桟橋は一般の人の立入禁止です。海岸近くの駐車場も、漁業者の作業場所のため駐車できません。奥の波止も関係者以外立入禁止との情報があるため、現地の看板で確かめてください。三豊市の荘内半島にある漁港。",
+    limitedAccess: true,
   },
   // 宇多津臨海公園
   "utazu-rinkai-kouen-a11": {
@@ -133,6 +139,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※公園の東側の護岸は立入禁止との情報があります。町の公式ページでは確認できていないため、範囲は現地の看板で確かめてください。駐車場は夜間に閉まるとされています。宇多津町の瀬戸大橋近くの海浜公園。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 番の州護岸
   "bannosu-gogan-a11": {
@@ -143,6 +150,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※番の州地区の南東側に並ぶ石油・化学会社の桟橋と岸壁は、外航船の接岸中は立入禁止です（坂出市）。工場の敷地にも入れません。番の州公園や瀬戸大橋記念公園の側は、市の図の区域に入っていません。坂出市の番の州臨海工業地帯に隣接する護岸。",
+    limitedAccess: true,
   },
   // 林田港
   "hayashida-kou-sakaide-a13": {
@@ -153,5 +161,6 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※林田地区の北側にある林田A号岸壁と全農岸壁は、外航船の接岸中は立入禁止です（坂出市）。対象は北側の岸壁です。フェンスやゲートが閉まっている所には入らず、現地の看板で範囲を確かめてください。坂出市の瀬戸大橋近くにある港で潮流が速い。",
+    limitedAccess: true,
   },
 };

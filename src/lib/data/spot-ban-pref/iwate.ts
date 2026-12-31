@@ -26,6 +26,7 @@ export const IWATE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※野々田地区の公共岸壁などは関係者以外立入禁止との情報があります（公式の公表は未確認）。フェンスや看板のある岸壁には入らず、開いている場所で釣ってください。三陸リアス海岸の大船渡湾に面した港。復興した美しい港町。",
+    limitedAccess: true,
   },
   // 釜石港
   "kamaishi-port": {
@@ -36,6 +37,7 @@ export const IWATE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※釜石港の公共ふ頭などにある制限区域は、用のない人は立入禁止です（岩手県）。フェンスや看板のある岸壁では釣りをせず、ほかの場所でも荷役や漁業の作業を優先してください。三陸海岸の中心都市・釜石の港。リアス式海岸の入り江に位置し、根魚やカレイが豊富。",
+    limitedAccess: true,
   },
   // 久慈港
   "kuji-port": {
@@ -87,6 +89,7 @@ export const IWATE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※野々田地区の公共岸壁は関係者以外立入禁止との情報があります（公式の公表は未確認）。フェンスや看板のある岸壁には入らず、開いている場所でも荷役の邪魔をしないでください。大船渡湾内の広い岸壁。大船渡市の中心部に近くアクセス良好。",
+    limitedAccess: true,
   },
   // 宮古港（藤原埠頭）
   "miyako-fujiwara-futou": {
@@ -149,6 +152,7 @@ export const IWATE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※久慈港南側のすわ緑地は釣り禁止、シーサイドパーク東の波止は立入禁止との情報があります（公式の公表は未確認）。柵や看板のある堤防には入らないでください。岩手県久慈市長内町にある場所です。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 田老漁港
   "taro-gyokou6": {

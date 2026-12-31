@@ -82,6 +82,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※伏木港の左岸・右岸・万葉ふ頭の主な岸壁は、関係者以外立入禁止です（富山県）。岸壁には入らず、立入禁止の表示がない場所を選んでください。高岡市の伏木港は万葉集の歌人・大伴家持ゆかりの地。古くからの交易港で、アジやカマスの釣果が安定。",
+    limitedAccess: true,
   },
   // 魚津港
   "uozu-ko-toyama": {
@@ -137,6 +138,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※富山港の1〜8号と10号の岸壁は、関係者以外立入禁止です（富山県）。柵や看板のある岸壁には入らず、立入禁止の表示がない場所を選んでください。富山市の中心港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 石田フィッシャリーナ
   "ishida-fisherina-toyama": {
@@ -201,6 +203,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※伏木港の左岸・右岸・万葉ふ頭の主な岸壁は、関係者以外立入禁止です（富山県）。岸壁には入らず、立入禁止の表示がない場所を選んでください。富山県高岡市伏木湊町にある場所です。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 富山港（東岩瀬）
   "toyama-kou-higashi-iwase-a11": {
@@ -211,6 +214,7 @@ export const TOYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※富山港の1〜8号と10号の岸壁は、関係者以外立入禁止です（富山県）。柵や看板のある岸壁には入らず、立入禁止の表示がない場所を選んでください。富山市の主要港で旧北前船の港町。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 海王丸パーク護岸（射水）
   "kaiomaru-park-gogan-imizu-a12": {

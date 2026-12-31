@@ -15,6 +15,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※七類港のフェリー乗り場のまわりの岸壁は、立入禁止・釣り禁止との情報があります。乗り場には近づかず、範囲は現地の看板で確かめてください。島根県松江市美保関町七類にある場所です。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 松江市片江漁港
   "matsue-katae-port": {
@@ -27,6 +28,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※片江漁港の西側の波止には、立入禁止の掲示があるとの情報があります。掲示のある波止には入らず、範囲は現地で確かめてください。松江市美保関町片江の漁港。境水道と美保湾の間に位置し、潮通しが非常に良い。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 浜田漁港マリン大橋下
   "hamada-marine-ohashi": {
@@ -85,6 +87,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※河下港は、砕石の積み場の前の岸壁など、立入禁止・釣り禁止の場所があるとの情報があります。範囲ははっきりしていないため、現地の看板で確かめてください。神戸川河口に位置する河下港。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 石見畳ヶ浦
   "iwami-tatamigaura-w6": {
@@ -133,6 +136,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※河下港は、砕石の積み場の前の岸壁など、立入禁止・釣り禁止の場所があるとの情報があります。範囲ははっきりしていないため、現地の看板で確かめてください。出雲市大社町の漁港で日御碕方面への入口にある。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 波子海水浴場
   "hashiko-beach-shimane": {

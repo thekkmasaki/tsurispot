@@ -13,6 +13,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※長崎港の松が枝岸壁・出島岸壁・小ヶ倉の柳ふ頭の一部は、関係者以外立入禁止です。フェンスやゲートの中には入らず、ほかの場所でも現地の表示を確かめてください。歴史ある長崎市の港湾。女神大橋の下や長崎港周辺の防波堤ではアジやサバのサビキ釣りが楽しめる。",
+    limitedAccess: true,
   },
   // 壱岐島郷ノ浦港
   "iki-gonoura-port": {
@@ -34,6 +35,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※厳原港の1号・3号・4号岸壁は、関係者以外立入禁止の制限区域です。フェンスやゲートの中には入らず、ほかの岸壁や防波堤でも現地の表示を確かめてください。対馬市厳原の主要港。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 長崎港・水辺の森公園
   "nagasaki-mizubenomori-w6": {
@@ -44,6 +46,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※水辺の森公園の隣にある出島岸壁は、関係者以外立入禁止の制限区域です。公園の岸で釣りができるかは公式ページに記載がないので、竿を出す前に公園の管理事務所か現地の表示で確かめてください。長崎港に隣接する水辺の森公園。",
+    limitedAccess: true,
   },
   // 壱岐・郷ノ浦港
   "iki-gounoura-w6": {
@@ -67,6 +70,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※新長崎漁港の魚市場の周辺と、三重漁港の南側の波止は、立入禁止と釣りサイトが伝えています。看板や柵の先には入らず、竿を出す前に現地の表示を確かめてください。長崎市西海岸の三重地区にあり外海に面して魚種が豊富。",
+    limitedAccess: true,
   },
   // 五島・福江港
   "fukue-kou-w6": {
@@ -77,6 +81,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※福江港の大波止岸壁には、関係者以外立入禁止の制限区域があります。フェリーターミナルの先にある大型船用の岸壁です。ゲートの中には入らず、ほかの場所でも現地の表示を確かめてください。五島市福江の主要港。五島列島最大の島の玄関口。",
+    limitedAccess: true,
   },
   // 長崎・神の島
   "kaminoshima-nagasaki-w6": {
@@ -137,6 +142,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※白浜港の西の波止は、途中のフェンスから先が立入禁止と釣りサイトが伝えています。港全体を釣り禁止とする記事もあります。フェンスの先には入らず、竿を出す前に現地の看板を確かめてください。平戸島西岸の白浜港。平戸の夕日が美しいロケーション。",
+    limitedAccess: true,
   },
   // 福江港ターミナル周辺
   "fukue-kou-terminal-s8": {
@@ -147,6 +153,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※福江港ターミナルの隣にある大波止岸壁の一部は、関係者以外立入禁止の制限区域です。岸壁で竿を出す前に、制限区域の外かどうかを現地の表示で確かめてください。五島列島・福江島の玄関口。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 佐世保・相浦港
   "sasebo-ainoura-kou-s8": {
@@ -167,6 +174,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※比田勝港の国際ふ頭の岸壁（B）は、関係者以外立入禁止の制限区域です。フェンスやゲートの中には入らず、ほかの岸壁や防波堤でも現地の表示を確かめてください。対馬北端の比田勝港。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 平戸・前津吉港
   "nagasaki-hirado-maetsuyoshi-bulk": {

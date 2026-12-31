@@ -159,6 +159,7 @@ export const AKITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※道川漁港は、沖側と南側の防波堤が一年中、北側の護岸が11月から3月まで立入禁止です（由利本荘市）。それ以外の区域では釣りができます。現地の柵と看板で区域を確かめてください。秋田県由利本荘市岩城道川にある日本海に面した小さな漁港。JR道川駅から徒歩約10分、日本海東北自動車道岩城ICから約5分とアクセス良好。",
+    limitedAccess: true,
   },
   // 岩城港
   "iwaki-kou-akita6": {
@@ -169,6 +170,7 @@ export const AKITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※道川漁港は、沖側と南側の防波堤が一年中、北側の護岸が11月から3月まで立入禁止です（由利本荘市）。それ以外の区域では釣りができます。現地の柵と看板で区域を確かめてください。由利本荘市岩城地区の港。道の駅岩城に隣接しアクセスが良い。日本海に沈む夕日が美しい。",
+    limitedAccess: true,
   },
   // 西目漁港
   "nishime-gyokou6": {
@@ -327,6 +329,7 @@ export const AKITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※道川漁港は、沖側と南側の防波堤が一年中、北側の護岸が11月から3月まで立入禁止です（由利本荘市）。それ以外の区域では釣りができます。現地の柵と看板で区域を確かめてください。冬のハタハタ接岸も名物。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 男鹿半島船川港南堤防
   "oga-funakawa-south-breakwater-a13": {

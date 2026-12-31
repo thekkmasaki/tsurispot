@@ -93,6 +93,7 @@ export const WAKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※東波止は立入禁止、フェリー発着場の跡と市場・水揚げの場所も釣り禁止との情報があります（公式の公表は未確認）。作業中の岸壁を避け、範囲は現地の看板で確かめてください。黒潮の恩恵を受け魚種が豊富。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 新宮港
   "shingu-ko-add3": {
@@ -117,6 +118,7 @@ export const WAKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※東波止は立入禁止、フェリー発着場の跡と市場・水揚げの場所も釣り禁止との情報があります（公式の公表は未確認）。作業中の岸壁を避け、範囲は現地の看板で確かめてください。和歌山県東牟婁郡那智勝浦町築地にある場所です。",
+    limitedAccess: true,
   },
   // 那智勝浦 勝浦港
   "nachikatsuura-ko-wakayama": {
@@ -129,6 +131,7 @@ export const WAKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※東波止は立入禁止、フェリー発着場の跡と市場・水揚げの場所も釣り禁止との情報があります（公式の公表は未確認）。作業中の岸壁を避け、範囲は現地の看板で確かめてください。まぐろの水揚げで知られる勝浦港。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 太地くじら浜
   "taiji-kujirahama-k8": {

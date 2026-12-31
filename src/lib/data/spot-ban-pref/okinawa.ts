@@ -35,6 +35,7 @@ export const OKINAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※船が停泊しているマリーナの中は釣り禁止との情報があります。桟橋や係留場所では竿を出さず、釣ってよい範囲は現地の看板とマリーナの案内で確かめてください。沖縄本島中部の宜野湾市にあるマリーナ。防波堤ではアジやイワシのサビキ釣りが楽しめ、マリーナ内のテトラ帯ではミーバイの根魚釣りも可能。",
+    limitedAccess: true,
   },
   // 糸満漁港
   "itoman-port": {
@@ -59,6 +60,7 @@ export const OKINAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※本部港のフェリー発着場所は、釣り禁止との情報があります。乗り場とその付近では竿を出さず、釣ってよい範囲は現地の看板と係員の案内で確かめてください。沖縄美ら海水族館に近い本部港。離島（伊江島・水納島）行きのフェリーが発着する港で、防波堤からアジ類やミーバイが狙える。",
+    limitedAccess: true,
   },
   // 石垣港
   "ishigaki-port": {
@@ -161,6 +163,7 @@ export const OKINAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※平敷屋漁港には釣り禁止の看板があり、港での釣りは禁止との情報があります（2024年2月時点）。竿を出さず、範囲は現地の看板と管理者の案内で確かめてください。うるま市の平敷屋漁港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 国頭・辺土名漁港
   "hentona-gyokou-kunigami-w6": {
@@ -199,6 +202,7 @@ export const OKINAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※運天港のフェリー発着場所は、釣り禁止との情報があります。乗り場とその付近では竿を出さず、釣ってよい範囲は現地の看板と係員の案内で確かめてください。国頭郡今帰仁村の運天港。世界遺産今帰仁城跡の近くにある港で、沖縄本島北部の良港。",
+    limitedAccess: true,
   },
   // 石垣島・石垣港
   "ishigaki-kou-w6": {

@@ -100,6 +100,7 @@ export const TOKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※港の波止の手前に、漁業関係者以外立入禁止の看板があるとの情報があります。公式では確認できていないため、範囲は現地の看板で確かめ、表示のある所には入らないでください。鳴門海峡のすぐ近くに位置する漁港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 鳴門・ウチノ海
   "naruto-uchinoumi-w6": {
@@ -144,6 +145,7 @@ export const TOKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※港の波止の手前に、漁業関係者以外立入禁止の看板があるとの情報があります。公式では確認できていないため、範囲は現地の看板で確かめ、表示のある所には入らないでください。徳島県鳴門市、鳴門海峡の激しい潮流からやや奥まった亀浦地区にある漁港。潮の流れが速いため仕掛けは重めを用意し、潮どまり前後の時合いを意識するのがコツだ。漁港付近に駐車スペースはあるが、トイレやコンビニ、釣具店は近くにないため事前準備を整えてから訪れたい。神戸淡路鳴門自動車道鳴門北ICから車で約10分。",
+    limitedAccess: true,
   },
   // 金磯護岸
   "kanaiso-gogan-a13": {
