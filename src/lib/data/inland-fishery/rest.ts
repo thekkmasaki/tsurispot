@@ -44,7 +44,7 @@ export const REST_COOPS: InlandFisheryCoop[] = [
     officialUrl: "https://www.sugenuma.com/fishing",
     jurisdiction: { text: "片品村東小川の菅沼。釣りができるのは、清水沼と弁天沼の手前だけ。", source: "https://www.sugenuma.com/fishing" },
     fees: [
-      { label: "入漁料 1人", price: "2,500円", source: "https://www.sugenuma.com/fishing" },
+      { label: "1人 日券", price: "2,500円", source: "https://www.sugenuma.com/fishing" },
       { label: "ボート 1そう", price: "3,850円", source: "https://www.sugenuma.com/fishing", note: "40そう限定で予約が必要" },
     ],
     seasons: [
@@ -68,7 +68,7 @@ export const REST_COOPS: InlandFisheryCoop[] = [
     officialUrl: "https://www.city.takasaki.gunma.jp/page/6469.html",
     jurisdiction: { text: "鳴沢湖。県の区画漁業権（わかさぎ養殖）を高崎市が受けていて、釣り場も市が開いている。", source: "https://www.pref.gunma.jp/uploaded/attachment/619742.pdf" },
     fees: [
-      { label: "遊漁料 大人", price: "520円", source: "https://www.city.takasaki.gunma.jp/page/6469.html", note: "中学生以下は無料" },
+      { label: "大人 日券", price: "520円", source: "https://www.city.takasaki.gunma.jp/page/6469.html", note: "中学生以下は無料" },
       { label: "貸しボート 1日", price: "2,090円", source: "https://www.city.takasaki.gunma.jp/page/6469.html", note: "半日は1,570円。1そう2人まで" },
       { label: "浮桟橋 1日 大人", price: "1,570円", source: "https://www.city.takasaki.gunma.jp/page/6469.html", note: "半日は1,040円" },
     ],
@@ -93,7 +93,7 @@ export const REST_COOPS: InlandFisheryCoop[] = [
     officialUrl: "https://www.marunuma.com/fishing/",
     jurisdiction: { text: "片品村東小川の丸沼。環湖荘が釣り場を管理し、入漁券を出している。", source: "https://www.marunuma.com/fishing/" },
     fees: [
-      { label: "入漁料 1日 大人", price: "2,500円", source: "https://www.marunuma.com/fishing/", note: "小・中学生は1,200円。半日券はない" },
+      { label: "大人 日券", price: "2,500円", source: "https://www.marunuma.com/fishing/", note: "小・中学生は1,200円。半日券はない" },
       { label: "貸しボート 1日", price: "2,900円", source: "https://www.marunuma.com/fishing/", note: "土日祝と特別解禁日・解禁日は3,300円" },
       { label: "貸しボート 半日（12時から）", price: "2,000円", source: "https://www.marunuma.com/fishing/" },
     ],
@@ -161,8 +161,8 @@ export const REST_COOPS: InlandFisheryCoop[] = [
     officialUrl: "https://www.city.yamagata.gifu.jp/site/yamanavi/8020.html",
     jurisdiction: { text: "山県市長滝の伊自良湖。", source: "https://www.city.yamagata.gifu.jp/site/yamanavi/8020.html" },
     fees: [
-      { label: "ワカサギ釣り 遊漁料（大人）", price: "1,000円", source: "https://www.city.yamagata.gifu.jp/site/yamanavi/8020.html" },
-      { label: "ワカサギ釣り 遊漁料（子供）", price: "500円", source: "https://www.city.yamagata.gifu.jp/site/yamanavi/8020.html" },
+      { label: "ワカサギ（大人） 日券", price: "1,000円", source: "https://www.city.yamagata.gifu.jp/site/yamanavi/8020.html" },
+      { label: "ワカサギ（子供） 日券", price: "500円", source: "https://www.city.yamagata.gifu.jp/site/yamanavi/8020.html" },
     ],
     seasons: [
       { fish: "ワカサギ", period: "9月中旬〜翌年の大型連休", source: "https://www.city.yamagata.gifu.jp/site/yamanavi/8020.html" },
@@ -182,8 +182,8 @@ export const REST_COOPS: InlandFisheryCoop[] = [
     officialUrl: "https://misuzuko-tsuri.jp/herabuna",
     jurisdiction: { text: "松本市の美鈴湖。", source: "https://misuzuko-tsuri.jp/herabuna" },
     fees: [
-      { label: "ヘラブナ 1日券", price: "1,200円", source: "https://misuzuko-tsuri.jp/herabuna" },
-      { label: "ヘラブナ 半日券（午後）", price: "800円", source: "https://misuzuko-tsuri.jp/herabuna" },
+      { label: "ヘラブナ 日券", price: "1,200円", source: "https://misuzuko-tsuri.jp/herabuna" },
+      { label: "ヘラブナ 午後だけの券", price: "800円", source: "https://misuzuko-tsuri.jp/herabuna" },
     ],
     seasons: [],
     rules: [
@@ -202,9 +202,9 @@ export const REST_COOPS: InlandFisheryCoop[] = [
     officialUrl: "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko249.html",
     jurisdiction: { text: "麻績村の聖湖にある、決められた5つの桟橋。", source: "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko249.html" },
     fees: [
-      { label: "1日券（一般）", price: "1,500円", source: "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko249.html" },
+      { label: "一般 日券", price: "1,500円", source: "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko249.html" },
       { label: "午後券（一般）", price: "800円", source: "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko249.html" },
-      { label: "1日券（中学生以下）", price: "800円", source: "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko249.html" },
+      { label: "中学生以下 日券", price: "800円", source: "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko249.html" },
       { label: "ルアー 1回", price: "500円", source: "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko249.html" },
     ],
     seasons: [
@@ -227,7 +227,7 @@ export const REST_COOPS: InlandFisheryCoop[] = [
     officialUrl: "https://tateshina-kogen.com/",
     jurisdiction: { text: "茅野市の蓼科湖。", source: "https://tateshina-kogen.com/" },
     fees: [
-      { label: "釣り券 1日", price: "1,000円", source: "https://tateshina-kogen.com/" },
+      { label: "大人 日券", price: "1,000円", source: "https://tateshina-kogen.com/" },
     ],
     seasons: [],
     rules: [
@@ -433,19 +433,19 @@ export const REST_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   // 亘理町鳥の海（宮城県）
   "watari-torinoumi-a11": { outside: true, reason: { text: "鳥の海は海とつながる入り江で、宮城県の内水面の漁場計画（川と湖の漁業権の一覧）に入っていません。川の漁協の遊漁券はいりません。", source: "https://www.pref.miyagi.jp/documents/46038/407b3.pdf" } },
   // 宮崎・一ツ瀬川河口（宮崎県）
-  "miyazaki-hitotsusegawa-kakou-bulk": { coopId: "hitotsusegawa", evidence: { text: "一ツ瀬川は、新富町下富田の漁港と対岸の堤防を結ぶ線から上流が、一ツ瀬川の4つの漁協の区域（内共第12号）", source: "https://www.miyazaki-ngr.jp/map/index2.html" }, note: "この線から海の側は、区域の外です。遊漁券がいる魚は、アユ・ウナギ・オイカワ・ヤマメ・モクズガニなどです。スズキやハゼだけをねらうときの扱いは、漁協に確認してください。上流の一ツ瀬橋（県道44号）の上流900mから下流300mは、10月1日から12月15日まで釣り禁止です。" },
+  "miyazaki-hitotsusegawa-kakou-bulk": { coopId: "hitotsusegawa", riverFishOnly: true, evidence: { text: "一ツ瀬川は、新富町下富田の漁港と対岸の堤防を結ぶ線から上流が、一ツ瀬川の4つの漁協の区域（内共第12号）", source: "https://www.miyazaki-ngr.jp/map/index2.html" }, note: "この線から海の側は、区域の外です。遊漁券がいる魚は、アユ・ウナギ・オイカワ・ヤマメ・モクズガニなどです。スズキやハゼだけをねらうときの扱いは、漁協に確認してください。上流の一ツ瀬橋（県道44号）の上流900mから下流300mは、10月1日から12月15日まで釣り禁止です。" },
   // 庄川河口（射水）（富山県）
-  "shogawa-kakou-imizu-a12": { coopId: "shogawa", evidence: { text: "河口から小牧ダムまでの庄川は、庄川沿岸漁連の区域（内共第12号）", source: "https://www.pref.toyama.jp/documents/53972/080424-t5511.pdf" }, note: "遊漁券がいる魚は、アユ・サクラマス・ヤマメ・コイ・ウグイ・ウナギなどです。シーバスやクロダイは対象に入っていません。" },
+  "shogawa-kakou-imizu-a12": { coopId: "shogawa", riverFishOnly: true, evidence: { text: "河口から小牧ダムまでの庄川は、庄川沿岸漁連の区域（内共第12号）", source: "https://www.pref.toyama.jp/documents/53972/080424-t5511.pdf" }, note: "遊漁券がいる魚は、アユ・サクラマス・ヤマメ・コイ・ウグイ・ウナギなどです。シーバスやクロダイは対象に入っていません。" },
   // 柳井市柳井港護岸（山口県）
   "yanai-port-gokan": { outside: true, reason: { text: "柳井港は海の港で、山口県の内水面の漁業権の一覧（錦川・島田川・佐波川など）に入っていません。川の漁協の遊漁券はいりません。", source: "https://www.jfa.maff.go.jp/j/enoki/attach/pdf/gyogyouken_jouhou3-392.pdf" } },
   // 宮古港閉伊川河口（岩手県）
   "miyako-heigawa-mouth": { outside: true, reason: { text: "閉伊川で遊漁券がいるのは、宮古橋の上流端から上流です。光岸地のある河口の側は、閉伊川漁協の漁業権の区域に入りません。宮古橋から上流でアユ・ヤマメ・イワナ・ウグイなどを釣るときは、閉伊川漁協の遊漁券がいります。", source: "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/008/532/0901heigawa.pdf" } },
   // 宮古市津軽石川河口（岩手県）
-  "miyako-tsugaruishigawa-kakou": { coopId: "miyako-tsugaruishigawa", evidence: { text: "津軽石川は、河口のあたりから上流が宮古漁協の区域（内共第9号）", source: "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/008/532/0901tugaruishigawa.pdf" }, note: "遊漁券がいる魚は、アユとウグイです。シーバスやハゼは対象に入っていません。" },
+  "miyako-tsugaruishigawa-kakou": { coopId: "miyako-tsugaruishigawa", riverFishOnly: true, evidence: { text: "津軽石川は、河口のあたりから上流が宮古漁協の区域（内共第9号）", source: "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/008/532/0901tugaruishigawa.pdf" }, note: "遊漁券がいる魚は、アユとウグイです。シーバスやハゼは対象に入っていません。" },
   // 宮古閉伊川河口（岩手県）
-  "miyako-heigawa-kakou-e8": { coopId: "heigawa", evidence: { text: "閉伊川は、宮古橋の上流端から上流が閉伊川漁協の区域（内共第8号）", source: "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/008/532/0901heigawa.pdf" }, note: "宮古橋から海の側は、区域の外です。遊漁券がいる魚は、アユ・ヤマメ・サクラマス・イワナ・ウナギ・ウグイ・カジカです。シーバスやハゼ、カレイは対象に入っていません。" },
+  "miyako-heigawa-kakou-e8": { coopId: "heigawa", riverFishOnly: true, evidence: { text: "閉伊川は、宮古橋の上流端から上流が閉伊川漁協の区域（内共第8号）", source: "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/008/532/0901heigawa.pdf" }, note: "宮古橋から海の側は、区域の外です。遊漁券がいる魚は、アユ・ヤマメ・サクラマス・イワナ・ウナギ・ウグイ・カジカです。シーバスやハゼ、カレイは対象に入っていません。" },
   // 釜石市鵜住居川河口（岩手県）
-  "kamaishi-unosumai-river-a12": { coopId: "unosumaigawa", evidence: { text: "鵜住居川は、河口の水門の下流端から上流が鵜住居川漁協の区域（内共第12号）", source: "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/008/532/0901unosumai.pdf" }, note: "水門から海の側は、区域の外です。日ノ神橋から下流は、9月1日から12月31日まで、遊漁券があっても釣れません。" },
+  "kamaishi-unosumai-river-a12": { coopId: "unosumaigawa", riverFishOnly: true, evidence: { text: "鵜住居川は、河口の水門の下流端から上流が鵜住居川漁協の区域（内共第12号）", source: "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/008/532/0901unosumai.pdf" }, note: "水門から海の側は、区域の外です。日ノ神橋から下流は、9月1日から12月31日まで、遊漁券があっても釣れません。" },
   // 久慈市長内川河口（岩手県）
   "kuji-osanai-river-a13": { outside: true, reason: { text: "久慈川漁協は2025年3月31日に解散し、久慈川の水系の漁業権はなくなりました。長内川を含めて、漁協の遊漁券はありません。川ではサケを1年中とれません。", source: "https://www.jfa.maff.go.jp/j/enoki/attach/pdf/gyogyouken_jouhou3-455.pdf" } },
   // 亀田郷用水路（新潟市）（新潟県）
@@ -455,13 +455,13 @@ export const REST_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   // 大宜味村塩屋湾（沖縄県）
   "ogimi-shioya-bay": { outside: true, reason: { text: "塩屋湾は海です。沖縄県が公表している漁業権の一覧と図は、すべて海の漁業権で、川の漁協の遊漁券はありません。漁協の漁業権がある貝・ウニ・海そうなどは、とってはいけません。", source: "https://www.pref.okinawa.jp/shigoto/suisangyo/1010995/1011045.html" } },
   // 緑川河口（熊本県）
-  "midorikawa-kakou-w6": { coopId: "midorikawa", evidence: { text: "緑川は、河口の宇土市網津と熊本市南区川口町の海岸を結ぶ線から上流が、緑川漁協の区域（内共第4号）", source: "https://www.pref.kumamoto.jp/uploaded/attachment/231214.pdf" }, note: "遊漁券がいる魚は、アユ・コイ・フナ・ウナギ・ヤマメなどです。スズキ・ハゼ・クロダイだけをねらうときの扱いは、漁協に確認してください。南区富合町の杉島堰は、上流100mから下流100mまでが1年中、釣り禁止です。" },
+  "midorikawa-kakou-w6": { coopId: "midorikawa", riverFishOnly: true, evidence: { text: "緑川は、河口の宇土市網津と熊本市南区川口町の海岸を結ぶ線から上流が、緑川漁協の区域（内共第4号）", source: "https://www.pref.kumamoto.jp/uploaded/attachment/231214.pdf" }, note: "遊漁券がいる魚は、アユ・コイ・フナ・ウナギ・ヤマメなどです。スズキ・ハゼ・クロダイだけをねらうときの扱いは、漁協に確認してください。南区富合町の杉島堰は、上流100mから下流100mまでが1年中、釣り禁止です。" },
   // 菊池川河口（熊本県）
-  "kikuchigawa-kakou-w6": { coopId: "kikuchigawa", evidence: { text: "菊池川は、玉名市大浜町の河口の線から上流が菊池川漁協の区域（内共第1号）", source: "https://www.pref.kumamoto.jp/uploaded/attachment/231214.pdf" }, note: "漁業権があるのは川の魚です。スズキ・ハゼ・クロダイだけをねらうときの扱いは、漁協に確認してください。玉名市と和水町の境の白石ぜきは、上流120mから下流100mまでが1月1日から5月31日まで、釣り禁止です。" },
+  "kikuchigawa-kakou-w6": { coopId: "kikuchigawa", riverFishOnly: true, evidence: { text: "菊池川は、玉名市大浜町の河口の線から上流が菊池川漁協の区域（内共第1号）", source: "https://www.pref.kumamoto.jp/uploaded/attachment/231214.pdf" }, note: "漁業権があるのは川の魚です。スズキ・ハゼ・クロダイだけをねらうときの扱いは、漁協に確認してください。玉名市と和水町の境の白石ぜきは、上流120mから下流100mまでが1月1日から5月31日まで、釣り禁止です。" },
   // 球磨川河口（熊本県）
-  "kumagawa-kakou-w6": { coopId: "kumagawa", evidence: { text: "球磨川は、八代市植柳下町の海との境の線から上流が球磨川漁協の区域（内共第6号）", source: "https://www.pref.kumamoto.jp/uploaded/attachment/231214.pdf" }, note: "境の線から海の側は、区域の外です。漁業権がある魚は、アユ・ウナギ・ヤマメ・モクズガニです。スズキやクロダイは入っていません。麦島東町の球磨川堰と新前川堰は、上流30mから下流80mまでが1年中、釣り禁止です。" },
+  "kumagawa-kakou-w6": { coopId: "kumagawa", riverFishOnly: true, evidence: { text: "球磨川は、八代市植柳下町の海との境の線から上流が球磨川漁協の区域（内共第6号）", source: "https://www.pref.kumamoto.jp/uploaded/attachment/231214.pdf" }, note: "境の線から海の側は、区域の外です。漁業権がある魚は、アユ・ウナギ・ヤマメ・モクズガニです。スズキやクロダイは入っていません。麦島東町の球磨川堰と新前川堰は、上流30mから下流80mまでが1年中、釣り禁止です。" },
   // 球磨川河口・八代市（熊本県）
-  "kumagawa-kakou-yatsushiro-a9": { coopId: "kumagawa", evidence: { text: "球磨川は、八代市植柳下町の海との境の線から上流が球磨川漁協の区域（内共第6号）", source: "https://www.pref.kumamoto.jp/uploaded/attachment/231214.pdf" }, note: "境の線から海の側は、区域の外です。漁業権がある魚は、アユ・ウナギ・ヤマメ・モクズガニです。スズキやクロダイは入っていません。麦島東町の球磨川堰と新前川堰は、上流30mから下流80mまでが1年中、釣り禁止です。" },
+  "kumagawa-kakou-yatsushiro-a9": { coopId: "kumagawa", riverFishOnly: true, evidence: { text: "球磨川は、八代市植柳下町の海との境の線から上流が球磨川漁協の区域（内共第6号）", source: "https://www.pref.kumamoto.jp/uploaded/attachment/231214.pdf" }, note: "境の線から海の側は、区域の外です。漁業権がある魚は、アユ・ウナギ・ヤマメ・モクズガニです。スズキやクロダイは入っていません。麦島東町の球磨川堰と新前川堰は、上流30mから下流80mまでが1年中、釣り禁止です。" },
   // 芦屋港（福岡県）
   "ashiya-kou-fukuoka": { outside: true, reason: { text: "芦屋港は海の港です。となりの遠賀川の本流も、福岡県の川の漁協の漁業権の一覧に入っていません。川の漁協の遊漁券はいりません。", source: "https://www.jfa.maff.go.jp/j/enoki/attach/pdf/gyogyouken_jouhou3-227.pdf" } },
   // 柳川・沖端水天宮周辺（福岡県）
@@ -473,25 +473,25 @@ export const REST_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   // 太平湖（秋田県）
   "akita-taiheiko-lake": { coopId: "anigawa", evidence: { text: "太平湖は、ダムサイトまでの湖と、流れ込むノロ川・粒様沢・土川沢などが阿仁川漁協の区域（内共第19号）", source: "https://www.pref.akita.lg.jp/uploads/public/archive_0000074601_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%86%85%E6%B0%B4%E9%9D%A2%E6%BC%81%E5%A0%B4%E8%A8%88%E7%94%BB.pdf" }, note: "ノロ川の、立川の合流点から上流（桃洞沢と赤水沢の起点まで）は、阿仁川漁協の規則の禁止区域に入っています。期間は漁協に確かめてください。" },
   // 米代川河口（秋田県）
-  "yoneshirogawa-kakou6": { coopId: "yoneshirogawa-sakuramasu", evidence: { text: "常盤川の合流点から河口までの米代川は、サクラマスの漁業権の区域（内共第22号）", source: "https://www.pref.akita.lg.jp/uploads/public/archive_0000074601_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%86%85%E6%B0%B4%E9%9D%A2%E6%BC%81%E5%A0%B4%E8%A8%88%E7%94%BB.pdf" }, note: "この券がいるのは、川でサクラマスを釣るときです。シーバスやハゼは対象に入っていません。" },
+  "yoneshirogawa-kakou6": { coopId: "yoneshirogawa-sakuramasu", riverFishOnly: true, evidence: { text: "常盤川の合流点から河口までの米代川は、サクラマスの漁業権の区域（内共第22号）", source: "https://www.pref.akita.lg.jp/uploads/public/archive_0000074601_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%86%85%E6%B0%B4%E9%9D%A2%E6%BC%81%E5%A0%B4%E8%A8%88%E7%94%BB.pdf" }, note: "この券がいるのは、川でサクラマスを釣るときです。シーバスやハゼは対象に入っていません。" },
   // 子吉川河口（秋田県）
-  "koyoshigawa-river-a11": { coopId: "koyoshigawa", evidence: { text: "子吉川の本流は、上流から河口まで子吉川水系漁協の区域（内共第23号）", source: "https://www.pref.akita.lg.jp/uploads/public/archive_0000074601_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%86%85%E6%B0%B4%E9%9D%A2%E6%BC%81%E5%A0%B4%E8%A8%88%E7%94%BB.pdf" }, note: "遊漁券がいる魚は、アユ・イワナ・ヤマメ・コイ・フナ・ウグイ・サクラマスなどです。シーバスやハゼは対象に入っていません。" },
+  "koyoshigawa-river-a11": { coopId: "koyoshigawa", riverFishOnly: true, evidence: { text: "子吉川の本流は、上流から河口まで子吉川水系漁協の区域（内共第23号）", source: "https://www.pref.akita.lg.jp/uploads/public/archive_0000074601_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%86%85%E6%B0%B4%E9%9D%A2%E6%BC%81%E5%A0%B4%E8%A8%88%E7%94%BB.pdf" }, note: "遊漁券がいる魚は、アユ・イワナ・ヤマメ・コイ・フナ・ウグイ・サクラマスなどです。シーバスやハゼは対象に入っていません。" },
   // 秋田市雄物川河口左岸（秋田県）
-  "akita-omonogawa-left-a12": { coopId: "iwamigawa", evidence: { text: "雄物川は、黒瀬橋から新屋の河口までが岩見川漁協の区域（内共第12号）", source: "https://www.pref.akita.lg.jp/uploads/public/archive_0000074601_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%86%85%E6%B0%B4%E9%9D%A2%E6%BC%81%E5%A0%B4%E8%A8%88%E7%94%BB.pdf" }, note: "遊漁券がいる魚は、アユ・イワナ・ヤマメ・ウグイ・ヤツメ・カジカです。サクラマスには別の券がいります。シーバスやハゼは対象に入っていません。" },
+  "akita-omonogawa-left-a12": { coopId: "iwamigawa", riverFishOnly: true, evidence: { text: "雄物川は、黒瀬橋から新屋の河口までが岩見川漁協の区域（内共第12号）", source: "https://www.pref.akita.lg.jp/uploads/public/archive_0000074601_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%86%85%E6%B0%B4%E9%9D%A2%E6%BC%81%E5%A0%B4%E8%A8%88%E7%94%BB.pdf" }, note: "遊漁券がいる魚は、アユ・イワナ・ヤマメ・ウグイ・ヤツメ・カジカです。サクラマスには別の券がいります。シーバスやハゼは対象に入っていません。" },
   // 秋田市雄物川河口右岸（秋田県）
-  "akita-omono-right-a13": { coopId: "iwamigawa", evidence: { text: "雄物川は、黒瀬橋から新屋の河口までが岩見川漁協の区域（内共第12号）", source: "https://www.pref.akita.lg.jp/uploads/public/archive_0000074601_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%86%85%E6%B0%B4%E9%9D%A2%E6%BC%81%E5%A0%B4%E8%A8%88%E7%94%BB.pdf" }, note: "遊漁券がいる魚は、アユ・イワナ・ヤマメ・ウグイ・ヤツメ・カジカです。サクラマスには別の券がいります。シーバスやハゼは対象に入っていません。" },
+  "akita-omono-right-a13": { coopId: "iwamigawa", riverFishOnly: true, evidence: { text: "雄物川は、黒瀬橋から新屋の河口までが岩見川漁協の区域（内共第12号）", source: "https://www.pref.akita.lg.jp/uploads/public/archive_0000074601_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%86%85%E6%B0%B4%E9%9D%A2%E6%BC%81%E5%A0%B4%E8%A8%88%E7%94%BB.pdf" }, note: "遊漁券がいる魚は、アユ・イワナ・ヤマメ・ウグイ・ヤツメ・カジカです。サクラマスには別の券がいります。シーバスやハゼは対象に入っていません。" },
   // 十三湖（青森県）
-  "jusanko-fishing": { coopId: "jusan", evidence: { text: "十三湖の全域は、十三漁協と車力漁協の区域（内共第11号）", source: "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/naisuimenkeikaku.pdf" }, note: "遊漁券がいる魚は、フナ・ウグイ・ワカサギ・エビです。ハゼやスズキ、カレイは対象に入っていません。湖の海への出口（水戸口）の近くでは、まき餌を使った釣りが禁止です。" },
+  "jusanko-fishing": { coopId: "jusan", riverFishOnly: true, evidence: { text: "十三湖の全域は、十三漁協と車力漁協の区域（内共第11号）", source: "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/naisuimenkeikaku.pdf" }, note: "遊漁券がいる魚は、フナ・ウグイ・ワカサギ・エビです。ハゼやスズキ、カレイは対象に入っていません。湖の海への出口（水戸口）の近くでは、まき餌を使った釣りが禁止です。" },
   // 八戸新井田川河口（青森県）
-  "hachinohe-niidagawa-kakou": { coopId: "niidagawa-aomori", evidence: { text: "新井田川は、川口神社と対岸を結ぶ線から上流が、新井田川漁協と島守漁協の区域（内共第40号）", source: "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/naisuimenkeikaku.pdf" }, note: "遊漁券がいる魚は、アユ・ヤマメ・コイ・フナ・イワナ・ウグイです。スズキ・ハゼ・カレイは対象に入っていません。長館橋の下流端から上流300mは、1年中、釣り禁止です。" },
+  "hachinohe-niidagawa-kakou": { coopId: "niidagawa-aomori", riverFishOnly: true, evidence: { text: "新井田川は、川口神社と対岸を結ぶ線から上流が、新井田川漁協と島守漁協の区域（内共第40号）", source: "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/naisuimenkeikaku.pdf" }, note: "遊漁券がいる魚は、アユ・ヤマメ・コイ・フナ・イワナ・ウグイです。スズキ・ハゼ・カレイは対象に入っていません。長館橋の下流端から上流300mは、1年中、釣り禁止です。" },
   // 十三湖河口（青森県）
-  "jusanko-kakou6": { coopId: "jusan", evidence: { text: "十三湖の全域は、十三漁協と車力漁協の区域（内共第11号）", source: "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/naisuimenkeikaku.pdf" }, note: "遊漁券がいる魚は、フナ・ウグイ・ワカサギ・エビです。ハゼ・スズキ・クロダイは対象に入っていません。" },
+  "jusanko-kakou6": { coopId: "jusan", riverFishOnly: true, evidence: { text: "十三湖の全域は、十三漁協と車力漁協の区域（内共第11号）", source: "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/naisuimenkeikaku.pdf" }, note: "遊漁券がいる魚は、フナ・ウグイ・ワカサギ・エビです。ハゼ・スズキ・クロダイは対象に入っていません。" },
   // 岩木川河口（青森県）
-  "iwakigawa-river-a11": { coopId: "iwakigawa", evidence: { text: "岩木川は、河口から平川の合流点までの本流が岩木川漁協の区域（内共第13号）", source: "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/naisuimenkeikaku.pdf" }, note: "遊漁券がいる魚は、アユ・ヤマメ・イワナ・コイ・フナ・ウグイ・サクラマスなどです。これらの魚を釣れるのは、日の出から日没までです。スズキやハゼは対象に入っていません。" },
+  "iwakigawa-river-a11": { coopId: "iwakigawa", riverFishOnly: true, evidence: { text: "岩木川は、河口から平川の合流点までの本流が岩木川漁協の区域（内共第13号）", source: "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/naisuimenkeikaku.pdf" }, note: "遊漁券がいる魚は、アユ・ヤマメ・イワナ・コイ・フナ・ウグイ・サクラマスなどです。これらの魚を釣れるのは、日の出から日没までです。スズキやハゼは対象に入っていません。" },
   // 鰺ヶ沢町赤石川河口（青森県）
-  "ajigasawa-akaishigawa-river-a12": { coopId: "akaishigawa", evidence: { text: "赤石川は、河口から上流が赤石地区漁協と鰺ヶ沢町漁協の区域（内共第5号）", source: "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/naisuimenkeikaku.pdf" }, note: "遊漁券がいる魚は、アユ・ヤマメ・イワナ・ウグイ・カジカです。シーバスやヒラメは対象に入っていません。" },
+  "ajigasawa-akaishigawa-river-a12": { coopId: "akaishigawa", riverFishOnly: true, evidence: { text: "赤石川は、河口から上流が赤石地区漁協と鰺ヶ沢町漁協の区域（内共第5号）", source: "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/naisuimenkeikaku.pdf" }, note: "遊漁券がいる魚は、アユ・ヤマメ・イワナ・ウグイ・カジカです。シーバスやヒラメは対象に入っていません。" },
   // 須崎港新荘川河口（高知県）
-  "susaki-shinjo-river": { coopId: "shinjogawa", evidence: { text: "新荘川は、須崎市西町の河口の線から上流が新荘川漁協の区域（内共第514号）", source: "https://www.jfa.maff.go.jp/j/enoki/attach/pdf/gyogyouken_jouhou3-226.pdf" }, note: "遊漁券がいる魚は、アユ・ウナギ・コイ・モクズガニです。シーバス・クロダイ・ハゼは対象に入っていません。西町一丁目の鐘撞き堂の線から海の側は、区域の外です。" },
+  "susaki-shinjo-river": { coopId: "shinjogawa", riverFishOnly: true, evidence: { text: "新荘川は、須崎市西町の河口の線から上流が新荘川漁協の区域（内共第514号）", source: "https://www.jfa.maff.go.jp/j/enoki/attach/pdf/gyogyouken_jouhou3-226.pdf" }, note: "遊漁券がいる魚は、アユ・ウナギ・コイ・モクズガニです。シーバス・クロダイ・ハゼは対象に入っていません。西町一丁目の鐘撞き堂の線から海の側は、区域の外です。" },
   // 天神川河口（鳥取県）
-  "tenjingawa-kakou": { coopId: "tenjingawa", evidence: { text: "天神川は天神川漁協の区域（内共第2号）。規則は、郡山えん堤から下流の区域の禁止期間も決めている", source: "https://www.pref.tottori.lg.jp/secure/1333357/tenjinyuugyoR90101.pdf" }, note: "遊漁券がいる魚は、アユ・ヤマメ・イワナ・アマゴ・ニジマス・コイです。シーバスやキスは対象に入っていません。" },
+  "tenjingawa-kakou": { coopId: "tenjingawa", riverFishOnly: true, evidence: { text: "天神川は天神川漁協の区域（内共第2号）。規則は、郡山えん堤から下流の区域の禁止期間も決めている", source: "https://www.pref.tottori.lg.jp/secure/1333357/tenjinyuugyoR90101.pdf" }, note: "遊漁券がいる魚は、アユ・ヤマメ・イワナ・アマゴ・ニジマス・コイです。シーバスやキスは対象に入っていません。" },
 };
