@@ -152,7 +152,6 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※魚市場前の岸壁・渡船乗り場・ビーチは釣り禁止との情報があります。まき餌（コマセ）を使う釣りは、公式の指示で禁止です。ほかの場所も看板を確かめてください。志摩市安乗の漁港。灯台周辺の磯場からはグレやイシダイも狙える上級者向けポイントもある。",
-    methods: { aji: "", mejina: "", kurodai: "" },
   },
   // 相差漁港
   "osatsu-gyoko": {
@@ -175,7 +174,6 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
     },
     description: "※赤灯のある東の防波堤は柵があり立入禁止、港内は夜釣りとまき餌・ダンゴも禁止との情報があります。昼間に、漁船から離れた場所で、現地の看板に従ってください。鳥羽市の太平洋に面した漁港。海女の町として有名な相差は、磯に恵まれた豊かな海が魅力。無料駐車場・トイレ完備で、釣り後は相差名物の海鮮料理も楽しめる。",
     limitedAccess: true,
-    methods: { aji: "" },
   },
   // 梶賀漁港
   "kajika-gyoko": {
@@ -244,7 +242,6 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
     },
     description: "※北の防波堤などは立入禁止、中堤は禁漁区、夜釣りも禁止との情報があります。まき餌を使う釣りは公式の指示で禁止です。昼間に、看板のない開放された場所だけで釣ってください。志摩市の波切漁港は太平洋に面した好漁場。大王埼灯台の近くに位置し、潮通しが良い。グレ・クロダイの磯釣りが盛んで、アオリイカの実績も高い。",
     limitedAccess: true,
-    methods: { mejina: "", kurodai: "", aji: "", iwashi: "", aigo: "" },
   },
   // 紀伊長島港
   "kiinagashima-ko": {
@@ -537,7 +534,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
-    methods: { aji: "", madai: "" },
+    description: "三重県志摩市の港。英虞湾に面しアオリイカの好ポイント。真珠の海でもある美しい湾内で釣りが楽しめる。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。漁の作業と船の出入りを優先し、立入禁止の場所には入らないでください。",
   },
   // 熊野港
   "kumano-port": {
@@ -548,7 +545,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
-    methods: { kurodai: "", aji: "" },
+    description: "三重県南部の小さな港。暖流の影響で魚種豊富。穴場的存在でクロダイやアオリイカが好調。世界遺産・熊野古道の近く。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
   },
   // 浜島港
   "hamajima-ko-add3": {
@@ -559,7 +556,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
-    methods: { mejina: "", kurodai: "", aji: "" },
+    description: "志摩市南部のリアス式海岸に面した港。アオリイカのエギングが盛んで、秋には良型の新子が回遊する。グレ・チヌの実績も高い。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
   },
   // 鬼ヶ城
   "onigajo-k8": {
@@ -571,7 +568,6 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "熊野市の世界遺産にも登録された奇岩が連なる鬼ヶ城の海岸線。豪快な岩場からの磯釣りが魅力で、10〜5月はグレ（メジナ）、5〜10月はイシダイをブッコミ釣りで狙える上級者向けフィールド。無料駐車場とトイレが整い、JR熊野市駅から徒歩約20分とアクセスも良い。ただし波が高い日は危険なため足場に注意し、朝マヅメを中心に安全第一で入釣したい。まき餌（コマセ）を使う釣りは禁止です。",
-    methods: { mejina: "", kurodai: "", akahata: "", saba: "" },
   },
   // 答志島漁港
   "toshijima-gyoko": {
@@ -591,7 +587,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
-    methods: { mejina: "", kurodai: "", madai: "" },
+    description: "志摩市の太平洋に突き出た岬。灯台で有名だが、磯釣りの一級ポイントでもある。メジナ・クロダイ・イシダイの実績が高く、本格的な磯釣り師に人気。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
   },
   // 七里御浜
   "shichiri-mihama": {
@@ -613,7 +609,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト（2025年6月の情報）と釣り場紹介の動画の題名。明和町・三重県の公式の告知は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    methods: { haze: "", kisu: "" },
+    description: "明和町の小さな漁港で地元民に愛される穴場。ハゼ釣りの名所で、秋にはサイズの良いマハゼが揃う。港内の投げ釣りは禁止との情報があります。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。漁の作業と船の出入りを優先し、立入禁止の場所には入らないでください。",
   },
   // 鬼ヶ城・木本港
   "onigajo-kinomoto-kou": {
@@ -624,7 +620,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
-    methods: { mejina: "", aji: "" },
+    description: "世界遺産鬼ヶ城の近くにある小港。磯釣りとのアクセスが良く、グレやイシダイの大物が期待できるロケーション。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。漁の作業と船の出入りを優先し、立入禁止の場所には入らないでください。",
   },
   // 二木島港
   "nikishima-kou-k8": {
@@ -635,7 +631,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
-    methods: { kurodai: "" },
+    description: "奥まった入り江に位置する静かな漁港。湾内はスズキやクロダイが居着いており、外向きではアオリイカのエギングが秋に好実績。穏やかで釣りやすい。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
   },
   // 浜島漁港
   "hamashima-gyokou-mie": {
@@ -646,7 +642,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
-    methods: { kurodai: "", aji: "" },
+    description: "志摩市浜島にある漁港。伊勢エビの水揚げで有名な港だが、釣りではアオリイカや根魚が人気。リアス式海岸の入り組んだ地形が魚の隠れ家を作っている。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
   },
   // 英虞湾 御座漁港
   "agobay-goza-gyokou": {
@@ -657,7 +653,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
-    methods: { kurodai: "", aji: "" },
+    description: "英虞湾の入口に位置する御座白浜近くの漁港。リアス式海岸の複雑な地形で根魚が豊富。真珠養殖で知られる美しい湾内での釣りが楽しめる。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
   },
   // 和具漁港
   "wagu-gyokou-k8": {
@@ -668,7 +664,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
-    methods: { mejina: "", aji: "", kurodai: "", isaki: "" },
+    description: "志摩半島南端にある漁港で、外海に面した堤防は潮通しが抜群。イシダイやグレの実績が高く、秋から冬にかけてのアオリイカエギングも人気。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
   },
   // 御座白浜海岸
   "goza-shirahama-k8": {
@@ -679,6 +675,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
+    description: "志摩半島南端の美しい白砂のビーチ。夏場のキス投げ釣りが絶好で、遠浅の海底が広がりファミリーにも最適。秋にはヒラメやマゴチも期待できる。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
   },
   // 古和浦漁港
   "kowaura-gyokou-k8": {
@@ -691,6 +688,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件（2025年8月の情報、2026年10月時点）。南伊勢町・漁協の公式の告知は確認できていない",
       confirmedAt: CONFIRMED,
     },
+    description: "南伊勢町の深い入り江に位置する漁港。チヌの筏釣りが盛んで、湾内の筏から年間を通じて良型が上がる。エギングのアオリイカも実績あり。夜釣りは禁止との情報があります。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
   },
   // 答志島桃取漁港
   "toshijima-momotori-a10": {
@@ -710,6 +708,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
+    description: "熊野市の白砂ビーチが広がるサーフポイント。投げ釣りでキスが高確率で釣れ、夏場は海水浴客が引けた夕方が狙い目。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。漁の作業と船の出入りを優先し、立入禁止の場所には入らないでください。",
   },
   // 大王埼灯台下磯
   "daiozaki-iso-a12": {
@@ -721,7 +720,6 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "三重県志摩市、志摩半島の突端に位置する大王埼灯台下の磯は、黒潮の分流が差し込む潮通し抜群の本格磯釣りスポット。足場は起伏があり中〜上級者向けだが、絵になる灯台の景観も魅力。灯台駐車場・トイレが利用でき、近鉄鵜方駅から車で約20分。磯靴・ライフジャケットなど安全装備を整えて臨みたい。まき餌（コマセ）を使う釣りは禁止です。",
-    methods: { mejina: "", kurodai: "" },
   },
   // 御座漁港
   "goza-gyokou-a13": {
@@ -732,7 +730,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.mie.lg.jp/KAIKUI/HP/06466002039.htm", "https://www.pref.mie.lg.jp/common/content/000924372.pdf"],
       confirmedAt: CONFIRMED,
     },
-    methods: { mejina: "", kurodai: "" },
+    description: "志摩半島先端の漁港で潮通しが抜群。グレやチヌの魚影が濃く、秋にはアオリイカも回遊する好ポイント。まき餌（コマセ）を使う釣りは禁止です。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。漁の作業と船の出入りを優先し、立入禁止の場所には入らないでください。",
   },
   // 浦村漁港
   "uramura-gyokou-a13": {

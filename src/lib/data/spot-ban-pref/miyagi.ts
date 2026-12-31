@@ -452,6 +452,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/documents/24185/riyouru-ruchuugoku.pdf", "https://tohoku.env.go.jp/blog/2025/05/page_00419.html"],
       confirmedAt: CONFIRMED,
     },
+    description: "仙台港の南に広がる蒲生干潟は、野鳥の多い自然の残る場所です。ハゼやスズキの釣り場としても知られます。干潟を横断せず、重点保全区域にはできるだけ入らないよう、協議会が呼びかけています。現地の掲示板で区域を確かめ、外側の岸から静かに釣ってください。車は駐車場に止め、鳥が巣を作る春から夏は特に気をつけてください。",
   },
   // 東松島野蒜海岸
   "higashimatsushima-nobiru-e8": {

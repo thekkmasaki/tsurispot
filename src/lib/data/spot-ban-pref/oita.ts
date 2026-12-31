@@ -229,6 +229,6 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.hotojima.com/single-post/%E4%BF%9D%E6%88%B8%E5%B3%B6%E3%81%A7%E9%87%A3%E3%82%8A%E3%82%92%E3%81%99%E3%82%8B%E5%89%8D%E3%81%AB%E7%9F%A5%E3%81%A3%E3%81%A6%E3%81%8A%E3%81%8F%E3%81%B9%E3%81%8D%E4%BA%8B", "https://www.pref.oita.jp/uploaded/attachment/2265596.pdf", "https://www.pref.oita.jp/soshiki/26000/04.html"],
       confirmedAt: CONFIRMED,
     },
-    methods: { aji: "", kurodai: "" },
+    description: "津久見市沖の保戸島にある漁港。マグロ漁の島として名高いが、岸からもアジやメバルの良型が楽しめる離島の穴場。まき餌は禁止、毎月第2金曜夜から1日は禁漁。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
   },
 };
