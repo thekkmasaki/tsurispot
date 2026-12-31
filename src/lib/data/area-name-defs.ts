@@ -1760,6 +1760,30 @@ export const AREA_NAME_DEFS: AreaNameDef[] = [
     note: "天草の島々は「天草」、橘湾側は入れていません。",
   },
   {
+    slug: "shimabara",
+    name: "島原半島",
+    kind: "coast",
+    members: {
+      長崎県: ["島原市", "南島原市", "雲仙市"],
+    },
+    range:
+      "長崎県の南東部で、有明海と橘湾にはさまれた半島。東の島原市、南の南島原市、西と北の雲仙市の3市からなる。",
+    source: {
+      title: "島原半島（コトバンク：日本大百科全書、改訂新版 世界大百科事典ほか）",
+      url: "https://kotobank.jp/word/%E5%B3%B6%E5%8E%9F%E5%8D%8A%E5%B3%B6",
+    },
+    facts: [
+      {
+        text: "東の島原側は火山のすそ野がゆるく海へ続き、砂や小石の海岸が多い。",
+        url: "https://kotobank.jp/word/%E5%B3%B6%E5%8E%9F%E5%8D%8A%E5%B3%B6",
+      },
+      {
+        text: "西の橘湾側と南の岸は、岩場の海岸が多い。",
+        url: "https://kotobank.jp/word/%E5%B3%B6%E5%8E%9F%E5%8D%8A%E5%B3%B6",
+      },
+    ],
+  },
+  {
     slug: "goto",
     name: "五島列島",
     kind: "coast",
