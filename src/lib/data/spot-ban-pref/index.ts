@@ -27,6 +27,7 @@ import { NIIGATA_ENTRIES } from "./niigata";
 // 福井県
 import { FUKUI_ENTRIES } from "./fukui";
 // 静岡県
+import { SHIZUOKA_ENTRIES } from "./shizuoka";
 // 愛知県
 // 三重県
 // 滋賀県
@@ -78,6 +79,7 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 福井県
   ...FUKUI_ENTRIES,
   // 静岡県
+  ...SHIZUOKA_ENTRIES,
   // 愛知県
   // 三重県
   // 滋賀県
