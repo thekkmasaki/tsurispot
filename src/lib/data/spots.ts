@@ -30,6 +30,7 @@ import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
 import { spotRuleSourceFixes } from "./spot-rule-source-fixes";
 import { spotLocationFixes } from "./spot-location-fixes";
+import { spotPlaceTextFixes } from "./spot-place-text-fixes";
 import { spotClosures } from "./spot-closures";
 import { isFullyBanned, withoutFishingAdvice } from "../full-ban";
 import { applyFishingTickets } from "./fishing-ticket";
@@ -271,7 +272,7 @@ function applyLocalTips(spots: FishingSpot[]): FishingSpot[] {
  * 元データ80ファイルを個別に書き換える代わりに、ここで一括して差し替える。
  */
 function applyRegionOverrides(spots: FishingSpot[]): FishingSpot[] {
-  const overrides = spotRegionOverrides as Record<string, { region?: Region; address?: string }>;
+  const overrides = spotRegionOverrides as Record<string, { region?: Region; address?: string; name?: string }>;
   return spots.map((spot) => {
     const o = overrides[spot.slug];
     // 数km以上ずれていた座標の直し（spot-location-fixes.ts）
@@ -281,6 +282,8 @@ function applyRegionOverrides(spots: FishingSpot[]): FishingSpot[] {
       ...spot,
       ...(o?.region ? { region: o.region } : {}),
       ...(o?.address ? { address: o.address } : {}),
+      // 名前に別の市町村が入っていたもの（例: 国東・奈多漁港 → 杵築・奈多漁港）
+      ...(o?.name ? { name: o.name } : {}),
       ...(fix ? { latitude: fix.latitude, longitude: fix.longitude } : {}),
     };
   });
@@ -380,6 +383,16 @@ function applyAddressFixes(spots: FishingSpot[]): FishingSpot[] {
   return spots.map((spot) => {
     const address = spotAddressFixes[spot.slug];
     return address ? { ...spot, address } : spot;
+  });
+}
+
+/** 場所を直した釣り場で、別の場所の話になっていた説明文と交通を直す（spot-place-text-fixes.ts） */
+function applyPlaceTextFixes(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    const fix = spotPlaceTextFixes[spot.slug];
+    if (!fix) return spot;
+    const description = (fix.description ?? []).reduce((text, [from, to]) => text.replace(from, to), spot.description);
+    return { ...spot, description, accessInfo: fix.accessInfo ?? spot.accessInfo };
   });
 }
 
@@ -513,9 +526,9 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
     applyRuleSourceFixes(applyCastingBanFixes(
       applyGuideVerification(applyWeeklyEvidenceFixes(
         applyWeeklyEvidenceFixes(
-          applyPondVerifications(applyAddressFixes(applyFacilityOverrides(
+          applyPondVerifications(applyPlaceTextFixes(applyAddressFixes(applyFacilityOverrides(
             applyBatchRules(applyFishingLimits(applyPrefLimitDescriptions(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots))))))
-          )))
+          ))))
         ),
         spotCatchVerificationFixes,
       ))

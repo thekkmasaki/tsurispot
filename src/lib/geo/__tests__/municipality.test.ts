@@ -4,6 +4,7 @@ import { extractCity } from "@/lib/seo/shop-meta";
 import { municipality as pondMunicipality } from "@/lib/managed-pond";
 import { fishingSpots } from "@/lib/data/spots";
 import { getAllAreaGroups, getAreaRepSlug, getSpotsForArea } from "@/lib/data/area-groups";
+import { AREA_PAGE_PINS } from "@/lib/data/area-page-pins";
 import { AREA_SLUG_REDIRECTS } from "@/lib/data/area-slug-redirects";
 
 /**
@@ -100,6 +101,17 @@ describe("名前の途中に市・町・村・郡がある市町村", () => {
       expect(listed.has(from), from).toBe(false);
       expect(listed.has(to), to).toBe(true);
       expect(getAreaRepSlug(from), from).toBe(to);
+    }
+  });
+});
+
+describe("市区町村ページのURLの固定（area-page-pins）", () => {
+  it("表のURLが、その市区町村の代表ページのまま残っている", () => {
+    const bySlug = new Map(getAllAreaGroups().map((g) => [g.slug, g]));
+    for (const [slug, key] of Object.entries(AREA_PAGE_PINS)) {
+      const g = bySlug.get(slug);
+      expect(g && `${g.prefecture}|${g.municipalityName}`, slug).toBe(key);
+      expect(AREA_SLUG_REDIRECTS[slug], `${slug}: 転送と固定が重なっている`).toBeUndefined();
     }
   });
 });
