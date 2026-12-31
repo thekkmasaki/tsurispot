@@ -1,0 +1,61 @@
+import type { FishingSpot } from "@/types";
+import { strikingSpots } from "@/lib/data/striking-spots";
+import { banShortLabel } from "@/lib/fishing-ban-label";
+import { buildSpotTitle, TITLE_MAX } from "@/lib/utils/seo";
+
+/**
+ * 「あと一歩」の釣り場（striking-spots.ts）だけの title と H1。
+ *
+ * 2026-12-31 の順位比較で、釣り場名の検索では競合に負けることが多かった。該当ページは
+ * - 名前が市町村名から始まり、検索語（「御来屋漁港」など）が先頭に来ない
+ * - H1 が「カレイ・イワシ が 投げ釣り で釣れる漁港」のように途切れて見え、検索結果でも題名に使われる
+ * という状態だったため、検索される名前から始まる短い形にそろえて効果を測る。
+ *
+ * まず striking-spots.ts の釣り場だけで試し、4週間後に順位を比べてから広げるか決める。
+ * 全面釣り禁止は「釣れる魚」を出さない従来の title を使うので対象外（null を返す）。
+ */
+/** 2026-12-31 の時点で狙った語の1位。題名を変えて落とすおそれのほうが大きいので触らない */
+const KEEP_CURRENT_TITLE = new Set(["akashi-shinhato"]);
+
+const strikingBySlug = new Map(strikingSpots.map((s) => [s.slug, s]));
+
+type HeadingSpot = Pick<FishingSpot, "slug" | "name" | "catchableFish" | "hasParking" | "fishingBan" | "isManagedPond">;
+
+/** 題名の先頭に置く名前。対象外の釣り場は null */
+export function getStrikingSpotLabel(spot: HeadingSpot): string | null {
+  const entry = strikingBySlug.get(spot.slug);
+  if (!entry || KEEP_CURRENT_TITLE.has(spot.slug) || spot.isManagedPond || spot.fishingBan?.scope === "full" || spot.catchableFish.length === 0) return null;
+  return entry.searchName ?? spot.name;
+}
+
+export function buildStrikingSpotTitle(
+  spot: HeadingSpot,
+  latestCatch?: Parameters<typeof buildSpotTitle>[1],
+): string | null {
+  const label = getStrikingSpotLabel(spot);
+  if (!label) return null;
+  // 実在する最新釣果があるときは、これまでどおり日付・件数を見せる（名前だけそろえる）
+  if (latestCatch) return buildSpotTitle({ ...spot, name: label }, latestCatch);
+  const fish = `釣れる魚${spot.catchableFish.length}種`;
+  const head = `${label}の釣り・釣果`;
+  const full = spot.fishingBan
+    ? `${head}｜${banShortLabel(spot.fishingBan)}・${fish}`
+    : `${head}｜${fish}と時期・${spot.hasParking ? "駐車場" : "アクセス"}`;
+  return full.length <= TITLE_MAX ? full : head;
+}
+
+/** H1 の主部と補足。補足は空白で区切らず1つの文字列にする（検索結果で途切れて見えないように） */
+export function buildStrikingSpotHeading(
+  spot: HeadingSpot & Pick<FishingSpot, "region">,
+): { main: string; sub: string } | null {
+  const label = getStrikingSpotLabel(spot);
+  if (!label) return null;
+  const top = spot.catchableFish
+    .slice(0, 2)
+    .map((cf) => cf.fish.name)
+    .join("・");
+  return {
+    main: `${label}の釣り・釣果`,
+    sub: `${spot.region.prefecture}｜${top}など${spot.catchableFish.length}種`,
+  };
+}
