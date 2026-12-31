@@ -1,0 +1,16 @@
+1-correction href=/contact#category=spot-correction&spot=fish-on-ozenji
+1-correction 画面内の遷移=true
+1-correction {"url":"/contact#category=spot-correction&spot=fish-on-ozenji","y":0,"h1":169,"msg":"対象のページ: https://tsurispot.com/spots/fish-on-ozenji\n直してほしい内容: \n","sel":["スポット情報の修正住所・営業時間・料金などの間違い"]}
+1-correction 戻る→/spots/fish-on-ozenji
+1-correction エラー=なし
+2-facility href=/contact#from=facility&spot=fish-on-ozenji
+2-facility 画面内の遷移=true
+2-facility {"url":"/contact#from=facility&spot=fish-on-ozenji","y":0,"h1":169,"msg":"対象のページ: https://tsurispot.com/spots/fish-on-ozenji\n施設名とご担当者名: \n直してほしい内容（料金・営業時間・定休日・釣ってよい場所・写真など）: \n公式ページや告知のURL（あれば）: \n","sel":["施設の情報の更新（関係者の方）料金・営業時間・釣ってよい場所などの変更。確認してから直します（無料）"]}
+2-facility 戻る→/spots/fish-on-ozenji
+2-facility エラー=なし
+3-old-link {"url":"/contact?category=spot-correction&spot=fish-on-ozenji","y":0,"h1":169,"msg":"対象のページ: https://tsurispot.com/spots/fish-on-ozenji\n直してほしい内容: \n","sel":["スポット情報の修正住所・営業時間・料金などの間違い"]}
+3-old-link エラー=なし
+4-direct-hash {"url":"/contact#category=spot-correction&spot=fish-on-ozenji","y":0,"h1":169,"msg":"対象のページ: https://tsurispot.com/spots/fish-on-ozenji\n直してほしい内容: \n","sel":["スポット情報の修正住所・営業時間・料金などの間違い"]}
+4-direct-hash エラー=なし
+5-plain {"url":"/contact","y":0,"h1":169,"msg":"","sel":[]}
+5-plain エラー=なし
