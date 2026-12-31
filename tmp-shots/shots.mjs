@@ -18,6 +18,9 @@ async function run(ctx, name, path, marks, grep) {
     let i = 0;
     for (const m of marks) {
       i++;
+      const tabs = p.getByRole("tab"); const n = await tabs.count(); let hit = "";
+      for (let k = 0; k < n; k++) { const vis = await p.evaluate((m) => [...document.querySelectorAll("main *")].some((e) => !e.closest("script,style") && e.getClientRects().length && e.textContent.includes(m) && !e.children.length), m); if (vis) break; await tabs.nth(k).click({ timeout: 3000 }).catch(() => {}); hit = await tabs.nth(k).innerText().catch(() => ""); await p.waitForTimeout(700); }
+      if (hit) log.push(`${name} 開いたタブ=${hit}`);
       const y = await p.evaluate((m) => {
         document.querySelectorAll("details").forEach((d) => (d.open = true)); document.querySelectorAll('button[aria-expanded="false"]').forEach((b) => /持ち物|駐車|よくある|釣り禁止/.test(b.textContent) && b.click());
         const el = m.startsWith("#") ? document.querySelector(m) : [...document.querySelectorAll("main *")].filter((e) => !e.closest("script,style,template,noscript") && e.getClientRects().length && e.textContent.includes(m) && ![...e.children].some((c) => c.textContent.includes(m)))[0];
@@ -37,5 +40,5 @@ await run(M, "08-sanctuary", "/spots/mie-inabe-fujiwara-fishing-sanctuary", ["�
 await run(D, "09-sanctuary-pc", "/spots/mie-inabe-fujiwara-fishing-sanctuary", ["駐車場の有無は未確認です"], ["専用駐車場がありません"]);
 await run(M, "10-amago", "/spots/shiga-takashima-omi-amagonosato", ["駐車場の有無は未確認です"], ["専用駐車場がありません"]);
 await run(M, "11-rios", "/spots/yamanashi-fuefuki-rios-fish-park", ["専用駐車場がありません"], ["駐車場の有無は未確認です"]);
-await run(M, "12-mie-soda", "/prefecture/mie/fish/soudagatuo", ["が狙えます", "最有力"], ["ではで", "狙うならが"]);
+await run(M, "06-jogashima", "/spots/jogashima6", ["の近くには、釣り禁止の情報"], []);
 await browser.close(); fs.writeFileSync("tmp-shots/out/log.txt", log.join("\n"));
