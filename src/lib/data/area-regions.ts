@@ -104,6 +104,7 @@ export const AREA_LIMITS: Record<string, Limit> = {
   "ariake-sea": (s, m) => {
     // 橘湾に面した側（雲仙市小浜・諫早市有喜など）は有明海ではない
     if (m === "雲仙市") return s.latitude > 32.79;
+    if (m === "南島原市") return s.longitude > 130.18;
     if (m === "諫早市") return s.latitude > 32.85;
     return true;
   },

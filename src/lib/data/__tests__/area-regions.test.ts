@@ -131,6 +131,8 @@ describe("地域の呼び名の釣り場（area-regions）", () => {
     expect(has("enshu-nada", "赤羽根港")).toBe(true);
     expect(has("mikawa-bay", "赤羽根港")).toBe(false);
     expect(has("ariake-sea", "小浜")).toBe(false);
+    expect(has("ariake-sea", "加津佐")).toBe(false);
+    expect(has("shimabara", "加津佐")).toBe(true);
     expect(has("biwako", "余呉湖")).toBe(false);
   });
 
@@ -173,7 +175,7 @@ describe("地域の呼び名の釣り場（area-regions）", () => {
     expect(count("mikawa-bay", "蒲郡市")).toBeGreaterThan(0);
     expect(count("ise-bay", "四日市市")).toBeGreaterThan(0);
     expect(count("hiroshima-bay", "廿日市市")).toBeGreaterThan(0);
-    // 「市」だけ・別の市の一部には反応しない
+    // 別の市の一部には反応しない
     const spot = fishingSpots.find((s) => s.address.includes("東伊豆町"))!;
     expect(isInMunicipality(spot, "伊豆市")).toBe(false);
   });

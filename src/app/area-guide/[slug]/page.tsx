@@ -215,7 +215,7 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
   );
 
   const countSentence = isHub
-    ? `${def.name}を${children.length + extras.length}つの地域に分け、釣りができる${placeWord(r)}を合わせて${spots.length}か所載せています。`
+    ? `${def.name}を${children.length + extras.length}地域に分け、釣りができる${placeWord(r)}を合わせて${spots.length}か所載せています。`
     : `ツリスポには、${def.name}で釣りができる${placeWord(r)}を${spots.length}か所載せています。`;
   const banSentence =
     r.bannedCount > 0
