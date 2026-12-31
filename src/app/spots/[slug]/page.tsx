@@ -99,6 +99,7 @@ import { CatchReportForm } from "@/components/spots/catch-report-form";
 import { CatchlogFormPromo } from "@/components/promo/catchlog-promo";
 import { getSpotContributionsAsync } from "@/lib/data/spot-contributions";
 import { SpotContributionList } from "@/components/spots/spot-contribution-list";
+import { FacilityOwnerNote } from "@/components/spots/facility-owner-note";
 import { SpotEeatFooter } from "@/components/spots/spot-eeat-footer";
 import { LastConfirmedLabel, LastConfirmedNote } from "@/components/spots/last-confirmed-label";
 import { getLastConfirmedMonths } from "@/lib/data/last-confirmed-catch";
@@ -2030,6 +2031,9 @@ export default async function SpotDetailPage({ params }: PageProps) {
           catchReportCount={ugcCatchReports.length}
           hasAerialAnalysis={analysisResult !== null}
         />
+        {(spot.isManagedPond || spot.managementInfo?.organizationName) && (
+          <FacilityOwnerNote spotSlug={spot.slug} spotName={spot.name} />
+        )}
 
         {/* 同じ魚が釣れる他のスポット (Phase A 内部リンク強化) */}
         {(() => {
