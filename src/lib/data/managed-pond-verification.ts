@@ -261,12 +261,6 @@ export const pondVerifications: Readonly<Record<string, PondVerification>> = {
     sourceUrl: "https://qqyr4ta9k.wixsite.com/sfishingpark",
     items: ["fee"],
   },
-  // 中野川指定管理釣場
-  "kochi-ino-nakanokawa-shitei-kanri-tsuriba": {
-    verifiedAt: "2026-12-31",
-    sourceUrl: "https://www.snowpeak.co.jp/fishing-area/nakanokawa/",
-    items: ["fee", "hours", "closedDays"],
-  },
   // 荒川 冬季にじます釣場(秩父漁協)
   "saitama-chichibu-arakawa-winter-nijimasu": {
     verifiedAt: "2026-12-31",
