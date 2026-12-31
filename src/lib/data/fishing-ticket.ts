@@ -36,7 +36,7 @@ export function getFishingTicketStatus(spot: FishingSpot): FishingTicketStatus |
   if (spot.spotType !== "river" && spot.spotType !== "lake") return undefined;
 
   const fishery = getSpotInlandFishery(spot.slug);
-  if (fishery?.kind === "coop") return "required";
+  if (fishery?.kind === "coop") return fishery.link.riverFishOnly ? "check" : "required";
   if (!spot.isFree || fishery?.kind === "outside") return undefined;
 
   if (spot.rules?.fishingLicenseRequired === true) return "required";
@@ -69,6 +69,11 @@ function ticketFeeDetail(spot: FishingSpot, status: FishingTicketStatus): string
   if (fishery?.kind === "coop" && !spot.feeDetail?.startsWith(`${fishery.coop.shortName}の遊漁券`)) {
     const { shortName, seasonYear } = fishery.coop;
     const tickets = dayTickets(fishery.coop);
+    if (fishery.link.riverFishOnly) {
+      // 河口で海の魚をねらう掲載。「必要です」と言い切ると、券がいらない釣りにも要ると読まれる
+      const price = tickets ? `${seasonYear}年の日券: ${tickets}` : "料金は公式の案内で確認してください";
+      return `川の魚を釣るときは、${shortName}の遊漁券が必要です（シーバスなど海の魚だけのときは、漁協の案内を確認）。${price}`;
+    }
     return tickets
       ? `${shortName}の遊漁券が必要です。${seasonYear}年の日券: ${tickets}`
       : `${shortName}の遊漁券が必要です。料金は公式の案内で確認してください`;

@@ -69,6 +69,8 @@ export type InlandFisherySpotLink =
       evidence: SourcedText;
       /** 区域の境目に近い等、利用者に伝えるべき注意 */
       note?: string;
+      /** 河口などで海の魚をねらう掲載で、遊漁券がいるのは川の魚だけのとき true。料金欄で「必要」と言い切らない */
+      riverFishOnly?: true;
     }
   | {
       /** 内水面の漁業権の区域外（海面・漁業権のないダム湖など） */
