@@ -92,11 +92,14 @@ for (const k of ["pref", "fish", "month"]) if (arg(k)) selArgs.push(`--${k}`, ar
 if (approval && !approval.skip) {
   selArgs.push("--pref", approval.pref, "--fish", approval.fish);
   if (approval.excludeSpots?.length) selArgs.push("--exclude-spots", approval.excludeSpots.join(","));
-  console.log(`事前チェック承認済み: ${approval.pref}×${approval.fish}（除外 ${approval.excludeSpots?.length ?? 0} 件）`);
+  if (approval.spots?.length) selArgs.push("--only-spots", approval.spots.join(","));
+  console.log(`事前チェック承認済み: ${approval.pref}×${approval.fish}（${approval.spots?.length ? `確かめた ${approval.spots.length} 件だけ` : `除外 ${approval.excludeSpots?.length ?? 0} 件`}）`);
 }
 const topicPath = path.join(outDir, "topic.json");
-fs.writeFileSync(topicPath, execFileSync("npx", selArgs, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }));
-const topic = JSON.parse(fs.readFileSync(topicPath, "utf8"));
+const topic = JSON.parse(execFileSync("npx", selArgs, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }));
+// 承認に付けたひとこと（営業日など）。画像の小見出しとキャプションに出す
+if (approval?.lead) topic.lead = approval.lead;
+fs.writeFileSync(topicPath, JSON.stringify(topic, null, 2));
 const label = `${topic.month.name}×${topic.pref.name}×${topic.fish.name}`;
 console.log(`お題: ${label}（${topic.spots.length}件）`);
 
