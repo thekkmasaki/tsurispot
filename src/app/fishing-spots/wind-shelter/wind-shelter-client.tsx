@@ -1,20 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Car, Loader2, Navigation, Toilet, Wind } from "lucide-react";
+import { AlertTriangle, Car, Loader2, Navigation, Toilet } from "lucide-react";
 import { SpotCardCompact } from "@/components/spots/spot-card";
 import { haversineKm } from "@/lib/geo/distance";
 import { cn } from "@/lib/utils";
 import {
-  areaDaysOn,
-  dateJst,
-  forecastDates,
-  HIGH_WAVE_M,
   shelteredDirections,
   spotsForDirection,
-  spotsForForecast,
   WIND_DIRECTIONS,
-  type AreaDay,
   type WindDirection,
   type WindShelterPayload,
   type WindShelterSpot,
@@ -22,7 +16,6 @@ import {
 
 const PAGE_SIZE = 20;
 const STORAGE_KEY = "tsurispot-wind-prefecture";
-const DAY_LABELS = ["今日", "明日", "あさって"];
 
 export interface PrefectureOption {
   slug: string;
@@ -33,65 +26,6 @@ export interface PrefectureOption {
 interface Position {
   lat: number;
   lng: number;
-}
-
-const shortDate = (date: string) => `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}`;
-
-function dayLabel(date: string, today: string): string {
-  const diff = Math.round((Date.parse(date) - Date.parse(today)) / 86_400_000);
-  return DAY_LABELS[diff] ? `${DAY_LABELS[diff]} ${shortDate(date)}` : shortDate(date);
-}
-
-/** "2026-12-31T11:00:00+09:00" → "12/31 11時" */
-function reportedLabel(iso: string): string {
-  return iso.length >= 13 ? `${shortDate(iso)} ${Number(iso.slice(11, 13))}時` : "";
-}
-
-function Chip({ pressed, onClick, children }: { pressed: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={cn(
-        "min-h-11 shrink-0 rounded-full border px-4 text-sm",
-        pressed ? "border-primary bg-primary font-bold text-primary-foreground" : "bg-background",
-      )}
-    >
-      {children}
-    </button>
-  );
-}
-
-function AreaForecastRow({ areaDay }: { areaDay: AreaDay }) {
-  const { area, day, wind, waveMax, tooRough } = areaDay;
-  const rough = !tooRough && (wind.strength === "fresh" || (waveMax ?? 0) > HIGH_WAVE_M);
-  return (
-    <li className="rounded-lg border p-3 text-sm">
-      <p className="font-bold">{area.name}</p>
-      <p className="mt-0.5 leading-relaxed">
-        風: {day.wind}
-        {day.wave && (
-          <>
-            <br />
-            波: {day.wave}
-          </>
-        )}
-      </p>
-      {(tooRough || rough || wind.directions.length === 0) && (
-        <p className="mt-2 flex items-start gap-1.5 rounded-md bg-amber-50 p-2 text-xs leading-relaxed text-amber-950">
-          <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-          <span>
-            {tooRough
-              ? "強い風かしけの予報です。この地域の釣り場は、地形に関係なく候補に出しません。日を改めてください。"
-              : wind.directions.length === 0
-                ? "風向きを読み取れないため、この地域の釣り場は候補に出しません。"
-                : "風か波が高めの予報です。風をさえぎる地形でも波は回り込みます。"}
-          </span>
-        </p>
-      )}
-    </li>
-  );
 }
 
 function SpotList({ spots, prefecture, here }: { spots: WindShelterSpot[]; prefecture: string; here: Position | null }) {
@@ -159,15 +93,14 @@ function SpotList({ spots, prefecture, here }: { spots: WindShelterSpot[]; prefe
 
 export function WindShelterClient({ prefectures }: { prefectures: PrefectureOption[] }) {
   const [slug, setSlug] = useState("");
-  const [data, setData] = useState<{ slug: string; payload: WindShelterPayload; today: string } | null>(null);
+  const [data, setData] = useState<{ slug: string; payload: WindShelterPayload } | null>(null);
   const [failedSlug, setFailedSlug] = useState<string | null>(null);
-  const [date, setDate] = useState<string | null>(null);
   const [direction, setDirection] = useState<WindDirection | null>(null);
   const [here, setHere] = useState<Position | null>(null);
   const [locating, setLocating] = useState(false);
   const [locateError, setLocateError] = useState(false);
 
-  // 前に選んだ県を覚えておき、次に来たときにすぐ今日の結果を出す
+  // 前に選んだ県を覚えておく。風向きは日によって変わるので覚えない
   useEffect(() => {
     const timer = setTimeout(() => {
       try {
@@ -186,7 +119,7 @@ export function WindShelterClient({ prefectures }: { prefectures: PrefectureOpti
     fetch(`/api/wind-shelter/${slug}`, { signal: controller.signal })
       .then((r) => (r.ok ? (r.json() as Promise<WindShelterPayload>) : Promise.reject(new Error(String(r.status)))))
       .then((payload) => {
-        setData({ slug, payload, today: dateJst(Date.now()) });
+        setData({ slug, payload });
         setFailedSlug(null);
       })
       .catch(() => {
@@ -197,7 +130,6 @@ export function WindShelterClient({ prefectures }: { prefectures: PrefectureOpti
 
   const choose = (value: string) => {
     setSlug(value);
-    setDirection(null);
     setFailedSlug(null);
     try {
       localStorage.setItem(STORAGE_KEY, value);
@@ -226,31 +158,17 @@ export function WindShelterClient({ prefectures }: { prefectures: PrefectureOpti
     );
   };
 
-  const current = data && data.slug === slug ? data : null;
-  const forecast = current?.payload.forecast ?? null;
-  const dates = useMemo(() => (current && forecast ? forecastDates(forecast, current.today) : []), [current, forecast]);
-  // 自分で風向きを選んでいる間は、予報は使わない
-  const day = direction ? null : date && dates.includes(date) ? date : (dates[0] ?? null);
-  const areaDays = useMemo(() => (forecast && day ? areaDaysOn(forecast, day) : []), [forecast, day]);
-  // 風向きを自分で選ぶ使い方では予報で候補を外さないので、荒れる日があることを別に伝える
-  const roughDates = useMemo(
-    () => (forecast ? dates.filter((d) => areaDaysOn(forecast, d).some((a) => a.tooRough)) : []),
-    [forecast, dates],
+  const payload = data && data.slug === slug ? data.payload : null;
+  const result = useMemo(
+    () => (payload && direction ? spotsForDirection(payload.spots, direction) : null),
+    [payload, direction],
   );
-  const result = useMemo(() => {
-    if (!current) return null;
-    if (direction) return spotsForDirection(current.payload.spots, direction);
-    return day ? spotsForForecast(current.payload.spots, areaDays) : null;
-  }, [current, direction, day, areaDays]);
-
   const failed = failedSlug === slug && slug !== "";
-  const someRough = areaDays.some((a) => a.tooRough);
-  const allRough = areaDays.length > 0 && areaDays.every((a) => a.tooRough);
-  const listKey = `${slug}-${direction ?? day}`;
+  const listKey = `${slug}-${direction}`;
   const regions = [...new Set(prefectures.map((p) => p.region))];
 
   return (
-    <section aria-label="今日の風を避けやすい釣り場を探す" className="rounded-xl border p-3 sm:p-5">
+    <section aria-label="風を避けやすい釣り場を探す" className="rounded-xl border p-3 sm:p-5">
       <label className="block text-sm font-bold" htmlFor="wind-prefecture">
         都道府県
       </label>
@@ -276,10 +194,42 @@ export function WindShelterClient({ prefectures }: { prefectures: PrefectureOpti
         ))}
       </select>
 
-      {slug && !current && !failed && (
+      <p className="mt-5 text-sm font-bold" id="wind-direction-label">
+        どの方角から吹く風？
+      </p>
+      <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+        風向きは
+        <a
+          href="https://www.jma.go.jp/bosai/forecast/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary underline"
+        >
+          気象庁の天気予報
+        </a>
+        などで確かめてください。
+      </p>
+      <div className="mt-2 grid grid-cols-4 gap-2" role="group" aria-labelledby="wind-direction-label">
+        {WIND_DIRECTIONS.map((d) => (
+          <button
+            key={d}
+            type="button"
+            aria-pressed={d === direction}
+            onClick={() => setDirection(d)}
+            className={cn(
+              "min-h-12 rounded-lg border text-sm",
+              d === direction ? "border-primary bg-primary font-bold text-primary-foreground" : "bg-background",
+            )}
+          >
+            {d}
+          </button>
+        ))}
+      </div>
+
+      {slug && !payload && !failed && (
         <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground" role="status">
           <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-          風の予報を調べています
+          釣り場を読み込んでいます
         </p>
       )}
       {failed && (
@@ -287,129 +237,66 @@ export function WindShelterClient({ prefectures }: { prefectures: PrefectureOpti
           読み込めませんでした。少し時間をおいて、もう一度お試しください。
         </p>
       )}
+      {direction && !slug && <p className="mt-4 text-sm">都道府県を選ぶと、釣り場が出ます。</p>}
 
-      {current && (
-        <div className="mt-4">
-          {dates.length > 0 && (
-            <div className="flex flex-wrap gap-2" role="group" aria-label="日にち">
-              {dates.map((d) => (
-                <Chip
-                  key={d}
-                  pressed={d === day}
-                  onClick={() => {
-                    setDate(d);
-                    setDirection(null);
-                  }}
-                >
-                  {dayLabel(d, current.today)}
-                </Chip>
-              ))}
-            </div>
+      {payload && result && (
+        <>
+          <h2 className="mt-6 text-lg font-bold">
+            {direction}の風をさえぎりやすい地形の釣り場 {result.sheltered.length}か所
+          </h2>
+          <p className="mt-2 flex items-start gap-1.5 rounded-md bg-amber-50 p-2.5 text-xs leading-relaxed text-amber-950">
+            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+            <span>
+              安全を保証するものではありません。波・うねり・突風は地形では防げません。強風や波浪の注意報・警報が出ている日は、地形に関係なく釣りを見合わせてください。
+              <a
+                href="https://www.jma.go.jp/bosai/warning/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-1 underline"
+              >
+                警報・注意報を見る
+              </a>
+            </span>
+          </p>
+
+          {result.sheltered.length + result.fromLand.length > 0 && (
+            <button
+              type="button"
+              onClick={locate}
+              disabled={locating}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium"
+            >
+              {locating ? (
+                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <Navigation className="size-4" aria-hidden="true" />
+              )}
+              {here ? "現在地から近い順" : "現在地から近い順にする"}
+            </button>
           )}
-          {!forecast && (
-            <p className="text-sm" role="status">
-              気象庁の予報を読み込めませんでした。天気予報で風向きを確かめて、下から選んでください。
+          {locateError && <p className="mt-2 text-xs">現在地を取得できませんでした。</p>}
+
+          {result.sheltered.length > 0 ? (
+            <SpotList key={`s-${listKey}`} spots={result.sheltered} prefecture={payload.prefecture} here={here} />
+          ) : (
+            <p className="mt-3 text-sm">
+              {payload.prefecture}には、{direction}の風をさえぎる山や崖のある釣り場が見つかりませんでした。
+              {result.fromLand.length > 0 ? "下の一覧か、となりの県も見てみてください。" : "となりの県も見てみてください。"}
             </p>
           )}
 
-          {day && forecast && (
-            <>
-              <p className="mt-4 flex items-center gap-2 text-base font-bold">
-                <Wind className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                {current.payload.prefecture}の風と波の予報
+          {result.fromLand.length > 0 && (
+            <details key={`l-${listKey}`} className="mt-6 rounded-lg border p-3">
+              <summary className="cursor-pointer text-sm font-bold">
+                陸の側から吹く風になる釣り場 {result.fromLand.length}か所
+              </summary>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                海からの風をまともには受けませんが、さえぎる山や崖が低いので、風は弱まらないことがあります。
               </p>
-              <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-                {areaDays.map((a) => (
-                  <AreaForecastRow key={a.area.code} areaDay={a} />
-                ))}
-              </ul>
-              <p className="mt-1.5 text-xs text-muted-foreground">
-                {forecast.publisher} {reportedLabel(forecast.reportedAt)}発表（出典: 気象庁ホームページ）
-              </p>
-            </>
+              <SpotList spots={result.fromLand} prefecture={payload.prefecture} here={here} />
+            </details>
           )}
-
-          <details className="mt-4 rounded-lg border p-3" open={!forecast || direction !== null}>
-            <summary className="cursor-pointer text-sm font-bold">風向きを自分で選ぶ</summary>
-            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="風向き">
-              {WIND_DIRECTIONS.map((d) => (
-                <Chip key={d} pressed={d === direction} onClick={() => setDirection(d === direction ? null : d)}>
-                  {d}の風
-                </Chip>
-              ))}
-            </div>
-          </details>
-
-          {result && (
-            <>
-              <h2 className="mt-6 text-lg font-bold">
-                {direction ? `${direction}の風` : `${dayLabel(day ?? "", current.today)}の風`}をさえぎりやすい地形の釣り場{" "}
-                {result.sheltered.length}か所
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                安全を保証するものではありません。波・うねり・突風は地形では防げません。出かける前に警報・注意報と波の予報を確かめ、現地で危ないと感じたら引き返してください。
-              </p>
-
-              {direction && roughDates.length > 0 && (
-                <p className="mt-2 flex items-start gap-1.5 rounded-md bg-amber-50 p-2 text-xs leading-relaxed text-amber-950">
-                  <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    {roughDates.map((d) => dayLabel(d, current.today)).join("、")}
-                    は、強い風かしけの予報の地域があります。上の日にちを押して、行く地域の予報を確かめてください。
-                  </span>
-                </p>
-              )}
-
-              {result.sheltered.length + result.fromLand.length > 0 && (
-                <button
-                  type="button"
-                  onClick={locate}
-                  disabled={locating}
-                  className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium"
-                >
-                  {locating ? (
-                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                  ) : (
-                    <Navigation className="size-4" aria-hidden="true" />
-                  )}
-                  {here ? "現在地から近い順" : "現在地から近い順にする"}
-                </button>
-              )}
-              {locateError && <p className="mt-2 text-xs">現在地を取得できませんでした。</p>}
-
-              {result.sheltered.length > 0 ? (
-                <SpotList
-                  key={`s-${listKey}`}
-                  spots={result.sheltered}
-                  prefecture={current.payload.prefecture}
-                  here={here}
-                />
-              ) : (
-                <p className="mt-3 text-sm">
-                  {allRough
-                    ? "県内のすべての地域で強い風かしけの予報のため、釣り場は出していません。日を改めてください。"
-                    : someRough
-                      ? "強い風かしけの予報の地域を除くと、当てはまる釣り場はありませんでした。"
-                      : direction
-                        ? "当てはまる釣り場は見つかりませんでした。となりの県も見てみてください。"
-                        : "当てはまる釣り場は見つかりませんでした。時間で風向きが変わる予報のときは、上の「風向きを自分で選ぶ」で、釣りをする時間の風向きから探せます。"}
-                </p>
-              )}
-
-              {result.fromLand.length > 0 && (
-                <details key={`l-${listKey}`} className="mt-6 rounded-lg border p-3">
-                  <summary className="cursor-pointer text-sm font-bold">
-                    陸の側から吹く風になる釣り場 {result.fromLand.length}か所
-                  </summary>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    海からの風をまともには受けませんが、さえぎる山や崖が低いので、風は弱まらないことがあります。
-                  </p>
-                  <SpotList spots={result.fromLand} prefecture={current.payload.prefecture} here={here} />
-                </details>
-              )}
-            </>
-          )}
-        </div>
+        </>
       )}
     </section>
   );

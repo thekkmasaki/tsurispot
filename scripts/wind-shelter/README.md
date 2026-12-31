@@ -1,7 +1,7 @@
 # 風を避けやすい釣り場の計算
 
 `src/lib/data/spot-wind-exposure.json` は、国土地理院の標高から釣り場ごとに作った「16方位の符号」です。
-ページ `/fishing-spots/wind-shelter` が、気象庁の予報文の風向きと並べて使います。
+ページ `/fishing-spots/wind-shelter` で、利用者が選んだ風向きと比べるのに使います。天気予報は使いません。
 
 | 符号 | 意味 | 決め方 |
 |---|---|---|

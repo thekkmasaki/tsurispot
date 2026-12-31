@@ -524,7 +524,7 @@ export default function NearMePage() {
         </div>
         <div className="mt-3 text-right">
           <Link prefetch={false} href="/fishing-spots/wind-shelter" className="text-sm text-primary hover:underline">
-            風が当たりにくい地形で選ぶ「今日の風を避けやすい釣り場」を見る →
+            風向きと地形で選ぶ「風を避けやすい釣り場」を見る →
           </Link>
         </div>
       </section>

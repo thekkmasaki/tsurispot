@@ -4,7 +4,6 @@ import { Wind } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { prefectures, regionGroupOrder } from "@/lib/data/prefectures";
 import { safeJsonLd } from "@/lib/safe-json-ld";
-import { WIND_FORECAST_CREDIT } from "@/lib/weather/wind-forecast";
 import { getWindShelterCounts } from "@/lib/wind-shelter-spots";
 import { WindShelterClient, type PrefectureOption } from "./wind-shelter-client";
 
@@ -12,9 +11,9 @@ export const dynamic = "force-static";
 export const revalidate = 604800;
 
 const PAGE_URL = "https://tsurispot.com/fishing-spots/wind-shelter";
-const TITLE = "今日の風を避けやすい釣り場｜風向きと地形から県別に探す";
+const TITLE = "風を避けやすい釣り場｜風向きを選んで県別に探す";
 const DESCRIPTION =
-  "気象庁の風の予報文と、国土地理院の標高から計算した地形の向きを並べて、山や崖で風が当たりにくい海の釣り場を都道府県別に探せます。釣り禁止の場所と、強い風やしけの予報の地域は候補から外しています。";
+  "北風の日、西風の日に、山や崖が風をさえぎりやすい海の釣り場はどこか。国土地理院の標高から釣り場ごとに地形の向きを計算し、風向きを選ぶだけで都道府県別に探せます。釣り禁止や立入禁止の区域がある場所は出しません。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -38,7 +37,7 @@ export default function WindShelterPage() {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "ホーム", item: "https://tsurispot.com" },
       { "@type": "ListItem", position: 2, name: "近くの釣り場を探す", item: "https://tsurispot.com/fishing-spots/near-me" },
-      { "@type": "ListItem", position: 3, name: "今日の風を避けやすい釣り場", item: PAGE_URL },
+      { "@type": "ListItem", position: 3, name: "風を避けやすい釣り場", item: PAGE_URL },
     ],
   };
 
@@ -49,17 +48,17 @@ export default function WindShelterPage() {
         items={[
           { label: "ホーム", href: "/" },
           { label: "近くの釣り場を探す", href: "/fishing-spots/near-me" },
-          { label: "今日の風を避けやすい釣り場" },
+          { label: "風を避けやすい釣り場" },
         ]}
       />
 
       <div className="mb-5">
         <div className="flex items-center gap-2">
           <Wind className="size-5 shrink-0 text-primary sm:size-6" aria-hidden="true" />
-          <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">今日の風を避けやすい釣り場</h1>
+          <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">風を避けやすい釣り場</h1>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          県を選ぶと、気象庁の予報の風向きに対して、山や崖が風をさえぎりやすい海の釣り場が出ます。地形を調べた{total.toLocaleString()}か所の中から選びます。
+          県と風向きを選ぶと、その風を山や崖がさえぎりやすい海の釣り場が出ます。地形を調べた{total.toLocaleString()}か所の中から選びます。
         </p>
       </div>
 
@@ -91,9 +90,9 @@ export default function WindShelterPage() {
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
           <li>釣り場のまわりの標高を16方位に分けて調べ、岸の山や崖が風をさえぎる高さになる方位を計算しています。</li>
           <li>建物、防波堤、林は計算に入っていません。同じ港の中でも、立つ場所で風の当たり方は変わります。</li>
-          <li>予報文に風向きが2つ以上あるときは、そのすべてをさえぎる釣り場だけを出します。</li>
-          <li>「強く」以上の風や4m以上の波の予報が出た地域、釣り禁止や立入禁止の区域がある釣り場、磯、沖の堤防は出しません。</li>
-          <li>風と波は気象庁の予報文をそのまま載せています。釣り場ごとの風の強さは予想していません。</li>
+          <li>選んだ方角の両どなりから吹いても、海からまともに受けない釣り場だけを出しています。</li>
+          <li>釣り禁止や立入禁止の区域がある釣り場、磯、沖の堤防は出しません。</li>
+          <li>天気予報は使っていません。その日の風の向きや強さは、天気予報で確かめてください。</li>
         </ul>
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
           地形:{" "}
@@ -105,11 +104,7 @@ export default function WindShelterPage() {
           >
             地理院タイル（標高タイル（基盤地図情報数値標高モデル））
           </a>
-          を加工して作成。風と波の予報: 出典{" "}
-          <a href={WIND_FORECAST_CREDIT.url} target="_blank" rel="noopener noreferrer" className="underline">
-            {WIND_FORECAST_CREDIT.label}
-          </a>
-          。釣り場の選び出しはツリスポによるもので、気象庁の発表ではありません。
+          を加工して作成。
         </p>
       </section>
 
