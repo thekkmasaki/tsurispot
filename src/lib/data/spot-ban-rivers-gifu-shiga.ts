@@ -28,6 +28,16 @@ const TAKAYAMA_MIYAGAWA: SpotBanOverride = {
   limitedAccess: true,
 };
 
+const NAGAHAMA_PORT: SpotBanOverride = {
+  fishingBan: {
+    scope: "partial",
+    reason: "滋賀県は、長浜港の突堤への立入を禁止しています。突堤のほかの危ない場所にも入らず、釣った魚や釣具を置いて帰らないよう求めています。",
+    sourceUrls: ["https://www.pref.shiga.lg.jp/ippan/kendoseibi/machizukuri/19446.html"],
+    confirmedAt: CONFIRMED,
+  },
+  notice: "※長浜港では、突堤が立入禁止です。突堤には入らないでください。",
+};
+
 /** アユの保護水面（9/1〜11/30）。上流端から河口の沖合半径200mまで、アユ以外の魚もとれない */
 function ayuProtected(river: string, upper: string, intro: string): SpotBanOverride {
   return {
@@ -103,4 +113,8 @@ export const RIVERS_GIFU_SHIGA_OVERRIDES: Record<string, SpotBanOverride> = {
   "biwako-makino-chinaihama": ayuProtected("知内川", "上開田橋", "高島市マキノ町の、知内川の河口のまわりです。"),
   // 本文が知内川の河口を「好ポイント」とすすめている
   "biwako-makino": ayuProtected("知内川", "上開田橋", "高島市マキノ町の、琵琶湖の北西の岸です。"),
+  // 同じ長浜港の掲載のうち、突堤の立入禁止が登録済みなのは nagahama-kou-k8 だけだった
+  "biwako-nagahama-ko": NAGAHAMA_PORT,
+  "nagahama-kou-shuhen-a10": NAGAHAMA_PORT,
+  "biwako-hokuko-nagahama": NAGAHAMA_PORT,
 };
