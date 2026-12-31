@@ -15,6 +15,8 @@ function day(overrides: Partial<DayWeatherDigest> = {}): DayWeatherDigest {
     tempMax: 30,
     windMin: 0,
     windMax: 2,
+    windLevel: "calm",
+    windText: null,
     sunrise: "05:00",
     sunset: "18:30",
     hourly: hourly(),
@@ -37,13 +39,16 @@ function tide(overrides: Partial<TideInfo> = {}): TideInfo {
   };
 }
 
+const levelOf = (windMin: number) =>
+  windMin < 6 ? "calm" : windMin < 10 ? "breezy" : windMin < 15 ? "fresh" : "strong";
+
 describe("calcFishingIndex", () => {
   it("内訳の合計が必ず総合点に一致する（③の信頼性の要）", () => {
     for (const d of [
       day(),
       day({ tempMax: null }),
-      day({ weather: "雨", kind: "rain", windMin: 6, windMax: 9, tempMax: 35 }),
-      day({ weather: "雨 で 雷を伴う", kind: "thunder", windMin: 20, windMax: null }),
+      day({ weather: "雨", kind: "rain", windMin: 6, windMax: 9, windLevel: "breezy", tempMax: 35 }),
+      day({ weather: "雨 で 雷を伴う", kind: "thunder", windMin: 20, windMax: null, windLevel: "strong" }),
     ]) {
       const r = calcFishingIndex(tide(), d);
       const sum = r.breakdown.reduce((a, b) => a + b.value, 0);
@@ -55,7 +60,7 @@ describe("calcFishingIndex", () => {
     const good = calcFishingIndex(tide(), day());
     const bad = calcFishingIndex(
       tide(),
-      day({ kind: "thunder", windMin: 15, windMax: 19, tempMax: 36 }),
+      day({ kind: "thunder", windMin: 15, windMax: 19, windLevel: "strong", tempMax: 36 }),
     );
     expect(good.score).toBeGreaterThan(bad.score);
     expect(good.score).toBeLessThanOrEqual(100);
@@ -99,12 +104,21 @@ describe("calcFishingIndex", () => {
 
   it("風は予報の幅で段階的に減点し、幅のまま見せる", () => {
     const wind = (windMin: number, windMax: number | null) =>
-      calcFishingIndex(tide(), day({ windMin, windMax })).breakdown.find((b) => b.key === "wind")!;
+      calcFishingIndex(tide(), day({ windMin, windMax, windLevel: levelOf(windMin) })).breakdown.find((b) => b.key === "wind")!;
     expect([wind(0, 2), wind(3, 5), wind(6, 9), wind(10, 14), wind(20, null)].map((w) => w.value)).toEqual([20, 12, 5, 0, 0]);
     expect(wind(6, 9).label).toContain("6〜9m/s");
     expect(wind(20, null).label).toContain("20m/s以上");
     expect(wind(15, 19).reason).toContain("中止");
-    expect(calcFishingIndex(tide(), day({ windMin: 10, windMax: 14 })).best).toBeNull();
+    expect(calcFishingIndex(tide(), day({ windMin: 10, windMax: 14, windLevel: "fresh" })).best).toBeNull();
+  });
+
+  it("海上の風が強い日は、陸の風が弱くても通知の基準（80点）に届かない", () => {
+    const text = "北の風 海上 では 北の風 非常に強く";
+    const best = tide({ tideType: "大潮", tideLabel: "大潮", fishingScore: 5 });
+    const r = calcFishingIndex(best, day({ windMin: 0, windMax: 2, windLevel: "strong", windText: text }));
+    expect(r.score).toBeLessThanOrEqual(79);
+    expect(r.best).toBeNull();
+    expect(r.breakdown.find((b) => b.key === "wind")!.reason).toContain(text);
   });
 
   it("予報の無い時間はベスト時間帯に選ばない", () => {

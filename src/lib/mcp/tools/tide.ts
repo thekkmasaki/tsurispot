@@ -87,7 +87,7 @@ export async function getFishingForecast(args: Record<string, unknown>) {
   }
 
   const forecast = await fetchSpotWeather(spot);
-  const digests = forecast ? toDayDigests(forecast, spot.latitude, spot.longitude, today) : [];
+  const digests = forecast ? toDayDigests(forecast, spot.latitude, spot.longitude, today, getTideDisplayMode(spot) === "full") : [];
   if (!forecast || digests.length === 0) {
     throw new ToolError(
       "天気予報サービスに一時的に接続できませんでした。少し時間をおいて再試行するか、潮回り・満干潮は get_tide で確認してください。",

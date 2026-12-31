@@ -107,7 +107,7 @@ export async function POST(request: Request) {
   const digests = await Promise.all(
     spots.map(async (spot) => {
       const weather = await fetchSpotWeather(spot);
-      return weather ? toDayDigests(weather, spot.latitude, spot.longitude, today) : [];
+      return weather ? toDayDigests(weather, spot.latitude, spot.longitude, today, getTideDisplayMode(spot) === "full") : [];
     }),
   );
 

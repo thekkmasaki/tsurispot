@@ -99,7 +99,9 @@ export async function POST(req: NextRequest) {
       if (!spot) return;
       const weather = await fetchSpotWeather(spot);
       const today = weather
-        ? toDayDigests(weather, spot.latitude, spot.longitude, todayJST()).find((d) => d.date === todayJST())
+        ? toDayDigests(weather, spot.latitude, spot.longitude, todayJST(), getTideDisplayMode(spot) === "full").find(
+            (d) => d.date === todayJST(),
+          )
         : undefined;
       // 定休日の施設は「今日が勝負」と通知しない（score null = 判定対象外）
       if (!today || isSpotClosedOn(spot, today.date)) {

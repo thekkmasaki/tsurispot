@@ -13,7 +13,7 @@ import { getStationSlug } from "@/lib/tide/station-slugs";
 import type { ResolvedTideStation, TideDisplayMode } from "@/lib/tide/nearest-station";
 import type { TideDay } from "@/lib/tide/tide-data";
 import { AreaWeatherPanel } from "./area-weather-panel";
-import { FishingScoreBar } from "./fishing-score-bar";
+import { TideScoreBar } from "./tide-score-bar";
 import { WindNotice } from "./wind-notice";
 import { isClosedOn } from "@/lib/spot-closed-days";
 
@@ -27,7 +27,7 @@ interface SpotWeatherTideProps {
   tideMode: TideDisplayMode;
   /** 最寄りの気象庁 潮位表観測地点（tideMode=none のときは null） */
   tideStation: ResolvedTideStation | null;
-  /** 定休日の原文（managementInfo.closedDays）。選択日が休園日なら釣り日和・おすすめ時間帯を出さない */
+  /** 定休日の原文（managementInfo.closedDays）。選択日が休園日なら潮の目盛り・おすすめ時間帯を出さない */
   closedDays?: string;
 }
 
@@ -84,7 +84,7 @@ export function SpotWeatherTide({ lat, lng, forecastArea, hideBestTimes, tideMod
   const tideDay = tideMode === "full" ? (tideDays?.[dateKey] ?? null) : null;
   // 満干時刻が無いときの表示。以前は取得前も失敗時も同じ「—」で、欠損に見えていた（2026-11 監査）
   const tideMissingLabel = tideDays ? "—（データ準備中）" : tideFailed ? "取得できませんでした" : "取得中…";
-  // 選択日が休園日か（休園日に「釣り日和」「おすすめ時間帯」を出さない）
+  // 選択日が休園日か（休園日に潮の目盛りと「おすすめ時間帯」を出さない）
   const closedOnSelected = isClosedOn(closedDays, dateKey);
   const highTideStrs = tideDay ? tideDay.hi.map(([t]) => t) : [];
   const lowTideStrs = tideDay ? tideDay.lo.map(([t]) => t) : [];
@@ -118,10 +118,11 @@ export function SpotWeatherTide({ lat, lng, forecastArea, hideBestTimes, tideMod
   const sun = getSunTimes(dateKey, lat, lng);
   // 今日は、もう過ぎた時間をすすめない
   const firstHour = isToday ? new Date().getHours() : 0;
-  // 風が強い予報の日は、時間帯をすすめない
+  // 風が強い予報の日は、時間帯をすすめず、潮がよいとも言わない
   const wind = day ? windLevelOf(day, tideMode === "full")?.level : undefined;
+  const tooWindy = wind === "strong" || wind === "fresh";
   const best =
-    day && !hideBestTimes && !closedOnSelected && wind !== "strong" && wind !== "fresh"
+    day && !hideBestTimes && !closedOnSelected && !tooWindy
       ? calcBestFishingTime(
           hourlyConditions(day).map((h, hour) => (hour < firstHour ? null : h)),
           sun.sunrise,
@@ -133,15 +134,24 @@ export function SpotWeatherTide({ lat, lng, forecastArea, hideBestTimes, tideMod
 
   return (
     <Card className="overflow-hidden">
-      <div className="bg-sky-50 px-4 py-3 flex items-center justify-between">
+      <div className="bg-sky-50 px-4 py-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <ThermometerSun className="h-5 w-5 text-sky-600" />
           <h3 className="font-bold text-sm">{headerText}</h3>
         </div>
         {closedOnSelected ? (
-          <span className="rounded-full bg-slate-700 px-2.5 py-1 text-xs font-bold text-white">休園日</span>
+          <span className="shrink-0 rounded-full bg-slate-700 px-2.5 py-1 text-xs font-bold text-white">休園日</span>
+        ) : tooWindy ? (
+          <span
+            className={cn(
+              "shrink-0 rounded-full px-2.5 py-1 text-xs font-bold text-white",
+              wind === "strong" ? "bg-red-600" : "bg-orange-600",
+            )}
+          >
+            {wind === "strong" ? "強い風の予報" : "やや強い風の予報"}
+          </span>
         ) : (
-          tideMode !== "none" && <FishingScoreBar score={tidePhase.fishingScore} />
+          tideMode !== "none" && !loading && <TideScoreBar score={tidePhase.fishingScore} />
         )}
       </div>
       {closedOnSelected && (
@@ -329,10 +339,10 @@ export function SpotWeatherTide({ lat, lng, forecastArea, hideBestTimes, tideMod
               )}
               <p className="text-[11px] text-amber-700 leading-relaxed">{best.detail}</p>
             </div>
-          ) : tideMode !== "none" ? (
-            // 淡水（none）スポットでは潮の解説文を出さない
+          ) : tideMode !== "none" && !tooWindy ? (
+            // 淡水（none）の釣り場と、風が強い日には潮の解説文を出さない
             <div className="mt-3 rounded-lg bg-gray-50 px-3 py-2">
-              <p className="text-xs text-muted-foreground leading-relaxed">{tidePhase.description}</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">潮だけの目安: {tidePhase.description}</p>
             </div>
           ) : null)}
 
