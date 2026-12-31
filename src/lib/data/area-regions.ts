@@ -389,6 +389,26 @@ export function summarizeForHub(r: AreaRegion) {
   };
 }
 
+/**
+ * hub の比較表で、2つ以上の地域に入っている釣り場の数（「東伊豆と南伊豆に3か所」）。
+ * 表の数を足すと hub 全体の数より多くなる理由を、ページで説明するために使う。
+ */
+export function getHubOverlaps(def: AreaNameDef): { names: string[]; count: number }[] {
+  const namesBySpot = new Map<string, string[]>();
+  for (const c of getAreaChildren(def)) {
+    for (const s of c.spots) namesBySpot.set(s.slug, [...(namesBySpot.get(s.slug) ?? []), c.def.name]);
+  }
+  const groups = new Map<string, { names: string[]; count: number }>();
+  for (const names of namesBySpot.values()) {
+    if (names.length < 2) continue;
+    const key = names.join("|");
+    const g = groups.get(key) ?? { names, count: 0 };
+    g.count++;
+    groups.set(key, g);
+  }
+  return [...groups.values()].sort((a, b) => b.count - a.count);
+}
+
 /** この呼び名を含む hub */
 export function getParentAreas(slug: string): AreaNameDef[] {
   return AREA_NAME_DEFS.filter((d) => d.children?.includes(slug));
