@@ -332,13 +332,13 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "nakatsu-kou-w6": {
     fishingBan: {
       scope: "partial",
-      reason: "中津港の東側の埋め立て地は立入禁止と、釣りサイトのTSURI HACKが伝えています。別の釣りサイトも、港内に立入禁止区域があるとしています。港全体を釣り禁止とする案内は見つかっていません。",
+      reason: "中津港の東側の埋め立て地は立入禁止と、釣りサイトのTSURI HACKが伝えています。別の釣りサイトも、港内に立入禁止区域があるとしています。港の名前を挙げた釣り禁止の告知は見つかっていません。また大分県は、港湾区域の中で釣りができる場所は別府港の「オリアナ桟橋」だけだと案内しています（2020年3月、この港の名指しはありません）。",
       basis: "unofficial",
-      sourceUrls: ["https://tsurihack.com/1367", "https://uosoku.com/home/kyuu/ooita/nakatu/"],
-      sourceNote: "釣りサイト2件の情報です。港を管理する大分県による公式の公表は未確認です",
+      sourceUrls: ["https://tsurihack.com/1367", "https://uosoku.com/home/kyuu/ooita/nakatu/", "https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html"],
+      sourceNote: "立入禁止は釣りサイト2件の情報です。大分県の案内にこの港の名前は書かれていません",
       confirmedAt: CONFIRMED,
     },
-    notice: "※港の東側の埋め立て地は立入禁止と、釣りサイトが伝えています。柵や看板の先には入らず、荷役作業中の岸壁も避けてください。",
+    notice: "※港の東側の埋め立て地は立入禁止と、釣りサイトが伝えています。柵や看板の先には入らず、荷役作業中の岸壁も避けてください。大分県は、港湾で釣りができる場所として別府港の桟橋だけを挙げています。",
   },
 
   // 大阪府
