@@ -1790,7 +1790,7 @@ export const spotRulesBatch: Record<string, SpotRules> = {
     lureAllowed: true,
     chumAllowed: true,
     nightFishing: true,
-    fishingLicenseRequired: false,
+    fishingLicenseRequired: true,
     otherRules: ["増水時は危険なため釣行中止"],
   },
   "neogawa-gifu": {
@@ -1820,7 +1820,7 @@ export const spotRulesBatch: Record<string, SpotRules> = {
     lureAllowed: true,
     chumAllowed: true,
     nightFishing: true,
-    fishingLicenseRequired: false,
+    fishingLicenseRequired: true,
     otherRules: ["バス釣りのメッカ", "ゴミは必ず持ち帰り"],
   },
   "gomigawa-gifu": {
@@ -1828,7 +1828,7 @@ export const spotRulesBatch: Record<string, SpotRules> = {
     lureAllowed: true,
     chumAllowed: true,
     nightFishing: true,
-    fishingLicenseRequired: false,
+    fishingLicenseRequired: true,
     otherRules: ["バス釣りのメッカ", "ゴミは必ず持ち帰り"],
   },
 

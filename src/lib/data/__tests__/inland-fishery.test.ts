@@ -4,6 +4,8 @@ import { inlandFisheryCoops, inlandFisherySpotLinks, getSpotInlandFishery } from
 import { KYOTO_SPOT_LINKS } from "@/lib/data/inland-fishery/kyoto";
 import { SAITAMA_SPOT_LINKS } from "@/lib/data/inland-fishery/saitama";
 import { GUNMA_SPOT_LINKS } from "@/lib/data/inland-fishery/gunma";
+import { GIFU_SPOT_LINKS } from "@/lib/data/inland-fishery/gifu";
+import { SHIGA_SPOT_LINKS } from "@/lib/data/inland-fishery/shiga";
 
 /**
  * 漁協データの整合性。出典は一次情報だけ（漁協・自治体・内水面漁連・水産庁）という運用を、
@@ -45,7 +47,7 @@ describe("内水面漁協データ", () => {
   });
 
   it("県ごとの対応表で同じ slug を二重に登録していない・使われない漁協がない", () => {
-    const all = [KYOTO_SPOT_LINKS, SAITAMA_SPOT_LINKS, GUNMA_SPOT_LINKS].flatMap((l) => Object.keys(l));
+    const all = [KYOTO_SPOT_LINKS, SAITAMA_SPOT_LINKS, GUNMA_SPOT_LINKS, GIFU_SPOT_LINKS, SHIGA_SPOT_LINKS].flatMap((l) => Object.keys(l));
     expect(new Set(all).size).toBe(all.length);
     const used = new Set(Object.values(inlandFisherySpotLinks).flatMap((l) => ("coopId" in l ? [l.coopId] : [])));
     expect(inlandFisheryCoops.map((c) => c.id).filter((id) => !used.has(id))).toEqual([]);
@@ -67,6 +69,26 @@ describe("内水面漁協データ", () => {
       const r = getSpotInlandFishery(slug);
       expect(r?.kind, `漁協が見つからない: ${slug} → ${link.coopId}`).toBe("coop");
       if (r?.kind === "coop") expect([r.coop.prefecture, ...(r.coop.alsoPrefectures ?? [])], slug).toContain(spot.region.prefecture);
+    }
+  });
+});
+
+describe("琵琶湖と滋賀県の川", () => {
+  it("琵琶湖は遊漁券のいらない水面として、外来魚の再放流禁止と一緒に案内する", () => {
+    const lake = fishingSpots.filter((s) => s.region.prefecture === "滋賀県" && /琵琶湖|南湖/.test(s.name) && s.slug in SHIGA_SPOT_LINKS);
+    expect(lake.length).toBeGreaterThan(30);
+    for (const s of lake) {
+      const r = getSpotInlandFishery(s.slug);
+      expect(r?.kind, s.slug).toBe("outside");
+      if (r?.kind === "outside") expect(r.link.reason.text, s.slug).toMatch(/ブラックバス.*戻してはいけません/);
+      expect(s.fishingTicket, s.slug).toBeUndefined();
+    }
+  });
+
+  it("余呉湖と川の上・中流は、琵琶湖とは別に漁協の遊漁券を案内する", () => {
+    for (const slug of ["yogoko-lake", "adogawa-upper-kutsuki", "adogawa-river", "yasugawa-upper-tsuchiyama", "echigawa-upper-eigenji", "echigawa-higashiomi"]) {
+      expect(getSpotInlandFishery(slug)?.kind, slug).toBe("coop");
+      expect(spotBySlug.get(slug)?.fishingTicket, slug).toBe("required");
     }
   });
 });

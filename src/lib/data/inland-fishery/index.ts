@@ -2,6 +2,8 @@ import type { InlandFisheryCoop, InlandFisherySpotLink } from "./types";
 import { KYOTO_COOPS, KYOTO_SPOT_LINKS } from "./kyoto";
 import { SAITAMA_COOPS, SAITAMA_SPOT_LINKS } from "./saitama";
 import { GUNMA_COOPS, GUNMA_SPOT_LINKS } from "./gunma";
+import { GIFU_COOPS, GIFU_SPOT_LINKS } from "./gifu";
+import { SHIGA_COOPS, SHIGA_SPOT_LINKS } from "./shiga";
 
 export type { InlandFisheryCoop, InlandFisherySpotLink } from "./types";
 
@@ -10,6 +12,8 @@ const PREFECTURES: { coops: InlandFisheryCoop[]; links: Record<string, InlandFis
   { coops: KYOTO_COOPS, links: KYOTO_SPOT_LINKS },
   { coops: SAITAMA_COOPS, links: SAITAMA_SPOT_LINKS },
   { coops: GUNMA_COOPS, links: GUNMA_SPOT_LINKS },
+  { coops: GIFU_COOPS, links: GIFU_SPOT_LINKS },
+  { coops: SHIGA_COOPS, links: SHIGA_SPOT_LINKS },
 ];
 
 export const inlandFisheryCoops: InlandFisheryCoop[] = PREFECTURES.flatMap((p) => p.coops);
