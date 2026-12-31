@@ -34,10 +34,14 @@ async function run(name, path, marks = [], grep = []) {
   log.push(name + " エラー=" + (errs.join(" | ") || "なし")); await p.close();
 }
 const S = ["出典", "は釣り禁止ですか"];
-await run("01-hijiriko", "/spots/hijiriko-nagano", ["基本データ"]);
-await run("02-marunuma", "/spots/marunuma-tsuri6", ["基本データ", "環湖荘の釣り場"]);
-await run("03-niidagawa", "/spots/hachinohe-niidagawa-kakou", ["基本データ", "新井田川漁業協同組合"]);
-await run("04-omono", "/spots/akita-omonogawa-left-a12", ["基本データ", "岩見川漁業協同組合"]);
-await run("05-tenjin", "/spots/tenjingawa-kakou", ["基本データ", "天神川漁業協同組合"]);
-await run("06-control", "/spots/kisarazu-kou", []);
+await run("01-omono", "/spots/akita-omonogawa-left-a12", ["漁業協同組合"]);
+await run("02-tazawako", "/spots/tazawako-tsuri6", ["不要な場所です"]);
+await run("03-koyoshi", "/spots/koyoshigawa-river-a11", ["漁業協同組合"]);
+await run("04-yoneshiro", "/spots/yoneshirogawa-kakou6", ["サクラマス協議会"]);
+await run("05-niidagawa", "/spots/hachinohe-niidagawa-kakou", ["漁業協同組合"]);
+await run("06-taihei", "/spots/akita-taiheiko-lake", ["漁業協同組合"]);
+await run("07-mizumoto", "/spots/mizumoto-koen6", ["出典"]);
+await run("08-okutama", "/spots/okutama-ko6", ["出典"]);
+await run("09-suganuma", "/spots/suganuma-lake-a11", ["出典"]);
+await run("10-tanago", "/spots/yamatokoriyama-tanago", ["出典"]);
 await browser.close(); fs.writeFileSync("tmp-shots/out/log.txt", log.join("\n"));
