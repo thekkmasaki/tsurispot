@@ -1,0 +1,93 @@
+api 200 public, max-age=600, s-maxage=1800, stale-while-revalidate=1800 2051B days 8 1274ms
+404 404 404
+index 200 {"dates":["2026-12-31","2027-01-01"],"spots":[{"slug":"daikoku-fishing-facility","name":"大黒海づり施設","prefecture":"神奈川県","scores":[46,46],"dates":["2026-12-31","2027-01-01"],"today":{"score":46,"label":"やや厳しい","breakdown":[{"key":"tide","label":"潮回り（小潮・月齢22.1）","value":14,"max":35,"reason":"潮の動きが小さめ。底物狙いやじっくり攻める釣りに向いている。"},{"key":"twilight","label":"マヅメ","value":25,"max":25,"reason":"朝マヅメ（日出06:50）・夕マヅメ（日没16:38）の両方が狙えます。"},{"key":"wind","label":"風（強い時間で6〜9m/s）","value":0,"max":20,"reason":"やや強い風の予報。無理な釣行は避け、安全を最優先に。（予報: 南の風 後 北の風 海上 では 後 北の風 やや強く）"},{"key":"weather","label":"天気（最高9℃）","value":7,"max":20,"reason":"くもり 夜 雨・最高9℃。"}],"tide":{"moonAge":22.1,"tideType":"小潮","tideLabel":"小潮","fishingScore":2,"highTides":["09:57","23:02"],"lowTides":["03:29","16:59"],"description":"潮の動きが小さめ。底物狙いやじっくり攻める釣りに向いている。"},"best":null},"weatherOk":true,"closed":[true,true],"closedNote":"施設点検日（奇数月の第3火曜）、12/31〜1/1。荒天時は臨時閉園"},{"slug":"naoetsu-daisan-higashi-teibo","name":"直江津港第3東防波堤","prefecture":"新潟県","scores":[58,36],"dates":["2026-12-31","2027-01-01"],"today":{"score":58,"label":"まずまず","breakdown":[{"key":"tide","label":"潮回り（小潮・月齢22.1）","value":14,"max":35,"reason":"潮の動きが小さめ。底物狙いやじっくり攻める釣りに向いている。"},{"key":"twilight","label":"マヅメ","value":25,"max":25,"reason":"朝マヅメ（日出07:00）・夕マヅメ（日没16:39）の両方が狙えます。"},{"key":"wind","label":"風（強い時間で3〜5m/s）","value":12,"max":20,"reason":"やや風があります。仕掛けは重めが無難です。"},{"key":"weather","label":"天気（最高9℃）","value":7,"max":20,"reason":"くもり 夜 雨・最高9℃。"}],"tide":{"moonAge":22.1,"tideType":"小潮","tideLabel":"小潮","fishingScore":2,"highTides":["07:56","20:36"],"lowTides":["02:20","14:07"],"description":"潮の動きが小さめ。底物狙いやじっくり攻める釣りに向いている。"},"best":{"startHour":15,"endHour":17,"score":15,"reasons":["夕マズメ","潮の変わり目"],"detail":"夕マズメ（日没16:39）、干潮14:07前後、風は3〜5m/sの予報"}},"weatherOk":true},{"slug":"tokoro-gyokou","name":"常呂漁港","prefecture":"北海道","scores":[40,35],"dates":["2026-12-31","2027-01-01"],"today":{"score":40,"label":"やや厳しい","breakdown":[{"key":"tide","label":"潮回り（小潮・月齢22.1）","value":14,"max":35,"reason":"潮の動きが小さめ。底物狙いやじっくり攻める釣りに向いている。"},{"key":"twilight","label":"マヅメ","value":25,"max":25,"reason":"朝マヅメ（日出06:59）・夕マヅメ（日没15:55）の両方が狙えます。"},{"key":"wind","label":"風（強い時間で10〜14m/s）","value":0,"max":20,"reason":"強い風の予報。危険なので釣行は中止してください。（予報: 南の風 後 やや強く 海上 では 南の風 強く）"},{"key":"weather","label":"天気（最高-5℃）","value":1,"max":20,"reason":"くもり 夜 雪 で ふぶく・最高-5℃。厳寒。防寒と足元の凍結に注意。"}],"tide":{"moonAge":22.1,"tideType":"小潮","tideLabel":"小潮","fishingScore":2,"highTides":["08:01","19:41"],"lowTides
+console %c%s%c [spot-contributions] DynamoDB fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 
+console %c%s%c [catch-reports] PIONEER fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 2px  S
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+daikoku sp overflow 0
+console %c%s%c [spot-contributions] DynamoDB fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 
+console %c%s%c [catch-reports] PIONEER fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 2px  S
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+naoetsu sp overflow 0
+console %c%s%c [spot-contributions] DynamoDB fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 
+console %c%s%c [catch-reports] PIONEER fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 2px  S
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+tokoro sp overflow 0
+console %c%s%c [spot-contributions] DynamoDB fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 
+console %c%s%c [catch-reports] PIONEER fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 2px  S
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+naha sp overflow 0
+console %c%s%c [spot-contributions] DynamoDB fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 
+console %c%s%c [catch-reports] PIONEER fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 2px  S
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+kawaguchiko sp overflow 0
+console %c%s%c [spot-contributions] DynamoDB fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 
+console %c%s%c [catch-reports] PIONEER fetch error: background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 2px  S
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+console Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console ClientFetchError: There was a problem with the server configuration. Check the server logs for more information.. Read more at https://errors.authjs.dev#autherror
+    at fetchData (http://localhost:30
+daikoku pc overflow 0
