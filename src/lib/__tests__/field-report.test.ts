@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { allowedFieldReportKinds, summarizeFieldReports, type FieldReport } from "@/lib/field-report";
+import type { FishingBan } from "@/types";
+
+const ban = (scope: FishingBan["scope"]): FishingBan => ({
+  scope,
+  reason: "テスト",
+  sourceUrls: [],
+  confirmedAt: "2026-12-01",
+});
+
+describe("allowedFieldReportKinds", () => {
+  it("全面釣り禁止では「釣りができた」「駐車できた」を受け付けない", () => {
+    expect(allowedFieldReportKinds({ fishingBan: ban("full") })).toEqual(["ban_sign"]);
+  });
+  it("一部禁止と通常の釣り場は3つとも受け付ける", () => {
+    expect(allowedFieldReportKinds({ fishingBan: ban("partial") })).toHaveLength(3);
+    expect(allowedFieldReportKinds({})).toEqual(["fishable", "ban_sign", "parking_ok"]);
+  });
+  it("管理釣り場では禁止の看板の報告を受け付けない", () => {
+    expect(allowedFieldReportKinds({ isManagedPond: true })).toEqual(["fishable", "parking_ok"]);
+  });
+});
+
+describe("summarizeFieldReports", () => {
+  const all = allowedFieldReportKinds({});
+  const r = (kind: FieldReport["kind"], date: string): FieldReport => ({ kind, date });
+
+  it("件数と最新日を種類ごとに出す", () => {
+    expect(summarizeFieldReports([r("fishable", "2026-12-01"), r("fishable", "2026-12-30")], "2026-12-31", all)).toEqual([
+      { kind: "fishable", count: 2, latest: "2026-12-30" },
+    ]);
+  });
+  it("禁止の看板は2件そろうまで出さない", () => {
+    expect(summarizeFieldReports([r("ban_sign", "2026-12-30")], "2026-12-31", all)).toEqual([]);
+    expect(
+      summarizeFieldReports([r("ban_sign", "2026-12-30"), r("ban_sign", "2026-12-29")], "2026-12-31", all),
+    ).toEqual([{ kind: "ban_sign", count: 2, latest: "2026-12-30" }]);
+  });
+  it("90日より古い報告は数えない", () => {
+    expect(summarizeFieldReports([r("fishable", "2026-10-02")], "2026-12-31", all)).toHaveLength(1);
+    expect(summarizeFieldReports([r("fishable", "2026-10-01")], "2026-12-31", all)).toEqual([]);
+  });
+  it("あとから全面禁止になった釣り場では、前の「釣りができた」を出さない", () => {
+    const kinds = allowedFieldReportKinds({ fishingBan: ban("full") });
+    expect(summarizeFieldReports([r("fishable", "2026-12-30")], "2026-12-31", kinds)).toEqual([]);
+  });
+});

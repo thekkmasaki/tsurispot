@@ -15,6 +15,7 @@ import { getTideDay } from "@/lib/tide/tide-data";
 import { getTidePhaseJST } from "@/lib/tide/moon";
 import { getSpotsForStation, getStationSpotCount } from "@/lib/tide/station-spots";
 import { StationTidesClient } from "./station-tides-client";
+import { AddToCalendar } from "./add-to-calendar";
 import { SPOT_TYPE_LABELS } from "@/types";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 
@@ -134,6 +135,10 @@ export default async function StationTidePage({
         気象庁 潮位表（{station.name}地点）の天文潮推算値に基づく、満潮・干潮の時刻と潮位、潮回りのカレンダーです。
         {spotCount > 0 && `この地点を基準にする釣りスポットが周辺に${spotCount}ヶ所あります。`}
       </p>
+
+      <div className="mt-4">
+        <AddToCalendar key={slug} slug={slug} name={station.name} />
+      </div>
 
       <div className="mt-5">
         <StationTidesClient code={code} name={station.name} />

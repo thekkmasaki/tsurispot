@@ -304,7 +304,7 @@ export function FishingIndexCard({ className }: { className?: string }) {
               </p>
             )}
             <p className="mt-1 text-xs text-muted-foreground">
-              天気予報の配信元に接続できないため、点数は一時的に出せません。復旧すると自動で表示されます。
+              天気予報を取得できないため、点数は出せません。取得できると自動で表示されます。
             </p>
           </div>
         ) : (
@@ -393,16 +393,14 @@ export function FishingIndexCard({ className }: { className?: string }) {
                     </div>
                   ))}
                   <p className="text-[10px] text-muted-foreground">
-                    {today.profile === "no-sea-temp"
-                      ? "※ このスポットは海面水温が取得できないため、配点は 潮35・マヅメ25・風20・天気20。"
-                      : "※ 配点は 潮35・マヅメ25・風20・天気15・水温5。"}
+                    ※ 配点は 潮35・マヅメ25・風20・天気20。天気と風は気象庁の地域ごとの予報（出典: 気象庁ホームページ）、
                     潮の時刻は気象庁 潮位表（最寄り観測地点）の天文潮推算値です。
                   </p>
                 </div>
               </details>
             )}
 
-            {/* 7日ストリップ */}
+            {/* 今日と明日の切り替え */}
             {selected.scores.length > 1 && (
               <div className="mt-3 overflow-x-auto pb-1">
                 <div className="flex w-max gap-1.5">

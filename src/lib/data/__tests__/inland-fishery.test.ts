@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { fishingSpots } from "@/lib/data/spots";
 import { inlandFisheryCoops, inlandFisherySpotLinks, getSpotInlandFishery } from "@/lib/data/inland-fishery";
+import { KYOTO_SPOT_LINKS } from "@/lib/data/inland-fishery/kyoto";
+import { SAITAMA_SPOT_LINKS } from "@/lib/data/inland-fishery/saitama";
+import { GUNMA_SPOT_LINKS } from "@/lib/data/inland-fishery/gunma";
 
 /**
  * 漁協データの整合性。出典は一次情報だけ（漁協・自治体・内水面漁連・水産庁）という運用を、
@@ -8,6 +11,8 @@ import { inlandFisheryCoops, inlandFisherySpotLinks, getSpotInlandFishery } from
  */
 
 const NOT_PRIMARY = /(wikipedia\.org|ameblo\.jp|hatena|note\.com|fishing-v\.jp|tsurinews|tsurihack|anglers\.jp|fishmasters|turibito|jalan\.net|tabelog|blog|navitime|tripadvisor|google\.com\/maps)/i;
+/** 漁協が自分で書いている公式ブログ（公式サイトからリンクされているもの）。上の一律の除外から外す */
+const OFFICIAL_COOP_BLOGS = ["https://irumafish.hatenablog.jp/"];
 const spotBySlug = new Map(fishingSpots.map((s) => [s.slug, s]));
 
 function allSources(): string[] {
@@ -35,8 +40,20 @@ describe("内水面漁協データ", () => {
   it("出典はすべて https の一次情報", () => {
     for (const u of allSources()) {
       expect(u, u).toMatch(/^https?:\/\//);
-      expect(NOT_PRIMARY.test(u), `一次情報でない出典: ${u}`).toBe(false);
+      expect(NOT_PRIMARY.test(u) && !OFFICIAL_COOP_BLOGS.some((b) => u.startsWith(b)), `一次情報でない出典: ${u}`).toBe(false);
     }
+  });
+
+  it("県ごとの対応表で同じ slug を二重に登録していない・使われない漁協がない", () => {
+    const all = [KYOTO_SPOT_LINKS, SAITAMA_SPOT_LINKS, GUNMA_SPOT_LINKS].flatMap((l) => Object.keys(l));
+    expect(new Set(all).size).toBe(all.length);
+    const used = new Set(Object.values(inlandFisherySpotLinks).flatMap((l) => ("coopId" in l ? [l.coopId] : [])));
+    expect(inlandFisheryCoops.map((c) => c.id).filter((id) => !used.has(id))).toEqual([]);
+  });
+
+  it("全面釣り禁止の場所に漁協の遊漁券を案内しない", () => {
+    const banned = Object.keys(inlandFisherySpotLinks).filter((slug) => spotBySlug.get(slug)?.fishingBan?.scope === "full");
+    expect(banned).toEqual([]);
   });
 
   it("対応づけたスポットは実在する河川・湖（管理釣り場以外）で、漁協と同じ県", () => {
@@ -49,7 +66,7 @@ describe("内水面漁協データ", () => {
       expect(spot.isManagedPond, slug).toBeFalsy();
       const r = getSpotInlandFishery(slug);
       expect(r?.kind, `漁協が見つからない: ${slug} → ${link.coopId}`).toBe("coop");
-      if (r?.kind === "coop") expect(r.coop.prefecture, slug).toBe(spot.region.prefecture);
+      if (r?.kind === "coop") expect([r.coop.prefecture, ...(r.coop.alsoPrefectures ?? [])], slug).toContain(spot.region.prefecture);
     }
   });
 });

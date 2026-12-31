@@ -86,6 +86,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-blue-100/90">
               <li><Link href="/spots" prefetch={false} className="hover:text-white">全国の釣りスポット一覧</Link></li>
               <li><Link href="/fishing-spots/near-me" prefetch={false} className="hover:text-white">近くの釣り場を探す</Link></li>
+              <li><Link href="/fishing-spots/wind-shelter" prefetch={false} className="hover:text-white">風を避けやすい釣り場</Link></li>
               <li><Link href="/ranking" prefetch={false} className="hover:text-white">釣りスポット人気ランキング</Link></li>
               <li><Link href="/fishing-spots/breakwater-beginner" prefetch={false} className="hover:text-white">堤防釣り初心者おすすめ</Link></li>
               <li><Link href="/fishing-spots/best-saltwater" prefetch={false} className="hover:text-white">海釣りおすすめスポット</Link></li>
@@ -112,6 +113,7 @@ export function Footer() {
               <li><Link href="/tides" prefetch={false} className="hover:text-white">潮見表（全国239地点）</Link></li>
               <li><Link href="/beginner-checklist" prefetch={false} className="hover:text-white">持ち物チェックリスト</Link></li>
               <li><Link href="/fishing-rules" prefetch={false} className="hover:text-white">ルールとマナー</Link></li>
+              <li><Link href="/fishing-bans" prefetch={false} className="hover:text-white">全国の釣り禁止の場所</Link></li>
               <li><Link href="/instructor-exam" prefetch={false} className="hover:text-white">釣りインストラクター試験対策</Link></li>
               <li><Link href="/gear" prefetch={false} className="hover:text-white">編集部厳選の釣り道具</Link></li>
             </ul>
