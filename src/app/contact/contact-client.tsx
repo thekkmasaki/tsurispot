@@ -11,12 +11,14 @@ import {
   Copy,
   Store,
   AlertCircle,
+  Building2,
   Loader2,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
+import { getContactPrefill } from "@/lib/contact-prefill";
 
 const CONTACT_EMAIL = "fishingspotjapan@gmail.com";
 
@@ -26,6 +28,12 @@ const categories = [
     label: "スポット情報の修正",
     icon: MapPin,
     description: "住所・営業時間・料金などの間違い",
+  },
+  {
+    value: "facility-update",
+    label: "施設の情報の更新（関係者の方）",
+    icon: Building2,
+    description: "料金・営業時間・釣ってよい場所などの変更。確認してから直します（無料）",
   },
   {
     value: "spot-request",
@@ -68,21 +76,10 @@ export function ContactClient() {
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
-    const searchParams = new URLSearchParams(window.location.search);
-    const from = searchParams.get("from");
+    const prefill = getContactPrefill(new URLSearchParams(window.location.search));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- URL からの一度きりの復元
-    if (from === "partner") setCategory("partner");
-    // 釣果投稿(/post)で見つからなかった釣り場の追加リクエスト導線。検索語を本文に引き継ぐ
-    if (from === "spot-request") {
-      setCategory("spot-request");
-      const q = searchParams.get("q")?.trim();
-      if (q) {
-        setMessage((prev) =>
-          prev ||
-          `追加してほしい釣り場: ${q}\n\n（場所の目印・住所・釣れる魚など、わかる範囲で教えてください）`
-        );
-      }
-    }
+    if (prefill.category) setCategory(prefill.category);
+    if (prefill.message) setMessage((prev) => prev || prefill.message!);
   }, []);
 
   const selectedCategory = categories.find((c) => c.value === category);

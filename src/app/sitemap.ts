@@ -240,6 +240,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/fishing-spots/river-beginner`, lastModified: dynamicDate, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/fishing-spots/near-me`, lastModified: dynamicDate, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/fishing-spots/wind-shelter`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/fishing-spots/official-ok`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.8 },
     // 都市から近い釣り場（件数・重なりの品質ゲートを通った都市だけ。src/lib/data/city-origins.ts）
     ...getIndexableCities().map((c) => ({
       url: `${baseUrl}/fishing-spots/near/${c.slug}`, lastModified: dynamicDate, changeFrequency: "weekly" as const, priority: 0.7,
@@ -312,6 +313,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/seasonal`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/beginner-checklist`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/fishing-rules`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${baseUrl}/fishing-bans`, lastModified: dynamicDate, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/en/fishing-rules`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${baseUrl}/zh-cn/fishing-rules`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${baseUrl}/zh-tw/fishing-rules`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/faq`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/faq/beginner`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/faq/season`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.5 },

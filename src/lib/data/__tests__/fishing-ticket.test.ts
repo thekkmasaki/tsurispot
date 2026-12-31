@@ -43,6 +43,15 @@ describe("川・湖の遊漁券と「無料」", () => {
     expect(freeText.map((s) => s.slug)).toEqual([]);
   });
 
+  it("漁協を確かめた川は、出典のない古い料金や「無料」ではなく、漁協の日券の料金を出す", () => {
+    expect(bySlug("binnumagawa-tanago").feeDetail).toBe("埼玉南部漁協の遊漁券が必要です。2026年の日券: 全魚種 2,000円、アユ・ます類以外 600円");
+    // 元データは実在しない「神流湖漁協」の700円だった
+    expect(bySlug("kannako-shimokubo-dam").feeDetail).toBe("神流川漁協の遊漁券が必要です。2026年の日券: 全魚種（アユ含む） 1,000円");
+    expect(bySlug("kannako-shimokubo-dam").fishingTicket).toBe("required");
+    // 年つきで書き直してある文はそのまま
+    expect(bySlug("kamogawa-river-kyoto").feeDetail).toMatch(/^賀茂川漁協の遊漁券（2026年）/);
+  });
+
   it("施設としての料金の表示は変わらない", () => {
     expect(feeShortLabel({ isFree: true })).toBe("無料");
     expect(feeShortLabel({ isFree: false })).toBe("有料");

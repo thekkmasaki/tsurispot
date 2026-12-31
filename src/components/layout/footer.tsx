@@ -113,6 +113,7 @@ export function Footer() {
               <li><Link href="/tides" prefetch={false} className="hover:text-white">潮見表（全国239地点）</Link></li>
               <li><Link href="/beginner-checklist" prefetch={false} className="hover:text-white">持ち物チェックリスト</Link></li>
               <li><Link href="/fishing-rules" prefetch={false} className="hover:text-white">ルールとマナー</Link></li>
+              <li><Link href="/fishing-bans" prefetch={false} className="hover:text-white">全国の釣り禁止の場所</Link></li>
               <li><Link href="/instructor-exam" prefetch={false} className="hover:text-white">釣りインストラクター試験対策</Link></li>
               <li><Link href="/gear" prefetch={false} className="hover:text-white">編集部厳選の釣り道具</Link></li>
             </ul>

@@ -1,6 +1,6 @@
 // next.config.ts（→ spots.ts）から読まれるため相対パスで書く
 import type { FishingSpot } from "../../types";
-import { getSpotInlandFishery } from "./inland-fishery";
+import { getSpotInlandFishery, type InlandFisheryCoop } from "./inland-fishery";
 
 /**
  * 川・湖の釣り場の「無料」を、遊漁券の案内に置き換える。
@@ -46,12 +46,13 @@ function ownText(spot: FishingSpot): string {
 }
 
 export function getFishingTicketStatus(spot: FishingSpot): FishingTicketStatus | undefined {
-  if (!spot.isFree || spot.isManagedPond) return undefined;
+  if (spot.isManagedPond) return undefined;
   if (spot.spotType !== "river" && spot.spotType !== "lake") return undefined;
 
   const fishery = getSpotInlandFishery(spot.slug);
-  if (fishery?.kind === "outside") return undefined;
-  if (fishery?.kind === "coop" || CONFIRMED_LAKES[spot.slug]) return "required";
+  if (fishery?.kind === "coop") return "required";
+  if (!spot.isFree || fishery?.kind === "outside") return undefined;
+  if (CONFIRMED_LAKES[spot.slug]) return "required";
 
   if (spot.rules?.fishingLicenseRequired === true) return "required";
   if (spot.rules?.fishingLicenseRequired === false) return undefined;
@@ -68,10 +69,24 @@ export function getFishingTicketStatus(spot: FishingSpot): FishingTicketStatus |
   return spot.catchableFish.some((cf) => TICKET_FISH.has(cf.fish.name)) ? "check" : undefined;
 }
 
+/** 「アユ 日券（竿釣）」→「アユ（竿釣）3,000円」 */
+function dayTickets(coop: InlandFisheryCoop): string {
+  return coop.fees
+    .filter((f) => f.label.includes("日券"))
+    .map((f) => `${f.label.replace(/ ?日券/, "")} ${f.price}`.trim())
+    .join("、");
+}
+
 function ticketFeeDetail(spot: FishingSpot, status: FishingTicketStatus): string {
-  if (spot.feeDetail) return spot.feeDetail;
   const fishery = getSpotInlandFishery(spot.slug);
-  const coop = fishery?.kind === "coop" ? fishery.coop.name : CONFIRMED_LAKES[spot.slug];
+  // 元データの料金は出典がなく、存在しない漁協の名前や「無料」もあった。
+  // 規則で確かめた漁協の料金があるときはそちらを出す（漁協の料金を年つきで書き直した文は残す）
+  if (fishery?.kind === "coop" && !spot.feeDetail?.startsWith(`${fishery.coop.shortName}の遊漁券`)) {
+    const { shortName, seasonYear } = fishery.coop;
+    return `${shortName}の遊漁券が必要です。${seasonYear}年の日券: ${dayTickets(fishery.coop)}`;
+  }
+  if (spot.feeDetail) return spot.feeDetail;
+  const coop = CONFIRMED_LAKES[spot.slug];
   if (coop) return `遊漁券が必要です（${coop}の区域）。料金は年ごとに変わるため、漁協の案内で確認してください`;
   if (status === "required") return "遊漁券が必要です。料金と買える場所は、管轄の漁協か現地の案内で確認してください";
   return "入場料はかかりませんが、川や湖の多くは漁協の遊漁券が必要です。必要かどうかと料金は、管轄の漁協か現地の看板で確認してください";

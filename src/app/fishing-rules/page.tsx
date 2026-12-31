@@ -25,6 +25,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { prefectures, regionGroupOrder } from "@/lib/data/prefectures";
+import { FOREIGN_LANG_LABELS, FOREIGN_RULES_PATHS } from "@/lib/data/foreign-fishing-rules";
+import type { ForeignLang } from "@/lib/data/foreign-prefecture-names";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 
@@ -109,6 +111,20 @@ export default function FishingRulesPage() {
           </h1>
           <p className="mt-2 text-sm text-muted-foreground sm:mt-3 sm:text-base">
             釣りを楽しむために、知っておきたい大切なルールをまとめました。
+          </p>
+          <p className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm">
+            {(Object.keys(FOREIGN_RULES_PATHS) as ForeignLang[]).map((lang) => (
+              <Link
+                prefetch={false}
+                key={lang}
+                href={FOREIGN_RULES_PATHS[lang]}
+                lang={lang}
+                hrefLang={lang}
+                className="py-1 text-primary underline underline-offset-2"
+              >
+                {FOREIGN_LANG_LABELS[lang]}
+              </Link>
+            ))}
           </p>
         </div>
 
@@ -364,6 +380,11 @@ export default function FishingRulesPage() {
                   毎年、立入禁止の防波堤からの転落事故が後を絶ちません。自分の命を守るためにもルールを厳守してください。
                 </p>
               </div>
+
+              <Link prefetch={false} href="/fishing-spots/official-ok" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                公式に釣りができる海の釣り場を見る
+                <ChevronRight className="size-4" />
+              </Link>
             </div>
           </section>
 

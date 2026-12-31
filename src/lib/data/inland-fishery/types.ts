@@ -44,6 +44,8 @@ export interface InlandFisheryCoop {
   /** 通称（例: "賀茂川漁協"） */
   shortName: string;
   prefecture: string;
+  /** 県境をまたぐ漁業権の区域で、となりの県の掲載地にも当てはまるとき、その県 */
+  alsoPrefectures?: string[];
   /** 公式サイト（無ければ県の漁協一覧など、連絡先が分かる一次情報） */
   officialUrl: string;
   /** 管轄区域（出典の表現を要約） */

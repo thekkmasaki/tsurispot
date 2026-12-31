@@ -1,5 +1,6 @@
 import type { FishingSpot } from "@/types";
 import { fishingSpots } from "@/lib/data/spots";
+import { isUnofficialBan } from "@/lib/fishing-ban-label";
 import {
   getSpotRestrictionSummary,
   RESTRICTION_LEVEL_ORDER,
@@ -28,4 +29,24 @@ export function getPrefectureRestrictedSpots(prefName: string): RestrictedSpotEn
       RESTRICTION_LEVEL_ORDER[a.restriction.level] - RESTRICTION_LEVEL_ORDER[b.restriction.level] ||
       a.spot.name.localeCompare(b.spot.name, "ja"),
   );
+}
+
+export interface PrefectureBanCount {
+  full: number;
+  partial: number;
+  /** full・partial のうち、公式の裏付けがまだ無いもの（basis: "unofficial"） */
+  unconfirmed: number;
+}
+
+/** 県名ごとの釣り禁止（全面・一部）の登録数。登録の無い県は入らない。 */
+export function countPrefectureBans(): Map<string, PrefectureBanCount> {
+  const counts = new Map<string, PrefectureBanCount>();
+  for (const { fishingBan, region } of fishingSpots) {
+    if (!fishingBan) continue;
+    const c = counts.get(region.prefecture) ?? { full: 0, partial: 0, unconfirmed: 0 };
+    c[fishingBan.scope]++;
+    if (isUnofficialBan(fishingBan)) c.unconfirmed++;
+    counts.set(region.prefecture, c);
+  }
+  return counts;
 }
