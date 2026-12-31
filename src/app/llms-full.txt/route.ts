@@ -73,9 +73,9 @@ ${prefFiles.map((p) => `- ${p.name}（${p.spots.length}件）: ${prefFileUrl(p.s
   content += "\n";
 
   // --- エリアガイド一覧 ---
-  content += `## エリアガイド一覧（${areaGuides.length}エリア）\n\n`;
+  content += `## 地域の呼び名別の釣り場（湘南・房総など${areaGuides.length}地域）\n\n`;
   for (const guide of areaGuides) {
-    content += `- ${guide.name} | ${guide.prefectures.join("・")} | ベストシーズン: ${guide.bestSeason} | 主な魚: ${guide.mainFish.join("・")} | https://tsurispot.com/area-guide/${guide.slug}\n`;
+    content += `- ${guide.name} | ${guide.prefectures.join("・")} | 釣り場${guide.spotCount}か所 | 釣れる魚が多い時期: ${guide.bestSeason} | 主な魚: ${guide.mainFish.join("・")} | https://tsurispot.com/area-guide/${guide.slug}\n`;
   }
   content += "\n";
 

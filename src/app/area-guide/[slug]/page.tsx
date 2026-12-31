@@ -1,70 +1,86 @@
 import type { Metadata } from "next";
-import { permanentRedirect } from "next/navigation";
 import Link from "next/link";
-import {
-  MapPin,
-  Star,
-  Fish,
-  Lightbulb,
-  ChevronRight,
-  CheckCircle2,
-  Users,
-  Swords,
-  Shield,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { permanentRedirect } from "next/navigation";
+import { Ban, ChevronRight, Fish, HelpCircle, List, MapPin, Scale, Target } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { areaGuides, getAreaGuideBySlug, getRelatedAreaGuides } from "@/lib/data/area-guides";
-import { fishingSpots, recommendableSpots } from "@/lib/data/spots";
-import { fishSpecies } from "@/lib/data/fish";
-import { getPrefectureByName } from "@/lib/data/prefectures";
-import { DIFFICULTY_LABELS } from "@/types";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { SeasonalAffiliateSection } from "@/components/seasonal-affiliate-section";
 import { getRelevantAffiliateProducts } from "@/lib/data/affiliate-products";
+import { AREA_NAME_DEFS } from "@/lib/data/area-name-defs";
+import {
+  areaDisplayName,
+  getAreaChildren,
+  getAreaPicks,
+  getAreaRegion,
+  getExtraPrefectureRegions,
+  getNearbyAreas,
+  getParentAreas,
+  summarizeForHub,
+  terrainLabel,
+  type AreaRegion,
+} from "@/lib/data/area-regions";
+import { getPrefectureByName } from "@/lib/data/prefectures";
+import { composeMetaDescription, joinNames } from "@/lib/seo/meta-description";
+import { getSpotRestrictionSummary, sourceHostOf } from "@/lib/spot-restrictions";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import type { FishingSpot } from "@/types";
 
-// エリアガイドの魚名 → fishSpecies の名前へのマッピング（表記揺れ対応）
-const FISH_NAME_ALIASES: Record<string, string> = {
-  "タコ": "マダコ",
-  "グレ": "メジナ",
-  "チヌ": "クロダイ",
-  "ハマチ": "ブリ",
-};
+// 「湘南」「房総」「伊豆」など、市町村をまたぐ地域の呼び名のまとめページ。
+// 範囲の定義は src/lib/data/area-name-defs.ts、釣り場の振り分けと集計は src/lib/data/area-regions.ts。
+// 県ページ（県全体）・市区町村ページ（/area）と役割を分けるため、ここでは
+// 「市町ごとのちがい」「目的別の選び方」「釣り禁止・制限の場所」を主役にする。
 
-function getFishSlug(fishName: string): string | null {
-  const lookupName = FISH_NAME_ALIASES[fishName] || fishName;
-  const found = fishSpecies.find((f) => f.name === lookupName);
-  return found ? found.slug : null;
-}
+type PageProps = { params: Promise<{ slug: string }> };
+
+const SITE = "https://tsurispot.com";
+/** 市町ごとの一覧に出す件数。残りは市区町村ページへ送る */
+const LIST_PER_MUNICIPALITY = 12;
+const RESTRICTED_LIMIT = 40;
+const OTHERS_LIMIT = 12;
+const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 // dynamicParams=false は Next.js 16 で NoFallbackError を多発させるため撤廃。未知 slug は下記で親へ 301。
-
-export async function generateStaticParams() {
-  return areaGuides.map((g) => ({ slug: g.slug }));
+export function generateStaticParams() {
+  return AREA_NAME_DEFS.map((d) => ({ slug: d.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+function placeWord(r: AreaRegion): string {
+  return r.def.kind === "lake" ? "釣り場" : "海の釣り場";
+}
+
+function pageTitle(r: AreaRegion): string {
+  const name = areaDisplayName(r.def);
+  if (r.def.kind === "hub") {
+    const names = getAreaChildren(r.def).map((c) => c.def.name);
+    const list = names.length > 3 ? `${names.slice(0, 3).join("・")}など` : names.join("・");
+    return `${name}の釣り場${r.spots.length}か所｜${list}のちがいと選び方`;
+  }
+  return `${name}の釣り場${r.spots.length}か所【市町村別の一覧】釣れる魚・釣り禁止の場所`;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const guide = getAreaGuideBySlug(slug);
-  if (!guide) return {};
-
-  const spotCount = getAreaSpots(guide.prefectures).length;
-  const fishList = guide.mainFish.slice(0, 5).join("・");
-  const title =
-    spotCount > 0
-      ? `${guide.name}で釣れる魚・釣り場ガイド【${spotCount}件掲載】時期とポイント解説`
-      : `${guide.name}で釣れる魚・釣り場ガイド｜時期とポイント解説`;
-  const description =
-    spotCount > 0
-      ? `${guide.name}で釣れる魚は${fishList}など。ベストシーズンは${guide.bestSeason}。掲載${spotCount}か所から初心者向け・無料・設備充実の釣り場を厳選し、魚種別の釣れる時期表や攻略のコツも紹介。`
-      : `${guide.name}で釣れる魚は${fishList}など。ベストシーズンは${guide.bestSeason}。初心者向けの釣り場選びから魚種別の釣れる時期表、攻略のコツまで紹介。`;
-
+  const r = getAreaRegion(slug);
+  if (!r) return {};
+  const name = areaDisplayName(r.def);
+  const title = pageTitle(r);
+  const fish = r.fishCalendar.map((f) => f.name);
+  const places =
+    r.def.kind === "hub"
+      ? getAreaChildren(r.def).map((c) => c.def.name)
+      : r.municipalities.map((m) => m.name);
+  const description = composeMetaDescription(
+    [
+      `${name}の釣り場${r.spots.length}か所を、${joinNames(places, 4)}${places.length > 4 ? "など" : ""}に分けて比べられます。`,
+      fish.length > 0 ? `釣れる魚は${joinNames(fish, 4)}など。` : false,
+      r.restricted.length > 0 ? `釣り禁止や制限のある${r.restricted.length}か所も理由つきで掲載。` : false,
+      `家族向け、駅から歩ける場所など目的別の選び方と、魚の時期の表もあります。`,
+    ],
+    { fallbackTail: [`駐車場やトイレの有無も確かめられます。`, `出かける前の釣り場選びにご利用ください。`] },
+  );
+  const url = `${SITE}/area-guide/${slug}`;
   return {
     title,
     description,
@@ -72,645 +88,608 @@ export async function generateMetadata({
       title,
       description,
       type: "article",
-      url: `https://tsurispot.com/area-guide/${slug}`,
+      url,
       siteName: "ツリスポ",
       images: [
         {
-          url: `https://tsurispot.com/api/og?title=${encodeURIComponent(title)}&emoji=%F0%9F%93%8D`,
+          url: `${SITE}/api/og?title=${encodeURIComponent(`${name}の釣り場`)}&emoji=%F0%9F%93%8D`,
           width: 1200,
           height: 630,
         },
       ],
     },
-    alternates: {
-      canonical: `https://tsurispot.com/area-guide/${slug}`,
-    },
+    alternates: { canonical: url },
   };
 }
 
-function getAreaSpots(prefectures: string[]) {
-  return recommendableSpots
-    .filter((s) => prefectures.includes(s.region.prefecture))
-    .sort((a, b) => b.rating - a.rating);
+function SectionTitle({ id, icon, children }: { id: string; icon: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className="mb-2 flex scroll-mt-20 items-center gap-2 text-lg font-bold sm:text-xl">
+      <span className="text-primary">{icon}</span>
+      {children}
+    </h2>
+  );
 }
 
-function getDifficultyColor(d: string) {
-  if (d === "beginner") return "bg-green-100 text-green-800";
-  if (d === "intermediate") return "bg-yellow-100 text-yellow-800";
-  return "bg-red-100 text-red-800";
+function RestrictionBadge({ spot }: { spot: FishingSpot }) {
+  const summary = getSpotRestrictionSummary(spot);
+  if (!summary) return null;
+  return (
+    <Badge variant="outline" className="shrink border-amber-300 bg-amber-50 text-left text-[11px] whitespace-normal text-amber-900">
+      {summary.label}
+    </Badge>
+  );
 }
 
-function renderStars(rating: number) {
-  const full = Math.floor(rating);
-  return "★".repeat(full) + "☆".repeat(5 - full);
+function SpotRow({ spot, reason }: { spot: FishingSpot; reason?: string }) {
+  const fish = [...new Set(spot.catchableFish.map((cf) => cf.fish.name))].slice(0, 3).join("・");
+  const facilities = [spot.hasParking && "駐車場", spot.hasToilet && "トイレ"].filter(Boolean).join("・");
+  return (
+    <li>
+      <Link prefetch={false} href={`/spots/${spot.slug}`} className="block px-4 py-3 hover:bg-muted/50">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="font-medium">{spot.name}</span>
+          <span className="text-xs text-muted-foreground">{terrainLabel(spot)}</span>
+          <RestrictionBadge spot={spot} />
+        </span>
+        <span className="mt-0.5 block text-xs text-muted-foreground">
+          {reason ?? [fish, facilities].filter(Boolean).join("／")}
+        </span>
+      </Link>
+    </li>
+  );
 }
 
-function getSpotTags(spot: (typeof fishingSpots)[0]): string[] {
-  const tags: string[] = [];
-  if (spot.difficulty === "beginner") tags.push("初心者おすすめ");
-  if (spot.hasParking && spot.hasToilet) tags.push("設備充実");
-  if (spot.isFree) tags.push("無料");
-  if (spot.catchableFish.some((cf) => cf.catchDifficulty === "easy"))
-    tags.push("釣りやすい");
-  return tags.slice(0, 2);
-}
-
-export default async function AreaGuideDetailPage({
-  params,
+function CompareRow({
+  name,
+  href,
+  count,
+  terrain,
+  topFish,
+  easyCount,
+  restrictedCount,
+  text,
 }: {
-  params: Promise<{ slug: string }>;
+  name: string;
+  href: string | null;
+  count: number;
+  terrain: string;
+  topFish: string[];
+  easyCount: number;
+  restrictedCount: number;
+  text?: string;
 }) {
+  return (
+    <tr className="border-b align-top last:border-0">
+      <th scope="row" className="min-w-28 px-3 py-3 text-left font-medium">
+        {href ? (
+          <Link prefetch={false} href={href} className="text-primary hover:underline">
+            {name}
+          </Link>
+        ) : (
+          name
+        )}
+        <span className="block text-xs font-normal text-muted-foreground">{count}か所</span>
+        {/* スマホでは右端の「制限」まで1画面に収めるため、海の様子と種類を名前の下に出す */}
+        <span className="mt-1 block text-xs leading-relaxed font-normal text-muted-foreground sm:hidden">
+          {text && <span className="block">{text}</span>}
+          {terrain}
+        </span>
+      </th>
+      <td className="hidden min-w-40 px-3 py-3 text-xs leading-relaxed sm:table-cell sm:text-sm">
+        {text && <span className="mb-1 block">{text}</span>}
+        <span className={text ? "text-muted-foreground" : undefined}>{terrain}</span>
+      </td>
+      <td className="min-w-20 px-3 py-3 text-xs sm:min-w-32 sm:text-sm">{topFish.join("・")}</td>
+      <td className="px-3 py-3 text-right tabular-nums">{easyCount}</td>
+      <td className="px-3 py-3 text-right tabular-nums">{restrictedCount}</td>
+    </tr>
+  );
+}
+
+export default async function AreaGuideDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const guide = getAreaGuideBySlug(slug);
-  if (!guide) permanentRedirect("/area-guide");
+  const r = getAreaRegion(slug);
+  if (!r) permanentRedirect("/area-guide");
 
-  const allSpots = getAreaSpots(guide.prefectures);
-  const top10 = allSpots.slice(0, 10);
+  const { def, spots, restricted, fishCalendar } = r;
+  const name = areaDisplayName(def);
+  const isHub = def.kind === "hub";
+  const children = getAreaChildren(def);
+  const extras = getExtraPrefectureRegions(def);
+  const picks = getAreaPicks(r);
+  const parents = getParentAreas(slug);
+  const nearby = getNearbyAreas(slug);
+  const url = `${SITE}/area-guide/${slug}`;
+  const topFish = fishCalendar.slice(0, 3).map((f) => f.name);
+  const easyTotal = summarizeForHub(r).easyCount;
+  const easyPick = picks.find((p) => p.key === "easy");
 
-  // エリア内スポットの釣り方×主要魚種で文脈スコアリングした装備レコメンド（収益導線）。
-  // 同じ getRelevantAffiliateProducts を使う /fishing/[method]/area/[region] は aff/PV 1.079% だが、
-  // このエリアガイドは 28ページ 1,298PV に対し affiliateClick 0 件＝収益枠が1つも無い状態だった（2026-08-23 実測）。
-  const areaMethodCount = new Map<string, number>();
-  for (const spot of allSpots) {
-    for (const cf of spot.catchableFish) {
-      areaMethodCount.set(cf.method, (areaMethodCount.get(cf.method) || 0) + 1);
-    }
-  }
-  const areaMethods = Array.from(areaMethodCount.entries())
-    .sort((a, b) => b[1] - a[1])
-    .map(([method]) => method);
   const affiliateProducts = getRelevantAffiliateProducts(
-    areaMethods,
+    [...new Set(spots.flatMap((s) => s.catchableFish.map((cf) => cf.method)))].slice(0, 8),
     new Date().getMonth() + 1,
     3,
     false,
-    guide.prefectures[0],
-    guide.mainFish.slice(0, 3)
+    r.prefectures[0],
+    topFish,
   );
-  const beginnerSpots = allSpots
-    .filter((s) => s.difficulty === "beginner")
-    .slice(0, 3);
-  const intermediateSpots = allSpots
-    .filter((s) => s.difficulty === "intermediate")
-    .slice(0, 3);
-  const advancedSpots = allSpots
-    .filter((s) => s.difficulty === "advanced")
-    .slice(0, 3);
 
-  const relatedGuides = getRelatedAreaGuides(slug);
+  const countSentence = isHub
+    ? `${def.name}を${children.length + extras.length}地域に分け、釣りができる${placeWord(r)}を合わせて${spots.length}か所載せています。`
+    : `ツリスポには、${def.name}で釣りができる${placeWord(r)}を${spots.length}か所載せています。`;
+  const banSentence =
+    r.bannedCount > 0
+      ? `全面釣り禁止の${r.bannedCount}か所はこの数に入れず、下の「釣り禁止・制限のある場所」に分けました。`
+      : "";
 
-  const breadcrumbItems = [
-    { label: "ホーム", href: "/" },
-    { label: "エリアガイド", href: "/area-guide" },
-    { label: guide.name },
+  const faqItems = [
+    {
+      question: `${def.name}はどこからどこまでですか？`,
+      answer: `${def.range}${def.note ?? ""}この範囲で、釣り場を${spots.length}か所載せています。`,
+    },
+    {
+      question: `${def.name}で釣れる魚は何ですか？`,
+      answer: `掲載している${spots.length}か所のうち、釣れる魚に多く挙がっているのは${fishCalendar
+        .slice(0, 5)
+        .map((f) => `${f.name}（${f.spotCount}か所）`)
+        .join("、")}です。釣れる魚の種類が多いのは${r.bestMonths}です。`,
+    },
+    ...(easyPick
+      ? [
+          {
+            question: `${def.name}で初心者や家族連れに向く釣り場はどこですか？`,
+            answer: `初心者向けで駐車場とトイレの両方がある釣り場は${easyTotal}か所あります。たとえば${easyPick.items
+              .slice(0, 3)
+              .map((i) => i.spot.name)
+              .join("、")}です。`,
+          },
+        ]
+      : []),
+    {
+      question: `${def.name}に釣り禁止の場所はありますか？`,
+      answer:
+        restricted.length > 0
+          ? `ツリスポで確認できた範囲では、釣り禁止や制限のある場所が${restricted.length}か所あります${
+              r.bannedCount > 0 ? `（うち全面禁止${r.bannedCount}か所）` : ""
+            }。ほかにも禁止の場所があるかもしれないので、現地の看板と管理者の案内を確かめてください。`
+          : `ツリスポには${def.name}の釣り禁止の登録がまだありません。禁止がないという意味ではないので、現地の看板と管理者の案内を確かめてください。`,
+    },
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "ホーム", item: "https://tsurispot.com" },
-      { "@type": "ListItem", position: 2, name: "エリアガイド", item: "https://tsurispot.com/area-guide" },
-      { "@type": "ListItem", position: 3, name: guide.name, item: `https://tsurispot.com/area-guide/${slug}` },
-    ],
-  };
+  const breadcrumb = [
+    { label: "ホーム", href: "/" },
+    { label: "地域の呼び名", href: "/area-guide" },
+    ...(parents[0] ? [{ label: areaDisplayName(parents[0]), href: `/area-guide/${parents[0].slug}` }] : []),
+    { label: name },
+  ];
 
-  // SpeakableSpecification for GEO (Generative Engine Optimization)
-  const speakableJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: `${guide.name}の釣り場おすすめガイド`,
-    description: `${guide.name}で釣れる魚は${guide.mainFish.join("・")}など。ベストシーズンは${guide.bestSeason}。掲載${allSpots.length}か所から初心者向けの釣り場を厳選紹介。`,
-    url: `https://tsurispot.com/area-guide/${slug}`,
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: ["h1", ".page-description", ".area-summary"],
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumb.map((b, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: b.label,
+        item: "href" in b && b.href ? `${SITE}${b.href === "/" ? "" : b.href}` : url,
+      })),
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `${name}の釣り場`,
+      numberOfItems: spots.length,
+      itemListElement: spots.slice(0, 30).map((s, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: s.name,
+        url: `${SITE}/spots/${s.slug}`,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
+  ];
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: `${guide.name}で何が釣れますか？`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `${guide.name}では${guide.mainFish.join("・")}などが釣れます。ベストシーズンは${guide.bestSeason}です。`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `${guide.name}のベストシーズンはいつですか？`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `${guide.name}のベストシーズンは${guide.bestSeason}です。${guide.tips[0] || ""}`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `${guide.name}には釣りスポットがいくつありますか？`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `ツリスポでは${guide.name}エリアに${allSpots.length}か所の釣りスポットを掲載しています。${guide.prefectures.join("・")}の釣り場情報を網羅しています。`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `${guide.name}で初心者におすすめの釣り場は？`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: beginnerSpots.length > 0
-            ? `${guide.name}で初心者におすすめの釣り場は${beginnerSpots.map((s) => s.name).join("、")}などです。設備が整っており安心して釣りを楽しめます。`
-            : `${guide.name}には初心者でも楽しめる釣り場が多数あります。堤防や漁港がおすすめです。`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `${guide.name}で釣りをするのに必要な道具は？`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `${guide.name}で釣りをするには、竿・リール・仕掛け・エサの基本装備に加え、クーラーボックス、バケツ、フィッシュグリップが必要です。${guide.mainFish.length > 0 ? `${guide.mainFish[0]}を狙う場合は${guide.mainFish[0]}用の仕掛けを用意しましょう。` : ""}各スポットの詳細ページで推奨タックルを確認できます。`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `${guide.name}の釣り場のルールやマナーは？`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `${guide.name}の釣り場では、ゴミの持ち帰り、立入禁止区域の厳守、他の釣り人への配慮が基本マナーです。${guide.prefectures.length > 0 ? `${guide.prefectures.join("・")}の漁業権に注意が必要な場所もあります。` : ""}各スポットの詳細ページで個別のルールを確認してから釣行しましょう。`,
-        },
-      },
-    ],
-  };
+  const toc = [
+    { id: "compare", label: isHub ? "地域でくらべる" : "市町村でくらべる" },
+    ...(picks.length > 0 ? [{ id: "pick", label: "目的で選ぶ" }] : []),
+    { id: "season", label: "釣れる魚と時期" },
+    { id: "ban", label: "釣り禁止・制限" },
+    ...(isHub ? [] : [{ id: "list", label: "釣り場一覧" }]),
+  ];
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(speakableJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
-      />
-      <div className="min-h-screen bg-background">
-        {/* Hero */}
-        <div className="bg-gradient-to-br from-primary/15 via-primary/5 to-background py-12">
-          <div className="mx-auto max-w-7xl px-4">
-            <Breadcrumb items={breadcrumbItems} />
-            <div className="mt-6">
-              <div className="flex items-center gap-2 text-sm text-primary font-medium mb-2">
-                <MapPin className="h-4 w-4" />
-                <span>
-                  {guide.prefectures.map((prefName, idx) => {
-                    const pref = getPrefectureByName(prefName);
-                    return (
-                      <span key={prefName}>
-                        {idx > 0 && " / "}
-                        {pref ? (
-                          <Link prefetch={false}
-                            href={`/prefecture/${pref.slug}`}
-                            className="hover:underline"
-                          >
-                            {prefName}
-                          </Link>
-                        ) : (
-                          prefName
-                        )}
-                      </span>
-                    );
-                  })}
-                </span>
-              </div>
-              <h1 className="text-3xl font-bold sm:text-4xl">{guide.title}</h1>
-              <p className="mt-4 max-w-3xl text-muted-foreground leading-relaxed">
-                {guide.description}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <div className="flex items-center gap-2 rounded-lg bg-white/70 px-3 py-2 text-sm">
-                  <Fish className="h-4 w-4 text-primary" />
-                  <span className="font-medium">ベストシーズン:</span>
-                  <span>{guide.bestSeason}</span>
-                </div>
-                <div className="flex items-center gap-2 rounded-lg bg-white/70 px-3 py-2 text-sm">
-                  <MapPin className="h-4 w-4 text-primary" />
-                  <span className="font-medium">{allSpots.length}スポット掲載</span>
-                </div>
-              </div>
-              <div className="mt-4">
-                <div className="mb-1.5 text-xs font-medium text-muted-foreground">主要ターゲット</div>
-                <div className="flex flex-wrap gap-1.5">
-                  {guide.mainFish.map((fishName) => {
-                    const fishSlug = getFishSlug(fishName);
-                    return fishSlug ? (
-                      <Link prefetch={false} key={fishName} href={`/fish/${fishSlug}`}>
-                        <Badge variant="secondary" className="cursor-pointer hover:bg-primary/10 text-sm">
-                          {fishName}
-                        </Badge>
-                      </Link>
-                    ) : (
-                      <Badge key={fishName} variant="secondary" className="text-sm">
-                        {fishName}
-                      </Badge>
-                    );
-                  })}
-                </div>
-              </div>
+    <div className="container mx-auto px-4 py-6 sm:py-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+      <Breadcrumb items={breadcrumb} />
+
+      <header className="mb-8">
+        <h1 className="flex items-center gap-2 text-xl font-bold sm:text-2xl md:text-3xl">
+          <MapPin className="size-5 shrink-0 text-primary sm:size-6" />
+          {name}の釣り場
+        </h1>
+        <div className="mt-3 max-w-3xl space-y-4 text-sm leading-relaxed sm:text-base">
+          <p>
+            {countSentence}
+            {topFish.length > 0 && `釣れる魚は${topFish.join("・")}が多く、種類がそろうのは${r.bestMonths}です。`}
+            {banSentence}
+          </p>
+          <dl className="space-y-3 rounded-lg border p-4 text-sm">
+            <div>
+              <dt className="font-bold">範囲</dt>
+              <dd>
+                {def.range}
+                {def.note && <span className="mt-1 block text-xs text-muted-foreground">{def.note}</span>}
+              </dd>
             </div>
-          </div>
-        </div>
-
-        <div className="mx-auto max-w-7xl px-4 py-10 space-y-12">
-          {/* エリアの特徴 */}
-          <section>
-            <h2 className="mb-4 text-xl font-bold flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-primary" />
-              {guide.name}の特徴
-            </h2>
-            <Card>
-              <CardContent className="pt-5">
-                <ul className="space-y-3">
-                  {guide.features.map((f, i) => (
-                    <li key={i} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                        {i + 1}
-                      </span>
-                      <span className="text-sm leading-relaxed">{f}</span>
-                    </li>
+            {def.facts.length > 0 && (
+              <div>
+                <dt className="font-bold">{def.kind === "lake" ? "湖の様子" : "海の様子"}</dt>
+                <dd>
+                  {def.facts.map((f) => (
+                    <span key={f.text} className="block">
+                      {f.text}
+                    </span>
                   ))}
-                </ul>
-              </CardContent>
-            </Card>
-          </section>
-
-          {/* おすすめスポットTOP10 */}
-          <section>
-            <h2 className="mb-4 text-xl font-bold flex items-center gap-2">
-              <Star className="h-5 w-5 text-yellow-500" />
-              おすすめスポット TOP{Math.min(10, top10.length)}
-            </h2>
-            {top10.length === 0 ? (
-              <p className="text-muted-foreground text-sm">スポットデータを準備中です。</p>
-            ) : (
-              <div className="space-y-3">
-                {top10.map((spot, index) => {
-                  const tags = getSpotTags(spot);
-                  return (
-                    <Card key={spot.id} className="hover:shadow-sm transition-shadow">
-                      <CardContent className="p-4">
-                        <div className="flex items-start gap-3">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
-                            {index + 1}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-start justify-between gap-2">
-                              <Link prefetch={false}
-                                href={`/spots/${spot.slug}`}
-                                className="font-semibold hover:text-primary hover:underline text-sm sm:text-base"
-                              >
-                                {spot.name}
-                              </Link>
-                              <div className="flex items-center gap-1 shrink-0">
-                                <span className="text-yellow-500 text-xs">
-                                  {renderStars(spot.rating)}
-                                </span>
-                                <span className="text-xs text-muted-foreground">
-                                  {spot.rating.toFixed(1)}
-                                </span>
-                              </div>
-                            </div>
-                            <div className="mt-1.5 flex flex-wrap gap-1.5">
-                              <Badge
-                                className={`text-xs ${getDifficultyColor(spot.difficulty)}`}
-                                variant="outline"
-                              >
-                                {DIFFICULTY_LABELS[spot.difficulty]}
-                              </Badge>
-                              {tags.map((tag) => (
-                                <Badge key={tag} variant="secondary" className="text-xs">
-                                  {tag}
-                                </Badge>
-                              ))}
-                            </div>
-                            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                              <span className="flex items-center gap-1">
-                                <Fish className="h-3 w-3" />
-                                {spot.catchableFish
-                                  .slice(0, 3)
-                                  .map((cf) => cf.fish.name)
-                                  .join("・")}
-                              </span>
-                              <span className="flex items-center gap-1">
-                                <MapPin className="h-3 w-3" />
-                                {spot.address.substring(0, 20)}...
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
+                </dd>
               </div>
             )}
-          </section>
-
-          <InArticleAd />
-
-          {/* レベル別おすすめ */}
-          <section>
-            <h2 className="mb-4 text-xl font-bold flex items-center gap-2">
-              <Users className="h-5 w-5 text-primary" />
-              レベル別おすすめスポット
-            </h2>
-            <div className="grid gap-6 md:grid-cols-3">
-              {/* 初心者 */}
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="flex items-center gap-2 text-base text-green-700">
-                    <Shield className="h-4 w-4" />
-                    初心者向け
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {beginnerSpots.length === 0 ? (
-                    <p className="text-xs text-muted-foreground">データ準備中</p>
-                  ) : (
-                    beginnerSpots.map((spot) => (
-                      <Link prefetch={false}
-                        key={spot.id}
-                        href={`/spots/${spot.slug}`}
-                        className="block rounded-lg border p-2.5 hover:bg-muted/50 transition-colors"
-                      >
-                        <div className="font-medium text-sm">{spot.name}</div>
-                        <div className="mt-1 text-xs text-muted-foreground">
-                          評価 {spot.rating.toFixed(1)} / 設備{" "}
-                          {[
-                            spot.hasParking && "駐車場",
-                            spot.hasToilet && "トイレ",
-                          ]
-                            .filter(Boolean)
-                            .join("・") || "要確認"}
-                        </div>
-                      </Link>
-                    ))
-                  )}
-                </CardContent>
-              </Card>
-
-              {/* 中級者 */}
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="flex items-center gap-2 text-base text-yellow-700">
-                    <Swords className="h-4 w-4" />
-                    中級者向け
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {intermediateSpots.length === 0 ? (
-                    <p className="text-xs text-muted-foreground">データ準備中</p>
-                  ) : (
-                    intermediateSpots.map((spot) => (
-                      <Link prefetch={false}
-                        key={spot.id}
-                        href={`/spots/${spot.slug}`}
-                        className="block rounded-lg border p-2.5 hover:bg-muted/50 transition-colors"
-                      >
-                        <div className="font-medium text-sm">{spot.name}</div>
-                        <div className="mt-1 text-xs text-muted-foreground">
-                          評価 {spot.rating.toFixed(1)} /{" "}
-                          {spot.catchableFish[0]?.fish.name || ""}
-                        </div>
-                      </Link>
-                    ))
-                  )}
-                </CardContent>
-              </Card>
-
-              {/* 上級者 */}
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="flex items-center gap-2 text-base text-red-700">
-                    <Star className="h-4 w-4" />
-                    上級者向け
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {advancedSpots.length === 0 ? (
-                    <p className="text-xs text-muted-foreground">データ準備中</p>
-                  ) : (
-                    advancedSpots.map((spot) => (
-                      <Link prefetch={false}
-                        key={spot.id}
-                        href={`/spots/${spot.slug}`}
-                        className="block rounded-lg border p-2.5 hover:bg-muted/50 transition-colors"
-                      >
-                        <div className="font-medium text-sm">{spot.name}</div>
-                        <div className="mt-1 text-xs text-muted-foreground">
-                          評価 {spot.rating.toFixed(1)} /{" "}
-                          {spot.catchableFish[0]?.fish.name || ""}
-                        </div>
-                      </Link>
-                    ))
-                  )}
-                </CardContent>
-              </Card>
+            <div className="text-xs text-muted-foreground">
+              <dt className="inline">範囲の参考: </dt>
+              <dd className="inline">
+                <a href={def.source.url} rel="noopener nofollow" target="_blank" className="underline">
+                  {def.source.title}
+                </a>
+              </dd>
             </div>
-          </section>
+          </dl>
+        </div>
+        <nav aria-label="ページ内の目次" className="mt-4 flex flex-wrap gap-2">
+          {toc.map((t) => (
+            <a key={t.id} href={`#${t.id}`} className="rounded-full border px-3 py-1.5 text-sm hover:bg-muted">
+              {t.label}
+            </a>
+          ))}
+        </nav>
+      </header>
 
-          {/* メイン魚種と時期 */}
+      <div className="space-y-12">
+        <section>
+          <SectionTitle id="compare" icon={<Scale className="size-5" />}>
+            {isHub ? `${def.name}を地域でくらべる` : `${def.name}を市町村でくらべる`}
+          </SectionTitle>
+          <p className="mb-3 text-sm text-muted-foreground">
+            「家族向け」は初心者向けで駐車場とトイレの両方がある釣り場、「制限」は釣り禁止の区域や釣り方の決まりが登録されている釣り場の数です。
+          </p>
+          <div className="overflow-x-auto rounded-lg border">
+            <table className="w-full text-sm">
+              <thead className="bg-muted/50 text-xs">
+                <tr>
+                  <th className="px-3 py-2 text-left font-medium">{isHub ? "地域" : "市町村"}</th>
+                  <th className="hidden px-3 py-2 text-left font-medium sm:table-cell">
+                    {isHub ? "海の様子と釣り場" : "釣り場の種類"}
+                  </th>
+                  <th className="px-3 py-2 text-left font-medium">多い魚</th>
+                  <th className="px-3 py-2 text-right font-medium whitespace-nowrap">家族向け</th>
+                  <th className="px-3 py-2 text-right font-medium whitespace-nowrap">制限</th>
+                </tr>
+              </thead>
+              <tbody>
+                {extras.map(({ prefecture, region }) => (
+                  <CompareRow
+                    key={prefecture}
+                    name={prefecture}
+                    href={`/prefecture/${getPrefectureByName(prefecture)?.slug}`}
+                    count={region.spots.length}
+                    {...summarizeForHub(region)}
+                  />
+                ))}
+                {isHub
+                  ? children.map((c) => (
+                      <CompareRow
+                        key={c.def.slug}
+                        name={areaDisplayName(c.def)}
+                        href={`/area-guide/${c.def.slug}`}
+                        count={c.spots.length}
+                        text={c.def.facts[0]?.text}
+                        {...summarizeForHub(c)}
+                      />
+                    ))
+                  : r.municipalities.map((m) => (
+                      <CompareRow
+                        key={`${m.prefecture}${m.name}`}
+                        name={m.name}
+                        href={m.areaSlug ? `/area/${m.areaSlug}` : null}
+                        count={m.spots.length}
+                        terrain={m.terrain}
+                        topFish={m.topFish}
+                        easyCount={m.easyCount}
+                        restrictedCount={m.restrictedCount}
+                      />
+                    ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {picks.length > 0 && (
           <section>
-            <h2 className="mb-4 text-xl font-bold flex items-center gap-2">
-              <Fish className="h-5 w-5 text-primary" />
-              釣れる魚と時期
-            </h2>
-            <Card>
-              <CardContent className="pt-5">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b">
-                        <th className="pb-2 text-left font-semibold w-24">魚種</th>
-                        {["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"].map(
-                          (m) => (
-                            <th key={m} className="pb-2 text-center text-xs w-8">
-                              {m}
-                            </th>
-                          )
-                        )}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {guide.mainFish.map((fishName) => {
-                        // スポットデータからこの魚の月情報を取得
-                        const fishData = allSpots
-                          .flatMap((s) => s.catchableFish)
-                          .find((cf) => cf.fish.name === fishName);
-                        const start = fishData?.monthStart ?? 1;
-                        const end = fishData?.monthEnd ?? 12;
-                        const peak = fishData?.peakSeason ?? false;
-                        const fishSlug = getFishSlug(fishName);
-
-                        return (
-                          <tr key={fishName} className="border-b last:border-0">
-                            <td className="py-2 font-medium text-sm">
-                              {fishSlug ? (
-                                <Link prefetch={false} href={`/fish/${fishSlug}`} className="text-primary hover:underline">
-                                  {fishName}
-                                </Link>
-                              ) : (
-                                fishName
-                              )}
-                            </td>
-                            {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => {
-                              const inSeason = start <= end ? m >= start && m <= end : m >= start || m <= end;
-                              return (
-                                <td key={m} className="py-2 text-center">
-                                  {inSeason ? (
-                                    <span
-                                      className={`inline-block h-5 w-5 rounded-sm text-xs ${peak ? "bg-primary text-primary-foreground" : "bg-primary/30 text-primary"}`}
-                                    >
-                                      ○
-                                    </span>
-                                  ) : (
-                                    <span className="inline-block h-5 w-5 text-xs text-muted-foreground/30">
-                                      −
-                                    </span>
-                                  )}
-                                </td>
-                              );
-                            })}
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="mt-3 text-xs text-muted-foreground">
-                  ● ピークシーズン / ○ 釣れる時期 / − オフシーズン（目安）
-                </p>
-              </CardContent>
-            </Card>
-          </section>
-
-          <InArticleAd />
-
-          {/* エリア固有のTips */}
-          <section>
-            <h2 className="mb-4 text-xl font-bold flex items-center gap-2">
-              <Lightbulb className="h-5 w-5 text-yellow-500" />
-              {guide.name}釣り攻略Tips
-            </h2>
-            <div className="space-y-3">
-              {guide.tips.map((tip, i) => (
-                <div key={i} className="flex items-start gap-3 rounded-lg bg-yellow-50 p-4">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-yellow-400 text-xs font-bold text-white">
-                    {i + 1}
-                  </span>
-                  <p className="text-sm leading-relaxed">{tip}</p>
-                </div>
+            <SectionTitle id="pick" icon={<Target className="size-5" />}>
+              目的で選ぶ
+            </SectionTitle>
+            <p className="mb-4 text-sm text-muted-foreground">
+              一部でも釣り禁止の区域がある場所は、ここには入れていません。
+            </p>
+            <div className="grid gap-4 md:grid-cols-2">
+              {picks.map((p) => (
+                <Card key={p.key} className="gap-0 overflow-hidden py-0">
+                  <CardContent className="p-0">
+                    <div className="border-b bg-muted/30 px-4 py-3">
+                      <h3 className="font-bold">{p.title}</h3>
+                      <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{p.lead}</p>
+                    </div>
+                    <ul className="divide-y">
+                      {p.items.map((i) => (
+                        <SpotRow key={i.spot.slug} spot={i.spot} reason={i.reason} />
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
               ))}
             </div>
           </section>
+        )}
 
-          {/* おすすめ装備（収益導線）: 攻略Tipsを読み終えた直後＝道具の必要性が最も高まる位置。
-              収益密度トップの /fishing/[method]/area/[region]（aff/PV 1.079%）と同じ「攻略手順の直後」順序に揃える。 */}
-          <SeasonalAffiliateSection
-            products={affiliateProducts}
-            seasonLabel={guide.name}
-            regionName=""
-          />
+        <InArticleAd />
 
-          {/* 関連エリアガイド */}
-          {relatedGuides.length > 0 && (
-            <section>
-              <h2 className="mb-4 text-xl font-bold flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
-                関連エリアガイド
-              </h2>
-              <div className="grid gap-4 sm:grid-cols-3">
-                {relatedGuides.map((rg) => (
-                  <Link prefetch={false} key={rg.slug} href={`/area-guide/${rg.slug}`}>
-                    <Card className="hover:shadow-md transition-all hover:-translate-y-0.5">
-                      <CardContent className="p-4">
-                        <div className="flex items-center justify-between mb-2">
-                          <h3 className="font-semibold">{rg.name}</h3>
-                          <ChevronRight className="h-4 w-4 text-primary" />
-                        </div>
-                        <p className="text-xs text-muted-foreground line-clamp-2">
-                          {rg.description.substring(0, 60)}...
-                        </p>
-                        <div className="mt-2 flex flex-wrap gap-1">
-                          {rg.mainFish.slice(0, 3).map((f) => (
-                            <Badge key={f} variant="secondary" className="text-xs">
-                              {f}
-                            </Badge>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </Link>
+        <section>
+          <SectionTitle id="season" icon={<Fish className="size-5" />}>
+            {def.name}で釣れる魚と時期
+          </SectionTitle>
+          <p className="mb-3 text-sm text-muted-foreground">
+            数字は、その月に釣れると載せている釣り場の数です。色が濃いほど選べる釣り場が多い月です。
+          </p>
+          <div className="overflow-x-auto rounded-lg border">
+            <table className="w-full text-center text-xs">
+              <thead className="bg-muted/50">
+                <tr>
+                  <th className="px-3 py-2 text-left font-medium">魚</th>
+                  {MONTHS.map((m) => (
+                    <th key={m} className="min-w-8 py-2 font-medium">
+                      {m}月
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {fishCalendar.map((f) => (
+                  <tr key={f.slug} className="border-t">
+                    <th scope="row" className="px-3 py-2 text-left font-medium whitespace-nowrap">
+                      <Link prefetch={false} href={`/fish/${f.slug}`} className="text-primary hover:underline">
+                        {f.name}
+                      </Link>
+                    </th>
+                    {f.months.map((n, i) => (
+                      <td
+                        key={i}
+                        className={`py-2 tabular-nums ${
+                          n === 0
+                            ? "text-muted-foreground/40"
+                            : n >= f.spotCount * 0.7
+                              ? "bg-primary/30 font-medium"
+                              : n >= f.spotCount * 0.3
+                                ? "bg-primary/15"
+                                : ""
+                        }`}
+                      >
+                        {n || "-"}
+                      </td>
+                    ))}
+                  </tr>
                 ))}
-              </div>
-            </section>
-          )}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-          {/* 関連する都道府県の釣り場 */}
-          {guide.prefectures.length > 0 && (
-            <section>
-              <h2 className="mb-4 text-xl font-bold flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
-                {guide.name}に関連する都道府県の釣り場
-              </h2>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {guide.prefectures.map((prefName) => {
-                  const pref = getPrefectureByName(prefName);
-                  if (!pref) return null;
-                  const spotCount = fishingSpots.filter(
-                    (s) => s.region.prefecture === prefName
-                  ).length;
-                  return (
-                    <Link prefetch={false} key={pref.slug} href={`/prefecture/${pref.slug}`}>
-                      <Card className="group h-full gap-0 py-0 transition-shadow hover:shadow-md">
-                        <CardContent className="p-4">
-                          <h3 className="text-sm font-semibold group-hover:text-primary sm:text-base flex items-center gap-1.5">
-                            <MapPin className="h-4 w-4 text-primary" />
-                            {prefName}の釣り場
-                          </h3>
-                          <p className="mt-1 text-xs text-muted-foreground">
-                            {spotCount}件のスポット掲載中
-                          </p>
-                        </CardContent>
-                      </Card>
+        <section>
+          <SectionTitle id="ban" icon={<Ban className="size-5" />}>
+            {def.name}の釣り禁止・制限のある場所
+          </SectionTitle>
+          <p className="mb-3 text-sm text-muted-foreground">
+            {restricted.length > 0
+              ? "ここに無い場所も、釣りができると保証するものではありません。現地の看板と管理者の案内を優先してください。"
+              : "釣り禁止や制限の登録はまだありません。禁止がないという意味ではないので、現地の看板と管理者の案内を確かめてください。"}
+          </p>
+          {isHub && restricted.length > 0 ? (
+            <ul className="flex flex-wrap gap-2">
+              {children
+                .filter((c) => c.restricted.length > 0)
+                .map((c) => (
+                  <li key={c.def.slug}>
+                    <Link
+                      prefetch={false}
+                      href={`/area-guide/${c.def.slug}#ban`}
+                      className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm hover:bg-muted"
+                    >
+                      {c.def.name}
+                      <span className="text-xs text-muted-foreground">{c.restricted.length}か所</span>
+                      <ChevronRight className="size-3.5" />
                     </Link>
-                  );
-                })}
-              </div>
-            </section>
+                  </li>
+                ))}
+              {extras
+                .filter((e) => e.region.restricted.length > 0)
+                .map((e) => (
+                  <li key={e.prefecture}>
+                    <Link
+                      prefetch={false}
+                      href={`/fishing-rules/${getPrefectureByName(e.prefecture)?.slug}`}
+                      className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm hover:bg-muted"
+                    >
+                      {e.prefecture}
+                      <span className="text-xs text-muted-foreground">{e.region.restricted.length}か所</span>
+                      <ChevronRight className="size-3.5" />
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          ) : (
+            restricted.length > 0 && (
+              <ul className="divide-y rounded-lg border">
+                {restricted.slice(0, RESTRICTED_LIMIT).map(({ spot, summary }) => (
+                  <li key={spot.slug} className="px-4 py-3">
+                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <Link
+                        prefetch={false}
+                        href={`/spots/${spot.slug}`}
+                        className="font-medium text-primary hover:underline"
+                      >
+                        {spot.name}
+                      </Link>
+                      <Badge
+                        variant="outline"
+                        className={
+                          summary.level === "ban-full"
+                            ? "shrink border-red-300 bg-red-50 text-left text-[11px] whitespace-normal text-red-800"
+                            : "shrink border-amber-300 bg-amber-50 text-left text-[11px] whitespace-normal text-amber-900"
+                        }
+                      >
+                        {summary.label}
+                      </Badge>
+                    </span>
+                    {summary.detail && (
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{summary.detail}</p>
+                    )}
+                    {summary.sourceUrls[0] && (
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        出典: {sourceHostOf(summary.sourceUrls[0])}
+                        {summary.confirmedAt && `（${summary.confirmedAt} 確認）`}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )
           )}
-
-          {/* CTA */}
-          <section className="rounded-xl bg-primary/5 border border-primary/20 p-6 text-center">
-            <h2 className="text-xl font-bold mb-2">{guide.name}の全スポットを見る</h2>
-            <p className="text-sm text-muted-foreground mb-4">
-              {allSpots.length}か所の釣りスポット情報を詳しくチェック
+          {!isHub && restricted.length > RESTRICTED_LIMIT && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              ほか{restricted.length - RESTRICTED_LIMIT}か所は、各釣り場のページと県別の釣りルールに載せています。
             </p>
-            <Link prefetch={false}
-              href={`/spots?prefecture=${encodeURIComponent(guide.prefectures[0])}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
-            >
-              <MapPin className="h-4 w-4" />
-              スポット一覧を見る
-            </Link>
+          )}
+        </section>
+
+        {!isHub && (
+          <section>
+            <SectionTitle id="list" icon={<List className="size-5" />}>
+              {def.name}の釣り場一覧
+            </SectionTitle>
+            <div className="space-y-6">
+              {r.municipalities.map((m) => (
+                <div key={`${m.prefecture}${m.name}`}>
+                  <h3 className="mb-2 font-bold">
+                    {m.name}
+                    <span className="ml-2 text-xs font-normal text-muted-foreground">
+                      {m.prefecture}・{m.spots.length}か所
+                    </span>
+                  </h3>
+                  <ul className="divide-y rounded-lg border">
+                    {m.spots.slice(0, LIST_PER_MUNICIPALITY).map((s) => (
+                      <SpotRow key={s.slug} spot={s} />
+                    ))}
+                  </ul>
+                  {m.spots.length > LIST_PER_MUNICIPALITY && (
+                    <p className="mt-2 text-right text-sm">
+                      <Link
+                        prefetch={false}
+                        href={m.areaSlug ? `/area/${m.areaSlug}` : `/prefecture/${getPrefectureByName(m.prefecture)?.slug}/all`}
+                        className="text-primary hover:underline"
+                      >
+                        {m.name}の残り{m.spots.length - LIST_PER_MUNICIPALITY}か所を見る →
+                      </Link>
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+            {r.others.length > 0 && (
+              <div className="mt-8">
+                <h3 className="mb-2 font-bold">
+                  {def.kind === "lake" ? "近くの管理釣り場・釣り堀" : "川・池・管理釣り場"}
+                  <span className="ml-2 text-xs font-normal text-muted-foreground">{r.others.length}か所</span>
+                </h3>
+                <ul className="flex flex-wrap gap-2">
+                  {r.others.slice(0, OTHERS_LIMIT).map((s) => (
+                    <li key={s.slug}>
+                      <Link
+                        prefetch={false}
+                        href={`/spots/${s.slug}`}
+                        className="inline-block rounded-full border px-3 py-1.5 text-sm hover:bg-muted"
+                      >
+                        {s.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
-        </div>
+        )}
+
+        <SeasonalAffiliateSection products={affiliateProducts} seasonLabel={def.name} regionName="" />
+
+        <section>
+          <SectionTitle id="faq" icon={<HelpCircle className="size-5" />}>
+            {def.name}の釣りでよくある質問
+          </SectionTitle>
+          <div className="space-y-3">
+            {faqItems.map((f) => (
+              <Card key={f.question} className="gap-0 py-0">
+                <CardContent className="p-4 sm:p-5">
+                  <h3 className="mb-2 text-sm font-bold sm:text-base">Q. {f.question}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">A. {f.answer}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-xl border bg-muted/30 p-4 sm:p-6">
+          <h2 className="mb-3 text-base font-bold sm:text-lg">近くの地域から探す</h2>
+          <div className="flex flex-wrap gap-2">
+            {[...parents, ...nearby].map((d) => (
+              <Link
+                prefetch={false}
+                key={d.slug}
+                href={`/area-guide/${d.slug}`}
+                className="rounded-full border bg-background px-3 py-1.5 text-sm hover:bg-muted"
+              >
+                {areaDisplayName(d)}の釣り場
+              </Link>
+            ))}
+            {r.prefectures.map((prefName) => {
+              const pref = getPrefectureByName(prefName);
+              return pref ? (
+                <Link
+                  prefetch={false}
+                  key={pref.slug}
+                  href={`/prefecture/${pref.slug}`}
+                  className="rounded-full border bg-background px-3 py-1.5 text-sm hover:bg-muted"
+                >
+                  {prefName}の釣り場
+                </Link>
+              ) : null;
+            })}
+          </div>
+        </section>
       </div>
-    </>
+    </div>
   );
 }
