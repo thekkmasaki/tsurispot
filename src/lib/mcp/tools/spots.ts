@@ -3,6 +3,7 @@ import type { FishingSpot } from "@/types";
 import { fishingSpots, getNearbySpots } from "@/lib/data/spots";
 import { prefectures } from "@/lib/data/prefectures";
 import { isFullyBanned } from "@/lib/full-ban";
+import { isParkingUnconfirmed } from "@/lib/managed-pond";
 import {
   type ToolDef,
   ToolInputError,
@@ -123,7 +124,7 @@ export function getSpotDetails(args: Record<string, unknown>) {
     description: truncate(spot.description, 500),
     access: truncate(spot.accessInfo, 300),
     fee: spot.isFree ? "無料" : spot.feeDetail ?? "有料",
-    parking: spot.hasParking ? spot.parkingDetail ?? "あり" : "なし",
+    parking: spot.hasParking ? spot.parkingDetail ?? "あり" : isParkingUnconfirmed(spot) ? "未確認" : "なし",
     facilities: facilityList(spot),
     catchableFish: spot.catchableFish.slice(0, 20).map((cf) => ({
       fish: cf.fish.name,

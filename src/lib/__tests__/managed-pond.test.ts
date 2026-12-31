@@ -7,6 +7,7 @@ import {
   buildManagedFaqs,
   openingHoursSpec,
   managedJsonLdExtras,
+  isParkingUnconfirmed,
 } from "@/lib/managed-pond";
 import { generateSpotSummary } from "@/lib/utils/spot-content-generator";
 import { isSitemapEligible } from "@/lib/seo-quality";
@@ -96,5 +97,22 @@ describe("管理釣り場SEO/GEO", () => {
     const g = getManagedByPrefecture();
     expect(g.filter((x) => x.spots.length >= MIN_MANAGED_PER_PREF).length).toBeGreaterThan(20);
     expect(g[0].spots.length).toBeGreaterThanOrEqual(g[g.length - 1].spots.length);
+  });
+
+  it("駐車場の有無を確かめていない施設を、「ない」と扱わない", () => {
+    const find = (slug: string) => managed.find((s) => s.slug === slug)!;
+    // 注記に「駐車場の有無は未確認」とある
+    expect(isParkingUnconfirmed(find("mie-inabe-fujiwara-fishing-sanctuary"))).toBe(true);
+    // 公式で「ない」と確かめた
+    expect(isParkingUnconfirmed(find("yamanashi-fuefuki-rios-fish-park"))).toBe(false);
+    expect(isParkingUnconfirmed(find("osaka-konohana-chiisana-tsuriboriya"))).toBe(false);
+    // 駐車場がある施設と、海の釣り場は対象外
+    expect(managed.filter((s) => s.hasParking).some(isParkingUnconfirmed)).toBe(false);
+    expect(fishingSpots.filter((s) => !s.isManagedPond).some(isParkingUnconfirmed)).toBe(false);
+    // 「未確認」と注記しながら「ない」と出す施設を残さない
+    const wrong = managed.filter(
+      (s) => !s.hasParking && !isParkingUnconfirmed(s) && (s.managementInfo?.notes ?? []).some((n) => /駐車場[^、。]*未確認/.test(n)),
+    );
+    expect(wrong.map((s) => s.slug)).toEqual([]);
   });
 });

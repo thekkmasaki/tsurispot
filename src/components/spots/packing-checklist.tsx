@@ -6,6 +6,8 @@ import type { FishingSpot } from "@/types";
 interface PackingChecklistProps {
   spotType: "port" | "beach" | "rocky" | "river" | "pier" | "breakwater" | "surf" | "lake" | "pond";
   hasConvenienceStore: boolean;
+  /** トイレと店の有無を確かめていない施設（管理釣り場・釣り堀）。「ありません」と言い切らない */
+  facilitiesUnconfirmed?: boolean;
   hasToilet: boolean;
   hasFishingShop: boolean;
   hasRentalRod: boolean;
@@ -31,6 +33,7 @@ function buildChecklist(props: PackingChecklistProps) {
   const {
     spotType,
     hasConvenienceStore,
+    facilitiesUnconfirmed,
     hasToilet,
     hasFishingShop,
     hasRentalRod,
@@ -95,7 +98,7 @@ function buildChecklist(props: PackingChecklistProps) {
   if (!hasConvenienceStore) {
     conditional.push({
       name: "飲み物・食べ物",
-      note: "周辺に店がありません",
+      note: facilitiesUnconfirmed ? "近くに店があるかは未確認" : "周辺に店がありません",
       level: "warning",
       affiliate: { label: "飲料水をまとめ買い", url: "https://amzn.to/3OWQtfi" },
     });
@@ -104,7 +107,7 @@ function buildChecklist(props: PackingChecklistProps) {
   if (!hasToilet) {
     conditional.push({
       name: "携帯トイレ",
-      note: "トイレがありません",
+      note: facilitiesUnconfirmed ? "トイレの有無は未確認" : "トイレがありません",
       level: "warning",
     });
   }
