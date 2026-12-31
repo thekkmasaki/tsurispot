@@ -40,28 +40,9 @@ const q = await ctx.newPage();
 q.on("console", (m) => { if (/hydrat/i.test(m.text())) cons.add("HYD " + m.text().slice(0, 7000)); });
 await q.goto(B + "/spots/fish-on-ozenji", { waitUntil: "domcontentloaded", timeout: 180000 }); await q.waitForTimeout(6000);
 await q.addStyleTag({ content: "nextjs-portal,.fixed{display:none!important}" });
-const box = q.locator("section", { has: q.getByRole("heading", { name: /の関係者の方へ/ }) }).last();
-await box.scrollIntoViewIfNeeded(); await box.screenshot({ type: "jpeg", quality: 85, path: "tmp-shots/out/11-924-施設の方へ.jpg" });
-await q.goto(B + "/contact?from=facility&spot=fish-on-ozenji", { waitUntil: "domcontentloaded", timeout: 180000 }); await q.waitForTimeout(4000);
-await q.addStyleTag({ content: "nextjs-portal{display:none!important}" });
-await q.getByText("施設の情報の更新").first().evaluate((e) => e.scrollIntoView({ block: "center" })); await q.waitForTimeout(800);
-await q.screenshot({ type: "jpeg", quality: 72, path: "tmp-shots/out/12-924-問い合わせ-0.jpg" });
+await q.addStyleTag({ content: "*{content-visibility:visible!important}" });
+for (let k = 0; k < 6; k++) { await q.getByRole("heading", { name: /の関係者の方へ/ }).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await q.waitForTimeout(1500); }
+await q.screenshot({ type: "jpeg", quality: 75, path: "tmp-shots/out/11-924-施設の方へ.jpg" });
 await ctx.close();
-// 圏外の表示（Service Worker を使う）
-const c2 = await browser.newContext(opt);
-const p = await c2.newPage();
-try {
-  await p.goto(B + "/spots/tai-port-maizuru", { timeout: 180000 });
-  await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(2000);
-  await p.reload(); await p.waitForTimeout(5000);
-  execSync("fuser -k 3000/tcp || true"); await p.waitForTimeout(2000); // 開発サーバーを止めて、本当につながらない状態にする
-  await p.goto(B + "/spots/tai-port-maizuru", { waitUntil: "domcontentloaded", timeout: 30000 }); await p.waitForTimeout(3000);
-  await p.screenshot({ type: "jpeg", quality: 72, path: "tmp-shots/out/14-925-圏外で見た釣り場.jpg" });
-  log.push("圏外 前に見たページ: " + (await p.title()));
-  await p.goto(B + "/spots/obama-port", { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {}); await p.waitForTimeout(2000);
-  await p.screenshot({ type: "jpeg", quality: 72, path: "tmp-shots/out/15-925-圏外で初めてのページ.jpg" });
-  log.push("圏外 初めてのページ: " + (await p.title()));
-} catch (e) { log.push("圏外 失敗 " + String(e).slice(0, 300)); await p.screenshot({ type: "jpeg", quality: 72, path: "tmp-shots/out/14-NG.jpg" }).catch(() => {}); }
 await browser.close();
-log.push("コンソールのエラー:\n" + [...cons].join("\n---\n"));
-fs.writeFileSync("tmp-shots/out/log.txt", log.join("\n")); console.log(log.join("\n"));
+fs.writeFileSync("tmp-shots/out/log.txt", "ok");
