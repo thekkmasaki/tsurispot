@@ -10,6 +10,11 @@ import { GIFU_SPOT_LINKS } from "@/lib/data/inland-fishery/gifu";
 import { SHIGA_SPOT_LINKS } from "@/lib/data/inland-fishery/shiga";
 import { NAGANO_SPOT_LINKS } from "@/lib/data/inland-fishery/nagano";
 import { YAMANASHI_SPOT_LINKS } from "@/lib/data/inland-fishery/yamanashi";
+import { IBARAKI_SPOT_LINKS } from "@/lib/data/inland-fishery/ibaraki";
+import { CHIBA_SPOT_LINKS } from "@/lib/data/inland-fishery/chiba";
+import { KANAGAWA_SPOT_LINKS } from "@/lib/data/inland-fishery/kanagawa";
+import { SHIZUOKA_SPOT_LINKS } from "@/lib/data/inland-fishery/shizuoka";
+import { AICHI_SPOT_LINKS } from "@/lib/data/inland-fishery/aichi";
 
 /**
  * 漁協データの整合性。出典は一次情報だけ（漁協・自治体・内水面漁連・水産庁）という運用を、
@@ -51,7 +56,7 @@ describe("内水面漁協データ", () => {
   });
 
   it("県ごとの対応表で同じ slug を二重に登録していない・使われない漁協がない", () => {
-    const all = [KYOTO_SPOT_LINKS, SAITAMA_SPOT_LINKS, GUNMA_SPOT_LINKS, TOCHIGI_SPOT_LINKS, TOKYO_SPOT_LINKS, GIFU_SPOT_LINKS, SHIGA_SPOT_LINKS, NAGANO_SPOT_LINKS, YAMANASHI_SPOT_LINKS].flatMap((l) => Object.keys(l));
+    const all = [KYOTO_SPOT_LINKS, SAITAMA_SPOT_LINKS, GUNMA_SPOT_LINKS, TOCHIGI_SPOT_LINKS, TOKYO_SPOT_LINKS, GIFU_SPOT_LINKS, SHIGA_SPOT_LINKS, NAGANO_SPOT_LINKS, YAMANASHI_SPOT_LINKS, IBARAKI_SPOT_LINKS, CHIBA_SPOT_LINKS, KANAGAWA_SPOT_LINKS, SHIZUOKA_SPOT_LINKS, AICHI_SPOT_LINKS].flatMap((l) => Object.keys(l));
     expect(new Set(all).size).toBe(all.length);
     const used = new Set(Object.values(inlandFisherySpotLinks).flatMap((l) => ("coopId" in l ? [l.coopId] : [])));
     expect(inlandFisheryCoops.map((c) => c.id).filter((id) => !used.has(id))).toEqual([]);
@@ -113,5 +118,36 @@ describe("MCP check_fishing_rules の漁協情報", () => {
 
     const sea = fishingSpots.find((s) => s.spotType === "port")!;
     expect((checkFishingRules({ slug: sea.slug }) as { inlandFishery?: unknown }).inlandFishery).toBeUndefined();
+  });
+});
+
+describe("霞ヶ浦・北浦と、関東・東海の川", () => {
+  it("霞ヶ浦・北浦は遊漁券のいらない湖として、禁止区域とまき餌の決まりと一緒に案内する", () => {
+    const lake = fishingSpots.filter(
+      (s) => s.region.prefecture === "茨城県" && ["river", "lake"].includes(s.spotType) && /霞ヶ浦|北浦/.test(s.name) && !/水路|前川/.test(s.name),
+    );
+    expect(lake.length).toBeGreaterThan(10);
+    for (const s of lake) {
+      const r = getSpotInlandFishery(s.slug);
+      expect(r?.kind, s.slug).toBe("outside");
+      if (r?.kind === "outside") expect(r.link.reason.text, s.slug).toMatch(/海と同じ扱い.*まき餌釣りは禁止.*禁止区域/);
+      expect(s.fishingTicket, s.slug).toBeUndefined();
+    }
+  });
+
+  it("霞ヶ浦の隣の川と牛久沼・涸沼は、内水面として漁協の遊漁券を案内する", () => {
+    for (const slug of ["tsukuba-sakuragawa6", "ushikunuma-tsuri6", "hinuma-tsuri6", "nakagawa-lower-unagi", "kokaigawa-fishing"]) {
+      expect(getSpotInlandFishery(slug)?.kind, slug).toBe("coop");
+      expect(spotBySlug.get(slug)?.fishingTicket, slug).toBe("required");
+    }
+  });
+
+  it("禁止区域そのものや、禁止の期間がある河口に、禁止を出す", () => {
+    for (const slug of [
+      "hanazono-gawa-keikoku", "tsuchiura-kou-kasumigaura-a12", "tone-river-mouth", "tamagawa-noborito-tenaga",
+      "shizuoka-abekawa-kakou-a13", "tenryugawa-kakou-e8", "ooigawa-lower-unagi", "matsukawako-okuno-dam",
+    ]) {
+      expect(spotBySlug.get(slug)?.fishingBan?.scope, slug).toBe("partial");
+    }
   });
 });

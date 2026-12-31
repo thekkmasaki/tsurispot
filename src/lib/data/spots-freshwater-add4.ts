@@ -123,7 +123,7 @@ export const freshwaterSpotsAdd4: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:25", springSunset: "18:15", summerSunrise: "04:40", summerSunset: "19:05", autumnSunrise: "05:35", autumnSunset: "17:10", winterSunrise: "06:50", winterSunset: "16:40", tip: "香嵐渓の紅葉シーズンは観光客で混雑。釣りは早朝がベスト。" },
-    safetyLevel: "caution", safetyNotes: ["遊漁券必要（矢作川漁協）", "渓流部は足場に注意"],
+    safetyLevel: "caution", safetyNotes: ["遊漁券必要（巴川漁協）", "渓流部は足場に注意"],
   },
   {
     id: "fw-543", name: "穴吹川上流", slug: "tokushima-anabukigawa-upper-stream",
