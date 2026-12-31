@@ -8464,7 +8464,7 @@ export const eastAdd6Spots: FishingSpot[] = [
     accessInfo: "JR富士宮駅から車で30分",
     region: localRegion("re6039"),
     spotType: "river", difficulty: "beginner",
-    isFree: true, hasParking: true, parkingDetail: "湖畔に駐車場あり（有料）",
+    isFree: false, feeDetail: "田貫湖キャンプ場が「田貫湖魚釣年間証」を売っています。料金と買い方は、キャンプ場で確認してください", hasParking: true, parkingDetail: "湖畔に駐車場あり（有料）",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: [], rating: 3.6, reviewCount: 0,
     catchableFish: [

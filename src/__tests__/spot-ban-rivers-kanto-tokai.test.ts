@@ -9,7 +9,7 @@ import { getSpotRestrictionSummary } from "@/lib/spot-restrictions";
 
 const bySlug = new Map(fishingSpots.map((s) => [s.slug, s]));
 
-describe("茨城・千葉・神奈川・静岡の規則で見つかった禁止区域（2026-12-31）", () => {
+describe("茨城・千葉・神奈川・静岡・愛知の規則で見つかった禁止区域（2026-12-31）", () => {
   it("公式の出典つきで、禁止の表示が出る", () => {
     for (const [slug, o] of Object.entries(RIVERS_KANTO_TOKAI_OVERRIDES)) {
       const spot = bySlug.get(slug);
@@ -17,7 +17,7 @@ describe("茨城・千葉・神奈川・静岡の規則で見つかった禁止�
       expect(getSpotRestrictionSummary(spot!)?.level, slug).toBe("ban-partial");
       expect(spot!.fishingBan, slug).toEqual(o.fishingBan);
       expect(o.fishingBan.sourceUrls.length, slug).toBeGreaterThan(0);
-      for (const url of o.fishingBan.sourceUrls) expect(url, slug).toMatch(/^https:\/\/www\.pref\.(ibaraki|chiba\.lg|kanagawa|shizuoka)\.jp\//);
+      for (const url of o.fishingBan.sourceUrls) expect(url, slug).toMatch(/^https:\/\/www\.pref\.(ibaraki|chiba\.lg|kanagawa|shizuoka|aichi)\.jp\//);
       expect(["beginner", "all"], slug).not.toContain(spot!.difficulty);
       expect(spot!.description, slug).not.toMatch(/初心者|ファミリー|足場が?良/);
       // 期間だけの禁止でも、本文の先頭で分かるようにする
@@ -44,6 +44,12 @@ describe("茨城・千葉・神奈川・静岡の規則で見つかった禁止�
     const spot = bySlug.get("sagamigawa-lower-unagi")!;
     expect(spot.description).not.toContain("寒川取水堰より下流が主なポイント");
     expect(spot.description).toMatch(/神川橋までは.*1年中.*釣り禁止/);
+  });
+
+  it("頭首工のすぐ下流を、いつでも釣れる場所としてすすめない", () => {
+    expect(bySlug.get("toyogawa-river")!.description).toMatch(/牟呂松原頭首工の上下流100mは毎年4月1日から6月30日まで/);
+    expect(bySlug.get("toyogawa-river")!.description).not.toContain("有名ポイント");
+    expect(bySlug.get("kisogawa-middle-river")!.description).toMatch(/犬山頭首工.*1年中、釣り禁止/);
   });
 
   it("釣り方の制限が反映され、ほかの表と二重に登録していない", () => {

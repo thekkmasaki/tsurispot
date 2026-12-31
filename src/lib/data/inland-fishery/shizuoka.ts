@@ -195,7 +195,7 @@ const outside = (text: string, source = PLAN): InlandFisherySpotLink => ({ outsi
  * 対応づけていないもの
  * - tenryugawa-kakou-e8・shizuoka-abekawa-kakou-a13: 漁業権の対象の魚（アユ・ウナギなど）をねらう場所ではなく、遊漁券が必要と言い切れない。
  *   禁止の区域と期間は spot-ban-rivers-kanto-tokai.ts にある
- * - tanukiko6: 田貫湖キャンプ場が釣りの年間証を売っているが、料金と、だれに必要かを確かめられていない
+ * - tanukiko6: 田貫湖キャンプ場が釣りの年間証を売っているが、料金と、だれに必要かを確かめられていない（漁業権の一覧には入っていない）
  */
 export const SHIZUOKA_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   "kanogawa-ayu": link("kanogawa", "狩野川は、沼津市の永代橋から上流が狩野川漁協の区域（内共第8号）"),

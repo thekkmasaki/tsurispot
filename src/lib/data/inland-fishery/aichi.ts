@@ -13,7 +13,7 @@ const PLAN = `${DOC}500174_2288214_misc.pdf`;
 /** 解禁日と、漁協の電話番号 */
 const AYU_2026 = "https://www.pref.aichi.jp/soshiki/suisan/0000061068.html";
 const AMAGO_2026 = "https://www.pref.aichi.jp/soshiki/suisan/0000048265.html";
-const CLOSED_AREAS = "http://www.pref.aichi.jp/soshiki/suisan/0000003352.html";
+const CLOSED_AREAS = "https://www.pref.aichi.jp/soshiki/suisan/0000003352.html";
 const SHIMOTOYOKAWA_RULES = `${DOC}651361_3005230_misc.pdf`;
 const MIWAGAWA_RULES = `${DOC}651361_3005232_misc.pdf`;
 const UREGAWA_RULES = `${DOC}651361_3005233_misc.pdf`;
@@ -234,9 +234,9 @@ export const AICHI_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   "toyogawa-river": link(
     "shimotoyokawa",
     "豊橋市の豊川は、吉田大橋から上流が下豊川漁協の区域（内共第6号）",
-    "吉田大橋より下流は、区域に入りません。アマゴのいる上流は、別の漁協の区域です。",
+    "吉田大橋より下流は、区域に入りません。アユやアマゴのいる上流は、別の漁協の区域です。",
   ),
-  "toyokawa-lower-unagi": link("shimotoyokawa", "豊橋市牛川町の豊川は、吉田大橋から上流を受け持つ下豊川漁協の区域（内共第6号）"),
+  "toyokawa-lower-unagi": link("shimotoyokawa", "豊橋市牛川町の豊川は、吉田大橋から上流を受け持つ下豊川漁協の区域（内共第6号）", "豊川市の当古橋の上流800mから下流1,100mまでは、毎年9/1〜11/30、すべての魚が禁止です。"),
   "kisogawa-middle-river": link(
     "kisogawa-gifu-aichi",
     "犬山市の木曽川は、今渡えん堤〜東海大橋を受け持つ4漁協の区域（岐阜県内共第48号）",

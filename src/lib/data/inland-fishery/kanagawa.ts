@@ -154,7 +154,7 @@ export const KANAGAWA_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   ),
 
   "sagamiko-lake": outside(DAM_LAKE),
-  "tsukuiko-lake": outside(DAM_LAKE),
+  "tsukuiko-lake": outside(`${DAM_LAKE}津久井湖のワカサギは、県の内水面漁場管理委員会が3/1〜4/15をとってはいけない期間にしています。`),
   "tanzawa-ko6": outside(`酒匂川漁協の区域は、神縄えん堤から、湖に流れ込む世附川・中川川・玄倉川の標柱までを除いています。丹沢湖はこの中にあります。標柱より上流の川では、酒匂川漁協の遊漁券がいります。${BOAT}`),
   "tsurumigawa-kakko6": outside("神奈川県が案内している漁協の遊漁規則は、多摩川・相模川・酒匂川・早川・芦ノ湖・千歳川の6つで、鶴見川は入っていません。", GUIDE),
 };

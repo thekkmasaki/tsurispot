@@ -2,7 +2,7 @@ import type { FishingLimit } from "@/types";
 import type { SpotBanOverride } from "./spot-ban-overrides";
 
 /**
- * 茨城・千葉・神奈川・静岡の漁業調整規則と漁協の遊漁規則を読んで見つかった、釣り禁止の区域・期間と時間の制限（2026-12-31 確認）。
+ * 茨城・千葉・神奈川・静岡・愛知の漁業調整規則と漁協の遊漁規則を読んで見つかった、釣り禁止の区域・期間と時間の制限（2026-12-31 確認）。
  * 掲載の場所が、禁止区域そのもの（またはその大きな部分）に当たるものだけを載せる。離れているものは inland-fishery の note に書く。
  */
 const CONFIRMED = "2026-12-31";
@@ -20,6 +20,7 @@ const SHIZUOKA_PLAN = `${SHIZUOKA_DOC}056/401/naisuimengyozyokeikaku.pdf`;
 const ABE_RULES = `${SHIZUOKA_DOC}028/126/abewarasinagawa20260101.pdf`;
 const KANO_RULES = `${SHIZUOKA_DOC}028/126/08_kanogawa.pdf`;
 const OKITSU_RULES = `${SHIZUOKA_DOC}028/126/13_okitsugawa.pdf`;
+const AICHI_CLOSED_AREAS = "https://www.pref.aichi.jp/soshiki/suisan/0000003352.html";
 const TANUKIKO_FAQ = "https://tanukiko.com/faq/";
 
 const HANAZONO: SpotBanOverride = {
@@ -160,6 +161,33 @@ export const RIVERS_KANTO_TOKAI_OVERRIDES: Record<string, SpotBanOverride> = {
     },
     notice:
       "※奥野ダムの軸の上流300mから付替トンネルの下流端までは、魚をとることが禁止されています。湖で釣りができる場所と期間は、伊東市松川漁協に確認してください。",
+    limitedAccess: true,
+  },
+  // ── 愛知県 ──
+  // 元の本文が「牟呂松原頭首工下流は有名ポイント」とすすめていた
+  "toyogawa-river": {
+    fishingBan: {
+      scope: "partial",
+      reason:
+        "愛知県は、豊川の牟呂松原頭首工（新城市一鍬田）の上流100mから下流100mまでを4月1日から6月30日まで、当古橋（豊川市当古町）の上流800mから下流1,100mまでを9月1日から11月30日まで、採捕禁止の区域にしています。",
+      sourceUrls: [AICHI_CLOSED_AREAS],
+      confirmedAt: CONFIRMED,
+    },
+    description:
+      "愛知県の東部を流れる豊川です。下流の豊橋市から豊川市では、コイ、ナマズ、ブラックバス、オイカワなどが釣れます。牟呂松原頭首工の上下流100mは毎年4月1日から6月30日まで、当古橋の上流800mから下流1,100mまでは毎年9月1日から11月30日まで、釣りを含めて魚などをとることが禁止されています。アユやアマゴのいる上流は、別の漁協の区域です。釣る場所の漁協の遊漁券を買ってください。増水したときは川に近づかないでください。",
+    limitedAccess: true,
+  },
+  // 本文が「犬山城周辺」をすすめている。犬山頭首工はそのすぐ近く
+  "kisogawa-middle-river": {
+    fishingBan: {
+      scope: "partial",
+      reason:
+        "愛知県は、木曽川の犬山頭首工（犬山市）の上流100mから下流120mまでを、1年中、採捕禁止の区域にしています。",
+      sourceUrls: [AICHI_CLOSED_AREAS],
+      confirmedAt: CONFIRMED,
+    },
+    description:
+      "愛知県と岐阜県の境を流れる木曽川の中流です。犬山市や各務原市のあたりでは、岸からコイ、ナマズ、ブラックバスなどが釣れます。犬山頭首工の上流100mから下流120mまでは、1年中、釣り禁止です。犬山城の近くで釣るときは、頭首工から離れた場所を選んでください。木曽川の漁協の遊漁券が必要です。増水したときや、ダムが水を流すときは、川に近づかないでください。",
     limitedAccess: true,
   },
 };
