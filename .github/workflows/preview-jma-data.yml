@@ -19,7 +19,6 @@ jobs:
           time $G -o area.json $B/common/const/area.json
           $G -o week_area.json $B/forecast/const/week_area.json
           $G -o week_area05.json $B/forecast/const/week_area05.json
-          grep -oE '<script[^>]+src="[^"]+"' page.html | head -20 > scripts.txt; grep -o 'TELOPS.\{0,12000\}' page.html | head -1 > telops.txt || true
           date
           jq -r '.offices|keys[]' area.json | xargs -P 3 -I{} sh -c "$G -o fc/{}.json $B/forecast/data/forecast/{}.json || echo NG {} >> ng.txt; sleep 0.2"
           date
