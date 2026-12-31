@@ -85,7 +85,6 @@ import { ShareButtons } from "@/components/ui/share-buttons";
 import { InArticleAd, DisplayAd, LazyAd, StickySidebarAd, NativeAdBreak, HeaderBannerAd } from "@/components/ads/ad-unit";
 import { AD_MEDIA_DESKTOP, AD_MEDIA_MOBILE } from "@/lib/ads-config";
 import { SpotAccommodations } from "@/components/spots/spot-accommodations";
-import { FishLikeButton } from "@/components/spots/fish-like-button";
 import { FishingReportSummary } from "@/components/spots/fishing-report-summary";
 import { SpotAffiliateRecommend } from "@/components/spots/spot-affiliate-recommend";
 import { SpotDetailTabs } from "@/components/spots/spot-detail-tabs";
@@ -106,8 +105,12 @@ import { getSpotContributionsAsync } from "@/lib/data/spot-contributions";
 import { SpotContributionList } from "@/components/spots/spot-contribution-list";
 import { FacilityOwnerNote } from "@/components/spots/facility-owner-note";
 import { SpotEeatFooter } from "@/components/spots/spot-eeat-footer";
-import { LastConfirmedLabel, LastConfirmedNote } from "@/components/spots/last-confirmed-label";
-import { getLastConfirmedMonths } from "@/lib/data/last-confirmed-catch";
+import { LastConfirmedNote } from "@/components/spots/last-confirmed-label";
+import { getLastConfirmedMonths, weeklyRowFishNames } from "@/lib/data/last-confirmed-catch";
+import { SpotFishSections } from "@/components/spots/spot-fish-sections";
+import { buildFishEntries } from "@/lib/spot-fish-entries";
+import { ParentSpotLink, SubSpotsSection } from "@/components/spots/sub-spots-section";
+import { findParentSpot, findSubSpots } from "@/lib/sub-spots";
 import { showsLastConfirmed } from "@/lib/last-confirmed-ab";
 import { SpotBasicDataTable } from "@/components/spots/spot-basic-data-table";
 import { SpotContributionForm } from "@/components/spots/spot-contribution-form";
@@ -126,7 +129,6 @@ import { areaDisplayName, getAreaNamesForSpot } from "@/lib/data/area-regions";
 // エリアリンクは市区町村の代表slugへ直接向ける（非代表slugは canonical で代表へ集約されるため、
 // リンクするとGSC「代替ページ」を積み増す＋クロール予算を浪費する）
 import { getAreaRepSlug } from "@/lib/data/area-groups";
-import { explainTime, explainMethod } from "@/lib/fishing-term-helper";
 import { monthSlugs } from "@/lib/data/monthly-guides";
 import { getSeasonByMonth } from "@/lib/data/seasonal-data";
 import { FISHING_METHODS } from "@/lib/data/fishing-methods";
@@ -532,6 +534,9 @@ export default async function SpotDetailPage({ params }: PageProps) {
 
   // 改善版FAQ（スポット固有の実用的アドバイス付き）
   const sameNameBans = findSameNameBans(spot, fishingSpots);
+  // 「○○港」の中の堤防・岸壁の一覧と、その逆向きの案内
+  const subSpots = findSubSpots(spot, fishingSpots);
+  const parentSpot = findParentSpot(spot, fishingSpots);
   const improvedFaqs = generateImprovedFAQs(spot);
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -1187,6 +1192,9 @@ export default async function SpotDetailPage({ params }: PageProps) {
         allowPosting
       />}
 
+      <SubSpotsSection spotName={spot.name} subSpots={subSpots} />
+      {parentSpot && <ParentSpotLink parent={parentSpot} />}
+
       {/* タブレイアウト */}
       <SpotDetailTabs
         fullBan={fullBan}
@@ -1428,28 +1436,14 @@ export default async function SpotDetailPage({ params }: PageProps) {
           {layoutB && satelliteSection}
           {spot.catchableFish.length > 0 && (
             <section>
-              <h3 className="mb-3 text-lg font-bold">魚種別の釣り方</h3>
+              <h3 className="mb-3 text-lg font-bold">{spot.name}の魚ごとの時期と釣り方</h3>
               {lastConfirmed && <LastConfirmedNote confirmedCount={lastConfirmed.size} />}
-              <div className="space-y-2">
-                {spot.catchableFish.map((cf, idx) => {
-                  const methodExplanation = explainMethod(cf.method);
-                  return (
-                    <div key={`${cf.fish.id}-${cf.method}-${idx}`} className="rounded-lg border p-3 text-sm">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <Link prefetch={false} href={`/fish/${cf.fish.slug}`} className="font-medium truncate hover:text-primary hover:underline">{cf.fish.name}</Link>
-                          <Badge variant="secondary" className="text-xs shrink-0">{cf.method}</Badge>
-                        </div>
-                        <p className="text-xs text-muted-foreground shrink-0">{explainTime(cf.recommendedTime)}</p>
-                      </div>
-                      {lastConfirmed && <LastConfirmedLabel month={lastConfirmed.get(cf.fish.slug)} />}
-                      {methodExplanation && (<p className="mt-1.5 text-xs text-muted-foreground"><Lightbulb className="mr-1 inline size-3 text-sunset-gold" aria-hidden="true" />{cf.method}とは… {methodExplanation}</p>)}
-                      {/* source（出典の文字列）は出さず、確かめられた月だけを上に出す */}
-                      <div className="mt-2"><FishLikeButton spotSlug={slug} fishSlug={cf.fish.slug} /></div>
-                    </div>
-                  );
-                })}
-              </div>
+              <SpotFishSections
+                spotSlug={slug}
+                spotName={spot.name}
+                entries={buildFishEntries(spot.catchableFish, weeklyCatchesBySpot[slug] ?? [], weeklyRowFishNames)}
+                lastConfirmed={lastConfirmed}
+              />
               {shakurhythmCtx && (
                 <ShakurhythmSpotNote ctx={shakurhythmCtx} source="spot_fish" className="mt-4" />
               )}
