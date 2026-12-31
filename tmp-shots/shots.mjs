@@ -34,16 +34,14 @@ async function run(name, path, marks = [], grep = []) {
   log.push(name + " エラー=" + (errs.join(" | ") || "なし")); await p.close();
 }
 const S = ["出典", "は釣り禁止ですか"];
-await run("01-nanko", "/spots/nanko-tsuri", S);
-await run("02-taniyama", "/spots/taniyama-port", S);
-await run("03-tadaoka", "/spots/tadaoka-terrace", S);
-await run("04-shiomi", "/spots/izumiotsu-shiomi", S);
-await run("05-nobeoka", "/spots/nobeoka-shinko", S);
-await run("06-kada", "/spots/kada-port-detail", ["港の内側への投げ釣り", "出典"]);
-await run("07-chatan", "/spots/chatan-fisherina-port", S);
-await run("08-near-osaka", "/fishing-spots/near/osaka", ["近い順"]);
-await run("09-near-sakai", "/fishing-spots/near/sakai", ["近い順"]);
-await run("10-hachinohe", "/spots/hachinohe-kou", ["まき餌釣りの禁止区域に入っていません"], ["まき餌（コマセ）釣りが禁止", "コマセ禁止"]);
-await run("11-usuki", "/spots/usuki-port", S);
-await run("12-shinojima", "/spots/shinojima-tsuri-tengoku", ["近くの"]);
+await run("01-niihama", "/spots/niihama-marina", S);
+await run("02-hijiriko", "/spots/hijiriko-nagano", [...S, "漁協"]);
+await run("03-manno", "/spots/manno-mannoike", S);
+await run("04-marunuma", "/spots/marunuma-tsuri6", ["出典", "環湖荘"], ["遊漁券", "まき餌", "コマセ"]);
+await run("05-tenjingawa", "/spots/tenjingawa-kakou", S);
+await run("06-shinanogawa", "/spots/shinanogawa-nagaoka", S);
+await run("07-naoetsu", "/spots/naoetsu-daisan-higashi-teibo", ["出典"]);
+await run("08-toyohama", "/spots/toyohama-fishing-pier", ["隣の人との間隔"], ["キャスト時"]);
+await run("09-rules-tokyo", "/fishing-rules/tokyo", ["遊漁券がいらない"]);
+await run("10-shakujii", "/spots/shakujii-sanpoji6", S);
 await browser.close(); fs.writeFileSync("tmp-shots/out/log.txt", log.join("\n"));
