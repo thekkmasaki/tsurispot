@@ -4,6 +4,7 @@ import type { CastingBanFix } from "../spot-casting-ban-fixes";
 import type { PrefBanEntry } from "./types";
 // 県のPRどうしがぶつからないように、県名の行のすぐ後ろへ1行ずつ足す（ここと下の一覧の2か所）
 // 北海道
+import { HOKKAIDO_ENTRIES } from "./hokkaido";
 // 青森県
 // 岩手県
 // 宮城県
@@ -47,6 +48,7 @@ import { KANAGAWA_ENTRIES } from "./kanagawa";
 
 export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 北海道
+  ...HOKKAIDO_ENTRIES,
   // 青森県
   // 岩手県
   // 宮城県
