@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-const pages = ["area-guide", "area-guide/shonan", "area-guide/miura", "area-guide/sagami-bay", "area/kanagawa-shonan", "prefecture/kanagawa"];
+const pages = ["area-guide", "area-guide/shonan", "area-guide/miura", "area-guide/sagami-bay", "area/kanagawa-shonan", "prefecture/kanagawa", "area-guide/kanmon", "area-guide/biwako", "area-guide/tohoku", "area-guide/tokyo-bay"];
 test.setTimeout(600_000);
 for (const p of pages) {
   for (const [name, width] of [["sp", 390], ["pc", 1200]] as const) {

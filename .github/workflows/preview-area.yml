@@ -6,6 +6,7 @@ jobs:
   shots:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions: { contents: write }
     env:
       NODE_OPTIONS: --max-old-space-size=6144
     steps:
@@ -15,6 +16,6 @@ jobs:
       - run: npm ci
       - run: npx playwright install chromium --with-deps
       - run: npx playwright test e2e/pages/area-guide-shots.spec.ts --project=chromium --reporter=line
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: shots, path: shots/, retention-days: 3 }
+      - run: |
+          git config user.name tsurispot && git config user.email dev@tsurispot.jp
+          git checkout -q --orphan preview/area-shots && git rm -rfq --cached . && git add -f shots && git commit -qm "一時: 見本の画面" && git push -qf origin preview/area-shots
