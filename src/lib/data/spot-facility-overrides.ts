@@ -537,7 +537,7 @@ export const spotFacilityOverrides: Record<string, SpotFacilityOverride> = {
   },
   "choshigawa-river-mie": {
     isFree: false,
-    feeDetail: "アユ・アマゴ（あめご）を釣るには銚子川漁協の遊漁承認証（遊漁券）が必要（三重県の案内）。料金は漁協に確認",
+    feeDetail: "銚子川漁協の遊漁券が必要です（対象はアユ・アマゴ。三重県の案内）。料金は漁協に確認",
     managementInfo: {
       organizationName: "銚子川漁業協同組合（三重内共第16号 あゆ漁業・あめご漁業）",
       licensingInfo: "漁業権の区域で漁業権の対象魚種を釣るには、遊漁料を納めて遊漁承認証を受ける必要がある",
