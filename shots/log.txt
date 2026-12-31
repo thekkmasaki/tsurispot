@@ -1,0 +1,4 @@
+api kanagawa 68 keys prefecture,spots
+404 404
+sp title 風を避けやすい釣り場｜風向きを選んで県別に探す | ツリスポ（つりすぽ） overflow 0
+pc title 風を避けやすい釣り場｜風向きを選んで県別に探す | ツリスポ（つりすぽ） overflow 0
