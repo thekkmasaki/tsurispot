@@ -93,6 +93,20 @@ describe("管理釣り場・釣り堀の公式確認（managed-pond-verification
     expect(closed("oita-kokonoe-jizobaru-tsuribori-center", "2027-01-09")).toBe(false);
   });
 
+  it("釣り堀と海上釣り堀の、冬の休業と定休日を休みと判定する", () => {
+    const closed = (slug: string, ymd: string) => isClosedOn(bySlug.get(slug)!.managementInfo?.closedDays, ymd);
+    // 湯浅: 2027年は1・2月を休む
+    expect(closed("wakayama-yuasa-kaijo-tsuribori-yuasa", "2027-02-10")).toBe(true);
+    expect(closed("wakayama-yuasa-kaijo-tsuribori-yuasa", "2027-03-10")).toBe(false);
+    // フィッシングレインボー: 1/31まで営業し、3/19に再開
+    expect(closed("fukui-mihama-fishing-rainbow", "2027-01-03")).toBe(true);
+    expect(closed("fukui-mihama-fishing-rainbow", "2027-01-08")).toBe(false);
+    expect(closed("fukui-mihama-fishing-rainbow", "2027-02-10")).toBe(true);
+    // 小さな釣り堀屋: 火・水・木曜は貸切だけ
+    expect(closed("osaka-konohana-chiisana-tsuriboriya", "2027-01-13")).toBe(true);
+    expect(closed("osaka-konohana-chiisana-tsuriboriya", "2027-01-15")).toBe(false);
+  });
+
   it("「公式の営業カレンダーで告知」と添えてあっても、定休曜日を読む", () => {
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-06")).toBe(true);
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-07")).toBe(false);
