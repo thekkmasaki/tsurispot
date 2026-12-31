@@ -18,7 +18,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
-import { getContactPrefill } from "@/lib/contact-prefill";
+import { getContactPrefill, readContactParams } from "@/lib/contact-prefill";
 
 const CONTACT_EMAIL = "fishingspotjapan@gmail.com";
 
@@ -65,7 +65,7 @@ const categories = [
 // 見出し・説明・フォームのすべて）が CSR へバックアウトしてサーバー HTML から消える。
 // 2026-12 の GSC「コンテンツのない状態でページがインデックスに登録されています」の原因候補
 // （全スポット詳細から /contact?category=... へリンクしており、その全URLが本文ゼロの HTML だった）。
-// SSR はプリフィル無しで描画し、マウント後に window.location.search から一度だけ反映する。
+// SSR はプリフィル無しで描画し、マウント後に URL（`#` の後ろ、古いリンクは `?`）から一度だけ反映する。
 export function ContactClient() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -76,10 +76,13 @@ export function ContactClient() {
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
-    const prefill = getContactPrefill(new URLSearchParams(window.location.search));
+    const prefill = getContactPrefill(readContactParams(window.location.search, window.location.hash));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- URL からの一度きりの復元
     if (prefill.category) setCategory(prefill.category);
     if (prefill.message) setMessage((prev) => prev || prefill.message!);
+    // `#` 付きで遷移すると、同じ id の要素が無くても Next.js が本文の頭までスクロールし、
+    // 見出しが固定ヘッダーの下に隠れることがある。先頭に戻しておく
+    if (window.location.hash) window.scrollTo(0, 0);
   }, []);
 
   const selectedCategory = categories.find((c) => c.value === category);

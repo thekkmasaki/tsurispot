@@ -6,6 +6,7 @@ import { ClosedSpotPage, buildClosedSpotMetadata } from "@/components/spots/clos
 import { SpotCategoryBadge } from "@/components/spots/spot-category-badge";
 import { getSpotCategory, getSpotCategoryDetail } from "@/lib/spot-category";
 import Link from "next/link";
+import { contactHref } from "@/lib/contact-prefill";
 import nextDynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import {
@@ -1303,7 +1304,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
               <p className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
                 この釣り場は現在釣りが禁止されているため、釣果報告は受け付けていません。
                 規制が解除されているなど情報に誤りがある場合は、
-                <Link prefetch={false} href={`/contact?category=spot-correction&spot=${slug}`} className="mx-1 underline underline-offset-2 hover:text-red-950">
+                <Link prefetch={false} href={contactHref({ category: "spot-correction", spot: slug })} className="mx-1 underline underline-offset-2 hover:text-red-950">
                   お問い合わせ
                 </Link>
                 からお知らせください。

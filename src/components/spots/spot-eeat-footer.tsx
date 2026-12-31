@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { contactHref } from "@/lib/contact-prefill";
 import { ShieldCheck, FileText, Flag } from "lucide-react";
 
 type Props = {
@@ -66,7 +67,7 @@ export function SpotEeatFooter({
       <p className="mt-3 border-t pt-3">
         <Link
           prefetch={false}
-          href={`/contact?category=spot-correction&spot=${encodeURIComponent(spotSlug)}`}
+          href={contactHref({ category: "spot-correction", spot: spotSlug })}
           className="inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-2"
         >
           <Flag className="size-3.5" />
