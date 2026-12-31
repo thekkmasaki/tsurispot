@@ -10,6 +10,7 @@ import { HOKKAIDO_ENTRIES } from "./hokkaido";
 // 宮城県
 // 秋田県
 // 山形県
+import { YAMAGATA_ENTRIES } from "./yamagata";
 // 福島県
 // 茨城県
 // 千葉県
@@ -56,6 +57,7 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 宮城県
   // 秋田県
   // 山形県
+  ...YAMAGATA_ENTRIES,
   // 福島県
   // 茨城県
   // 千葉県
