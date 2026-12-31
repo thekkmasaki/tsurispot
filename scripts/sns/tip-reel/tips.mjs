@@ -56,7 +56,7 @@ export const TIPS = [
 
 どれも管理者の公式ページで確かめた内容です。現地の看板や最新の案内にも従ってください。`,
     tags: ["#釣り禁止", "#釣り場", "#堤防釣り", "#釣りマナー", "#ツリスポ"],
-    sources: ["https://www.yokosuka.or.jp/akiya/", "https://www.hayama-port.jp/facilities/", "https://www.city.otaru.lg.jp/docs/2026011900021/"],
+    sources: ["https://www.yokosuka.or.jp/akiya/", "https://www.hayama-port.jp/news/2026/12/09/%E3%80%90%E6%9B%B4%E6%96%B0%E3%80%91%E9%98%B2%E6%B3%A2%E5%A0%A4%E5%B7%A5%E4%BA%8B%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B%EF%BC%8811%E6%9C%8817%E6%97%A5%EF%BD%9E2%E6%9C%88%E4%B8%8B%E6%97%AC/", "https://www.city.otaru.lg.jp/docs/2026011900021/"],
     checked: "2026-12-31", expires: "2027-01-15",
   },
   {

@@ -14,6 +14,7 @@ export function median(values) {
 const METRICS = [["views", "再生"], ["reach", "見た人"], ["shares", "シェア"], ["saved", "保存"], ["likes", "いいね"], ["comments", "コメント"], ["watch", "平均視聴秒"]];
 /**
  * 投稿から2日たったリールを、直近7日分だけ朝・夜の新しい型・夜の今までの型に分けて中央値を出す。
+ * @param {{ reels: any[], tips?: Record<string, string>, followers?: { date: string, count: number }[], now?: number }} input
  * reels: [{ id, at, permalink, likes, comments, views?, reach?, shares?, saved?, watch? }]、tips: 夜のリールの permalink → 台本 slug
  */
 export function buildReport({ reels, tips = {}, followers = [], now = Date.now() }) {
