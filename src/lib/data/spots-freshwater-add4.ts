@@ -426,7 +426,7 @@ export const freshwaterSpotsAdd4: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:20", springSunset: "18:25", summerSunrise: "04:40", summerSunset: "19:15", autumnSunrise: "05:30", autumnSunset: "17:20", winterSunrise: "06:55", winterSunset: "16:45", tip: "白山の雪解け水で水温が低い。ウェットウェーディングには防寒対策を。" },
-    safetyLevel: "danger", safetyNotes: ["遊漁券必要（手取川漁協）", "急流のため足場に細心の注意", "熊出没注意"],
+    safetyLevel: "danger", safetyNotes: ["遊漁券必要（白峰漁協）", "急流のため足場に細心の注意", "熊出没注意"],
   },
   {
     id: "fw-557", name: "天竜川上流（伊那市）", slug: "nagano-tenryugawa-ina-stream",

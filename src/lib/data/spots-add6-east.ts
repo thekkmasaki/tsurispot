@@ -2836,7 +2836,7 @@ export const eastAdd6Spots: FishingSpot[] = [
     region: localRegion("re6014"), spotType: "river", difficulty: "beginner",
     isFree: true, hasParking: true, parkingDetail: "湖畔に駐車スペースあり",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: true,
-    feeDetail: "遊漁券: 日券500円",
+    feeDetail: "漁協の遊漁券はいりません",
     mainImageUrl: "", images: [], rating: 3.8, reviewCount: 0,
     catchableFish: [
       { fish: fish("blackbass"), monthStart: 4, monthEnd: 11, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝マヅメ", method: "ルアー" },

@@ -448,7 +448,7 @@ export const freshwaterSpotsMajor: FishingSpot[] = [
   // ===== Batch 2: 東北追加 =====
   {
     id: "fw-416", name: "十和田湖（西湖畔・子ノ口）", slug: "towadako-west-konokuchi",
-    description: "十和田湖西岸の子ノ口エリア。奥入瀬渓流の起点にあたり、ヒメマスやイワナの好ポイント。透明度の高い湖水で、秋の紅葉シーズンは絶景。ボート釣りで湖の中心部を攻めれば大型ヒメマスのチャンスも。",
+    description: "十和田湖西岸の子ノ口エリア。奥入瀬渓流の起点にあたり、ヒメマスやイワナの好ポイント。透明度の高い湖水で、秋の紅葉シーズンは絶景。釣りができるのは、漁協の規則で決められた湖岸と、沖合300mまで。",
     latitude: 40.4539, longitude: 140.8711, address: "〒018-5501 青森県十和田市奥瀬十和田湖畔",
     accessInfo: "東北自動車道十和田ICから約1時間。JR新青森駅からバスで約3時間。",
     region: lr("r4080"), spotType: "lake", difficulty: "intermediate",
