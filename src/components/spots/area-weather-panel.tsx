@@ -127,7 +127,7 @@ export function AreaWeatherPanel({
 
       {day && day.blocks.length > 0 && (
         <div>
-          <p className="mb-1 text-[11px] text-muted-foreground">3時間ごとの予報（矢印は風が吹いていく向き）</p>
+          <p className="mb-1 text-[11px] text-muted-foreground">3時間ごとの予報（気温は始まりの時刻、矢印は風が吹いていく向き）</p>
           <ul className="flex gap-1 overflow-x-auto pb-1">
             {day.blocks.map((b) => (
               <Block key={b.hour} block={b} />

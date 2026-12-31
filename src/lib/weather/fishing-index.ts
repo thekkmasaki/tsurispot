@@ -149,7 +149,11 @@ export function calcFishingIndex(
 
   const score = breakdown.reduce((sum, row) => sum + row.value, 0);
 
-  const best = calcBestFishingTime(day.hourly, day.sunrise, day.sunset, tide.highTides, tide.lowTides);
+  // やや強い風（10m/s以上）の予報がある日は、時間帯をすすめない（釣り場ページと同じ）
+  const best =
+    day.windMin >= 10
+      ? null
+      : calcBestFishingTime(day.hourly, day.sunrise, day.sunset, tide.highTides, tide.lowTides);
 
   return {
     score,

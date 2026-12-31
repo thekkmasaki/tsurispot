@@ -104,6 +104,7 @@ describe("calcFishingIndex", () => {
     expect(wind(6, 9).label).toContain("6〜9m/s");
     expect(wind(20, null).label).toContain("20m/s以上");
     expect(wind(15, 19).reason).toContain("中止");
+    expect(calcFishingIndex(tide(), day({ windMin: 10, windMax: 14 })).best).toBeNull();
   });
 
   it("予報の無い時間はベスト時間帯に選ばない", () => {
