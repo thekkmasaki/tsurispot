@@ -13,7 +13,7 @@ const FUKUSHIMA_RADIATION = "https://www.pref.fukushima.lg.jp/uploaded/attachmen
 const HIBARA_RULES = "https://www.pref.fukushima.lg.jp/uploaded/attachment/593046.pdf";
 const ONOGAWA_RULES = "https://www.pref.fukushima.lg.jp/uploaded/attachment/593045.pdf";
 const YAMAGATA_RULE = "https://www.pref.yamagata.jp/documents/18413/kisoku.pdf";
-const YAMAGATA_BOOK = "https://www.pref.yamagata.jp/documents/20398/r6rule_hp.pdf";
+const YAMAGATA_BOOK = "https://www.pref.yamagata.jp/documents/20398/r8fishingrule.pdf";
 const NIIGATA_CLOSED = "https://www.pref.niigata.lg.jp/sec/suisan/1229889672774.html";
 const UONUMA_RULES = "https://www.pref.niigata.lg.jp/uploaded/attachment/474595.pdf";
 

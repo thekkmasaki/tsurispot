@@ -536,11 +536,11 @@ export const freshwaterSpotsMajor: FishingSpot[] = [
   // ===== Batch 2: 中部追加 =====
   {
     id: "fw-420", name: "信濃川中流（長岡〜小千谷）", slug: "shinanogawa-nagaoka",
-    description: "日本最長の河川・信濃川の中流域。長岡から小千谷にかけての区間はサケの遡上で有名。春から秋はコイ・フナの大物釣りが楽しめ、初夏にはアユの友釣りも盛ん。広い河川敷でのんびり釣りが楽しめる。",
+    description: "日本最長の河川・信濃川の中流域。長岡から小千谷にかけての区間はサケの遡上で有名。春から秋はコイ・フナの大物釣りが楽しめ、初夏にはアユの友釣りも盛ん。広い河川敷でのんびり釣りが楽しめる。小千谷市の妙見堰は、上流2,500mから下流500mまでが釣り禁止です（魚沼漁協の規則）。",
     latitude: 37.4494, longitude: 138.8506, address: "〒940-0062 新潟県長岡市信濃",
     accessInfo: "関越自動車道長岡ICから約10分。JR長岡駅から車で約10分。",
     region: lr("r4090"), spotType: "river", difficulty: "beginner",
-    isFree: true, hasParking: true, parkingDetail: "河川敷駐車場あり（無料）",
+    isFree: false, feeDetail: "この区間の信濃川は、6つの漁協が共同で漁業権を持つ川です。必要な遊漁券は、釣りの前に漁協に確かめてください", hasParking: true, parkingDetail: "河川敷駐車場あり（無料）",
     hasToilet: false, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: ["/images/spots/wikimedia/shinanogawa-nagaoka.webp"],
     rating: 3.7, reviewCount: 112, googleRating: 3.8, googleReviewCount: 35,
