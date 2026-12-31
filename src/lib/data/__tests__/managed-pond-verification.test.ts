@@ -47,6 +47,24 @@ describe("管理釣り場・釣り堀の公式確認（managed-pond-verification
     expect(isClosedOn(closed, "2027-03-10")).toBe(false);
   });
 
+  it("冬季休業・休業中の施設に、休みの日の釣行指数を出さない", () => {
+    const closed = (slug: string, ymd: string) => isClosedOn(bySlug.get(slug)!.managementInfo?.closedDays, ymd);
+    // 上野原市営: 2026-12-01〜2027-03-12 が冬期休業、3/13(土)再開。8月は水曜も開く
+    expect(closed("yamanashi-uenohara-akiyama-masu-tsuriba", "2027-01-09")).toBe(true);
+    expect(closed("yamanashi-uenohara-akiyama-masu-tsuriba", "2027-03-13")).toBe(false);
+    expect(closed("yamanashi-uenohara-akiyama-masu-tsuriba", "2027-04-07")).toBe(true); // 水曜
+    expect(closed("yamanashi-uenohara-akiyama-masu-tsuriba", "2027-08-04")).toBe(false); // 8月の水曜
+    // 日川渓谷: 12〜3月は冬季休業
+    expect(closed("yamanashi-koshu-nikkawa-keikoku-leisure", "2027-02-11")).toBe(true);
+    expect(closed("yamanashi-koshu-nikkawa-keikoku-leisure", "2027-04-10")).toBe(false);
+    // 米沢池: 営業期間の外は休み、年末年始は営業
+    expect(closed("shizuoka-hamamatsu-tenryu-yonezawa-ike", "2027-01-01")).toBe(false);
+    expect(closed("shizuoka-hamamatsu-tenryu-yonezawa-ike", "2027-06-01")).toBe(true);
+    // 開成水辺: 施設ごと休業中
+    expect(closed("kanagawa-kaisei-forest-springs", "2027-01-09")).toBe(true);
+    expect(isClosedOn("休業中の可能性あり(再開未確認)", "2027-01-09")).toBe(false);
+  });
+
   it("「公式の営業カレンダーで告知」と添えてあっても、定休曜日を読む", () => {
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-06")).toBe(true);
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-07")).toBe(false);
