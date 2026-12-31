@@ -197,6 +197,7 @@ export function WindShelterClient({ prefectures }: { prefectures: PrefectureOpti
 
   const choose = (value: string) => {
     setSlug(value);
+    setDirection(null);
     setFailedSlug(null);
     try {
       localStorage.setItem(STORAGE_KEY, value);
@@ -238,6 +239,7 @@ export function WindShelterClient({ prefectures }: { prefectures: PrefectureOpti
   }, [current, direction, day, areaDays]);
 
   const failed = failedSlug === slug && slug !== "";
+  const someRough = areaDays.some((a) => a.tooRough);
   const allRough = areaDays.length > 0 && areaDays.every((a) => a.tooRough);
   const listKey = `${slug}-${direction ?? day}`;
   const regions = [...new Set(prefectures.map((p) => p.region))];
@@ -370,8 +372,10 @@ export function WindShelterClient({ prefectures }: { prefectures: PrefectureOpti
               ) : (
                 <p className="mt-3 text-sm">
                   {allRough
-                    ? "県内のすべての地域で強い風かしけの予報のため、釣り場は出していません。"
-                    : "当てはまる釣り場は見つかりませんでした。別の日や、となりの県も見てみてください。"}
+                    ? "県内のすべての地域で強い風かしけの予報のため、釣り場は出していません。日を改めてください。"
+                    : someRough
+                      ? "強い風かしけの予報の地域を除くと、当てはまる釣り場はありませんでした。"
+                      : "当てはまる釣り場は見つかりませんでした。別の日や、となりの県も見てみてください。"}
                 </p>
               )}
 
