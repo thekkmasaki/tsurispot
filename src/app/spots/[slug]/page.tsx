@@ -60,6 +60,7 @@ import { CheckinButton } from "@/components/spots/checkin-button";
 import { GoTodayButton } from "@/components/spots/go-today-button";
 import { GearGuideList } from "@/components/spots/gear-guide";
 import { SafetyWarning } from "@/components/spots/safety-warning";
+import { FieldReportSection } from "@/components/spots/field-report-section";
 import { AccessNotesNotice } from "@/components/spots/access-notes-notice";
 import { FishingBanNotice } from "@/components/spots/fishing-ban-notice";
 import { FishingLimitNotice } from "@/components/spots/fishing-limit-notice";
@@ -999,6 +1000,9 @@ export default async function SpotDetailPage({ params }: PageProps) {
       {/* ATF広告: ヒーロー直後 */}
       <DisplayAd className="mt-4" />
       <SpotBasicDataTable spot={spot} />
+
+      {/* 現地の1タップ報告（ログイン不要）。A/B どちらのレイアウトでも同じ位置に置く */}
+      <FieldReportSection spot={spot} />
 
       {/* B: 概要（基本情報・設備）を広告①直後に。旧位置は概要タブ内（スマホで約5.8画面目）。
           代わりに構造物分析を「釣れる魚」タブへ移して相殺し、広告③(モバイル広告A)と
