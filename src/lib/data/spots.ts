@@ -15,6 +15,7 @@ import { BENCHMARK_1226_LIMITS } from "./spot-ban-benchmark-1226";
 import { RIVERS_1231_LIMITS } from "./spot-ban-rivers-1231";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
+import { spotAddressFixes } from "./spot-address-fixes";
 import { applyPondVerifications } from "./managed-pond-verification";
 import { spotWeeklyEvidenceFixes, type WeeklyEvidenceFix } from "./spot-weekly-evidence-fixes";
 import { spotCatchVerificationFixes } from "./spot-catch-verification";
@@ -358,6 +359,14 @@ function applyFacilityOverrides(spots: FishingSpot[]): FishingSpot[] {
   });
 }
 
+/** 文字が崩れていた住所を、確かめた住所に差し替える（spot-address-fixes.ts） */
+function applyAddressFixes(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    const address = spotAddressFixes[spot.slug];
+    return address ? { ...spot, address } : spot;
+  });
+}
+
 /** 月の集合を、いちばん長い空白を外した連続範囲（年またぎ可）にする。11か月以上なら通年 */
 export function monthsToRange(months: Iterable<number>): { monthStart: number; monthEnd: number } {
   const set = new Set(months);
@@ -474,9 +483,9 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
     applyCastingBanFixes(
       applyGuideVerification(applyWeeklyEvidenceFixes(
         applyWeeklyEvidenceFixes(
-          applyPondVerifications(applyFacilityOverrides(
+          applyPondVerifications(applyAddressFixes(applyFacilityOverrides(
             applyBatchRules(applyFishingLimits(applyPrefLimitDescriptions(applyBanOverrides(applyRegionOverrides(deduplicateSpots(allRawSpots))))))
-          ))
+          )))
         ),
         spotCatchVerificationFixes,
       ))
