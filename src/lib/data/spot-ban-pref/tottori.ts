@@ -52,7 +52,7 @@ export const TOTTORI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.tottori.lg.jp/299045.htm", "https://www.pref.tottori.lg.jp/secure/125627/R801_yugyosen_tourokuuketa_minasamahe.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※鳥取県は、県内の漁港を原則関係者以外立入禁止とし、防波堤もすべて立入禁止としています。防波堤には入らず、漁港の岸壁で釣る前に、釣りが認められているか現地の掲示で必ず確かめてください。鳥取県東部の小さな漁港で、湯梨浜町に位置する。夏のアジ・イワシのサビキ釣りが特に好調。",
+    description: "※鳥取県は、県内の漁港を原則関係者以外立入禁止とし、防波堤もすべて立入禁止としています。防波堤には入らず、漁港の岸壁で釣る前に、釣りが認められているか現地の掲示で必ず確かめてください。鳥取県東部の小さな漁港で、湯梨浜町に位置する。",
     limitedAccess: true,
   },
   // 泊漁港
@@ -63,7 +63,7 @@ export const TOTTORI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.tottori.lg.jp/299045.htm", "https://www.pref.tottori.lg.jp/secure/125627/R801_yugyosen_tourokuuketa_minasamahe.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※鳥取県は、県内の漁港を原則関係者以外立入禁止とし、防波堤もすべて立入禁止としています。防波堤には入らず、漁港の岸壁で釣る前に、釣りが認められているか現地の掲示で必ず確かめてください。鳥取県東部の泊漁港。日本海に面した小さな漁港だが、潮通しが良くアジやサバの回遊が活発。",
+    description: "※鳥取県は、県内の漁港を原則関係者以外立入禁止とし、防波堤もすべて立入禁止としています。防波堤には入らず、漁港の岸壁で釣る前に、釣りが認められているか現地の掲示で必ず確かめてください。鳥取県東部の泊漁港。",
     limitedAccess: true,
   },
   // 賀露みなと海鮮市場裏護岸
@@ -74,7 +74,7 @@ export const TOTTORI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.tottori.lg.jp/secure/125627/R801_yugyosen_tourokuuketa_minasamahe.pdf", "https://sakai-port.com/pages/26/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※鳥取港を含め、県内の防波堤はすべて立入禁止です（鳥取県）。市場裏の護岸から先の防波堤には入らないでください。護岸で釣る前にも、立入禁止の表示がないか現地で確かめてください。鳥取港に隣接する賀露みなと海鮮市場の裏手にある護岸。市場で新鮮な海産物も楽しめる観光と釣りの両立スポット。",
+    description: "※鳥取港を含め、県内の防波堤はすべて立入禁止です（鳥取県）。市場裏の護岸から先の防波堤には入らないでください。護岸で釣る前にも、立入禁止の表示がないか現地で確かめてください。鳥取港に隣接する賀露みなと海鮮市場の裏手にある護岸。",
     limitedAccess: true,
   },
   // 境水道護岸
@@ -127,7 +127,7 @@ export const TOTTORI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.tottori.lg.jp/secure/125627/R801_yugyosen_tourokuuketa_minasamahe.pdf", "https://sakai-port.com/pages/26/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※鳥取港を含め、県内の防波堤はすべて立入禁止です（鳥取県）。市場裏の護岸から先の防波堤には入らないでください。護岸で釣る前にも、立入禁止の表示がないか現地で確かめてください。賀露港の海鮮市場裏手の護岸。アジやサバのサビキ釣りが安定して好調。",
+    description: "※鳥取港を含め、県内の防波堤はすべて立入禁止です（鳥取県）。市場裏の護岸から先の防波堤には入らないでください。護岸で釣る前にも、立入禁止の表示がないか現地で確かめてください。賀露港の海鮮市場裏手の護岸。",
     limitedAccess: true,
   },
   // 境港市・夢みなと公園護岸
@@ -138,7 +138,7 @@ export const TOTTORI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.tottori.lg.jp/secure/125627/R801_yugyosen_tourokuuketa_minasamahe.pdf", "https://www.mlit.go.jp/common/001404146.pdf", "https://c.turihiroba.com/turiba1/toltutoriyumeminatokouenn.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※公園の先端の防波堤は立入禁止です。鳥取県は、県内の防波堤をすべて立入禁止としています。となりの竹内南岸壁にも制限区域があるため、柵の先には入らず、公園の護岸で釣ってください。夢みなと公園護岸はサビキのアジ、ちょい投げのキス・ハゼが狙える。",
+    description: "※公園の先端の防波堤は立入禁止です。鳥取県は、県内の防波堤をすべて立入禁止としています。となりの竹内南岸壁にも制限区域があるため、柵の先には入らず、公園の護岸で釣ってください。鳥取県境港市竹内団地にある場所です。",
     limitedAccess: true,
   },
   // 境港・昭和南公共岸壁
@@ -149,7 +149,7 @@ export const TOTTORI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/common/001404146.pdf", "https://www.pa.cgr.mlit.go.jp/pdf/hoan.pdf", "https://www.pref.tottori.lg.jp/secure/125627/R801_yugyosen_tourokuuketa_minasamahe.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※昭和南1〜4号岸壁は、立入が制限される国際埠頭施設です（国土交通省）。フェンスやゲートの中は立入禁止で、釣りはできません。入れる場所があるか、現地の表示で確かめてください。境港の主要な釣り場の一つ。サビキ釣りやちょい投げで多彩な魚種が楽しめる。",
+    description: "※昭和南1〜4号岸壁は、立入が制限される国際埠頭施設です（国土交通省）。フェンスやゲートの中は立入禁止で、釣りはできません。入れる場所があるか、現地の表示で確かめてください。鳥取県境港市大正町にある場所です。",
   },
   // 竹内工業団地護岸
   "takeuchi-kougyou-gogan-a12": {
@@ -159,7 +159,7 @@ export const TOTTORI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/common/001404146.pdf", "https://www.pa.cgr.mlit.go.jp/pdf/hoan.pdf", "https://www.pref.tottori.lg.jp/secure/125627/R801_yugyosen_tourokuuketa_minasamahe.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※竹内団地の竹内南1号岸壁は、立入が制限される国際埠頭施設です（国土交通省）。フェンスの中と防波堤は立入禁止です。工業団地の護岸で釣るときも、現地の表示を確かめてください。境港市の工業団地沿い護岸。美保湾に面し、秋のサゴシやハマチの回遊が楽しめるショアジギングの好場。",
+    description: "※竹内団地の竹内南1号岸壁は、立入が制限される国際埠頭施設です（国土交通省）。フェンスの中と防波堤は立入禁止です。工業団地の護岸で釣るときも、現地の表示を確かめてください。境港市の工業団地沿い護岸。",
     limitedAccess: true,
   },
 };

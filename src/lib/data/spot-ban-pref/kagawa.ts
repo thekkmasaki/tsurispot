@@ -12,7 +12,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.kagawa.lg.jp/takamatsukokanri/port_takamatsu/kisou2nd3rd.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※玉藻公園の前にあたるフェリー乗り場、客船乗り場まわりの岸壁と桟橋は釣り禁止です（香川県）。釣りの前に、県のページの図と現地の表示で禁止区域を必ず確かめてください。高松港玉藻公園前はチヌやメバルが通年で狙える高松中心部の釣りスポット。玉藻公園と栗林公園の間にあり、観光と釣りを同時に楽しめます。JR高松駅から徒歩約10分。",
+    description: "※玉藻公園の前にあたるフェリー乗り場、客船乗り場まわりの岸壁と桟橋は釣り禁止です（香川県）。釣りの前に、県のページの図と現地の表示で禁止区域を必ず確かめてください。JR高松駅から徒歩約10分。",
   },
   // 坂出港番の州
   "sakaide-bannosu": {
@@ -22,7 +22,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.sakaide.lg.jp/soshiki/kouwanka/sea-zone-security.html", "https://www.mlit.go.jp/common/001269523.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※番の州地区の南東側に並ぶ石油・化学会社の桟橋と岸壁は、外航船の接岸中は立入禁止です（坂出市）。工場の敷地にも入れません。番の州公園や瀬戸大橋記念公園の側は、市の図の区域に入っていません。瀬戸大橋のたもとに位置する埋立地の釣りスポット。瀬戸大橋の絶景ポイント。",
+    description: "※番の州地区の南東側に並ぶ石油・化学会社の桟橋と岸壁は、外航船の接岸中は立入禁止です（坂出市）。工場の敷地にも入れません。番の州公園や瀬戸大橋記念公園の側は、市の図の区域に入っていません。香川県坂出市番の州町10-8にある場所です。",
   },
   // 高松市サンポート高松護岸
   "takamatsu-sunport-gokan": {
@@ -42,7 +42,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.sakaide.lg.jp/soshiki/kouwanka/sea-zone-security.html", "https://www.mlit.go.jp/common/001269523.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※林田地区の北側にある林田A号岸壁と全農岸壁は、外航船の接岸中は立入禁止です（坂出市）。対象は北側の岸壁です。フェンスやゲートが閉まっている所には入らず、現地の看板で範囲を確かめてください。坂出市の林田防波堤。瀬戸大橋のたもとに位置し、橋を間近に見上げながら釣りができる。",
+    description: "※林田地区の北側にある林田A号岸壁と全農岸壁は、外航船の接岸中は立入禁止です（坂出市）。対象は北側の岸壁です。フェンスやゲートが閉まっている所には入らず、現地の看板で範囲を確かめてください。坂出市の林田防波堤。",
   },
   // 仁尾マリーナ護岸
   "nio-marina-gokan": {
@@ -64,7 +64,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.sakaide.lg.jp/soshiki/kouwanka/sea-zone-security.html", "https://www.mlit.go.jp/common/001269523.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※林田地区の北側にある林田A号岸壁と全農岸壁は、外航船の接岸中は立入禁止です（坂出市）。対象は北側の岸壁です。フェンスやゲートが閉まっている所には入らず、現地の看板で範囲を確かめてください。瀬戸大橋のたもとに位置する林田港の堤防。橋脚周辺の複雑な潮流がチヌやメバルを集め、特に冬場の落とし込み釣りで定評がある。",
+    description: "※林田地区の北側にある林田A号岸壁と全農岸壁は、外航船の接岸中は立入禁止です（坂出市）。対象は北側の岸壁です。フェンスやゲートが閉まっている所には入らず、現地の看板で範囲を確かめてください。瀬戸大橋のたもとに位置する林田港の堤防。",
   },
   // 白方漁港
   "shirakata-gyokou-kagawa": {
@@ -76,7 +76,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場案内サイト2つの記述(禁止の日付なし)。公式は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※西波止の先端は、フェンスがあり立入禁止との情報があります。公式では確認できていないため、範囲は現地の看板で確かめ、柵の先には入らないでください。坂出市の海岸沿いにある小さな漁港。瀬戸内海の穏やかな海でカレイの投げ釣りやチヌのフカセ釣りが楽しめる。",
+    description: "※西波止の先端は、フェンスがあり立入禁止との情報があります。公式では確認できていないため、範囲は現地の看板で確かめ、柵の先には入らないでください。坂出市の海岸沿いにある小さな漁港。",
   },
   // 東かがわ・引田港
   "hiketa-kou-w6": {
@@ -98,7 +98,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.kagawa.lg.jp/takamatsukokanri/port_takamatsu/kisou2nd3rd.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※サンポート高松では、フェリー乗り場、客船乗り場まわりの岸壁と桟橋が釣り禁止です（香川県）。県の図では西側の護岸は禁止区域に入っていません。竿を出す前に図と現地の表示を確かめてください。高松市の玄関口であるサンポート周辺の護岸。JR高松駅のすぐそばで圧倒的なアクセスの良さが魅力。",
+    description: "※サンポート高松では、フェリー乗り場、客船乗り場まわりの岸壁と桟橋が釣り禁止です（香川県）。県の図では西側の護岸は禁止区域に入っていません。竿を出す前に図と現地の表示を確かめてください。高松市の玄関口であるサンポート周辺の護岸。",
   },
   // 高松港朝日埠頭
   "kagawa-takamatsu-asahi-futo-bulk": {
@@ -120,7 +120,7 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "NPO法人が漁協の協力で作った手引き(2022年ごろ)と、釣り場サイトの2015年の書き込み。市や県の公式は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※漁協事務所の脇の桟橋は一般の人の立入禁止です。海岸近くの駐車場も、漁業者の作業場所のため駐車できません。奥の波止も関係者以外立入禁止との情報があるため、現地の看板で確かめてください。三豊市の荘内半島にある漁港。瀬戸内の多島美を眺めながらの釣りが格別。",
+    description: "※漁協事務所の脇の桟橋は一般の人の立入禁止です。海岸近くの駐車場も、漁業者の作業場所のため駐車できません。奥の波止も関係者以外立入禁止との情報があるため、現地の看板で確かめてください。三豊市の荘内半島にある漁港。",
   },
   // 宇多津臨海公園
   "utazu-rinkai-kouen-a11": {
@@ -152,6 +152,6 @@ export const KAGAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.city.sakaide.lg.jp/soshiki/kouwanka/sea-zone-security.html", "https://www.mlit.go.jp/common/001269523.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※林田地区の北側にある林田A号岸壁と全農岸壁は、外航船の接岸中は立入禁止です（坂出市）。対象は北側の岸壁です。フェンスやゲートが閉まっている所には入らず、現地の看板で範囲を確かめてください。坂出市の瀬戸大橋近くにある港で潮流が速い。橋脚周りにはメバルやカサゴが集まり、夜釣りのルアーで好釣果が期待できる。",
+    description: "※林田地区の北側にある林田A号岸壁と全農岸壁は、外航船の接岸中は立入禁止です（坂出市）。対象は北側の岸壁です。フェンスやゲートが閉まっている所には入らず、現地の看板で範囲を確かめてください。坂出市の瀬戸大橋近くにある港で潮流が速い。",
   },
 };

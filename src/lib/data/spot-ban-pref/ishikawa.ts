@@ -23,7 +23,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.pref.ishikawa.lg.jp/suisanka/notohantoujishin/documents/fukkyu_261214.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※地震の被害で、輪島港の防波堤は国が立入禁止としていました（2024年2月時点）。今の範囲の公表は見つかりません。防波堤には入らず、看板と工事の囲いに従ってください。能登半島北部の朝市で有名な港。",
+    description: "※地震の被害で、輪島港の防波堤は国が立入禁止としていました（2024年2月時点）。今の範囲の公表は見つかりません。防波堤には入らず、看板と工事の囲いに従ってください。石川県輪島市新橋通にある場所です。",
     limitedAccess: true,
   },
   // 七尾港
@@ -34,7 +34,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.hrr.mlit.go.jp/press/2025/3/260331notokouwan.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※七尾港では、地震の被害で護岸や野積場の一部を国が立入禁止としていました（2024年2月時点）。今の範囲の公表は見つかりません。看板と工事の囲いに従ってください。能登半島内浦の港町。穏やかな七尾湾でアジやキス、ハゼが狙える。和倉温泉に近く観光も楽しめる。",
+    description: "※七尾港では、地震の被害で護岸や野積場の一部を国が立入禁止としていました（2024年2月時点）。今の範囲の公表は見つかりません。看板と工事の囲いに従ってください。能登半島内浦の港町。和倉温泉に近く観光も楽しめる。",
   },
   // 金沢港大浜釣り護岸
   "kanazawa-ohama-fishing": {
@@ -55,7 +55,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.pref.ishikawa.lg.jp/suisanka/notohantoujishin/documents/fukkyu_261214.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※地震の被害で、マリンタウン横の波除堤など輪島港の防波堤は、国が立入禁止としていました（2024年2月時点）。今の範囲の公表は見つかりません。防波堤には入らず、看板と工事の囲いに従ってください。朝市で有名な輪島の港。",
+    description: "※地震の被害で、マリンタウン横の波除堤など輪島港の防波堤は、国が立入禁止としていました（2024年2月時点）。今の範囲の公表は見つかりません。防波堤には入らず、看板と工事の囲いに従ってください。石川県輪島市マリンタウンにある場所です。",
     limitedAccess: true,
   },
   // 七尾港矢田新埠頭
@@ -96,7 +96,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.hrr.mlit.go.jp/press/2025/3/260331notokouwan.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※飯田港の防波堤や護岸の多くは、地震の被害で国が立入禁止としていました（2024年2月時点）。岸壁の復旧工事も残っています。防波堤には入らず、看板と工事の囲いに従ってください。日本海と富山湾の潮がぶつかる好漁場で、マダイやイナダの回遊が期待できる。奥能登の秘境感を味わえる。",
+    description: "※飯田港の防波堤や護岸の多くは、地震の被害で国が立入禁止としていました（2024年2月時点）。岸壁の復旧工事も残っています。防波堤には入らず、看板と工事の囲いに従ってください。奥能登の秘境感を味わえる。",
     limitedAccess: true,
   },
   // 七尾港 府中埠頭
@@ -128,7 +128,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.pref.ishikawa.lg.jp/suisanka/notohantoujishin/documents/fukkyu_261214.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※宇出津港の防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。物揚場の復旧工事も続いています。防波堤には入らず、看板と工事の囲いに従ってください。能登町の中心港で、キリコ祭りの舞台。七尾湾に面した穏やかな港で、アジやクロダイが楽しめる。周辺の磯場ではメジナも狙える好漁場。",
+    description: "※宇出津港の防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。物揚場の復旧工事も続いています。防波堤には入らず、看板と工事の囲いに従ってください。能登町の中心港で、キリコ祭りの舞台。七尾湾に面した穏やかな港で、アジやクロダイが楽しめる。",
     limitedAccess: true,
   },
   // 能登・小木港
@@ -139,7 +139,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.pref.ishikawa.lg.jp/suisanka/notohantoujishin/documents/fukkyu_261214.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※小木港の防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。復旧工事も続いています。防波堤には入らず、看板と工事の囲いに従ってください。能登町のイカ釣り基地として有名な港。イカの駅も近い。",
+    description: "※小木港の防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。復旧工事も続いています。防波堤には入らず、看板と工事の囲いに従ってください。イカの駅も近い。",
     limitedAccess: true,
   },
   // 能登・九十九湾
@@ -150,7 +150,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.pref.ishikawa.lg.jp/suisanka/notohantoujishin/documents/fukkyu_261214.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※九十九湾の越坂防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。物揚場の復旧工事も続いています。防波堤と工事の区域には入らないでください。能登町にあるリアス式海岸の入り江。日本百景に数えられる美しい湾で、穏やかな海面からアジやクロダイが狙える。グラスボートでも有名。",
+    description: "※九十九湾の越坂防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。物揚場の復旧工事も続いています。防波堤と工事の区域には入らないでください。能登町にあるリアス式海岸の入り江。",
     limitedAccess: true,
   },
   // 羽咋・滝港
@@ -171,7 +171,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://takikou.marina.projectdo.jp/rules.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※滝港マリーナの中は釣り禁止です（マリーナの利用のきまり）。マリーナの外で釣る場合も、立入禁止の看板や工事の囲いがないかを現地で確かめてください。志賀町の能登半島外浦に面した小港。外海の潮通しが良くキジハタの実績が高い。テトラ帯ではカサゴやメバルも安定して釣れる。",
+    description: "※滝港マリーナの中は釣り禁止です（マリーナの利用のきまり）。マリーナの外で釣る場合も、立入禁止の看板や工事の囲いがないかを現地で確かめてください。志賀町の能登半島外浦に面した小港。",
   },
   // 門前・黒島漁港
   "monzen-kuroshima-gyokou-a11": {
@@ -191,7 +191,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.ishikawa.lg.jp/kanazawakouwan/p04a.html", "https://www.pref.ishikawa.lg.jp/kanazawakouwan/p01c.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※金石西防波堤を含む金沢港の防波堤は立入禁止です（石川県）。防波堤には入らず、港の中でも立入禁止の看板や漁の作業の場所を避けてください。金沢市内からアクセスしやすい港で、アジのサビキ釣りやシーバスのルアーが楽しめる。",
+    description: "※金石西防波堤を含む金沢港の防波堤は立入禁止です（石川県）。防波堤には入らず、港の中でも立入禁止の看板や漁の作業の場所を避けてください。石川県金沢市金石新町にある場所です。",
     limitedAccess: true,
   },
   // 輪島・舳倉島航路堤防
@@ -202,7 +202,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/kowan/content/001721724.pdf", "https://www.pref.ishikawa.lg.jp/suisanka/notohantoujishin/documents/fukkyu_261214.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※輪島港の防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。解除の公表は見つかっていません。防波堤には入らないでください。輪島港の舳倉島航路発着場周辺にある大型防波堤。外海に面しており、9月〜1月はルアーで狙うブリの青物シーズンが本番を迎える。4月〜10月は投げ釣りでマダイの実績もあり、いずれも朝マヅメが勝負どころ。料金は無料で、輪島港内に駐車場があるほかトイレ・コンビニも近く設備面は良好。のと里山海道穴水ICから車で約30分。足場の広い堤防で、大物狙いと数釣りの両方が楽しめる中級者向けポイント。",
+    description: "※輪島港の防波堤は、地震の被害で国が立入禁止としていました（2024年2月時点）。解除の公表は見つかっていません。防波堤には入らないでください。料金は無料で、輪島港内に駐車場があるほかトイレ・コンビニも近く設備面は良好。のと里山海道穴水ICから車で約30分。",
     limitedAccess: true,
   },
   // 金沢港大野からくり記念館前

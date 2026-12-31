@@ -12,7 +12,7 @@ export const KYOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.kyoto.jp/kowanji/1214971968610.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※舞鶴西港の第2〜第4ふ頭と喜多ふ頭の制限区域は立入禁止です（京都府）。柵やゲートの中には入らず、それ以外の岸壁でも立入禁止の表示がないか確かめてください。舞鶴湾西側の港。海上自衛隊の基地がある港町でアジやキスが好調。赤れんが倉庫群の観光と合わせて楽しめる。",
+    description: "※舞鶴西港の第2〜第4ふ頭と喜多ふ頭の制限区域は立入禁止です（京都府）。柵やゲートの中には入らず、それ以外の岸壁でも立入禁止の表示がないか確かめてください。舞鶴湾西側の港。赤れんが倉庫群の観光と合わせて楽しめる。",
   },
   // 宮津港
   "miyazu-port": {
@@ -24,7 +24,7 @@ export const KYOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りブログ2つ（2022年12月と2026年2月の現地の記述）の情報です。看板の設置者は分からず、京都府や宮津市の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※宮津港の「ととまーと」周辺の岸壁と防波堤は、立入禁止の表示があるとの情報があります（公式の公表は未確認）。鎖や看板の先には入らず、範囲は現地で確かめてください。天橋立の玄関口・宮津市の中心港。日本海に面した大きな港で、アジ・サバのサビキ釣りが安定。",
+    description: "※宮津港の「ととまーと」周辺の岸壁と防波堤は、立入禁止の表示があるとの情報があります（公式の公表は未確認）。鎖や看板の先には入らず、範囲は現地で確かめてください。天橋立の玄関口・宮津市の中心港。",
     limitedAccess: true,
   },
   // 湊漁港
@@ -55,7 +55,7 @@ export const KYOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.kyoto.jp/suiji/isoasobirule.html", "https://www.pref.kyoto.jp/suiji/documents/mitsuryou.pdf", "https://www.ryoutan.co.jp/fishing/2025/03/97422/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※久美浜湾の湾口は魚釣りが全面禁止です（京都府）。湾内も、一般の釣りは禁止との情報があります（地元紙）。岸からは竿を出さず、釣りたいときは筏の営業者や漁協に確かめてください。久美浜湾に面した穏やかな漁港。湾内はハゼやチヌが手堅く、外海側に出ればアジの回遊も見込めるバランスの良い釣り場。",
+    description: "※久美浜湾の湾口は魚釣りが全面禁止です（京都府）。湾内も、一般の釣りは禁止との情報があります（地元紙）。岸からは竿を出さず、釣りたいときは筏の営業者や漁協に確かめてください。久美浜湾に面した穏やかな漁港。",
   },
   // 島陰漁港
   "shimakage-gyokou-a12": {
@@ -79,7 +79,7 @@ export const KYOTO_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣り場案内サイト（2023年8月の記述）と釣りブログ（2023年1月更新）の情報です。宮津市の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※獅子の港（獅子矢原漁港）は釣り禁止で、入口が閉じられているとの情報があります（公式の公表は未確認）。範囲は現地の看板で確かめ、フェンスの中には入らないでください。",
+    description: "※獅子の港（獅子矢原漁港）は釣り禁止で、入口が閉じられているとの情報があります（公式の公表は未確認）。範囲は現地の看板で確かめ、フェンスの中には入らないでください。京都府宮津市獅子にある場所です。",
   },
   // 新井崎漁港
   "niizaki-gyoko": {

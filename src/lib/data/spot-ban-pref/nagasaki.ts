@@ -22,7 +22,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.nagasaki.jp/doc/39451.html", "https://www.pref.nagasaki.jp/fs/4/2/1/0/5/_/gounoura1.pdf", "https://www.city.iki.nagasaki.jp/soshiki/suisanka/6850.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※郷ノ浦港の大型船用の岸壁（水深7.5m）は、関係者以外立入禁止の制限区域です。フェンスの中には入らないでください。壱岐では4〜6月、アオリイカ釣りを控えるよう市が呼びかけています。玄界灘に浮かぶ壱岐島の中心港。日本遺産の島で釣りを楽しめる。",
+    description: "※郷ノ浦港の大型船用の岸壁（水深7.5m）は、関係者以外立入禁止の制限区域です。フェンスの中には入らないでください。壱岐では4〜6月、アオリイカ釣りを控えるよう市が呼びかけています。玄界灘に浮かぶ壱岐島の中心港。",
     limitedAccess: true,
   },
   // 対馬・厳原港
@@ -33,7 +33,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.nagasaki.jp/doc/39451.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※厳原港の1号・3号・4号岸壁は、関係者以外立入禁止の制限区域です。フェンスやゲートの中には入らず、ほかの岸壁や防波堤でも現地の表示を確かめてください。対馬市厳原の主要港。韓国が近い国境の島で、対馬海流の影響で多彩な魚種が釣れる。大型のマダイやヒラマサの実績が高い。",
+    description: "※厳原港の1号・3号・4号岸壁は、関係者以外立入禁止の制限区域です。フェンスやゲートの中には入らず、ほかの岸壁や防波堤でも現地の表示を確かめてください。対馬市厳原の主要港。",
   },
   // 長崎港・水辺の森公園
   "nagasaki-mizubenomori-w6": {
@@ -43,7 +43,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.nagasaki.jp/doc/39451.html", "https://www.pref.nagasaki.jp/fs/8/1/2/_/________.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※水辺の森公園の隣にある出島岸壁は、関係者以外立入禁止の制限区域です。公園の岸で釣りができるかは公式ページに記載がないので、竿を出す前に公園の管理事務所か現地の表示で確かめてください。長崎港に隣接する水辺の森公園。市街地から徒歩圏内で、護岸からのサビキ釣りやアジングが楽しめるシティフィッシングスポット。",
+    description: "※水辺の森公園の隣にある出島岸壁は、関係者以外立入禁止の制限区域です。公園の岸で釣りができるかは公式ページに記載がないので、竿を出す前に公園の管理事務所か現地の表示で確かめてください。長崎港に隣接する水辺の森公園。",
   },
   // 壱岐・郷ノ浦港
   "iki-gounoura-w6": {
@@ -66,7 +66,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件（1件は2024年9月更新、もう1件は日付なし）の情報。漁港を管理する長崎県の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※新長崎漁港の魚市場の周辺と、三重漁港の南側の波止は、立入禁止と釣りサイトが伝えています。看板や柵の先には入らず、竿を出す前に現地の表示を確かめてください。三重漁港はメジナ・クロダイのウキフカセとエギングが盛んな長崎の漁港。長崎市西海岸の三重地区にあり外海に面して魚種が豊富。",
+    description: "※新長崎漁港の魚市場の周辺と、三重漁港の南側の波止は、立入禁止と釣りサイトが伝えています。看板や柵の先には入らず、竿を出す前に現地の表示を確かめてください。長崎市西海岸の三重地区にあり外海に面して魚種が豊富。",
   },
   // 五島・福江港
   "fukue-kou-w6": {
@@ -146,7 +146,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.nagasaki.jp/doc/39451.html", "https://www.pref.nagasaki.jp/fs/1/2/5/5/2/_/____________________________.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※福江港ターミナルの隣にある大波止岸壁の一部は、関係者以外立入禁止の制限区域です。岸壁で竿を出す前に、制限区域の外かどうかを現地の表示で確かめてください。五島列島・福江島の玄関口。離島のゆったりとした雰囲気で釣りが満喫できる。",
+    description: "※福江港ターミナルの隣にある大波止岸壁の一部は、関係者以外立入禁止の制限区域です。岸壁で竿を出す前に、制限区域の外かどうかを現地の表示で確かめてください。五島列島・福江島の玄関口。",
   },
   // 佐世保・相浦港
   "sasebo-ainoura-kou-s8": {
@@ -166,7 +166,7 @@ export const NAGASAKI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.nagasaki.jp/doc/39451.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※比田勝港の国際ふ頭の岸壁（B）は、関係者以外立入禁止の制限区域です。フェンスやゲートの中には入らず、ほかの岸壁や防波堤でも現地の表示を確かめてください。対馬北端の比田勝港。対馬海峡の豊かな潮流が大型のイカや青物を運んでくる。",
+    description: "※比田勝港の国際ふ頭の岸壁（B）は、関係者以外立入禁止の制限区域です。フェンスやゲートの中には入らず、ほかの岸壁や防波堤でも現地の表示を確かめてください。対馬北端の比田勝港。",
   },
   // 平戸・前津吉港
   "nagasaki-hirado-maetsuyoshi-bulk": {

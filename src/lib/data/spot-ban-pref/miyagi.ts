@@ -44,7 +44,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト1つの、現地の立て看板を見たとする記述です（2025年12月1日更新）。七ヶ浜町・観光協会の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。七ヶ浜町にある遠浅の砂浜で、夏場のキス釣りが有名。投げ釣りで数釣りが楽しめます。サーフフィッシングでヒラメも狙える中級者向けポイント。",
+    description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。宮城県七ヶ浜町花渕浜長須賀にある場所です。",
   },
   // 石巻漁港
   "ishinomaki-gyoko": {
@@ -56,7 +56,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（2024年5月の現地情報と、2021年10月ごろの情報）。宮城県・石巻市の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※石巻漁港は、堤防の先や西港の防波堤、魚市場の前が立入禁止・釣り不可との情報があります（公式の公表は未確認）。柵や看板のある所には入らず、開いている岸壁でも作業の邪魔をしないでください。晩秋から春はブラクリのアイナメ、夜のワームでクロソイ、投げ釣りのカレイと根魚・底物に主役が替わる。石巻駅から車約10分・石巻港ICから約5分で、無料駐車場とトイレを備え、近隣にコンビニ・釣具店もそろう。",
+    description: "※石巻漁港は、堤防の先や西港の防波堤、魚市場の前が立入禁止・釣り不可との情報があります（公式の公表は未確認）。柵や看板のある所には入らず、開いている岸壁でも作業の邪魔をしないでください。石巻駅から車約10分・石巻港ICから約5分で、無料駐車場とトイレを備え、近隣にコンビニ・釣具店もそろう。",
     limitedAccess: true,
   },
   // 気仙沼港
@@ -69,7 +69,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つの記述です（2025年12月更新ほか）。気仙沼市・宮城県の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※気仙沼魚市場の周りと荷役中の岸壁は、関係者以外立入禁止との情報があります（公式の公表は未確認）。看板のある所には入らず、開いている岸壁でも船と作業を優先してください。宮城県気仙沼市の主要港で、10〜3月は投げ釣りでカレイ、9〜12月の朝マヅメはブラクリでアイナメ、7〜11月はちょい投げでハゼ、7〜9月はサビキでサバ・イワシが狙えます。",
+    description: "※気仙沼魚市場の周りと荷役中の岸壁は、関係者以外立入禁止との情報があります（公式の公表は未確認）。看板のある所には入らず、開いている岸壁でも船と作業を優先してください。宮城県気仙沼市大浦260-8にある場所です。",
   },
   // 女川港
   "onagawa-port": {
@@ -81,7 +81,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（2024年3月の現地情報ほか）。船会社にも同じ趣旨の案内がありますが、ページが開けず本文は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※女川港の観光桟橋・船着き場は釣り禁止との情報があります。桟橋では竿を出さないでください。町は、ごみや迷惑行為が続けば漁港内の釣りを制限することがあるとしています。女川港はカレイ・アイナメの投げ釣りと根魚が釣れる三陸の釣りポイント。リアス海岸で水深があり、復興後に整備された岸壁は足場も良い。クロソイ・メバル・カサゴのロックフィッシュも通年で楽しめる。駅前に無料駐車場がありアクセスも良好。",
+    description: "※女川港の観光桟橋・船着き場は釣り禁止との情報があります。桟橋では竿を出さないでください。町は、ごみや迷惑行為が続けば漁港内の釣りを制限することがあるとしています。リアス海岸で水深があり、復興後に整備された岸壁は足場も良い。クロソイ・メバル・カサゴのロックフィッシュも通年で楽しめる。駅前に無料駐車場がありアクセスも良好。",
     limitedAccess: true,
   },
   // 松島湾内
@@ -92,7 +92,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※松島海岸の桟橋・岸壁など仙台塩釜港（松島港区）の中は釣り禁止です（宮城県）。港の区域の外でも、現地の看板と養殖施設に注意し、分からないときは釣りを控えてください。日本三景・松島の湾内釣りスポット。穏やかな内湾でハゼやカレイが安定して釣れ、観光遊覧船と組み合わせた釣り旅が楽しめる。",
+    description: "※松島海岸の桟橋・岸壁など仙台塩釜港（松島港区）の中は釣り禁止です（宮城県）。港の区域の外でも、現地の看板と養殖施設に注意し、分からないときは釣りを控えてください。宮城県松島町松島町内にある場所です。",
     limitedAccess: true,
   },
   // 七ヶ浜町湊浜
@@ -103,7 +103,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/senndaikoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※湊浜の海岸は仙台塩釜港（仙台港区）の区域に入り、県は港の中を釣り禁止としています。浜で竿を出してよいかは、現地の看板か県の仙台塩釜港湾事務所で確かめてください。仙台市近郊の七ヶ浜町にあるサーフスポット。キスの投げ釣りも好調。",
+    description: "※湊浜の海岸は仙台塩釜港（仙台港区）の区域に入り、県は港の中を釣り禁止としています。浜で竿を出してよいかは、現地の看板か県の仙台塩釜港湾事務所で確かめてください。仙台市近郊の七ヶ浜町にあるサーフスポット。",
     limitedAccess: true,
   },
   // 鳥の海（荒浜漁港）
@@ -160,7 +160,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト1つの、現地の立て看板を見たとする記述です（2025年12月1日更新）。七ヶ浜町・観光協会の公式ページでは確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。七ヶ浜町の砂浜海岸。投げ釣りでカレイやキスが狙え、サーフィンスポットとしても知られる。",
+    description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。七ヶ浜町の砂浜海岸。",
   },
   // 亘理荒浜漁港
   "watari-arahama-gyokou6": {
@@ -170,7 +170,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.town.watari.miyagi.jp/work/detail.php?content=1221"],
       confirmedAt: CONFIRMED,
     },
-    description: "※荒浜漁港の北側・西側の岸壁とフィッシャリーナの一帯は、関係者以外立入禁止です（亘理町）。釣りをするなら、区域の外にある東側の釣りデッキで、現地の看板に従ってください。阿武隈川河口に近い亘理町の漁港。はらこ飯で有名な鮭の街で秋にはサケの遡上が見られる。",
+    description: "※荒浜漁港の北側・西側の岸壁とフィッシャリーナの一帯は、関係者以外立入禁止です（亘理町）。釣りをするなら、区域の外にある東側の釣りデッキで、現地の看板に従ってください。阿武隈川河口に近い亘理町の漁港。",
   },
   // 渡波漁港
   "watanoha-gyokou6": {
@@ -193,7 +193,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※代ヶ崎の港と防波堤・護岸は仙台塩釜港の中で、釣り禁止です（宮城県）。磯で釣る前に、港の区域の外かどうかを現地の看板で確かめてください。七ヶ浜町東部の磯場。松島湾の入口に位置し潮通しが良い。メバルやアイナメの根魚釣りが楽しめるポイントで夕マヅメが特に有望。",
+    description: "※代ヶ崎の港と防波堤・護岸は仙台塩釜港の中で、釣り禁止です（宮城県）。磯で釣る前に、港の区域の外かどうかを現地の看板で確かめてください。七ヶ浜町東部の磯場。松島湾の入口に位置し潮通しが良い。",
     limitedAccess: true,
   },
   // 蛤浜
@@ -217,7 +217,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※松島海岸の桟橋・岸壁・港の護岸は仙台塩釜港（松島港区）の中で、釣り禁止です（宮城県）。磯に出る前に、港の区域の外かどうかと現地の看板を確かめてください。日本三景・松島の島々を望む磯場。観光客の多いエリアだが、岩場でのハゼやメバル釣りが楽しめる。特に冬のメバリングはシーンの美しさと合わせて格別。",
+    description: "※松島海岸の桟橋・岸壁・港の護岸は仙台塩釜港（松島港区）の中で、釣り禁止です（宮城県）。磯に出る前に、港の区域の外かどうかと現地の看板を確かめてください。日本三景・松島の島々を望む磯場。",
   },
   // 仙台新港サーフ
   "sendai-shinkou-surf-e8": {
@@ -227,7 +227,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/senndaikoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※サーフの北側の南防波堤・向洋ふ頭は仙台塩釜港の施設で、立入禁止・釣り禁止です（宮城県）。砂浜でも港に近い側は避け、現地の看板に従ってください。仙台港の南側に広がる広大なサーフで、ヒラメ・マゴチのフラットフィッシュ狙いで全国的に有名。秋のシーズンには県外からも多くのアングラーが訪れる。",
+    description: "※サーフの北側の南防波堤・向洋ふ頭は仙台塩釜港の施設で、立入禁止・釣り禁止です（宮城県）。砂浜でも港に近い側は避け、現地の看板に従ってください。宮城県仙台市宮城野区港にある場所です。",
   },
   // 菖蒲田海水浴場周辺
   "shobutahama-beach-a10": {
@@ -249,7 +249,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※松島海岸から高城川の河口近くまでの港（松島港区）の中は釣り禁止です（宮城県）。養殖いかだの周りでも竿を出さず、現地の看板を確かめてください。松島湾の奥深い水域。カキ養殖のいかだ周りでハゼが大量に釣れる。秋のハゼ釣りシーズンは数釣り天国。",
+    description: "※松島海岸から高城川の河口近くまでの港（松島港区）の中は釣り禁止です（宮城県）。養殖いかだの周りでも竿を出さず、現地の看板を確かめてください。松島湾の奥深い水域。",
   },
   // 名取川河口サーフ
   "natorigawa-surf-a10": {
@@ -339,7 +339,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.town.watari.miyagi.jp/work/detail.php?content=1221", "https://uosoku.com/home/touhoku/miyagi/torinoumi/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※荒浜漁港の北側・西側の岸壁とフィッシャリーナの一帯は立入禁止です（亘理町）。導流堤の先端も立入禁止との情報があります。東側の釣りデッキなど、看板で入れると分かる所だけで釣ってください。阿武隈川河口に近い荒浜港の南堤防。カレイの投げ釣りとハゼのちょい投げが好調。",
+    description: "※荒浜漁港の北側・西側の岸壁とフィッシャリーナの一帯は立入禁止です（亘理町）。導流堤の先端も立入禁止との情報があります。東側の釣りデッキなど、看板で入れると分かる所だけで釣ってください。阿武隈川河口に近い荒浜港の南堤防。",
     limitedAccess: true,
   },
   // 女川港桟橋公園
@@ -389,7 +389,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（2025年12月の情報と更新）。宮城県・石巻市の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※渡波漁港は、佐須側の堤防が封鎖されて立入禁止、港内も工事で入れない所が多いとの情報があります（公式の公表は未確認）。柵や看板のある所には入らないでください。渡波漁港の外堤防は石巻湾に面し潮通し良好。サバやアジの回遊時は数釣りが期待できる。",
+    description: "※渡波漁港は、佐須側の堤防が封鎖されて立入禁止、港内も工事で入れない所が多いとの情報があります（公式の公表は未確認）。柵や看板のある所には入らないでください。渡波漁港の外堤防は石巻湾に面し潮通し良好。",
     limitedAccess: true,
   },
   // 松島町磯崎漁港
@@ -423,7 +423,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.miyagi.jp/soshiki/sdsgkown/fishing.html", "https://www.pref.miyagi.jp/documents/36159/shiogamakoukukannnaizu.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※花渕崎の北側にある小浜港・花渕港と防波堤は仙台塩釜港の中で、釣り禁止・立入禁止です（宮城県）。港や防波堤からは竿を出さず、磯でも現地の看板に従ってください。七ヶ浜の花渕崎は仙台塩釜エリア随一の磯釣りスポット。メバルやアイナメの型物が出る。",
+    description: "※花渕崎の北側にある小浜港・花渕港と防波堤は仙台塩釜港の中で、釣り禁止・立入禁止です（宮城県）。港や防波堤からは竿を出さず、磯でも現地の看板に従ってください。メバルやアイナメの型物が出る。",
     limitedAccess: true,
   },
   // 志津川漁港

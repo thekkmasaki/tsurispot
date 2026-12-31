@@ -14,7 +14,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "町が公表した調査の報告書（2021年3月）に載った観光協会の話と、釣りサイトの情報です。漁協や県が自分で出した案内は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※師崎港での釣りは漁協が禁止しているとの記載が、町の報告書にあります。堤防・船の乗り場・師崎新港も立入禁止や釣り禁止とされるので、行く前に必ず確かめてください。潮通しが良く、アジやサバの回遊が豊富。",
+    description: "※師崎港での釣りは漁協が禁止しているとの記載が、町の報告書にあります。堤防・船の乗り場・師崎新港も立入禁止や釣り禁止とされるので、行く前に必ず確かめてください。愛知県南知多町師崎林崎にある場所です。",
     limitedAccess: true,
   },
   // 三河湾蒲郡港
@@ -25,7 +25,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/mikawa-komu/0000036199.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※蒲郡ふ頭3〜11号と浜町ふ頭1・2号の岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣ってよい場所か、看板で確かめてください。三河湾に面した蒲郡の港。穏やかな湾内でハゼやキスが狙える。竹島水族館やラグーナテンボスが近い。",
+    description: "※蒲郡ふ頭3〜11号と浜町ふ頭1・2号の岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣ってよい場所か、看板で確かめてください。三河湾に面した蒲郡の港。竹島水族館やラグーナテンボスが近い。",
   },
   // 名古屋港9号地堤防
   "nagoya-9gochi-teibo": {
@@ -37,7 +37,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3件（2023年11月、2026年9月更新、2026年10月）。名古屋港管理組合の公式の告知は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※南と東の堤防は立入禁止、9号地の全体が立入禁止との情報もあります。岸壁の多くは企業の敷地です。看板やフェンスの先には入らず、ほかの釣り場を選んでください。名古屋港9号地堤防はクロダイ・シーバスが狙える釣り場。名古屋港屈指の広い岸壁で、ヘチ釣りやウキフカセのクロダイ、ルアーのシーバスが高確率で狙える。サビキのアジ、夜のぶっこみ釣りでアナゴも。",
+    description: "※南と東の堤防は立入禁止、9号地の全体が立入禁止との情報もあります。岸壁の多くは企業の敷地です。看板やフェンスの先には入らず、ほかの釣り場を選んでください。愛知県名古屋市港区潮見町にある場所です。",
     limitedAccess: true,
   },
   // 名古屋港ガーデンふ頭護岸
@@ -48,7 +48,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.port-of-nagoya.jp/shokai/hoan/hoantaisaku/index.html", "https://www.port-of-nagoya.jp/_res/projects/default_project/_page_/001/001/140/nagoyako-seigenkuiki202504.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※ガーデンふ頭のW3岸壁は制限区域で、関係者以外立入禁止です。ほかの護岸で釣りをしてよいかは公式に書かれていないので、現地の看板を必ず確かめてください。名古屋港水族館に隣接した護岸釣り場。アジやサバを中心に、冬季はカレイやハゼも狙える。観光と釣りを組み合わせた一日が過ごせる。",
+    description: "※ガーデンふ頭のW3岸壁は制限区域で、関係者以外立入禁止です。ほかの護岸で釣りをしてよいかは公式に書かれていないので、現地の看板を必ず確かめてください。愛知県名古屋市港区港町1 ガーデンふ頭にある場所です。",
   },
   // 師崎港堤防
   "morozaki-ko-teibo": {
@@ -95,7 +95,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html", "https://fishing-you.com/point-map/pointmap-aichi/taketoyo"],
       confirmedAt: CONFIRMED,
     },
-    description: "※となりの武豊北ふ頭の岸壁は関係者以外立入禁止です。緑地の南の端も、フェンスの先は立入禁止との情報があります。釣りは緑地の開放された護岸に限ってください。武豊緑地護岸は衣浦港のタチウオ・サビキ釣り場。秋の8〜11月はタチウオのテンヤ・ワインドが本命で、5〜10月はアジのサビキ、4〜10月はクロダイのヘチ釣りも楽しめる。JR武豊線武豊駅から徒歩約20分、無料の武豊緑地駐車場とトイレがあり、コンビニも近く夜釣りの拠点にしやすい。",
+    description: "※となりの武豊北ふ頭の岸壁は関係者以外立入禁止です。緑地の南の端も、フェンスの先は立入禁止との情報があります。釣りは緑地の開放された護岸に限ってください。愛知県武豊町五号地にある場所です。",
   },
   // 衣浦港堤防
   "kinuura-ko-teibo": {
@@ -105,7 +105,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※半田市11号地の中央西ふ頭などの岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣りは、開放された緑地や護岸に限ってください。碧南市と半田市の境に位置する衣浦港。深い湾奥の岸壁でクロダイのヘチ釣りが有名。",
+    description: "※半田市11号地の中央西ふ頭などの岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣りは、開放された緑地や護岸に限ってください。碧南市と半田市の境に位置する衣浦港。",
   },
   // 吉良サンライズパーク護岸
   "kira-sunrise-park": {
@@ -125,7 +125,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※中央西ふ頭と亀崎ふ頭の岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣りは、開放された場所か看板で確かめてからにしてください。知多半島東岸の半田港。衣浦湾に面した比較的穏やかな港で、ハゼやセイゴが年間を通して狙える。",
+    description: "※中央西ふ頭と亀崎ふ頭の岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣りは、開放された場所か看板で確かめてからにしてください。知多半島東岸の半田港。",
   },
   // 一色漁港堤防
   "isshiki-gyoko-teibo": {
@@ -162,7 +162,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3件（2023年11月、2026年9月更新、2026年10月）。名古屋港管理組合の公式の告知は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※南と東の堤防は立入禁止、9号地の全体が立入禁止との情報もあります。岸壁の多くは企業の敷地です。看板やフェンスの先には入らず、ほかの釣り場を選んでください。大型船が行き交う名古屋港内の護岸です。壁際を探るヘチ釣りのクロダイ、通年狙えるルアーのシーバス、8月から11月のテンヤとワインドのタチウオが三本柱で、サヨリやマダコ、サワラを含め11魚種を掲載しています。夜が最も有望な時間帯で、地下鉄名港線築地口駅から徒歩約15分、名古屋高速港明ICから約5分と市街地から通いやすい立地。コンビニと釣具店は近いもののトイレはなく、駐車は周辺の路肩スペースになるためマナーを守る必要があります。大型船の往来と夜間の足元にも注意してください。",
+    description: "※南と東の堤防は立入禁止、9号地の全体が立入禁止との情報もあります。岸壁の多くは企業の敷地です。看板やフェンスの先には入らず、ほかの釣り場を選んでください。夜が最も有望な時間帯で、地下鉄名港線築地口駅から徒歩約15分、名古屋高速港明ICから約5分と市街地から通いやすい立地。コンビニと釣具店は近いもののトイレはなく、駐車は周辺の路肩スペースになるためマナーを守る必要があります。",
     limitedAccess: true,
   },
   // 赤羽根港堤防
@@ -221,7 +221,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://rinku-beach.jp/rules", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=195", "https://hama-angler.com/archives/34638"],
       confirmedAt: CONFIRMED,
     },
-    description: "※りんくうビーチの海水浴場の中は魚釣り禁止です。釣りは釣り護岸だけでし、空港の連絡橋に向けて投げないでください。柵や立入禁止の表示の先には入らないでください。中部国際空港セントレア対岸のりんくうエリア。護岸からのサビキ釣りでアジ・サバが好調。投げ釣りでハゼやキスも狙える。",
+    description: "※りんくうビーチの海水浴場の中は魚釣り禁止です。釣りは釣り護岸だけでし、空港の連絡橋に向けて投げないでください。柵や立入禁止の表示の先には入らないでください。中部国際空港セントレア対岸のりんくうエリア。",
     limitedAccess: true,
   },
   // 半田港
@@ -232,7 +232,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※中央西ふ頭と亀崎ふ頭の岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣りは、開放された場所か看板で確かめてからにしてください。知多半島東岸に位置する穏やかな港。ハゼやセイゴが年間を通じて狙え、秋にはサヨリの群れも入る好釣り場。",
+    description: "※中央西ふ頭と亀崎ふ頭の岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣りは、開放された場所か看板で確かめてからにしてください。知多半島東岸に位置する穏やかな港。",
   },
   // 名古屋港9号地
   "nagoyako-9gouchi": {
@@ -244,7 +244,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3件（2023年11月、2026年9月更新、2026年10月）。名古屋港管理組合の公式の告知は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※南と東の堤防は立入禁止、9号地の全体が立入禁止との情報もあります。岸壁の多くは企業の敷地です。看板やフェンスの先には入らず、ほかの釣り場を選んでください。名古屋港9号地は名古屋市港区の岸壁釣り場です。3〜12月は夜のルアーでシーバス、4〜11月は夕マヅメのルアーでクロダイが本命。8〜11月は夜のテンヤでタチウオ、7〜11月は日中のちょい投げでハゼが釣れます。周辺に無料の駐車スペースとコンビニがありますがトイレはありません。工業港のため大型船の往来と夜間の足元に注意。あおなみ線稲永駅から徒歩約15分です。",
+    description: "※南と東の堤防は立入禁止、9号地の全体が立入禁止との情報もあります。岸壁の多くは企業の敷地です。看板やフェンスの先には入らず、ほかの釣り場を選んでください。周辺に無料の駐車スペースとコンビニがありますがトイレはありません。あおなみ線稲永駅から徒歩約15分です。",
     limitedAccess: true,
   },
   // 亀崎港
@@ -255,7 +255,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※亀崎ふ頭1〜3号岸壁（潮干町）は、関係者以外立入禁止です。ふ頭には入らず、釣りは亀崎海浜緑地のまわりなど、開放された場所に限ってください。11〜4月はメバリングでメバル、7〜11月はちょい投げでハゼと、季節に応じたターゲットも楽しめます。夕マヅメや夜の時間帯が特に好調です。",
+    description: "※亀崎ふ頭1〜3号岸壁（潮干町）は、関係者以外立入禁止です。ふ頭には入らず、釣りは亀崎海浜緑地のまわりなど、開放された場所に限ってください。愛知県半田市亀崎町にある場所です。",
   },
   // 武豊港緑地
   "taketoyo-kou-ryokuchi": {
@@ -265,7 +265,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html", "https://fishing-you.com/point-map/pointmap-aichi/taketoyo"],
       confirmedAt: CONFIRMED,
     },
-    description: "※となりの武豊北ふ頭の岸壁は関係者以外立入禁止です。緑地の南の端も、フェンスの先は立入禁止との情報があります。釣りは緑地の開放された護岸に限ってください。武豊港緑地はアジ・イワシのサビキが手堅い釣り場。サビキ釣りでアジやイワシが手堅く釣れ、夏はキスのちょい投げ、夜はスズキのルアーも楽しめる。無料の駐車場も完備。",
+    description: "※となりの武豊北ふ頭の岸壁は関係者以外立入禁止です。緑地の南の端も、フェンスの先は立入禁止との情報があります。釣りは緑地の開放された護岸に限ってください。無料の駐車場も完備。",
   },
   // 西浦港
   "nishiura-kou": {
@@ -301,7 +301,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "現地のフェンスを伝えるブログ2件（2025年12月）と釣りサイト1件（2026年11月確認）。愛知県のページでは確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※西と東の堤防は立入禁止で、2025年12月にフェンスができたとの情報があります。港内も関係者以外立入禁止とされるので、釣りの場所は港の外の海岸にしてください。太平洋に直面する渥美半島南岸の港。サーフが近く、キス・ヒラメの実績が高い。港内ではサビキでアジも狙える。",
+    description: "※西と東の堤防は立入禁止で、2025年12月にフェンスができたとの情報があります。港内も関係者以外立入禁止とされるので、釣りの場所は港の外の海岸にしてください。太平洋に直面する渥美半島南岸の港。",
     limitedAccess: true,
   },
   // 名古屋港潮見埠頭
@@ -314,7 +314,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3件（2023年11月、2026年9月更新、2026年10月）。名古屋港管理組合の公式の告知は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※南と東の堤防は立入禁止、9号地の全体が立入禁止との情報もあります。岸壁の多くは企業の敷地です。看板やフェンスの先には入らず、ほかの釣り場を選んでください。名古屋市内からアクセス抜群の都市型釣り場。サビキでアジ・サバが釣れ、夜はシーバスやタチウオが回遊する。",
+    description: "※南と東の堤防は立入禁止、9号地の全体が立入禁止との情報もあります。岸壁の多くは企業の敷地です。看板やフェンスの先には入らず、ほかの釣り場を選んでください。愛知県名古屋市港区潮見町にある場所です。",
     limitedAccess: true,
   },
   // 東幡豆港
@@ -327,7 +327,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件と釣り人のブログ1件（2025年12月、2026年11月更新ほか）。愛知県・漁協の公式の告知は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※中央の埠頭は関係者以外立入禁止で、港が釣り禁止とする情報もあります。埠頭には入らず、ほかの場所も、現地の看板で釣ってよいか確かめてください。三河湾に面した小港で潮干狩りスポットとしても有名。投げ釣りでキスが狙え、秋にはハゼ釣りも盛況。",
+    description: "※中央の埠頭は関係者以外立入禁止で、港が釣り禁止とする情報もあります。埠頭には入らず、ほかの場所も、現地の看板で釣ってよいか確かめてください。愛知県西尾市東幡豆町にある場所です。",
   },
   // 西尾 一色漁港
   "nishio-isshiki-gyokou-add5": {
@@ -352,7 +352,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "現地のフェンスを伝えるブログ2件（2025年12月）と釣りサイト1件（2026年11月確認）。愛知県のページでは確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※西と東の堤防は立入禁止で、2025年12月にフェンスができたとの情報があります。港内も関係者以外立入禁止とされるので、釣りの場所は港の外の海岸にしてください。渥美半島の太平洋側にある赤羽根漁港。サーフィンで有名なエリアだが、港内からのサビキ釣りやサーフからのキス釣りも楽しめる。",
+    description: "※西と東の堤防は立入禁止で、2025年12月にフェンスができたとの情報があります。港内も関係者以外立入禁止とされるので、釣りの場所は港の外の海岸にしてください。渥美半島の太平洋側にある赤羽根漁港。",
     limitedAccess: true,
   },
   // 名古屋港・ガーデンふ頭
@@ -363,7 +363,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.port-of-nagoya.jp/shokai/hoan/hoantaisaku/index.html", "https://www.port-of-nagoya.jp/_res/projects/default_project/_page_/001/001/140/nagoyako-seigenkuiki202504.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※ガーデンふ頭のW3岸壁は制限区域で、関係者以外立入禁止です。ほかの護岸で釣りをしてよいかは公式に書かれていないので、現地の看板を必ず確かめてください。名古屋港のガーデンふ頭周辺は都市型の釣りスポット。名古屋港水族館の近くで、ハゼやセイゴが狙える。夜釣りではメバルやシーバスも。アクセスの良さが魅力。",
+    description: "※ガーデンふ頭のW3岸壁は制限区域で、関係者以外立入禁止です。ほかの護岸で釣りをしてよいかは公式に書かれていないので、現地の看板を必ず確かめてください。愛知県名古屋市港区港町にある場所です。",
   },
   // 西尾市・一色さかな広場
   "nishio-isshiki-sakana-e8": {
@@ -399,7 +399,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=117"],
       confirmedAt: CONFIRMED,
     },
-    description: "※中央西ふ頭の岸壁は関係者以外立入禁止です。ボードウォークでは投げ釣りとひっかけ釣りが禁止とされています。釣りは開放された護岸に限り、看板を確かめてください。半田市亀崎北浦町の衣浦港に面した護岸。特に夜の電気ウキ釣りでのクロダイは実績が高く、夕マヅメからのルアーではスズキが本命となる。料金は無料で周辺に駐車スペースがあり、コンビニも近い。トイレは無いので事前に済ませておきたい。知多半島道路半田ICから車で約10分。夜釣り主体の釣り場のためライトと足元の安全確保を忘れずに。",
+    description: "※中央西ふ頭の岸壁は関係者以外立入禁止です。ボードウォークでは投げ釣りとひっかけ釣りが禁止とされています。釣りは開放された護岸に限り、看板を確かめてください。半田市亀崎北浦町の衣浦港に面した護岸。料金は無料で周辺に駐車スペースがあり、コンビニも近い。トイレは無いので事前に済ませておきたい。知多半島道路半田ICから車で約10分。",
   },
   // 東幡豆漁港
   "higashihazu-gyokou-nishio-a9": {
@@ -421,7 +421,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=117"],
       confirmedAt: CONFIRMED,
     },
-    description: "※中央西ふ頭の岸壁は関係者以外立入禁止です。ボードウォークでは投げ釣りとひっかけ釣りが禁止とされています。釣りは開放された護岸に限り、看板を確かめてください。",
+    description: "※中央西ふ頭の岸壁は関係者以外立入禁止です。ボードウォークでは投げ釣りとひっかけ釣りが禁止とされています。釣りは開放された護岸に限り、看板を確かめてください。愛知県半田市亀崎町にある場所です。",
   },
   // 三河湾・吉良サンライズパーク
   "mikawawan-kira-sunrise-a10": {
@@ -431,7 +431,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://hagumin-net.pref.aichi.jp/facility/playground_search_detail/159", "https://aichinow.pref.aichi.jp/spots/detail/1373/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※釣りはフェンスのある堤防でできます。となりの漁港施設は関係者以外立入禁止、宮崎海水浴場の中は7月から8月は遊泳以外禁止なので、入らないでください。公園として整備されており駐車場・トイレが利用でき料金は無料。東名高速岡崎ICから車で約40分。三河湾の穏やかな海で子ども連れでも竿を出しやすく、行楽と釣りを組み合わせやすい立地が魅力です。",
+    description: "※釣りはフェンスのある堤防でできます。となりの漁港施設は関係者以外立入禁止、宮崎海水浴場の中は7月から8月は遊泳以外禁止なので、入らないでください。公園として整備されており駐車場・トイレが利用でき料金は無料。東名高速岡崎ICから車で約40分。",
   },
   // 西浦漁港（蒲郡市）
   "nishiura-gyokou-gamagori-a11": {
@@ -453,7 +453,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html", "https://fishing-you.com/point-map/pointmap-aichi/taketoyo"],
       confirmedAt: CONFIRMED,
     },
-    description: "※となりの武豊北ふ頭の岸壁は関係者以外立入禁止です。緑地の南の端も、フェンスの先は立入禁止との情報があります。釣りは緑地の開放された護岸に限ってください。愛知県知多郡武豊町、衣浦港の工業エリアに面した緑地公園。初夏から晩秋はサビキ釣りでアジが回遊し数釣りが楽しめるほか、夜はルアーでシーバス（スズキ）、岸際の落とし込みでクロダイも狙える。知多半島道路武豊ICから車で約10分とアクセスも良好。",
+    description: "※となりの武豊北ふ頭の岸壁は関係者以外立入禁止です。緑地の南の端も、フェンスの先は立入禁止との情報があります。釣りは緑地の開放された護岸に限ってください。愛知県知多郡武豊町、衣浦港の工業エリアに面した緑地公園。知多半島道路武豊ICから車で約10分とアクセスも良好。",
   },
   // 三河湾・三谷漁港
   "mikawawan-miya-gyokou-a12": {
@@ -465,7 +465,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件（2026年11月更新・確認）。愛知県の公式の告知は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※西防波堤は付け根にフェンスがあり、立入禁止との情報があります。釣りは東防波堤や港内の岸壁で行われているとされますが、現地の看板を確かめてください。アジのサビキ釣りやカレイの投げ釣りが好調で、年間通じて魚種が豊富。",
+    description: "※西防波堤は付け根にフェンスがあり、立入禁止との情報があります。釣りは東防波堤や港内の岸壁で行われているとされますが、現地の看板を確かめてください。愛知県蒲郡市三谷町にある場所です。",
     limitedAccess: true,
   },
   // 名古屋港・稲永公園
@@ -476,7 +476,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.port-of-nagoya.jp/shokai/hoan/hoantaisaku/index.html", "https://www.port-of-nagoya.jp/_res/projects/default_project/_page_/001/001/140/nagoyako-seigenkuiki202504.pdf", "https://www.turi-portal.com/teibo/1601"],
       confirmedAt: CONFIRMED,
     },
-    description: "※となりの稲永ふ頭の岸壁は制限区域で、関係者以外立入禁止です。公園の護岸で釣りをしてよいかは、現地の看板か管理者の案内で確かめてください。藤前干潟に隣接し自然豊かな環境が魅力。",
+    description: "※となりの稲永ふ頭の岸壁は制限区域で、関係者以外立入禁止です。公園の護岸で釣りをしてよいかは、現地の看板か管理者の案内で確かめてください。愛知県名古屋市港区野跡にある場所です。",
   },
   // 衣浦湾・高浜港
   "kinuurawan-takahama-kou-a12": {
@@ -486,7 +486,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※高浜ふ頭2号岸壁などは、国際港の保安のため関係者以外は立入禁止です。フェンスの中には入らず、釣りは開放された護岸に限ってください。",
+    description: "※高浜ふ頭2号岸壁などは、国際港の保安のため関係者以外は立入禁止です。フェンスの中には入らず、釣りは開放された護岸に限ってください。愛知県高浜市青木町にある場所です。",
   },
   // 名古屋港・潮見ふ頭
   "nagoyakou-shiomi-futou-a13": {
@@ -498,7 +498,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3件（2023年11月、2026年9月更新、2026年10月）。名古屋港管理組合の公式の告知は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※南と東の堤防は立入禁止、9号地の全体が立入禁止との情報もあります。岸壁の多くは企業の敷地です。看板やフェンスの先には入らず、ほかの釣り場を選んでください。",
+    description: "※南と東の堤防は立入禁止、9号地の全体が立入禁止との情報もあります。岸壁の多くは企業の敷地です。看板やフェンスの先には入らず、ほかの釣り場を選んでください。愛知県名古屋市港区潮見町にある場所です。",
     limitedAccess: true,
   },
   // 幡豆・東幡豆漁港
@@ -511,7 +511,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件と釣り人のブログ1件（2025年12月、2026年11月更新ほか）。愛知県・漁協の公式の告知は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※中央の埠頭は関係者以外立入禁止で、港が釣り禁止とする情報もあります。埠頭には入らず、ほかの場所も、現地の看板で釣ってよいか確かめてください。潮干狩りでも有名な自然豊かなエリア。",
+    description: "※中央の埠頭は関係者以外立入禁止で、港が釣り禁止とする情報もあります。埠頭には入らず、ほかの場所も、現地の看板で釣ってよいか確かめてください。愛知県西尾市東幡豆町にある場所です。",
   },
   // 内海港堤防
   "utumi-ko-teibo": {

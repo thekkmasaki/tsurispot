@@ -12,7 +12,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/page/detail-43514.html", "https://www.pref.okayama.lg.jp/page/detail-2855.html", "https://www.pref.okayama.lg.jp/uploaded/life/1016478_9815378_misc.pdf"],
       confirmedAt: CONFIRMED,
     },
-    description: "※となりの田井新港では、AドルフィンとB・C・D岸壁が釣りのための立入禁止です（岡山県）。車を寄せられる広い岸壁は対象のことがあるので、柵や看板を確かめ、入れない所では釣らないでください。玉野市の穏やかな瀬戸内に面した漁港。アナゴの夜釣りが名物で、冬場のカレイ投げ釣りもコンスタントに釣果が上がる。",
+    description: "※となりの田井新港では、AドルフィンとB・C・D岸壁が釣りのための立入禁止です（岡山県）。車を寄せられる広い岸壁は対象のことがあるので、柵や看板を確かめ、入れない所では釣らないでください。玉野市の穏やかな瀬戸内に面した漁港。",
   },
   // 玉島港・E地区
   "tamashima-e-chiku": {
@@ -22,7 +22,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/page/detail-43514.html", "https://www.pref.okayama.lg.jp/page/detail-2855.html", "https://www.pref.okayama.lg.jp/uploaded/life/1016478_9815378_misc.pdf", "https://hopeless-fishing.com/tamashima-echiku-point-map/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※玉島3号・4号埠頭とハーバーアイランドの埠頭岸壁は、釣りのための立入が禁止です（岡山県）。砂山なども立入禁止との情報があります。柵や看板のある所には入らないでください。朝マヅメはヒラメの実績もある。工業港のため大型車両の通行には注意したい。",
+    description: "※玉島3号・4号埠頭とハーバーアイランドの埠頭岸壁は、釣りのための立入が禁止です（岡山県）。砂山なども立入禁止との情報があります。柵や看板のある所には入らないでください。朝マヅメはヒラメの実績もある。",
   },
   // 岡山市岡山港（新岡山港）
   "okayama-shinko": {
@@ -34,7 +34,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト3つの記述（uosokuは2026年10月更新、hopeless-fishingは2022年1月更新、ブログは日付なし）。岡山県の公式な案内では確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※新岡山港では、フェリー乗り場の周辺と一部の岸壁・護岸が立入禁止・釣り禁止との情報があります。範囲ははっきりしないので、現地の看板や柵で確かめてください。7〜11月は日中のちょい投げでハゼ、4〜11月は朝マヅメのウキフカセでクロダイ、夜はルアーでシーバスが狙えます。小豆島行きフェリーが発着する護岸で、ターミナルの駐車場とトイレ、コンビニが近く無料。",
+    description: "※新岡山港では、フェリー乗り場の周辺と一部の岸壁・護岸が立入禁止・釣り禁止との情報があります。範囲ははっきりしないので、現地の看板や柵で確かめてください。小豆島行きフェリーが発着する護岸で、ターミナルの駐車場とトイレ、コンビニが近く無料。",
   },
   // 岡山市新岡山港東護岸
   "okayama-shinko-higashi": {
@@ -66,7 +66,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/uploaded/life/1073631_10408733_misc.pdf", "https://www.pref.okayama.lg.jp/page/803754.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※北木島の矢櫃（やびつ）の地先には、釣りを含む採捕がすべて禁止された区域があります。島のほかの場所は対象ではありません。範囲は岡山県の図で確かめてください。笠岡諸島の北木島は瀬戸内海の離島で、手つかずの自然が残る好釣り場。",
+    description: "※北木島の矢櫃（やびつ）の地先には、釣りを含む採捕がすべて禁止された区域があります。島のほかの場所は対象ではありません。範囲は岡山県の図で確かめてください。岡山県笠岡市北木島町にある場所です。",
   },
   // 片上湾
   "katakami-bay": {
@@ -88,7 +88,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト1つの2ページ（2026年4月16日・17日更新）の記述。岡山県や浅口市の公式な案内では確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※寄島漁港は東側が立入禁止で、西側にも立入禁止の場所があるとの情報があります。範囲は現地の看板や柵で確かめ、入れない場所では釣らないでください。浅口市寄島町にある地元密着型の小さな漁港。6〜11月は夕マヅメのサビキ釣りでアジの数釣りが楽しめ、晩秋から春はカレイの投げ釣り、9〜12月はエギングでアオリイカと、季節ごとに本命を変えて通える。トイレや売店はないため準備は事前に。JR鴨方駅・山陽自動車道鴨方ICからいずれも約15分とアクセスも良好。",
+    description: "※寄島漁港は東側が立入禁止で、西側にも立入禁止の場所があるとの情報があります。範囲は現地の看板や柵で確かめ、入れない場所では釣らないでください。浅口市寄島町にある地元密着型の小さな漁港。トイレや売店はないため準備は事前に。JR鴨方駅・山陽自動車道鴨方ICからいずれも約15分とアクセスも良好。",
   },
   // 備前・片上港
   "bizen-katakami-kou": {
@@ -108,7 +108,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/page/detail-43514.html", "https://www.pref.okayama.lg.jp/page/detail-2855.html", "https://www.pref.okayama.lg.jp/uploaded/life/1016478_9815378_misc.pdf", "https://hopeless-fishing.com/tamashima-echiku-point-map/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※玉島港では、乙島の3号・4号埠頭とハーバーアイランドの埠頭岸壁が、釣りのための立入禁止です（岡山県）。ほかの護岸でも、柵や看板のある所には入らないでください。倉敷市玉島にある歴史ある港。良寛ゆかりの地で、乙島の防波堤からはアジ・サバのサビキ釣りやチヌの落とし込みが楽しめる。",
+    description: "※玉島港では、乙島の3号・4号埠頭とハーバーアイランドの埠頭岸壁が、釣りのための立入禁止です（岡山県）。ほかの護岸でも、柵や看板のある所には入らないでください。倉敷市玉島にある歴史ある港。",
   },
   // 倉敷市・玉島港E岸壁
   "kurashiki-tamashima-e-ganpeki": {
@@ -172,7 +172,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/page/detail-43514.html", "https://www.pref.okayama.lg.jp/page/detail-2855.html", "https://www.pref.okayama.lg.jp/uploaded/life/1016478_9815378_misc.pdf", "https://hopeless-fishing.com/tamashima-echiku-point-map/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※玉島港では、乙島の3号・4号埠頭とハーバーアイランドの埠頭岸壁が、釣りのための立入禁止です（岡山県）。ほかの護岸でも、柵や看板のある所には入らないでください。倉敷市玉島の歴史ある港。投げ釣りでカレイも狙える。",
+    description: "※玉島港では、乙島の3号・4号埠頭とハーバーアイランドの埠頭岸壁が、釣りのための立入禁止です（岡山県）。ほかの護岸でも、柵や看板のある所には入らないでください。倉敷市玉島の歴史ある港。",
   },
   // 寄島漁港
   "yorishima-gyokou-w6": {
@@ -204,7 +204,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/uploaded/life/1073631_10408735_misc.pdf", "https://www.pref.okayama.lg.jp/uploaded/life/1073631_10408726_misc.pdf", "https://www.pref.okayama.lg.jp/page/803754.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※児島の沖の竪場島のまわりには、釣りを含む採捕がすべて禁止された区域が4つあり、橙色の標識灯が目印です。沖へ投げるときは範囲を確かめてください。港の釣りを禁止するものではありません。岡山県倉敷市児島、ジーンズの街として知られる港町の港。瀬戸大橋のたもとに位置し、潮通しが良く潮流が速いため魚影が濃い。5〜11月はサビキでアジ、冬から春はメバリングのメバル、10〜3月は穴釣りでカサゴと一年を通じて多彩なターゲットが狙える。トイレやコンビニが近く駐車スペースもあり、無料で楽しめるのも嬉しい。JR児島駅から車で約5分。潮の速い場所もあり中級者向けの港。",
+    description: "※児島の沖の竪場島のまわりには、釣りを含む採捕がすべて禁止された区域が4つあり、橙色の標識灯が目印です。沖へ投げるときは範囲を確かめてください。港の釣りを禁止するものではありません。岡山県倉敷市児島、ジーンズの街として知られる港町の港。トイレやコンビニが近く駐車スペースもあり、無料で楽しめるのも嬉しい。JR児島駅から車で約5分。潮の速い場所もあり中級者向けの港。",
   },
   // 田井港
   "tai-kou-tamano-w6": {
@@ -224,7 +224,7 @@ export const OKAYAMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.okayama.lg.jp/uploaded/life/1073631_10408734_misc.pdf", "https://www.pref.okayama.lg.jp/page/803754.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※犬島海水浴場の西防波堤から西側の海には、釣りを含む採捕がすべて禁止された区域があります。島のほかの場所は対象ではありません。範囲は岡山県の図で確かめてください。岡山市東区に属する瀬戸内海の小島。アートの島として知られ、護岸からの釣りでチヌやメバルが狙える。",
+    description: "※犬島海水浴場の西防波堤から西側の海には、釣りを含む採捕がすべて禁止された区域があります。島のほかの場所は対象ではありません。範囲は岡山県の図で確かめてください。岡山市東区に属する瀬戸内海の小島。",
   },
   // 寄島港
   "yorishima-kou-c8": {

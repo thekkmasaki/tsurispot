@@ -14,7 +14,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（日付の記載なし）。公式の発表は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※七類港のフェリー乗り場のまわりの岸壁は、立入禁止・釣り禁止との情報があります。乗り場には近づかず、範囲は現地の看板で確かめてください。隠岐への玄関口である大型港。",
+    description: "※七類港のフェリー乗り場のまわりの岸壁は、立入禁止・釣り禁止との情報があります。乗り場には近づかず、範囲は現地の看板で確かめてください。島根県松江市美保関町七類にある場所です。",
   },
   // 松江市片江漁港
   "matsue-katae-port": {
@@ -50,7 +50,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣具店の案内（2022年4月、漁業者への確認を含む）と釣りサイトの記述です。漁協や市の公式の発表は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※十六島の磯は、海苔の漁のため11月から3月まで立入禁止との情報があります。10月から始まった年もあります。冬は入らず、ほかの時期もロープや看板を確かめてください。出雲市の十六島（うっぷるい）鼻は磯釣りの名ポイント。クロダイやメジナの大型が期待でき、秋にはアオリイカも好調。",
+    description: "※十六島の磯は、海苔の漁のため11月から3月まで立入禁止との情報があります。10月から始まった年もあります。冬は入らず、ほかの時期もロープや看板を確かめてください。出雲市の十六島（うっぷるい）鼻は磯釣りの名ポイント。",
   },
   // 三隅港
   "misumi-kou-shimane-w6": {
@@ -60,7 +60,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.mlit.go.jp/common/001404145.pdf", "https://www.pa.cgr.mlit.go.jp/pdf/hoan.pdf", "https://uosoku.com/home/cyuu/shimane/misumi/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※三隅発電所の岸壁は関係者以外立入禁止です。発電所の長い防波堤（火電波止）も、陸からは立入禁止との情報があります。フェンスの中には入らないでください。三隅港は島根・浜田市三隅町の釣果が安定した堤防釣り場。",
+    description: "※三隅発電所の岸壁は関係者以外立入禁止です。発電所の長い防波堤（火電波止）も、陸からは立入禁止との情報があります。フェンスの中には入らないでください。島根県浜田市三隅町にある場所です。",
     limitedAccess: true,
   },
   // 浜田市・三隅港大堤防
@@ -84,7 +84,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（日付の記載なし）。公式の発表は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※河下港は、砕石の積み場の前の岸壁など、立入禁止・釣り禁止の場所があるとの情報があります。範囲ははっきりしていないため、現地の看板で確かめてください。神戸川河口に位置する河下港。出雲平野からの栄養豊富な水が流れ込み、シーバスやチヌの魚影が濃い。冬場のカレイ釣りでも知られる。",
+    description: "※河下港は、砕石の積み場の前の岸壁など、立入禁止・釣り禁止の場所があるとの情報があります。範囲ははっきりしていないため、現地の看板で確かめてください。神戸川河口に位置する河下港。",
   },
   // 石見畳ヶ浦
   "iwami-tatamigaura-w6": {
@@ -132,7 +132,7 @@ export const SHIMANE_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2つの記述です（日付の記載なし）。公式の発表は確認できていません。",
       confirmedAt: CONFIRMED,
     },
-    description: "※河下港は、砕石の積み場の前の岸壁など、立入禁止・釣り禁止の場所があるとの情報があります。範囲ははっきりしていないため、現地の看板で確かめてください。出雲市大社町の漁港で日御碕方面への入口にある。メバルやアジの魚影が濃く、夜のアジングで良型が出ることで知られる。",
+    description: "※河下港は、砕石の積み場の前の岸壁など、立入禁止・釣り禁止の場所があるとの情報があります。範囲ははっきりしていないため、現地の看板で確かめてください。出雲市大社町の漁港で日御碕方面への入口にある。",
   },
   // 波子海水浴場
   "hashiko-beach-shimane": {

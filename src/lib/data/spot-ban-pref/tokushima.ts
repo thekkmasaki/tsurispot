@@ -32,7 +32,7 @@ export const TOKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.uchinoumipark.jp/899/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※鳴門ウチノ海総合公園の中は、護岸も含めて釣り禁止です（公園のお知らせ）。公園の外で釣るときも、養殖の施設や係留中の船に近づかず、現地の表示を確かめてください。鳴門海峡に近い穏やかな内海。潮通しの良さから多彩な魚種が集まり、タチウオやアジ、メバルが好調。大鳴門橋を望む絶景ポイント。",
+    description: "※鳴門ウチノ海総合公園の中は、護岸も含めて釣り禁止です（公園のお知らせ）。公園の外で釣るときも、養殖の施設や係留中の船に近づかず、現地の表示を確かめてください。鳴門海峡に近い穏やかな内海。",
   },
   // 徳島港沖洲
   "tokushima-okisu": {
@@ -65,7 +65,7 @@ export const TOKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.tokushima.lg.jp/FAQ/docs/00031189"],
       confirmedAt: CONFIRMED,
     },
-    description: "※沖洲地区の岸壁と荷さばき地は、外航船が使うときは関係者以外立入禁止です（徳島県）。ゲートや警備員の案内に従い、立入禁止の表示がある所では釣らないでください。7〜12月はハゼのちょい投げが数釣り向きで、5〜11月はアジも回る。仕事帰りの短時間釣行にも使える都市型フィッシングポイント。",
+    description: "※沖洲地区の岸壁と荷さばき地は、外航船が使うときは関係者以外立入禁止です（徳島県）。ゲートや警備員の案内に従い、立入禁止の表示がある所では釣らないでください。仕事帰りの短時間釣行にも使える都市型フィッシングポイント。",
   },
   // 徳島市・沖洲マリンターミナル護岸
   "tokushima-okisu-marine-terminal": {
@@ -75,7 +75,7 @@ export const TOKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.tokushima.lg.jp/FAQ/docs/00031189"],
       confirmedAt: CONFIRMED,
     },
-    description: "※沖洲地区の岸壁と荷さばき地は、外航船が使うときは関係者以外立入禁止です（徳島県）。ゲートや警備員の案内に従い、立入禁止の表示がある所では釣らないでください。徳島市の海の玄関口・沖洲マリンターミナルの護岸。市街地から最も近い海釣りスポットで、足場良好。",
+    description: "※沖洲地区の岸壁と荷さばき地は、外航船が使うときは関係者以外立入禁止です（徳島県）。ゲートや警備員の案内に従い、立入禁止の表示がある所では釣らないでください。徳島市の海の玄関口・沖洲マリンターミナルの護岸。",
   },
   // 北泊漁港
   "kitadomari-gyokou-tokushima": {
@@ -109,7 +109,7 @@ export const TOKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.uchinoumipark.jp/899/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※鳴門ウチノ海総合公園の中は、護岸も含めて釣り禁止です（公園のお知らせ）。公園の外で釣るときも、養殖の施設や係留中の船に近づかず、現地の表示を確かめてください。鳴門海峡の内側に広がる穏やかな内海。カヤック釣りやボート釣りも盛んだが、護岸からもチヌやアジが狙える。",
+    description: "※鳴門ウチノ海総合公園の中は、護岸も含めて釣り禁止です（公園のお知らせ）。公園の外で釣るときも、養殖の施設や係留中の船に近づかず、現地の表示を確かめてください。鳴門海峡の内側に広がる穏やかな内海。",
   },
   // 鳴門・北泊港
   "naruto-kitatomari-c8": {
@@ -153,7 +153,7 @@ export const TOKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.tokushima.lg.jp/FAQ/docs/00031189"],
       confirmedAt: CONFIRMED,
     },
-    description: "※金磯地区の岸壁と荷さばき地は、外航船が使うときは関係者以外立入禁止です（徳島県）。ゲートや警備員の案内に従い、立入禁止の表示がある所では釣らないでください。小松島市の金磯エリアはチヌの数釣りで有名な護岸。落とし込みやダンゴ釣りで年間を通じて安定した釣果が見込める。",
+    description: "※金磯地区の岸壁と荷さばき地は、外航船が使うときは関係者以外立入禁止です（徳島県）。ゲートや警備員の案内に従い、立入禁止の表示がある所では釣らないでください。落とし込みやダンゴ釣りで年間を通じて安定した釣果が見込める。",
   },
   // 津田港護岸
   "tsuda-kou-gogan-tokushima-a13": {
@@ -163,6 +163,6 @@ export const TOKUSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.pref.tokushima.lg.jp/FAQ/docs/00031189"],
       confirmedAt: CONFIRMED,
     },
-    description: "※津田地区の岸壁と荷さばき地は、外航船が使うときは関係者以外立入禁止です（徳島県）。ゲートや警備員の案内に従い、立入禁止の表示がある所では釣らないでください。徳島市津田地区の港湾護岸。市街地から近く仕事帰りに立ち寄れるアクセスの良さが魅力。シーバスとチヌのルアー釣りが盛ん。",
+    description: "※津田地区の岸壁と荷さばき地は、外航船が使うときは関係者以外立入禁止です（徳島県）。ゲートや警備員の案内に従い、立入禁止の表示がある所では釣らないでください。徳島市津田地区の港湾護岸。シーバスとチヌのルアー釣りが盛ん。",
   },
 };

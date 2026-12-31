@@ -12,7 +12,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.kochike.jp/column/184923/", "https://s.turihiroba.com/turiba2/kochiakigyokou.html", "https://uosoku.com/home/sikoku/kochi/akiko/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※安芸漁港の東波止は、先端部が立入禁止です（高知県の公式サイト）。途中にフェンスがあるので、その先へは入らないでください。釣りは手前までにし、現地の看板を確かめてください。高知県東部の港。野良時計や岩崎弥太郎の生家で有名。",
+    description: "※安芸漁港の東波止は、先端部が立入禁止です（高知県の公式サイト）。途中にフェンスがあるので、その先へは入らないでください。釣りは手前までにし、現地の看板を確かめてください。高知県東部の港。",
   },
   // 中土佐町久礼漁港
   "nakatosa-kure-port": {
@@ -35,7 +35,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://katsurahama-park.com/attention/", "https://www.city.kochi.kochi.jp/site/kanko/katsurahamakouen.html", "https://www.turi-portal.com/teibo/23"],
       confirmedAt: CONFIRMED,
     },
-    description: "※桂浜公園の園内での釣りは、公園の公式の注意事項で控えるよう求められています。桂浜の突堤は立入禁止・釣り禁止との情報があります。園内では釣りをせず、波打ち際にも近づかないでください。太平洋に面した砂浜と磯が混在する景勝地。サーフからのキス釣りや磯場でのグレ狙いが楽しめる。遊泳禁止のため釣りには好都合。",
+    description: "※桂浜公園の園内での釣りは、公園の公式の注意事項で控えるよう求められています。桂浜の突堤は立入禁止・釣り禁止との情報があります。園内では釣りをせず、波打ち際にも近づかないでください。太平洋に面した砂浜と磯が混在する景勝地。波が荒く、海は遊泳禁止です。",
     limitedAccess: true,
   },
   // 安芸市・安芸漁港
@@ -46,7 +46,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.kochike.jp/column/184923/", "https://s.turihiroba.com/turiba2/kochiakigyokou.html", "https://uosoku.com/home/sikoku/kochi/akiko/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※安芸漁港の東波止は、先端部が立入禁止です（高知県の公式サイト）。途中にフェンスがあるので、その先へは入らないでください。釣りは手前までにし、現地の看板を確かめてください。",
+    description: "※安芸漁港の東波止は、先端部が立入禁止です（高知県の公式サイト）。途中にフェンスがあるので、その先へは入らないでください。釣りは手前までにし、現地の看板を確かめてください。高知県安芸市矢ノ丸にある場所です。",
   },
   // 中土佐町・久礼港堤防
   "nakatosa-kure-kou-teihou": {
@@ -68,7 +68,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://katsurahama-park.com/attention/", "https://www.city.kochi.kochi.jp/site/kanko/katsurahamakouen.html", "https://www.turi-portal.com/teibo/23"],
       confirmedAt: CONFIRMED,
     },
-    description: "※桂浜公園の園内での釣りは、公園の公式の注意事項で控えるよう求められています。桂浜の突堤は立入禁止との情報もあります。園内にあたる磯では釣りをせず、範囲は公園管理事務所で確かめてください。坂本龍馬像で有名な桂浜の東側に広がる地磯で、太平洋の荒波が打ち寄せるダイナミックな磯釣りポイント。10月〜5月は朝マヅメのフカセ釣りで良型のメジナが本命となり、5月〜10月には石鯛釣りでイシダイの大物も期待できる。クロダイも4月〜11月にフカセ釣りで狙える。潮通しがよく大物実績が高い一方、断崖の足場は険しく上級者向け。桂浜駐車場（有料400円）に車を停め徒歩約15分でアクセスでき、トイレも利用できる。高知市中心部から車で約30分。",
+    description: "※桂浜公園の園内での釣りは、公園の公式の注意事項で控えるよう求められています。桂浜の突堤は立入禁止との情報もあります。園内にあたる磯では釣りをせず、範囲は公園管理事務所で確かめてください。桂浜駐車場（有料400円）に車を停め徒歩約15分でアクセスでき、トイレも利用できる。高知市中心部から車で約30分。",
     limitedAccess: true,
   },
   // 香南市・手結港
@@ -81,7 +81,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceNote: "釣りサイト2件（1件は日付なし、もう1件は2020年1月の投稿）。高知県・香南市の公式の案内は確認できていない",
       confirmedAt: CONFIRMED,
     },
-    description: "※手結港の東側の長い波止は、途中のフェンスから先が立入禁止との情報があります。フェンスの先へは入らず、赤灯の内側や港内など手前で釣りをしてください。範囲は現地の看板で確かめてください。手結港はアジ・キス・クロダイが狙える高知・香南市の漁港。日本最古の掘り込み港として知られ、可動橋が名物です。5〜11月はサビキ釣りで夕マヅメのアジ、5〜9月は投げ釣りでキス、初夏から秋はエギングでアオリイカが狙えます。",
+    description: "※手結港の東側の長い波止は、途中のフェンスから先が立入禁止との情報があります。フェンスの先へは入らず、赤灯の内側や港内など手前で釣りをしてください。範囲は現地の看板で確かめてください。日本最古の掘り込み港として知られ、可動橋が名物です。",
     limitedAccess: true,
   },
   // 安芸漁港堤防
@@ -92,7 +92,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       sourceUrls: ["https://www.kochike.jp/column/184923/", "https://s.turihiroba.com/turiba2/kochiakigyokou.html", "https://uosoku.com/home/sikoku/kochi/akiko/"],
       confirmedAt: CONFIRMED,
     },
-    description: "※安芸漁港の東波止は、先端部が立入禁止です（高知県の公式サイト）。途中にフェンスがあるので、その先へは入らないでください。釣りは手前までにし、現地の看板を確かめてください。安芸市の太平洋に面した漁港堤防。外向きではショアジギングでソウダガツオやブリの回遊を狙い、内向きではサビキが安定する。",
+    description: "※安芸漁港の東波止は、先端部が立入禁止です（高知県の公式サイト）。途中にフェンスがあるので、その先へは入らないでください。釣りは手前までにし、現地の看板を確かめてください。安芸市の太平洋に面した漁港堤防。",
   },
   // 上川口漁港
   "kamikawaguchi-gyokou-a13": {
