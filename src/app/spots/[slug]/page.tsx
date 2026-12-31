@@ -534,9 +534,6 @@ export default async function SpotDetailPage({ params }: PageProps) {
 
   // 改善版FAQ（スポット固有の実用的アドバイス付き）
   const sameNameBans = findSameNameBans(spot, fishingSpots);
-  // 「○○港」の中の堤防・岸壁の一覧と、その逆向きの案内
-  const subSpots = findSubSpots(spot, fishingSpots);
-  const parentSpot = findParentSpot(spot, fishingSpots);
   const improvedFaqs = generateImprovedFAQs(spot);
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -571,6 +568,10 @@ export default async function SpotDetailPage({ params }: PageProps) {
   const shakurhythmCtx = getShakurhythmSpotContext(spot);
   // ルール上禁止されている釣法（おすすめ・ガイドリンクから除外する）
   const forbiddenMethods = getForbiddenMethods(spot);
+
+  // 「○○港」の中の堤防・岸壁の一覧と、その逆向きの案内
+  const subSpots = findSubSpots(spot, fishingSpots);
+  const parentSpot = findParentSpot(spot, fishingSpots);
 
   // Single getNearbySpots call for both internal links and GPS search
   const allNearby: NearbySpot[] = getNearbySpots(spot.latitude, spot.longitude, 21)
