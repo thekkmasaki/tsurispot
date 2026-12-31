@@ -45,6 +45,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。宮城県七ヶ浜町花渕浜長須賀にある場所です。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 石巻漁港
   "ishinomaki-gyoko": {
@@ -70,6 +71,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※気仙沼魚市場の周りと荷役中の岸壁は、関係者以外立入禁止との情報があります（公式の公表は未確認）。看板のある所には入らず、開いている岸壁でも船と作業を優先してください。宮城県気仙沼市大浦260-8にある場所です。",
+    limitedAccess: true,
   },
   // 女川港
   "onagawa-port": {
@@ -161,6 +163,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。七ヶ浜町の砂浜海岸。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 亘理荒浜漁港
   "watari-arahama-gyokou6": {
@@ -228,6 +231,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※サーフの北側の南防波堤・向洋ふ頭は仙台塩釜港の施設で、立入禁止・釣り禁止です（宮城県）。砂浜でも港に近い側は避け、現地の看板に従ってください。宮城県仙台市宮城野区港にある場所です。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 菖蒲田海水浴場周辺
   "shobutahama-beach-a10": {
@@ -240,6 +244,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※菖蒲田浜には釣り禁止の立て看板があるとの情報があります（公式の公表は未確認）。看板のある所では釣りをせず、海水浴の期間は遊泳区域に近づかないでください。七ヶ浜町の砂浜。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 松島湾奥内海
   "matsushima-bay-port-a10": {
@@ -250,6 +255,7 @@ export const MIYAGI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※松島海岸から高城川の河口近くまでの港（松島港区）の中は釣り禁止です（宮城県）。養殖いかだの周りでも竿を出さず、現地の看板を確かめてください。松島湾の奥深い水域。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 名取川河口サーフ
   "natorigawa-surf-a10": {

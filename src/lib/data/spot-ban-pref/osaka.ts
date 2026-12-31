@@ -30,6 +30,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※汐見2号から6号の岸壁は関係者以外立入禁止です（大阪府）。夜8時から朝5時までは埠頭が閉鎖されて立入禁止との情報もあります。フェンスの先や荷役中の岸壁には入らず、現地の看板に従ってください。泉大津市の汐見埠頭です。",
+    limitedAccess: true,
   },
   // 泉南・樽井漁港
   "sennan-tarui": {
@@ -71,6 +72,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※汐見2号から6号の岸壁は関係者以外立入禁止です（大阪府）。夜8時から朝5時までは埠頭が閉鎖されて立入禁止との情報もあります。フェンスの先や荷役中の岸壁には入らず、現地の看板に従ってください。大阪府泉大津市汐見町106にある場所です。",
+    limitedAccess: true,
   },
   // 小島漁港
   "kojima-port-osaka": {
@@ -96,6 +98,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※ドラム缶と呼ばれる護岸と、沖向きのテトラ帯は立入禁止との情報があります（公式の公表は未確認）。フェンスや看板の先、企業の敷地には入らず、範囲は現地で確かめてください。泉佐野市の岸壁。関空も近い。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 泉大津人工島
   "izumiotsu-jinkoutou": {
@@ -213,6 +216,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※大浜5号岸壁と関連施設は関係者以外立入禁止です（大阪府）。埠頭の先端の東側も立ち入りが制限されているとの情報があります。フェンスや看板の先には入らないでください。堺市の歴史ある港。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 谷川漁港
   "tanigawa-gyokou-osaka": {
@@ -281,6 +285,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※この護岸は2023年3月31日から入口の柵で閉鎖され、全体が立入禁止・釣り禁止との情報があります。再開の案内は見つかっていません。範囲は現地の看板で確かめ、柵の先には入らないでください。忠岡町の臨海部にある、テトラ帯のある護岸です。",
+    limitedAccess: true,
   },
   // 大阪南港・フェリーターミナル付近
   "osaka-nankou-ferry-a9": {
@@ -304,6 +309,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※この護岸は2023年3月31日から入口の柵で閉鎖され、全体が立入禁止・釣り禁止との情報があります。再開の案内は見つかっていません。範囲は現地の看板で確かめ、柵の先には入らないでください。忠岡町の臨海工業地帯にある護岸です。",
+    limitedAccess: true,
   },
   // 泉佐野食品コンビナート護岸
   "izumisano-food-combinat-a10": {
@@ -316,6 +322,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※ドラム缶と呼ばれる護岸と、沖向きのテトラ帯は立入禁止との情報があります（公式の公表は未確認）。フェンスや看板の先、企業の敷地には入らず、範囲は現地で確かめてください。泉佐野市の工業地帯にある広い護岸。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 忠岡高場護岸
   "tadaoka-takaba-gogan-a12": {
@@ -328,6 +335,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※この護岸は2023年3月31日から入口の柵で閉鎖され、全体が立入禁止・釣り禁止との情報があります。再開の案内は見つかっていません。範囲は現地の看板で確かめ、柵の先には入らないでください。忠岡町の工場地帯沿いの護岸。",
+    limitedAccess: true,
   },
   // 石津漁港
   "ishizu-gyokou-a12": {
@@ -364,6 +372,7 @@ export const OSAKA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※この護岸は2023年3月31日から入口の柵で閉鎖され、全体が立入禁止・釣り禁止との情報があります。再開の案内は見つかっていません。範囲は現地の看板で確かめ、柵の先には入らないでください。忠岡町の臨海部にある護岸です。",
+    limitedAccess: true,
   },
   // 堺浜海釣りテラス
   "sakai-hama-fishing": {

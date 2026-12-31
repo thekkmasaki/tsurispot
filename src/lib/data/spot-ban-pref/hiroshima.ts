@@ -13,6 +13,7 @@ export const HIROSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※下蒲刈島の尾ノ鼻と白崎鼻の地先は、まき餌釣りが一年中禁止です（委員会指示）。見戸代港の波止は柵があり立入禁止との情報があります。現地の看板も確かめてください。安芸灘大橋で本土と繋がる離島。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 尾道糸崎港
   "onomichi-itozaki-port": {
@@ -101,6 +102,7 @@ export const HIROSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※大柿港（大君港）の波止は、関係者以外立入禁止になっているとの情報があります。ロープや看板のある所には入らず、ほかの岸壁も入れるか現地で確かめてください。江田島市の大柿港は瀬戸内海に浮かぶ江田島の南端にある漁港。潮通しが良くメバル・カサゴの根魚が豊富。",
+    limitedAccess: true,
   },
   // 福山港
   "fukuyama-kou-w5": {

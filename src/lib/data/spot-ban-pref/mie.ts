@@ -28,6 +28,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※霞釣り公園の柵の外とテトラ帯、荷役中のウール岸壁は立入禁止との情報があります。釣りは、管理組合が案内する霞の魚釣り施設でするのが確実です。伊勢湾に面した四日市港の霞ふ頭。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 鈴鹿港堤防
   "suzuka-ko-teibo": {
@@ -280,6 +281,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※霞釣り公園の柵の外とテトラ帯、荷役中のウール岸壁は立入禁止との情報があります。釣りは、管理組合が案内する霞の魚釣り施設でするのが確実です。四日市市の工業港エリア。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 白塚漁港
   "shiratsuka-gyoko": {
@@ -365,6 +367,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※霞釣り公園の柵の外とテトラ帯、荷役中のウール岸壁は立入禁止との情報があります。釣りは、管理組合が案内する霞の魚釣り施設でするのが確実です。三重県四日市市霞にある場所です。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 津ヨットハーバー
   "tsu-yacht-harbour-k8": {
@@ -454,6 +457,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※霞釣り公園の柵の外とテトラ帯、荷役中のウール岸壁は立入禁止との情報があります。釣りは、管理組合が案内する霞の魚釣り施設でするのが確実です。四日市港に隣接する整備された護岸。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 鵜殿港
   "udono-kou-a10": {
@@ -489,6 +493,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※堤防には釣り禁止の看板があるとの情報があります（2026年2月）。堤防では釣りをせず、港のほかの場所も、現地の看板と漁協の案内を確かめてください。鳥羽市の外洋に面した漁港で潮通し抜群。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 迫間浦漁港
   "hasamaura-gyokou-a13": {

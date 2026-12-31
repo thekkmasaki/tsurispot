@@ -26,6 +26,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※蒲郡ふ頭3〜11号と浜町ふ頭1・2号の岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣ってよい場所か、看板で確かめてください。三河湾に面した蒲郡の港。竹島水族館やラグーナテンボスが近い。",
+    limitedAccess: true,
   },
   // 名古屋港9号地堤防
   "nagoya-9gochi-teibo": {
@@ -49,6 +50,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※ガーデンふ頭のW3岸壁は制限区域で、関係者以外立入禁止です。ほかの護岸で釣りをしてよいかは公式に書かれていないので、現地の看板を必ず確かめてください。愛知県名古屋市港区港町1 ガーデンふ頭にある場所です。",
+    limitedAccess: true,
   },
   // 師崎港堤防
   "morozaki-ko-teibo": {
@@ -96,6 +98,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※となりの武豊北ふ頭の岸壁は関係者以外立入禁止です。緑地の南の端も、フェンスの先は立入禁止との情報があります。釣りは緑地の開放された護岸に限ってください。愛知県武豊町五号地にある場所です。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 衣浦港堤防
   "kinuura-ko-teibo": {
@@ -106,6 +109,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※半田市11号地の中央西ふ頭などの岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣りは、開放された緑地や護岸に限ってください。碧南市と半田市の境に位置する衣浦港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 吉良サンライズパーク護岸
   "kira-sunrise-park": {
@@ -126,6 +130,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※中央西ふ頭と亀崎ふ頭の岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣りは、開放された場所か看板で確かめてからにしてください。知多半島東岸の半田港。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 一色漁港堤防
   "isshiki-gyoko-teibo": {
@@ -151,6 +156,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※中央の埠頭は関係者以外立入禁止で、港が釣り禁止とする情報もあります。埠頭には入らず、ほかの場所も、現地の看板で釣ってよいか確かめてください。西尾市幡豆地区の小さな漁港。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 潮見埠頭護岸
   "shiomi-futo-nagoya": {
@@ -233,6 +239,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※中央西ふ頭と亀崎ふ頭の岸壁は、関係者以外立入禁止です。愛知県はほかの岸壁にも入らないよう求めています。釣りは、開放された場所か看板で確かめてからにしてください。知多半島東岸に位置する穏やかな港。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 名古屋港9号地
   "nagoyako-9gouchi": {
@@ -256,6 +263,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※亀崎ふ頭1〜3号岸壁（潮干町）は、関係者以外立入禁止です。ふ頭には入らず、釣りは亀崎海浜緑地のまわりなど、開放された場所に限ってください。愛知県半田市亀崎町にある場所です。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 武豊港緑地
   "taketoyo-kou-ryokuchi": {
@@ -266,6 +274,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※となりの武豊北ふ頭の岸壁は関係者以外立入禁止です。緑地の南の端も、フェンスの先は立入禁止との情報があります。釣りは緑地の開放された護岸に限ってください。無料の駐車場も完備。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 西浦港
   "nishiura-kou": {
@@ -328,6 +337,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※中央の埠頭は関係者以外立入禁止で、港が釣り禁止とする情報もあります。埠頭には入らず、ほかの場所も、現地の看板で釣ってよいか確かめてください。愛知県西尾市東幡豆町にある場所です。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 西尾 一色漁港
   "nishio-isshiki-gyokou-add5": {
@@ -364,6 +374,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※ガーデンふ頭のW3岸壁は制限区域で、関係者以外立入禁止です。ほかの護岸で釣りをしてよいかは公式に書かれていないので、現地の看板を必ず確かめてください。愛知県名古屋市港区港町にある場所です。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 西尾市・一色さかな広場
   "nishio-isshiki-sakana-e8": {
@@ -400,6 +411,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※中央西ふ頭の岸壁は関係者以外立入禁止です。ボードウォークでは投げ釣りとひっかけ釣りが禁止とされています。釣りは開放された護岸に限り、看板を確かめてください。半田市亀崎北浦町の衣浦港に面した護岸。料金は無料で周辺に駐車スペースがあり、コンビニも近い。トイレは無いので事前に済ませておきたい。知多半島道路半田ICから車で約10分。",
+    limitedAccess: true,
   },
   // 東幡豆漁港
   "higashihazu-gyokou-nishio-a9": {
@@ -412,6 +424,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※中央の埠頭は関係者以外立入禁止で、港が釣り禁止とする情報もあります。埠頭には入らず、ほかの場所も、現地の看板で釣ってよいか確かめてください。愛知県西尾市、三河湾に面した小さな漁港です。湾内は波が穏やかで、7〜12月は日中のちょい投げでハゼ、5〜10月は朝マヅメの投げ釣りでキス、11〜3月は同じく投げ釣りでカレイと、投げ物中心に一年を通して楽しめます。名鉄蒲郡線・東幡豆駅から徒歩約10分、漁港付近に無料の駐車スペースがあり、料金も無料。",
+    limitedAccess: true,
   },
   // 衣浦トンネル前
   "kinuura-tunnel-mae-a10": {
@@ -422,6 +435,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※中央西ふ頭の岸壁は関係者以外立入禁止です。ボードウォークでは投げ釣りとひっかけ釣りが禁止とされています。釣りは開放された護岸に限り、看板を確かめてください。愛知県半田市亀崎町にある場所です。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 三河湾・吉良サンライズパーク
   "mikawawan-kira-sunrise-a10": {
@@ -454,6 +468,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※となりの武豊北ふ頭の岸壁は関係者以外立入禁止です。緑地の南の端も、フェンスの先は立入禁止との情報があります。釣りは緑地の開放された護岸に限ってください。愛知県知多郡武豊町、衣浦港の工業エリアに面した緑地公園。知多半島道路武豊ICから車で約10分とアクセスも良好。",
+    limitedAccess: true,
   },
   // 三河湾・三谷漁港
   "mikawawan-miya-gyokou-a12": {
@@ -477,6 +492,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※となりの稲永ふ頭の岸壁は制限区域で、関係者以外立入禁止です。公園の護岸で釣りをしてよいかは、現地の看板か管理者の案内で確かめてください。愛知県名古屋市港区野跡にある場所です。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 衣浦湾・高浜港
   "kinuurawan-takahama-kou-a12": {
@@ -512,6 +528,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※中央の埠頭は関係者以外立入禁止で、港が釣り禁止とする情報もあります。埠頭には入らず、ほかの場所も、現地の看板で釣ってよいか確かめてください。愛知県西尾市東幡豆町にある場所です。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 内海港堤防
   "utumi-ko-teibo": {

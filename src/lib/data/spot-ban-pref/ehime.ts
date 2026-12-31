@@ -15,6 +15,7 @@ export const EHIME_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※三崎港は、フェリー乗り場のまわりの波止・岸壁が釣り禁止、白灯台の波止が関係者以外立入禁止との情報があります。伊方町は一部の漁港への立入りを禁止しています。釣りができる場所は現地の看板で確かめてください。九州への国道九四フェリーの発着地。",
+    limitedAccess: true,
   },
   // 松山港
   "matsuyama-port": {
@@ -58,6 +59,7 @@ export const EHIME_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※三崎港は、フェリー乗り場のまわりの波止・岸壁が釣り禁止、白灯台の波止が関係者以外立入禁止との情報があります。伊方町は一部の漁港への立入りを禁止しています。釣りができる場所は現地の看板で確かめてください。九州に最も近い四国の地で、潮通し抜群。アジやブリなどの青物が期待できる。",
+    limitedAccess: true,
   },
   // 西条市東予港
   "saijo-toyo-port": {
@@ -80,6 +82,7 @@ export const EHIME_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※長浜新港の外側の赤灯台の波止は、先端付近が立入禁止との情報があります。先端へは入らず、手前の岸壁などで釣りをしてください。範囲は現地の看板で確かめてください。大洲市長浜の港。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 西条港・東予港
   "saijo-toyo-kou": {
@@ -103,6 +106,7 @@ export const EHIME_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※三崎港の外側の白灯台の波止は、関係者以外立入禁止との情報があります。フェリー乗り場のまわりも釣り禁止とされています。外側の堤防には入らず、釣りができる場所は現地の看板で確かめてください。愛媛県西宇和郡伊方町三崎にある場所です。",
+    limitedAccess: true,
   },
   // 佐田岬半島 三崎漁港
   "misaki-gyokou-sadamisaki": {
@@ -115,6 +119,7 @@ export const EHIME_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※三崎港は、フェリー乗り場のまわりの波止・岸壁が釣り禁止、白灯台の波止が関係者以外立入禁止との情報があります。伊方町は一部の漁港への立入りを禁止しています。釣りができる場所は現地の看板で確かめてください。四国最西端の佐田岬半島にある漁港。豊後水道の激流に育まれた魚は身が締まり、「岬アジ」「岬サバ」としてブランド化されている。",
+    limitedAccess: true,
   },
   // 四国中央市・三島港
   "mishima-kou-shikokuchuo-w6": {
@@ -147,6 +152,7 @@ export const EHIME_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※三崎港は、フェリー乗り場のまわりの波止・岸壁が釣り禁止、白灯台の波止が関係者以外立入禁止との情報があります。伊方町は一部の漁港への立入りを禁止しています。釣りができる場所は現地の看板で確かめてください。愛媛県西宇和郡伊方町三崎にある場所です。",
+    limitedAccess: true,
   },
   // 新居浜・マリンパーク
   "niihama-marine-park-c8": {
@@ -169,6 +175,7 @@ export const EHIME_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※三崎港は、フェリー乗り場のまわりの波止・岸壁が釣り禁止、白灯台の波止が関係者以外立入禁止との情報があります。伊方町は一部の漁港への立入りを禁止しています。釣りができる場所は現地の看板で確かめてください。豊予海峡を挟んで九州・佐賀関と向き合い、関アジ・関サバと同じ潮が流れる屈指の好漁場。",
+    limitedAccess: true,
   },
   // 御五神島
   "ogogami-jima": {

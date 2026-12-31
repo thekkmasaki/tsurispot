@@ -25,7 +25,7 @@ export function FishingLimitNotice({ limit }: { limit: FishingLimit }) {
         {limit.basis === "unofficial" && (
           <p className="mt-2 text-xs leading-relaxed text-amber-700/90">
             管理者の公式の公表は確認できていません。
-            {limit.sourceNote ? `情報の出どころ: ${limit.sourceNote}。` : ""}
+            {limit.sourceNote ? `情報の出どころ: ${limit.sourceNote.replace(/。$/, "")}。` : ""}
           </p>
         )}
         <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">

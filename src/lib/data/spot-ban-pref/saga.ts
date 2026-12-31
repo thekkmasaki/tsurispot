@@ -112,6 +112,7 @@ export const SAGA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※名護屋漁港の外側にある赤灯の波止は、フェンスがあり立入禁止との情報があります。竿を出すなら手前の岸壁で、範囲は現地の看板で確かめてください。唐津市鎮西町の名護屋港。豊臣秀吉の朝鮮出兵の拠点名護屋城跡に隣接。",
+    limitedAccess: true,
   },
   // 小川島
   "ogawashima-w6": {
@@ -161,6 +162,7 @@ export const SAGA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※湊浜漁港の南側の波止は、途中から先が立入禁止・釣り禁止との情報があります。範囲は現地の看板で確かめ、柵や看板の先には入らないでください。唐津市湊の漁港。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 名護屋港
   "nagoya-kou-saga-s8": {
@@ -173,6 +175,7 @@ export const SAGA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※名護屋漁港の外側にある赤灯の波止は、フェンスがあり立入禁止との情報があります。竿を出すなら手前の岸壁で、範囲は現地の看板で確かめてください。佐賀県唐津市鎮西町名護屋にある場所です。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 肥前町・駄竹港
   "hizen-datake-kou-s8": {
@@ -185,6 +188,7 @@ export const SAGA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※駄竹漁港の外側の長い波止（西波止）は、立入禁止・釣り禁止との情報があります。範囲は現地の看板で確かめ、柵や看板の先には入らないでください。唐津市肥前町の小さな漁港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 東松浦・湊漁港
   "higashimatsuura-minato-gyokou-s8": {
@@ -197,6 +201,7 @@ export const SAGA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※湊浜漁港の南側の波止は、途中から先が立入禁止・釣り禁止との情報があります。範囲は現地の看板で確かめ、柵や看板の先には入らないでください。唐津市湊地区の漁港。唐津湾口にあたり潮通しが良い。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 唐津・湊浜漁港
   "saga-karatsu-minatohama-bulk": {
@@ -209,6 +214,7 @@ export const SAGA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※湊浜漁港の南側の波止は、途中から先が立入禁止・釣り禁止との情報があります。範囲は現地の看板で確かめ、柵や看板の先には入らないでください。唐津湾北西部に位置し、神集島への定期船が出る港でもある。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 湊漁港
   "minato-gyokou-karatsu-a12": {
@@ -221,6 +227,7 @@ export const SAGA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※湊浜漁港の南側の波止は、途中から先が立入禁止・釣り禁止との情報があります。範囲は現地の看板で確かめ、柵や看板の先には入らないでください。唐津市の玄界灘に面した漁港。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 呼子港加部島
   "yobuko-kabeshima-a10": {
