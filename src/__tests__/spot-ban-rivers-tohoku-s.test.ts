@@ -23,12 +23,30 @@ describe("福島・山形・新潟の川で見つかった禁止区域（2026-12
   });
 
   it("川の中が1年中禁止の福島の河口は、本文でも伝え、遊漁券を案内しない", () => {
-    for (const slug of ["manogawa-river-a11", "nittakawa-kakou-e8", "namie-ukedo-river-a11", "natsuigawa-kakou-e8", "iwaki-natsuigawa-left-a12", "iwaki-natsuigawa-right-a13", "samegawa-kakou6"]) {
+    for (const slug of ["manogawa-river-a11", "nittakawa-kakou-e8", "namie-ukedo-river-a11", "samegawa-kakou6"]) {
       const spot = bySlug.get(slug);
       expect(spot?.fishingBan?.reason, slug).toMatch(/1年中|期間の定めはありません/);
       expect(spot?.description, slug).toMatch(/1年中|一年を通して/);
       expect(getSpotInlandFishery(slug)?.kind, slug).toBe("outside");
       expect(spot?.fishingTicket, slug).toBeUndefined();
+    }
+  });
+
+  it("川・浜・まわりの海の決まりが重なる夏井川河口は、全面禁止として期間つきで伝える", () => {
+    for (const slug of ["natsuigawa-kakou-e8", "iwaki-natsuigawa-left-a12", "iwaki-natsuigawa-right-a13"]) {
+      const spot = bySlug.get(slug)!;
+      expect(getSpotRestrictionSummary(spot)?.level, slug).toBe("ban-full");
+      expect(getSpotInlandFishery(slug), slug).toBeUndefined();
+      expect(spot.fishingTicket, slug).toBeUndefined();
+      for (const text of [spot.fishingBan!.reason, spot.description]) {
+        expect(text, slug).toMatch(/磐城舞子橋.*1年中/);
+        expect(text, slug).toMatch(/5月1日から8月31日まで立入禁止/);
+        expect(text, slug).toMatch(/9月1日から翌年5月31日まで採捕禁止/);
+      }
+    }
+    // 海が6月から8月に釣れる、ほかの河口と、河口から離れた新舞子海岸は一部禁止のまま
+    for (const slug of ["nittakawa-kakou-e8", "manogawa-river-a11", "namie-ukedo-river-a11", "iwaki-shinmaiko6"]) {
+      expect(bySlug.get(slug)?.fishingBan?.scope, slug).toBe("partial");
     }
   });
 
