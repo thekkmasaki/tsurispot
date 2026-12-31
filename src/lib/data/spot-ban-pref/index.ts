@@ -7,7 +7,9 @@ import type { PrefBanEntry } from "./types";
 import { HOKKAIDO_ENTRIES } from "./hokkaido";
 // 青森県
 // 岩手県
+import { IWATE_ENTRIES } from "./iwate";
 // 宮城県
+import { MIYAGI_ENTRIES } from "./miyagi";
 // 秋田県
 // 山形県
 import { YAMAGATA_ENTRIES } from "./yamagata";
@@ -30,7 +32,9 @@ import { FUKUI_ENTRIES } from "./fukui";
 // 静岡県
 import { SHIZUOKA_ENTRIES } from "./shizuoka";
 // 愛知県
+import { AICHI_ENTRIES } from "./aichi";
 // 三重県
+import { MIE_ENTRIES } from "./mie";
 // 滋賀県
 // 京都府
 // 大阪府
@@ -50,8 +54,10 @@ import { HYOGO_ENTRIES } from "./hyogo";
 import { FUKUOKA_ENTRIES } from "./fukuoka";
 // 佐賀県
 // 長崎県
+import { NAGASAKI_ENTRIES } from "./nagasaki";
 // 熊本県
 // 大分県
+import { OITA_ENTRIES } from "./oita";
 // 宮崎県
 // 鹿児島県
 // 沖縄県
@@ -61,7 +67,9 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   ...HOKKAIDO_ENTRIES,
   // 青森県
   // 岩手県
+  ...IWATE_ENTRIES,
   // 宮城県
+  ...MIYAGI_ENTRIES,
   // 秋田県
   // 山形県
   ...YAMAGATA_ENTRIES,
@@ -84,7 +92,9 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 静岡県
   ...SHIZUOKA_ENTRIES,
   // 愛知県
+  ...AICHI_ENTRIES,
   // 三重県
+  ...MIE_ENTRIES,
   // 滋賀県
   // 京都府
   // 大阪府
@@ -104,8 +114,10 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   ...FUKUOKA_ENTRIES,
   // 佐賀県
   // 長崎県
+  ...NAGASAKI_ENTRIES,
   // 熊本県
   // 大分県
+  ...OITA_ENTRIES,
   // 宮崎県
   // 鹿児島県
   // 沖縄県
