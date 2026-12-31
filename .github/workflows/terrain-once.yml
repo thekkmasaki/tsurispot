@@ -1,0 +1,51 @@
+# 作業ブランチ専用（masterには入れない）: 国土地理院の標高タイルから、釣り場まわりの地形の集計値を作る。
+# タイルはキャッシュに残し、計算をやり直しても取り直さない。
+name: 地形の集計（作業用）
+
+on:
+  push:
+    branches:
+      - feature/wind-shelter-dem
+    paths:
+      - 'scripts/wind-shelter/**'
+      - '.github/workflows/terrain-once.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: terrain-once
+  cancel-in-progress: false
+
+jobs:
+  terrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v4
+        with:
+          path: tiles
+          key: gsi-dem-${{ github.run_id }}
+          restore-keys: gsi-dem-
+      - run: pip install numpy pillow scipy
+      - run: python3 scripts/wind-shelter/terrain_profile.py scripts/wind-shelter/points.json profiles.json tiles
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: tiles
+          key: gsi-dem-${{ github.run_id }}
+      - name: 集計値だけを作業ブランチに置く
+        run: |
+          gzip -9 -n profiles.json
+          mkdir -p scripts/wind-shelter/out
+          mv profiles.json.gz scripts/wind-shelter/out/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/wind-shelter/out/profiles.json.gz
+          git commit -m "WIP: 釣り場まわりの地形の集計値" || exit 0
+          git pull --rebase origin feature/wind-shelter-dem
+          git push origin HEAD:feature/wind-shelter-dem
