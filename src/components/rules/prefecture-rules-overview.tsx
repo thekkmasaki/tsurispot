@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ListChecks, Ban } from "lucide-react";
 import type { PrefectureFishingRule } from "@/lib/data/fishing-rules-data";
-import type { RestrictedSpotEntry } from "@/lib/data/prefecture-restricted-spots";
+import { countRestrictedByMunicipality, type RestrictedSpotEntry } from "@/lib/data/prefecture-restricted-spots";
 import { sourceHostOf } from "@/lib/spot-restrictions";
 
 function joinLimited(items: string[], n: number): string {
@@ -41,6 +41,7 @@ export function PrefectureRulesOverview({
   restricted: RestrictedSpotEntry[];
 }) {
   const sea = rule?.seaRules;
+  const byMunicipality = countRestrictedByMunicipality(restricted);
   const ruleRows: { label: string; value: React.ReactNode }[] = [];
   if (sea && sea.restrictedAreas.length > 0)
     ruleRows.push({ label: "釣り禁止・注意区域（海）", value: `${sea.restrictedAreas.length}件（下の「釣り禁止・注意区域」に一覧）` });
@@ -118,6 +119,12 @@ export function PrefectureRulesOverview({
         </div>
         {restricted.length > 0 ? (
           <>
+            {byMunicipality.length > 1 && (
+              <p className="mb-3 text-sm leading-relaxed text-muted-foreground">
+                <span className="font-medium text-foreground">市区町村別の件数: </span>
+                {byMunicipality.map((m) => `${m.name}${m.count}件`).join("、")}
+              </p>
+            )}
             <div className="overflow-x-auto rounded-xl border">
               <table className="w-full min-w-[520px] text-sm">
                 <caption className="sr-only">{prefName}の釣り禁止・制限情報があるスポットと内容・出典・確認日</caption>
@@ -129,13 +136,15 @@ export function PrefectureRulesOverview({
                   </tr>
                 </thead>
                 <tbody className="divide-y">
-                  {restricted.map(({ spot, restriction }) => (
+                  {restricted.map(({ spot, municipality, restriction }) => (
                     <tr key={spot.slug} className="align-top">
                       <th scope="row" className="px-3 py-2 text-left font-medium">
                         <Link prefetch={false} href={`/spots/${spot.slug}`} className="text-primary underline-offset-2 hover:underline">
                           {spot.name}
                         </Link>
-                        <span className="block text-xs font-normal text-muted-foreground">{spot.region.areaName}</span>
+                        <span className="block text-xs font-normal text-muted-foreground">
+                          {[municipality, spot.region.areaName].filter((v, i, a) => v && a.indexOf(v) === i).join("・")}
+                        </span>
                       </th>
                       <td className="px-3 py-2">
                         <span className={restriction.level.startsWith("ban") ? "font-bold text-destructive" : "font-medium"}>

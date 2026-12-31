@@ -64,6 +64,8 @@ import { SafetyWarning } from "@/components/spots/safety-warning";
 import { FieldReportSection } from "@/components/spots/field-report-section";
 import { AccessNotesNotice } from "@/components/spots/access-notes-notice";
 import { FishingBanNotice } from "@/components/spots/fishing-ban-notice";
+import { SameNameBanNotice } from "@/components/spots/same-name-ban-notice";
+import { findSameNameBans } from "@/lib/same-name-bans";
 import { FishingLimitNotice } from "@/components/spots/fishing-limit-notice";
 import { banShortLabel } from "@/lib/fishing-ban-label";
 import { isFullyBanned } from "@/lib/full-ban";
@@ -527,6 +529,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
   const fishNames = spot.catchableFish.map((cf) => cf.fish.name).join("、");
 
   // 改善版FAQ（スポット固有の実用的アドバイス付き）
+  const sameNameBans = findSameNameBans(spot, fishingSpots);
   const improvedFaqs = generateImprovedFAQs(spot);
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -1007,6 +1010,11 @@ export default async function SpotDetailPage({ params }: PageProps) {
       {spot.fishingBan && (
         <div className="mt-4">
           <FishingBanNotice ban={spot.fishingBan} spot={spot} />
+        </div>
+      )}
+      {sameNameBans.length > 0 && (
+        <div className="mt-4">
+          <SameNameBanNotice spotName={spot.name} bans={sameNameBans} />
         </div>
       )}
       {spot.fishingLimit && !fullBan && (
@@ -2200,7 +2208,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           previewText={`${faqJsonLd.mainEntity.length}件のQ&A`}
         >
           <div className="space-y-3">
-            {faqJsonLd.mainEntity.slice(0, 6).map((q: { name: string; acceptedAnswer: { text: string } }, i: number) => (
+            {faqJsonLd.mainEntity.slice(0, 7).map((q: { name: string; acceptedAnswer: { text: string } }, i: number) => (
               <Card key={i} className="gap-0 py-0">
                 <CardContent className="p-4">
                   <h3 className="mb-2 text-sm font-bold">
