@@ -21,6 +21,9 @@ describe("遊漁券がいらない川・湖の一覧", () => {
       const groups = getNoTicketGroups(pref);
       expect(buildNoTicketAnswer(pref, groups), pref).toMatch(/か所あります/);
     }
-    expect(buildNoTicketAnswer("群馬県", [])).toBeNull();
+    // いらない所が見つからない県: 十分に確かめた県だけ「すべて要る」と答える
+    expect(getNoTicketGroups("栃木県")).toEqual([]);
+    expect(buildNoTicketAnswer("栃木県", [])).toMatch(/すべて漁協などの遊漁券/);
+    expect(buildNoTicketAnswer("長崎県", getNoTicketGroups("長崎県"))).toBeNull();
   });
 });
