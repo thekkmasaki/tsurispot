@@ -21,4 +21,11 @@ export const spotClosures: Readonly<Record<string, SpotClosure>> = {
     sourceUrls: ["https://kawaguchi-magazine.com/archives/189928"],
     confirmedAt: "2026-12-27",
   },
+  // 上越市海洋フィッシングセンター。2024年度は休止、「令和6年度をもって廃止」（市の告知。日付の記載はないので年度末の日にする）
+  "joetsu-kaiyou-fishing-center": {
+    closedOn: "2025-03-31",
+    note: "上越市が「令和6年度をもって海洋フィッシングセンターを廃止しました」と告知しています。2024年度は営業を休止していて、2025年度に管理棟と標識が撤去されました。桟橋が今どうなっているかは、市の告知に書かれていません。",
+    sourceUrls: ["https://www.city.joetsu.niigata.jp/soshiki/nosuisei/park-fishing.html", "https://www.joetsutj.com/2024/10/29/174740"],
+    confirmedAt: "2026-12-31",
+  },
 };
