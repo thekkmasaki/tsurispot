@@ -724,12 +724,12 @@ export const SAITAMA_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   "satte-nakagawa-gongendo-a13": {
     coopId: "saitama-tobu",
     evidence: { text: "幸手市の中川は、門樋橋〜大場川の合流点を管轄する埼玉東部漁協の区域（埼玉県共第5号）", source: GROUND_5 },
-    note: "権現堂川の越流堤（中川との合流点）から上流200mまでは、1年中、釣り禁止です。",
+    note: "権現堂川の越流堤（中川との合流点）から上流200mまでは、釣り禁止の区域です。期間は漁協の規則か現地の標識で確かめてください。",
   },
   "gongendo-chouseichi-satte-a12": {
     coopId: "saitama-tobu",
     evidence: { text: "権現堂調節池は権現堂川を利用した池（埼玉県杉戸県土整備事務所）。権現堂川は埼玉東部漁協の管轄（埼玉県共第5号 5-30）", source: GROUND_5 },
-    note: "権現堂川の越流堤（中川との合流点）から上流200mまでは、1年中、釣り禁止です。",
+    note: "権現堂川の越流堤（中川との合流点）から上流200mまでは、釣り禁止の区域です。期間は漁協の規則か現地の標識で確かめてください。",
   },
   "tonegawa-kurihashi": {
     coopId: "tonegawa-chiba-kyo14",
