@@ -410,6 +410,7 @@ export const GIFU_COOPS: InlandFisheryCoop[] = [
     name: "木曽川長良川下流・日本ライン・愛北・木曽川漁業協同組合（木曽川・内共第48号）",
     shortName: "木曽川の4漁協",
     prefecture: "岐阜県",
+    alsoPrefectures: ["愛知県"],
     officialUrl: RIGHTS_LIST,
     jurisdiction: {
       text: "今渡えん堤（美濃加茂市・可児市）から東海大橋（海津市）までの木曽川と、北派川・南派川・新境川・加茂川などの支派川。4つの漁協に共通の遊漁規則がある。",

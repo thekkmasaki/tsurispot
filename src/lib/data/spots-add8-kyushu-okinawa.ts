@@ -821,12 +821,12 @@ export const kyushuOkinawaAdd8Spots: FishingSpot[] = [
   },
   {
     id: "ss8044", name: "相知・松浦川上流", slug: "ouchi-matsuuragawa-jouryuu-s8",
-    description: "唐津市相知町の松浦川上流部。清流域でヤマメやオイカワが狙える渓流ポイント。新緑の季節はアユの友釣りも解禁される。遊漁券が必要な区間あり。",
+    description: "唐津市相知町の松浦川上流部。清流域でヤマメやオイカワが狙える渓流ポイント。新緑の季節はアユの友釣りも解禁される。",
     latitude: 33.371, longitude: 129.960,
     address: "〒849-3201 佐賀県唐津市相知町相知",
     accessInfo: "JR相知駅から徒歩約10分",
     region: localRegion("rs8006"), spotType: "river", difficulty: "intermediate",
-    isFree: false, hasParking: true, parkingDetail: "川沿いに駐車スペースあり",
+    isFree: true, hasParking: true, parkingDetail: "川沿いに駐車スペースあり",
     hasToilet: false, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "/images/spots/placeholder.svg", images: [], rating: 3.7, reviewCount: 0,
     catchableFish: [
@@ -905,7 +905,7 @@ export const kyushuOkinawaAdd8Spots: FishingSpot[] = [
   },
   {
     id: "ss8049", name: "鳥栖・筑後川中流", slug: "tosu-chikugogawa-churyuu-s8",
-    description: "鳥栖市を流れる筑後川の中流域。ブラックバスやコイなど淡水魚が狙えるポイント。河川敷は広く足場が良い。夏場はウナギの夜釣りも。",
+    description: "鳥栖市を流れる筑後川の中流域。ブラックバスやコイなど淡水魚が狙えるポイント。河川敷は広く足場が良い。ウナギやコイの夜釣りは、漁協の規則でできない。",
     latitude: 33.373, longitude: 130.507,
     address: "〒841-0026 佐賀県鳥栖市本鳥栖町",
     accessInfo: "JR鳥栖駅から車で約10分",

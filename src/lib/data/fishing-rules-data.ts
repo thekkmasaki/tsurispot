@@ -67,7 +67,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "hokkaido",
     prefName: "北海道",
-    yugyokenRivers: ["石狩川", "十勝川", "天塩川", "釧路川", "尻別川"],
+    yugyokenRivers: ["阿寒湖・阿寒川", "支笏湖（ヒメマス）", "洞爺湖", "朱鞠内湖"],
     closedSeasons: [
       { fish: "サケ・マス", period: "河川での釣りは原則禁止（一部区間で期間限定許可）", note: "サケは河川での採捕が原則禁止。海でのサケ釣りは地域により可。" },
       { fish: "ヤマメ・イワナ", period: "10月1日〜翌3月31日", note: "河川により異なる場合あり" },
@@ -1064,7 +1064,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "shiga",
     prefName: "滋賀県",
-    yugyokenRivers: ["琵琶湖及び流入河川全般"],
+    yugyokenRivers: ["安曇川", "愛知川の上流", "野洲川の上流", "余呉湖"],
     closedSeasons: [
       { fish: "ヤマメ・イワナ", period: "10月1日〜翌2月末日" },
       { fish: "アユ", period: "10月〜翌5月" },
@@ -1128,7 +1128,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "osaka",
     prefName: "大阪府",
-    yugyokenRivers: ["淀川", "大和川"],
+    yugyokenRivers: ["芥川", "安威川", "余野川", "水無瀬川", "大路次川"],
     closedSeasons: [
       { fish: "アユ", period: "10月〜翌5月" },
     ],
@@ -1518,7 +1518,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "tokushima",
     prefName: "徳島県",
-    yugyokenRivers: ["吉野川", "那賀川", "勝浦川"],
+    yugyokenRivers: ["那賀川", "勝浦川", "鮎喰川", "海部川"],
     closedSeasons: [
       { fish: "ヤマメ（アマゴ）", period: "10月1日〜翌2月末日" },
       { fish: "アユ", period: "10月〜翌5月" },
@@ -1566,7 +1566,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "kagawa",
     prefName: "香川県",
-    yugyokenRivers: ["土器川", "綾川"],
+    yugyokenRivers: ["財田川"],
     closedSeasons: [
       { fish: "ヤマメ（アマゴ）", period: "10月1日〜翌2月末日" },
       { fish: "アユ", period: "10月〜翌5月" },
@@ -1705,7 +1705,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "fukuoka",
     prefName: "福岡県",
-    yugyokenRivers: ["筑後川", "遠賀川", "矢部川"],
+    yugyokenRivers: ["筑後川", "矢部川", "今川"],
     closedSeasons: [
       { fish: "ヤマメ（アマゴ）", period: "10月1日〜翌2月末日" },
       { fish: "アユ", period: "10月〜翌5月" },
@@ -1752,7 +1752,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "saga",
     prefName: "佐賀県",
-    yugyokenRivers: ["嘉瀬川", "松浦川"],
+    yugyokenRivers: ["嘉瀬川の上流", "玉島川", "伊岐佐川", "筑後川"],
     closedSeasons: [
       { fish: "ヤマメ（アマゴ）", period: "10月1日〜翌2月末日" },
       { fish: "アユ", period: "10月〜翌5月" },

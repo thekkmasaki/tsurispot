@@ -448,7 +448,7 @@ export const freshwaterSpotsMajor: FishingSpot[] = [
   // ===== Batch 2: 東北追加 =====
   {
     id: "fw-416", name: "十和田湖（西湖畔・子ノ口）", slug: "towadako-west-konokuchi",
-    description: "十和田湖西岸の子ノ口エリア。奥入瀬渓流の起点にあたり、ヒメマスやイワナの好ポイント。透明度の高い湖水で、秋の紅葉シーズンは絶景。ボート釣りで湖の中心部を攻めれば大型ヒメマスのチャンスも。",
+    description: "十和田湖西岸の子ノ口エリア。奥入瀬渓流の起点にあたり、ヒメマスやイワナの好ポイント。透明度の高い湖水で、秋の紅葉シーズンは絶景。釣りができるのは、漁協の規則で決められた湖岸と、沖合300mまで。",
     latitude: 40.4539, longitude: 140.8711, address: "〒018-5501 青森県十和田市奥瀬十和田湖畔",
     accessInfo: "東北自動車道十和田ICから約1時間。JR新青森駅からバスで約3時間。",
     region: lr("r4080"), spotType: "lake", difficulty: "intermediate",
@@ -536,11 +536,11 @@ export const freshwaterSpotsMajor: FishingSpot[] = [
   // ===== Batch 2: 中部追加 =====
   {
     id: "fw-420", name: "信濃川中流（長岡〜小千谷）", slug: "shinanogawa-nagaoka",
-    description: "日本最長の河川・信濃川の中流域。長岡から小千谷にかけての区間はサケの遡上で有名。春から秋はコイ・フナの大物釣りが楽しめ、初夏にはアユの友釣りも盛ん。広い河川敷でのんびり釣りが楽しめる。",
+    description: "日本最長の河川・信濃川の中流域。長岡から小千谷にかけての区間はサケの遡上で有名。春から秋はコイ・フナの大物釣りが楽しめ、初夏にはアユの友釣りも盛ん。広い河川敷でのんびり釣りが楽しめる。小千谷市の妙見堰は、上流2,500mから下流500mまでが釣り禁止です（魚沼漁協の規則）。",
     latitude: 37.4494, longitude: 138.8506, address: "〒940-0062 新潟県長岡市信濃",
     accessInfo: "関越自動車道長岡ICから約10分。JR長岡駅から車で約10分。",
     region: lr("r4090"), spotType: "river", difficulty: "beginner",
-    isFree: true, hasParking: true, parkingDetail: "河川敷駐車場あり（無料）",
+    isFree: false, feeDetail: "この区間の信濃川は、6つの漁協が共同で漁業権を持つ川です。必要な遊漁券は、釣りの前に漁協に確かめてください", hasParking: true, parkingDetail: "河川敷駐車場あり（無料）",
     hasToilet: false, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: ["/images/spots/wikimedia/shinanogawa-nagaoka.webp"],
     rating: 3.7, reviewCount: 112, googleRating: 3.8, googleReviewCount: 35,
@@ -1028,7 +1028,7 @@ export const freshwaterSpotsMajor: FishingSpot[] = [
   // ===== Batch 3: 檜枝岐 =====
   {
     id: "fw-442", name: "檜枝岐川（尾瀬口）", slug: "hinoemata-keiryu-oze",
-    description: "尾瀬国立公園の玄関口・福島県檜枝岐村を流れる秘境渓流。イワナの天然繁殖域として知られ、4〜9月のシーズンはテンカラで狙うのが面白く、より難度の高いヤマメはフライで挑む上級者向けフィールド。手付かずの原生林に囲まれた渓相が美しく、時合は朝マヅメが最有望。遊漁券は大人2,000円（日券）で、村内に駐車場とトイレが整い、村営の釣り場も整備されている。東北道西那須野塩原ICから約2時間30分。携帯電波の届かない区間やクマの出没があるため、単独行は避け装備を整えて臨みたい。",
+    description: "尾瀬国立公園の玄関口・福島県檜枝岐村を流れる秘境渓流。イワナの天然繁殖域として知られ、4〜9月のシーズンはテンカラで狙うのが面白く、より難度の高いヤマメはフライで挑む上級者向けフィールド。手付かずの原生林に囲まれた渓相が美しく、時合は朝マヅメが最有望。村内に駐車場とトイレが整い、村営の釣り場も整備されている。東北道西那須野塩原ICから約2時間30分。携帯電波の届かない区間やクマの出没があるため、単独行は避け装備を整えて臨みたい。",
     latitude: 37.0047, longitude: 139.3867, address: "〒967-0525 福島県南会津郡檜枝岐村",
     accessInfo: "東北自動車道西那須野塩原ICから約2時間30分。",
     region: lr("r4016"), spotType: "river", difficulty: "advanced",

@@ -233,7 +233,7 @@ export const eastAdd13Spots: FishingSpot[] = [
   },
   {
     id: "ss13209", name: "北浦・行方市麻生地区", slug: "kitaura-namegata-asou-a13",
-    description: "北浦の西岸に位置する静かなポイント。ブラックバスのほか、ワカサギ釣りのボート乗り場としても知られる。",
+    description: "北浦の西岸に位置する静かなポイント。ブラックバスのほか、ワカサギ釣りのボート乗り場としても知られる。北浦では遊漁券はいらないが、まき餌釣りは禁止。行方市の天掛から吉川までの湖岸は保護水面、宇崎から潮来市大生までの湖岸は禁止区域で、1年中釣りができない。",
     latitude: 36.0550, longitude: 140.4830,
     address: "〒311-3832 茨城県行方市麻生",
     accessInfo: "東関東道潮来ICから車で約25分",
@@ -1299,7 +1299,7 @@ export const eastAdd13Spots: FishingSpot[] = [
     address: "〒940-2402 新潟県長岡市与板町",
     accessInfo: "長岡ICから車で約20分",
     region: localRegion("rs13116"), spotType: "river", difficulty: "beginner",
-    isFree: true, hasParking: true, parkingDetail: "河川敷に駐車可能",
+    isFree: false, feeDetail: "この区間の信濃川は、6つの漁協が共同で漁業権を持つ川です。必要な遊漁券は、釣りの前に漁協に確かめてください", hasParking: true, parkingDetail: "河川敷に駐車可能",
     hasToilet: false, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "/images/spots/placeholder.svg", images: [], rating: 3.5, reviewCount: 0,
     catchableFish: [
