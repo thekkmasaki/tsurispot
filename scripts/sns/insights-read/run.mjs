@@ -42,6 +42,12 @@ if (ok.length) for (let i = 0; i < media.length; i += 5) {
   }));
 }
 out.media = media;
+// 公式の別の項目（view_count）でも再生数が読めるか、1本だけ確かめる
+if (!ok.length && probe) {
+  out.viewField = await tryGet("view_count", probe.id, { fields: "id,view_count" });
+  if (out.me?.username && host.includes("facebook")) out.disc = await tryGet("business_discovery", userId, { fields: `business_discovery.username(${out.me.username}){followers_count,media.limit(50){id,permalink,view_count,like_count}}` });
+}
+out.hostKind = host.includes("facebook") ? "facebook" : "instagram";
 
 // アカウント全体: 日ごとのフォロー増減・リーチ・プロフィール表示
 const day = 86400, end = Math.floor(Date.now() / 1000 / day) * day;
@@ -63,6 +69,6 @@ out.ledger = await readLedger(400);
 const key = crypto.randomBytes(32), iv = crypto.randomBytes(12);
 const c = crypto.createCipheriv("aes-256-gcm", key, iv);
 const body = Buffer.concat([c.update(JSON.stringify(out), "utf8"), c.final()]);
-const wrapped = crypto.publicEncrypt({ key: fs.readFileSync(new URL("./pub.pem", import.meta.url)), oaepHash: "sha256", padding: crypto.constants.RSA_PKCS1_OAEP_PADDING }, key);
+const wrapped = crypto.publicEncrypt({ key: fs.readFileSync(new URL("./pubkey.txt", import.meta.url)), oaepHash: "sha256", padding: crypto.constants.RSA_PKCS1_OAEP_PADDING }, key);
 fs.writeFileSync("out.enc", JSON.stringify({ k: wrapped.toString("base64"), iv: iv.toString("base64"), t: c.getAuthTag().toString("base64"), b: body.toString("base64") }));
 console.log("暗号化して書き出しました");
