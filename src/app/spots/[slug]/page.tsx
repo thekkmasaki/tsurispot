@@ -2031,9 +2031,6 @@ export default async function SpotDetailPage({ params }: PageProps) {
           catchReportCount={ugcCatchReports.length}
           hasAerialAnalysis={analysisResult !== null}
         />
-        {(spot.isManagedPond || spot.managementInfo?.organizationName) && (
-          <FacilityOwnerNote spotSlug={spot.slug} spotName={spot.name} />
-        )}
 
         {/* 同じ魚が釣れる他のスポット (Phase A 内部リンク強化) */}
         {(() => {
@@ -2162,6 +2159,11 @@ export default async function SpotDetailPage({ params }: PageProps) {
           );
         })()}
       </CollapsibleSection>
+
+      {/* 折りたたみの中に入れると施設の方が見つけられないので、外に出す */}
+      {(spot.isManagedPond || spot.managementInfo?.organizationName) && (
+        <FacilityOwnerNote spotSlug={spot.slug} spotName={spot.name} />
+      )}
 
       {/* モバイル広告C: 関連スポット一覧の後・FAQ の前（以前は関連コラムの後。フッター前広告との間隔を空けるため上げた） */}
       <div className="lg:hidden my-6"><NativeAdBreak media={AD_MEDIA_MOBILE} /></div>
