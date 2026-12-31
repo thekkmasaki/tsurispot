@@ -34,9 +34,25 @@ export function getNoTicketGroups(prefName: string): NoTicketGroup[] {
   return [...groups.values()].sort((a, b) => b.spots.length - a.spots.length);
 }
 
-/** FAQ の答え。該当がない県は null */
+/** 漁協の遊漁券がいると確かめた川・湖の数。いらない所が1つでもある県は 0（「すべて要る」と書かないため） */
+export function countTicketOnlySpots(prefName: string): number {
+  const links = fishingSpots
+    .filter((s) => s.region.prefecture === prefName && !s.isManagedPond)
+    .map((s) => inlandFisherySpotLinks[s.slug])
+    .filter((l) => l !== undefined);
+  return links.some((l) => "outside" in l) ? 0 : links.length;
+}
+
+/** 「すべて遊漁券がいる」と答えるのに足りる、確かめた釣り場の数 */
+const MIN_CHECKED_FOR_NONE = 20;
+
+/** FAQ の答え。答えられるだけの確認がない県は null */
 export function buildNoTicketAnswer(prefName: string, groups: readonly NoTicketGroup[]): string | null {
-  if (groups.length === 0) return null;
+  if (groups.length === 0) {
+    const checked = countTicketOnlySpots(prefName);
+    if (checked < MIN_CHECKED_FOR_NONE) return null;
+    return `ツリスポが公的な資料で確かめた${prefName}の川と湖${checked}か所は、すべて漁協などの遊漁券（釣り券）がいる所でした。遊漁券がいらない所は、まだ見つかっていません。券がいるかどうかは魚の種類や区間でも変わるので、漁協か県に確かめてください。`;
+  }
   const total = groups.reduce((n, g) => n + g.spots.length, 0);
   // 同じ理由の釣り場ばかり並ばないよう、理由ごとに1か所ずつ出す
   const names = groups.slice(0, 4).map((g) => g.spots[0].name);
