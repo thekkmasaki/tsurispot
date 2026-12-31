@@ -336,6 +336,10 @@ export interface ManagementInfo {
   notes?: string[];
   /** 料金・営業時間・定休日を公式情報で確認した日（YYYY-MM-DD）。詳細ページに表示する */
   verifiedAt?: string;
+  /** verifiedAt に確かめた項目。省略時は区別なし（料金・営業時間・定休日のどれを見たか記録がない） */
+  verifiedItems?: ("fee" | "hours" | "closedDays")[];
+  /** 確認に使ったページの種類。省略時は施設・運営者の公式サイト。municipal=自治体・観光協会のページ / sns=公式SNS */
+  verifiedBy?: "municipal" | "sns";
   /** 確認に使った公式ページ */
   sourceUrl?: string;
 }

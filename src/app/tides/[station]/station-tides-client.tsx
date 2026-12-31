@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { getMoonAgeJST, getTideTypeFromMoonAge } from "@/lib/tide/moon";
+import { parseTideDateHash } from "@/lib/tide/calendar-links";
+import { todayJST } from "@/lib/activity";
 import type { TideDay } from "@/lib/tide/tide-data";
 
 interface StationTidesClientProps {
@@ -15,13 +17,13 @@ interface StationTidesClientProps {
 
 const DAY_LABELS = ["日", "月", "火", "水", "木", "金", "土"];
 
-// JST基準の日付キー14日分（"YYYY-MM-DD"）。SSR/クライアントどちらで実行されてもJSTで揃える
-function buildDayKeys(): string[] {
+// startKey から14日分の日付キー（"YYYY-MM-DD"）。SSR/クライアントどちらで実行されてもJSTで揃える
+function buildDayKeys(startKey: string): string[] {
   const fmt = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" });
-  const now = Date.now();
+  const start = new Date(`${startKey}T12:00:00+09:00`).getTime();
   const keys: string[] = [];
   for (let i = 0; i < 14; i++) {
-    keys.push(fmt.format(new Date(now + i * 86400000)));
+    keys.push(fmt.format(new Date(start + i * 86400000)));
   }
   return keys;
 }
@@ -154,12 +156,26 @@ export function StationTidesClient({ code, name }: StationTidesClientProps) {
   // hydration不一致・古い「今日」の表示を避ける。SEO用の実コンテンツはサーバー側の
   // 7日間テーブルが担う）
   const [dayKeys, setDayKeys] = useState<string[] | null>(null);
+  const [todayKey, setTodayKey] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [tideDays, setTideDays] = useState<Record<string, TideDay> | null>(null);
   const [fetchFailed, setFetchFailed] = useState(false);
 
   useEffect(() => {
-    setDayKeys(buildDayKeys());
+    // カレンダーの予定から来たとき（#YYYY-MM-DD 付き）は、その日の潮を開く。
+    // 今日から14日の外の日付なら、日付の並びをその日から始める。
+    const showDays = () => {
+      const today = todayJST();
+      const linked = parseTideDateHash(window.location.hash);
+      const fromToday = buildDayKeys(today);
+      const index = linked ? fromToday.indexOf(linked) : 0;
+      setTodayKey(today);
+      setDayKeys(linked && index < 0 ? buildDayKeys(linked) : fromToday);
+      setSelectedIndex(Math.max(index, 0));
+    };
+    showDays();
+    window.addEventListener("hashchange", showDays);
+    return () => window.removeEventListener("hashchange", showDays);
   }, []);
 
   useEffect(() => {
@@ -195,7 +211,7 @@ export function StationTidesClient({ code, name }: StationTidesClientProps) {
   const dateKey = dayKeys[Math.min(selectedIndex, dayKeys.length - 1)];
   const phase = getTideTypeFromMoonAge(getMoonAgeJST(dateKey));
   const day = tideDays?.[dateKey] ?? null;
-  const isToday = selectedIndex === 0;
+  const isToday = dateKey === todayKey;
 
   return (
     <div className="space-y-4">
@@ -217,7 +233,7 @@ export function StationTidesClient({ code, name }: StationTidesClientProps) {
               )}
             >
               <span className="text-[10px] leading-tight">
-                {i === 0 ? "今日" : `${keyMonth(key)}/${keyDay(key)}(${DAY_LABELS[dow]})`}
+                {key === todayKey ? "今日" : `${keyMonth(key)}/${keyDay(key)}(${DAY_LABELS[dow]})`}
               </span>
               <span className={cn("text-[10px] font-medium leading-tight", isSelected ? "text-white/90" : "text-muted-foreground")}>
                 {p.tideType}
@@ -226,6 +242,20 @@ export function StationTidesClient({ code, name }: StationTidesClientProps) {
           );
         })}
       </div>
+
+      {/* 予定のリンクで14日の外の日を開いたときの戻り道 */}
+      {!dayKeys.includes(todayKey) && (
+        <button
+          type="button"
+          onClick={() => {
+            setDayKeys(buildDayKeys(todayKey));
+            setSelectedIndex(0);
+          }}
+          className="min-h-[36px] rounded-lg border px-3 text-sm font-medium text-sky-700 transition-colors hover:bg-sky-50"
+        >
+          今日の潮に戻る
+        </button>
+      )}
 
       {/* 潮回り・月齢 */}
       <Card>

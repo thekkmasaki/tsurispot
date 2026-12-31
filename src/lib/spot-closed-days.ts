@@ -219,7 +219,8 @@ function parseWeekly(text: string, rule: ClosedRule): boolean {
   // 月によって曜日・回数が変わる書き方は、先頭だけ読むと誤るので扱わない
   if (/月は第|^\d{1,2}〜\d{1,2}月/.test(text)) return false;
   // 「土日祝のみ営業」「営業は3/21〜11/30」は営業日の説明で、曜日や日付を休みとして読むと逆になる
-  if (/のみ営業|のみの営業|営業は|の営業|月は[^。、)）]*も営業/.test(text)) return false;
+  // （「公式の営業カレンダーで告知」「公式の営業日」は案内先の話なので除く）
+  if (/のみ営業|のみの営業|営業は|の営業(?!カレンダー|日)|月は[^。、)）]*も営業/.test(text)) return false;
 
   let rest = text.replace(/^(毎週|毎月)/, "");
   for (;;) {
