@@ -113,10 +113,10 @@ describe("気象庁の予報を日ごとにまとめる", () => {
   });
 
   it("釣行指数には、3時間ごとの予報がある日だけを渡す", () => {
-    const days = toDayDigests(w, 35.14, 139.62, D1);
+    const days = toDayDigests(w, 35.14, 139.62, D1, true);
     expect(days.map((d) => d.date)).toEqual([D1, D2]);
-    expect(days[0]).toMatchObject({ windMin: 20, windMax: null, tempMax: 10, kind: "sun-cloud" });
-    expect(toDayDigests(w, 35.14, 139.62, D2)).toHaveLength(1);
+    expect(days[0]).toMatchObject({ windMin: 20, windMax: null, windLevel: "strong", windText: null, tempMax: 10, kind: "sun-cloud" });
+    expect(toDayDigests(w, 35.14, 139.62, D2, true)).toHaveLength(1);
     const hours = hourlyConditions(w.days[0]);
     expect(hours[11]).toBeNull();
     expect(hours[12]).toEqual({ wet: false, windMin: 6, windMax: 9 });

@@ -78,13 +78,13 @@ function twilightPoints(day: DayWeatherDigest): IndexBreakdownRow {
 function windPoints(day: DayWeatherDigest): IndexBreakdownRow {
   let value: number;
   let reason: string;
-  if (day.windMin >= 15) {
+  if (day.windLevel === "strong") {
     value = 0;
     reason = "強い風の予報。危険なので釣行は中止してください。";
-  } else if (day.windMin >= 10) {
+  } else if (day.windLevel === "fresh") {
     value = 0;
     reason = "やや強い風の予報。無理な釣行は避け、安全を最優先に。";
-  } else if (day.windMin >= 6) {
+  } else if (day.windLevel === "breezy") {
     value = 5;
     reason = "風が強めの時間があります。風裏になる釣り座を選びたい日です。";
   } else if (day.windMin >= 3) {
@@ -94,7 +94,7 @@ function windPoints(day: DayWeatherDigest): IndexBreakdownRow {
     value = 20;
     reason = "弱い風の予報。ウキ・サビキとも扱いやすいコンディションです。";
   }
-  return { key: "wind", label: `風（強い時間で${windRangeLabel(day)}）`, value, max: 20, reason };
+  return { key: "wind", label: `風（強い時間で${windRangeLabel(day)}）`, value, max: 20, reason: day.windText ? `${reason}（予報: ${day.windText}）` : reason };
 }
 
 const WEATHER_POINTS: Readonly<Record<WeatherKind, number>> = {
@@ -149,9 +149,9 @@ export function calcFishingIndex(
 
   const score = breakdown.reduce((sum, row) => sum + row.value, 0);
 
-  // やや強い風（10m/s以上）の予報がある日は、時間帯をすすめない（釣り場ページと同じ）
+  // やや強い風より強い予報の日は、時間帯をすすめない（釣り場ページと同じ）
   const best =
-    day.windMin >= 10
+    day.windLevel === "fresh" || day.windLevel === "strong"
       ? null
       : calcBestFishingTime(day.hourly, day.sunrise, day.sunset, tide.highTides, tide.lowTides);
 

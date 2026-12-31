@@ -1129,7 +1129,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
         );
       })()}
 
-      {/* 天気・潮汐情報（全面釣り禁止の釣り場では「釣り日和」を出さないため枠ごと省く） */}
+      {/* 天気・潮汐情報（全面釣り禁止の釣り場では潮のよさやおすすめ時間帯を出さないため枠ごと省く） */}
       {!fullBan && <section className="mb-6">
         <SpotWeatherTide
           lat={spot.latitude}
