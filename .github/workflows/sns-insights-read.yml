@@ -1,0 +1,28 @@
+name: SNS インスタの成績を一度だけ読む（読み取りだけ・マージしない）
+# 結果は公開鍵で暗号化した成果物だけに出す。ログに数字を出さない。
+on:
+  push:
+    branches: ['sns-insights-read/**']
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 読み取り
+        env:
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+        run: node scripts/sns/insights-read/run.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: insights-encrypted
+          path: out.enc
+          retention-days: 1
