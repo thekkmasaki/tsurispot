@@ -33,7 +33,7 @@ const categories = [
     value: "facility-update",
     label: "施設の情報の更新（関係者の方）",
     icon: Building2,
-    description: "料金・営業時間・釣ってよい場所などの変更。掲載は無料",
+    description: "料金・営業時間・釣ってよい場所などの変更。確認してから直します（無料）",
   },
   {
     value: "spot-request",
