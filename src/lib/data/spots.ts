@@ -11,6 +11,7 @@ import { spotTipsAdd } from "./spot-tips-add";
 import { spotBanOverrides } from "./spot-ban-overrides";
 import { spotFishingLimits } from "./spot-fishing-limits";
 import { BENCHMARK_1226_LIMITS } from "./spot-ban-benchmark-1226";
+import { PREF_FISHING_LIMITS, PREF_LIMIT_DESCRIPTIONS, PREF_METHOD_FIXES } from "./spot-ban-pref";
 import { spotMergeMap, spotMergeNoFishInherit } from "./spot-merge-map";
 import { spotFacilityOverrides } from "./spot-facility-overrides";
 import { spotWeeklyEvidenceFixes, type WeeklyEvidenceFix } from "./spot-weekly-evidence-fixes";
@@ -303,8 +304,10 @@ function applyBanOverrides(spots: FishingSpot[]): FishingSpot[] {
 
 /** 釣り方・時間・魚種の制限（spot-fishing-limits.ts）を付ける。釣り禁止とは別の表示になる */
 function applyFishingLimits(spots: FishingSpot[]): FishingSpot[] {
-  return spots.map((spot) => {
-    const limit = spotFishingLimits[spot.slug] ?? BENCHMARK_1226_LIMITS[spot.slug];
+  return spots.map((original) => {
+    const text = PREF_LIMIT_DESCRIPTIONS[original.slug];
+    const spot = text ? { ...original, description: text } : original;
+    const limit = PREF_FISHING_LIMITS[spot.slug] ?? spotFishingLimits[spot.slug] ?? BENCHMARK_1226_LIMITS[spot.slug];
     if (!limit) return spot;
     if (!limit.forbidden?.includes("night")) return { ...spot, fishingLimit: limit };
     // 夜に入れない場所で「夜 20:00〜23:00」や夜釣りの心得を出さない
@@ -430,7 +433,7 @@ function applyWeeklyEvidenceFixes(
  */
 function applyCastingBanFixes(spots: FishingSpot[]): FishingSpot[] {
   return spots.map((spot) => {
-    const fix = spotCastingBanFixes[spot.slug];
+    const fix = spotCastingBanFixes[spot.slug] ?? PREF_METHOD_FIXES[spot.slug];
     if (!fix) return spot;
     const catchableFish = spot.catchableFish.flatMap((cf) => {
       if (!Object.hasOwn(fix.methods, cf.fish.slug)) return [cf];

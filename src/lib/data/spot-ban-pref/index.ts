@@ -1,0 +1,112 @@
+import type { FishingLimit } from "@/types";
+import type { SpotBanOverride } from "../spot-ban-overrides";
+import type { CastingBanFix } from "../spot-casting-ban-fixes";
+import type { PrefBanEntry } from "./types";
+// 県のPRどうしがぶつからないように、県名の行のすぐ後ろへ1行ずつ足す（ここと下の一覧の2か所）
+// 北海道
+// 青森県
+// 岩手県
+// 宮城県
+// 秋田県
+// 山形県
+// 福島県
+// 茨城県
+// 千葉県
+// 東京都
+// 神奈川県
+// 新潟県
+// 富山県
+// 石川県
+// 福井県
+// 静岡県
+// 愛知県
+// 三重県
+// 滋賀県
+// 京都府
+// 大阪府
+// 兵庫県
+// 和歌山県
+// 鳥取県
+// 島根県
+// 岡山県
+// 広島県
+// 山口県
+// 徳島県
+// 香川県
+// 愛媛県
+// 高知県
+// 福岡県
+// 佐賀県
+// 長崎県
+// 熊本県
+// 大分県
+// 宮崎県
+// 鹿児島県
+// 沖縄県
+
+export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
+  // 北海道
+  // 青森県
+  // 岩手県
+  // 宮城県
+  // 秋田県
+  // 山形県
+  // 福島県
+  // 茨城県
+  // 千葉県
+  // 東京都
+  // 神奈川県
+  // 新潟県
+  // 富山県
+  // 石川県
+  // 福井県
+  // 静岡県
+  // 愛知県
+  // 三重県
+  // 滋賀県
+  // 京都府
+  // 大阪府
+  // 兵庫県
+  // 和歌山県
+  // 鳥取県
+  // 島根県
+  // 岡山県
+  // 広島県
+  // 山口県
+  // 徳島県
+  // 香川県
+  // 愛媛県
+  // 高知県
+  // 福岡県
+  // 佐賀県
+  // 長崎県
+  // 熊本県
+  // 大分県
+  // 宮崎県
+  // 鹿児島県
+  // 沖縄県
+};
+
+/** 釣り禁止（全面・一部）の分。spot-ban-overrides.ts の一覧に合流する */
+export const PREF_BAN_OVERRIDES: Record<string, SpotBanOverride> = Object.fromEntries(
+  Object.entries(PREF_BAN_ENTRIES).flatMap(([slug, e]) =>
+    e.fishingBan
+      ? [[slug, { fishingBan: e.fishingBan, description: e.description, notice: e.notice, limitedAccess: e.limitedAccess }]]
+      : [],
+  ),
+);
+
+/** 釣り方・時間・期間の制限の分。spots.ts の applyFishingLimits で使う */
+export const PREF_FISHING_LIMITS: Record<string, FishingLimit> = Object.fromEntries(
+  Object.entries(PREF_BAN_ENTRIES).flatMap(([slug, e]) => (e.fishingLimit ? [[slug, e.fishingLimit]] : [])),
+);
+
+/** 釣り禁止ではないが、本文ができない釣りを勧めていた釣り場の本文 */
+export const PREF_LIMIT_DESCRIPTIONS: Record<string, string> = Object.fromEntries(
+  Object.entries(PREF_BAN_ENTRIES).flatMap(([slug, e]) => (!e.fishingBan && e.description ? [[slug, e.description]] : [])),
+);
+
+/** できない釣り方が「釣れる魚」に残っていた釣り場の直し。spots.ts の applyCastingBanFixes で使う */
+export const PREF_METHOD_FIXES: Record<string, Pick<CastingBanFix, "methods" | "rules">> = Object.fromEntries(
+  Object.entries(PREF_BAN_ENTRIES).flatMap(([slug, e]) => (e.methods ? [[slug, { methods: e.methods }]] : [])),
+);
