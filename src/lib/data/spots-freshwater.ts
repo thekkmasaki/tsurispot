@@ -1356,11 +1356,11 @@ export const freshwaterSpots: FishingSpot[] = [
   },
   {
     id: "fw-055", name: "吉野川（徳島県）", slug: "yoshinogawa-ayu",
-    description: "四国三郎の異名を持つ四国を代表する一級河川で、アユの友釣りの名川として全国に知られる。天然遡上のアユが多く、6月〜10月のシーズンは広い瀬を泳がせる本格的な友釣りが楽しめる。中流域の美馬〜池田エリアが特に人気で、3月〜9月はルアーのアマゴも狙える。遊漁券は大人日券3,000円が必要。徳島自動車道脇町ICから約10分、JR穴吹駅から徒歩約10分と好アクセスで、河川沿いに駐車スペースがある。大河ゆえ増水時の水位変化が速く、深い瀬に立ち込む際はライフジャケットを必ず着用したい。周辺にコンビニや釣具店もあり遠征にも対応しやすい。",
+    description: "四国三郎の異名を持つ四国を代表する一級河川で、アユの友釣りの名川として全国に知られる。天然遡上のアユが多く、6月〜10月のシーズンは広い瀬を泳がせる本格的な友釣りが楽しめる。中流域の美馬〜池田エリアが特に人気で、3月〜9月はルアーのアマゴも狙える。漁協の漁業権は2025年12月になくなり、2026年の漁期から遊漁券はいらない。徳島自動車道脇町ICから約10分、JR穴吹駅から徒歩約10分と好アクセスで、河川沿いに駐車スペースがある。大河ゆえ増水時の水位変化が速く、深い瀬に立ち込む際はライフジャケットを必ず着用したい。周辺にコンビニや釣具店もあり遠征にも対応しやすい。",
     latitude: 34.0667, longitude: 134.0667, address: "〒777-0006 徳島県美馬市穴吹町口山仕出原175",
     accessInfo: "徳島自動車道脇町ICから約10分。JR穴吹駅から徒歩約10分。",
     region: region("r29"), spotType: "river", difficulty: "advanced",
-    isFree: false, feeDetail: "遊漁券 大人3,000円（日券）",
+    isFree: true, feeDetail: "漁協の漁業権がなくなり、2026年の漁期から遊漁券はいりません",
     hasParking: true, parkingDetail: "河川沿いに駐車スペースあり",
     hasToilet: false, hasConvenienceStore: true, hasFishingShop: true, hasRentalRod: false,
     mainImageUrl: "", images: ["/images/spots/wikimedia/yoshinogawa-ayu.webp"],

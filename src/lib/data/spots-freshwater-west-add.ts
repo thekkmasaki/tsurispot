@@ -130,7 +130,7 @@ export const freshwaterSpotsWestAdd: FishingSpot[] = [
   // ===== 中国地方 =====
   {
     id: "fw-149", name: "高津川", slug: "takatsugawa-river",
-    description: "島根県益田市・津和野町を流れる一級河川。本流にダムを持たない全国でも珍しい自然河川で、国の水質調査で最上位級に選ばれた実績のある屈指の清流として知られる。6月〜10月は天然アユの友釣りが盛期で、瀬を中心に天然遡上の魚が掛かり、その味は絶品と評判。3月〜9月は朝マヅメを中心にヤマメのルアー釣りが楽しめ、エサ釣りではイワナも狙える。遊漁券は大人2,000円（1日）。河川敷に駐車スペースがあり、周辺に釣具店・コンビニもあるため現地調達がしやすい。アクセスは中国道六日市ICから約30分、JR益田駅から車で約10分。津和野の城下町観光と組み合わせた釣行もおすすめ。増水時は入川を控えること。",
+    description: "島根県益田市・津和野町を流れる一級河川。本流にダムを持たない全国でも珍しい自然河川で、国の水質調査で最上位級に選ばれた実績のある屈指の清流として知られる。6月〜9月は天然アユの友釣りが盛期で、瀬を中心に天然遡上の魚が掛かり、その味は絶品と評判。3月〜8月は朝マヅメを中心にヤマメのルアー釣りが楽しめ、エサ釣りではイワナも狙える。高津川漁協の遊漁券が必要。河川敷に駐車スペースがあり、周辺に釣具店・コンビニもあるため現地調達がしやすい。アクセスは中国道六日市ICから約30分、JR益田駅から車で約10分。津和野の城下町観光と組み合わせた釣行もおすすめ。増水時は入川を控えること。",
     latitude: 34.6778, longitude: 131.8500, address: "〒698-0041 島根県益田市高津2丁目3-19",
     accessInfo: "中国道六日市ICから約30分。JR益田駅から車で約10分。",
     region: lr("r807"), spotType: "river", difficulty: "intermediate",
@@ -154,7 +154,7 @@ export const freshwaterSpotsWestAdd: FishingSpot[] = [
   },
   {
     id: "fw-150", name: "旭川", slug: "asahikawa-river-okayama",
-    description: "岡山県を北から南へ貫く一級河川で、岡山後楽園の脇を流れる。上流の湯原温泉周辺はヤマメ・イワナを狙う渓流釣りの名所で、3〜9月にルアーやエサ釣りで楽しめる。6〜10月は瀬を中心にアユの友釣りが盛んで、天然遡上の魚が掛かる。釣りには遊漁券（大人1日1,500円）が必要。米子道湯原ICから約5分、湯原温泉周辺に駐車場・トイレが整い、釣りの後は露天風呂で疲れを癒せるのも魅力の中級者向けフィールド。",
+    description: "岡山県を北から南へ貫く一級河川で、岡山後楽園の脇を流れる。上流の湯原温泉周辺はヤマメ・イワナを狙う渓流釣りの名所で、3〜9月にルアーやエサ釣りで楽しめる。6〜10月は瀬を中心にアユの友釣りが盛んで、天然遡上の魚が掛かる。釣りには湯原漁協の遊漁券が必要。米子道湯原ICから約5分、湯原温泉周辺に駐車場・トイレが整い、釣りの後は露天風呂で疲れを癒せるのも魅力の中級者向けフィールド。",
     latitude: 35.0528, longitude: 133.7681, address: "〒717-0402 岡山県真庭市湯原温泉3",
     accessInfo: "米子道湯原ICから約5分。JR中国勝山駅からバスで約20分。",
     region: lr("r792"), spotType: "river", difficulty: "intermediate",
@@ -207,7 +207,7 @@ export const freshwaterSpotsWestAdd: FishingSpot[] = [
     latitude: 33.9292, longitude: 133.9667, address: "〒778-0002 徳島県三好市池田町マチ2145",
     accessInfo: "徳島自動車道井川池田ICから約5分。JR阿波池田駅から徒歩約10分。",
     region: lr("r795"), spotType: "river", difficulty: "intermediate",
-    isFree: false, feeDetail: "遊漁券 大人2,000円（1日）",
+    isFree: true, feeDetail: "漁協の漁業権がなくなり、2026年の漁期から遊漁券はいりません",
     hasParking: true, parkingDetail: "河川敷に駐車スペースあり",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: true, hasRentalRod: false,
     mainImageUrl: "", images: ["/images/spots/wikimedia/yoshinogawa-tokushima.webp"],
@@ -231,7 +231,7 @@ export const freshwaterSpotsWestAdd: FishingSpot[] = [
     latitude: 34.0292, longitude: 134.0500, address: "〒777-0005 徳島県美馬市穴吹町穴吹字九反地5",
     accessInfo: "徳島自動車道脇町ICから約10分。JR穴吹駅から徒歩約10分。",
     region: lr("r796"), spotType: "river", difficulty: "beginner",
-    isFree: false, feeDetail: "遊漁券 大人1,500円（1日）",
+    isFree: true, feeDetail: "漁協の漁業権がなくなり、2026年の漁期から遊漁券はいりません",
     hasParking: true, parkingDetail: "ふれあい広場に無料駐車場あり",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: ["/images/spots/wikimedia/anabukigawa-river.webp"],
@@ -346,7 +346,7 @@ export const freshwaterSpotsWestAdd: FishingSpot[] = [
   },
   {
     id: "fw-158", name: "耶馬溪（山国川）", slug: "yabakei-river",
-    description: "日本三大奇勝・耶馬渓の渓谷でヤマメをルアーで狙える山国川。大分県中津市の耶馬溪を流れ、ヤマメは3月から9月、朝マヅメに小型スプーンをゆっくり巻く釣りが基本。アユの友釣りは6月から10月が釣期で、4月から11月はウキ釣りのオイカワも手軽に楽しめる。釣行には遊漁券（大人1日1,500円）が必要。耶馬溪の各所に駐車場とトイレが整備され、車でのアクセスもよい。渓谷美の中で竿を出せるのが最大の魅力で、秋は紅葉が特に美しい。観光シーズンは混雑するため、朝マヅメ中心の釣行が快適に楽しみやすい。",
+    description: "日本三大奇勝・耶馬渓の渓谷でヤマメをルアーで狙える山国川。大分県中津市の耶馬溪を流れ、ヤマメは3月から9月、朝マヅメに小型スプーンをゆっくり巻く釣りが基本。アユの友釣りは6月から10月が釣期で、4月から11月はウキ釣りのオイカワも手軽に楽しめる。釣行には山国川漁協の遊漁券が必要。漁協の料金表はルアーを除いているので、ルアーで釣るときは先に漁協へ確認したい。耶馬溪の各所に駐車場とトイレが整備され、車でのアクセスもよい。渓谷美の中で竿を出せるのが最大の魅力で、秋は紅葉が特に美しい。観光シーズンは混雑するため、朝マヅメ中心の釣行が快適に楽しみやすい。",
     latitude: 33.3975, longitude: 131.1222, address: "〒871-0201 大分県中津市",
     accessInfo: "東九州道中津ICから約30分。JR中津駅から車で約30分。",
     region: lr("r813"), spotType: "river", difficulty: "intermediate",

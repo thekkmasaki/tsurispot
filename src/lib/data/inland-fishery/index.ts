@@ -8,10 +8,13 @@ import { GIFU_COOPS, GIFU_SPOT_LINKS } from "./gifu";
 import { SHIGA_COOPS, SHIGA_SPOT_LINKS } from "./shiga";
 import { NAGANO_COOPS, NAGANO_SPOT_LINKS } from "./nagano";
 import { YAMANASHI_COOPS, YAMANASHI_SPOT_LINKS } from "./yamanashi";
+import { CHUGOKU_COOPS, CHUGOKU_SPOT_LINKS } from "./chugoku";
+import { SHIKOKU_COOPS, SHIKOKU_SPOT_LINKS } from "./shikoku";
+import { KYUSHU_COOPS, KYUSHU_SPOT_LINKS } from "./kyushu";
 
 export type { InlandFisheryCoop, InlandFisherySpotLink } from "./types";
 
-/** 都道府県ごとのデータ。県を足すときはここに並べる */
+/** 都道府県ごと（登録の少ない西日本は地方ごと）のデータ。県を足すときはここに並べる */
 const PREFECTURES: { coops: InlandFisheryCoop[]; links: Record<string, InlandFisherySpotLink> }[] = [
   { coops: KYOTO_COOPS, links: KYOTO_SPOT_LINKS },
   { coops: SAITAMA_COOPS, links: SAITAMA_SPOT_LINKS },
@@ -22,6 +25,9 @@ const PREFECTURES: { coops: InlandFisheryCoop[]; links: Record<string, InlandFis
   { coops: SHIGA_COOPS, links: SHIGA_SPOT_LINKS },
   { coops: NAGANO_COOPS, links: NAGANO_SPOT_LINKS },
   { coops: YAMANASHI_COOPS, links: YAMANASHI_SPOT_LINKS },
+  { coops: CHUGOKU_COOPS, links: CHUGOKU_SPOT_LINKS },
+  { coops: SHIKOKU_COOPS, links: SHIKOKU_SPOT_LINKS },
+  { coops: KYUSHU_COOPS, links: KYUSHU_SPOT_LINKS },
 ];
 
 export const inlandFisheryCoops: InlandFisheryCoop[] = PREFECTURES.flatMap((p) => p.coops);

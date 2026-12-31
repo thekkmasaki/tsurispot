@@ -10,6 +10,9 @@ import { GIFU_SPOT_LINKS } from "@/lib/data/inland-fishery/gifu";
 import { SHIGA_SPOT_LINKS } from "@/lib/data/inland-fishery/shiga";
 import { NAGANO_SPOT_LINKS } from "@/lib/data/inland-fishery/nagano";
 import { YAMANASHI_SPOT_LINKS } from "@/lib/data/inland-fishery/yamanashi";
+import { CHUGOKU_SPOT_LINKS } from "@/lib/data/inland-fishery/chugoku";
+import { SHIKOKU_SPOT_LINKS } from "@/lib/data/inland-fishery/shikoku";
+import { KYUSHU_SPOT_LINKS } from "@/lib/data/inland-fishery/kyushu";
 
 /**
  * 漁協データの整合性。出典は一次情報だけ（漁協・自治体・内水面漁連・水産庁）という運用を、
@@ -51,7 +54,7 @@ describe("内水面漁協データ", () => {
   });
 
   it("県ごとの対応表で同じ slug を二重に登録していない・使われない漁協がない", () => {
-    const all = [KYOTO_SPOT_LINKS, SAITAMA_SPOT_LINKS, GUNMA_SPOT_LINKS, TOCHIGI_SPOT_LINKS, TOKYO_SPOT_LINKS, GIFU_SPOT_LINKS, SHIGA_SPOT_LINKS, NAGANO_SPOT_LINKS, YAMANASHI_SPOT_LINKS].flatMap((l) => Object.keys(l));
+    const all = [KYOTO_SPOT_LINKS, SAITAMA_SPOT_LINKS, GUNMA_SPOT_LINKS, TOCHIGI_SPOT_LINKS, TOKYO_SPOT_LINKS, GIFU_SPOT_LINKS, SHIGA_SPOT_LINKS, NAGANO_SPOT_LINKS, YAMANASHI_SPOT_LINKS, CHUGOKU_SPOT_LINKS, SHIKOKU_SPOT_LINKS, KYUSHU_SPOT_LINKS].flatMap((l) => Object.keys(l));
     expect(new Set(all).size).toBe(all.length);
     const used = new Set(Object.values(inlandFisherySpotLinks).flatMap((l) => ("coopId" in l ? [l.coopId] : [])));
     expect(inlandFisheryCoops.map((c) => c.id).filter((id) => !used.has(id))).toEqual([]);
@@ -93,6 +96,42 @@ describe("琵琶湖と滋賀県の川", () => {
     for (const slug of ["yogoko-lake", "adogawa-upper-kutsuki", "adogawa-river", "yasugawa-upper-tsuchiyama", "echigawa-upper-eigenji", "echigawa-higashiomi"]) {
       expect(getSpotInlandFishery(slug)?.kind, slug).toBe("coop");
       expect(spotBySlug.get(slug)?.fishingTicket, slug).toBe("required");
+    }
+  });
+});
+
+describe("中国・四国・九州の川と湖", () => {
+  it("県ごとの登録は、海をはさんだ別の地方の県に混ざらない", () => {
+    const regions: [Record<string, unknown>, string[]][] = [
+      [CHUGOKU_SPOT_LINKS, ["鳥取県", "島根県", "岡山県", "広島県", "山口県"]],
+      [SHIKOKU_SPOT_LINKS, ["徳島県", "香川県", "愛媛県", "高知県"]],
+      [KYUSHU_SPOT_LINKS, ["福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県"]],
+    ];
+    for (const [links, prefs] of regions) {
+      for (const slug of Object.keys(links)) expect(prefs, slug).toContain(spotBySlug.get(slug)?.region.prefecture);
+    }
+  });
+
+  it("漁業権がなくなった徳島県の吉野川・穴吹川は、遊漁券を案内せず、残っている禁止期間を伝える", () => {
+    for (const slug of ["yoshinogawa-ayu", "yoshinogawa-tokushima", "yoshinogawa-lower-unagi", "anabukigawa-river", "tokushima-anabukigawa-upper-stream"]) {
+      const spot = spotBySlug.get(slug)!;
+      const r = getSpotInlandFishery(slug);
+      expect(r?.kind, slug).toBe("outside");
+      if (r?.kind === "outside") expect(r.link.reason.text, slug).toMatch(/アユは1\/1〜5\/31/);
+      expect(spot.fishingTicket, slug).toBeUndefined();
+      expect(`${spot.description}${spot.feeDetail}${spot.safetyNotes?.join()}`, slug).not.toMatch(/遊漁券[^。]*\d円|遊漁券(が)?必要/);
+    }
+  });
+
+  it("旭川の河口は outside、京橋から上流は旭川南部漁協にする", () => {
+    expect(getSpotInlandFishery("asahigawa-kakou-okayama-w6")?.kind).toBe("outside");
+    expect(getSpotInlandFishery("asahikawa-lower-unagi")?.kind).toBe("coop");
+  });
+
+  it("河口で海の魚もねらう掲載は、漁業権がある魚を分けて伝える", () => {
+    for (const slug of ["shimanto-river-mouth", "niyodogawa-kakou-w6", "monobegawa-kakou-w6", "chikugogawa-kakou-w6", "oyodogawa-kakou-w6", "gokasegawa-kakou-s8", "hinogawa-kakou-w7", "koyama-ike-w7"]) {
+      const r = getSpotInlandFishery(slug);
+      expect(r?.kind === "coop" && r.link.note, slug).toMatch(/漁業権がある魚は、/);
     }
   });
 });

@@ -412,7 +412,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
   },
   {
     id: "fw-536", name: "西城川", slug: "hiroshima-saijogawa-river",
-    description: "広島県庄原市を流れる江の川水系の清流。3〜9月はアマゴのルアー釣り、4〜9月はテンカラで狙うイワナ、6〜10月は友釣りのアユと、中国山地の川魚を一通り追える渓流フィールド。特に比婆山周辺の上流域は自然度が高く、数は少ないものの良型イワナの実績がある。遊漁券は大人2,000円（日券）で西城川漁協の管轄。河川沿いに駐車スペースはあるがトイレ・コンビニはなく、装備と食料は事前に整えたい。渓流部は足場に注意し、熊の出没情報にも警戒を。中国道庄原ICから約20分で、広島市内からの日帰り渓流釣りに人気のエリア。",
+    description: "広島県庄原市を流れる江の川水系の清流。4〜8月はアマゴのルアー釣り、4〜8月はテンカラで狙うイワナ、6〜10月は友釣りのアユと、中国山地の川魚を一通り追える渓流フィールド。特に比婆山周辺の上流域は自然度が高く、数は少ないものの良型イワナの実績がある。西城川漁協の遊漁券が必要。河川沿いに駐車スペースはあるがトイレ・コンビニはなく、装備と食料は事前に整えたい。渓流部は足場に注意し、熊の出没情報にも警戒を。中国道庄原ICから約20分で、広島市内からの日帰り渓流釣りに人気のエリア。",
     latitude: 34.8747, longitude: 133.0361, address: "広島県庄原市西城町",
     accessInfo: "中国自動車道庄原ICから約20分。",
     region: lr("r5129"), spotType: "river", difficulty: "intermediate",
@@ -450,7 +450,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:40", springSunset: "18:25", summerSunrise: "05:10", summerSunset: "19:20", autumnSunrise: "05:50", autumnSunset: "17:20", winterSunrise: "07:05", winterSunset: "17:05", tip: "秘境の天然ヤマメは警戒心が強い。ステルスアプローチが必須。" },
-    safetyLevel: "danger", safetyNotes: ["遊漁券必要（耳川漁協）", "携帯電波が通じないエリアが多い", "単独行動は避ける", "増水時は致命的な危険"],
+    safetyLevel: "danger", safetyNotes: ["遊漁券必要（椎葉村漁協など）", "携帯電波が通じないエリアが多い", "単独行動は避ける", "増水時は致命的な危険"],
   },
   {
     id: "fw-538", name: "菊池川上流（菊池渓谷）", slug: "kumamoto-kikuchigawa-upper-stream",
