@@ -53,8 +53,8 @@ describe("enrichDescriptions: 注意書きの保持", () => {
   it("本番データで既知の注意書きが description に残っている", () => {
     const expected: Record<string, string> = {
       "uchiko-odagawa-w6": "遊漁券が必要",
-      "ureshino-shiodagawa-w6": "遊漁券が必要",
-      "ouchi-matsuuragawa-jouryuu-s8": "遊漁券が必要な区間あり",
+      "tosu-chikugogawa-churyuu-s8": "漁協の規則でできない",
+      "yoshinogawa-ayu": "遊漁券はいらない",
       "katsura-hama-w6": "遊泳禁止",
       "ishigaki-kabira-bay": "遊泳禁止",
       "mikata-suigetsuko-a13": "遊漁券",

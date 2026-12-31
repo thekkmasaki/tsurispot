@@ -1,5 +1,6 @@
 import type { FishingSpot } from "@/types";
 import { fishingSpots } from "@/lib/data/spots";
+import { extractMunicipality } from "@/lib/geo/municipality";
 import { isUnofficialBan } from "@/lib/fishing-ban-label";
 import {
   getSpotRestrictionSummary,
@@ -9,6 +10,8 @@ import {
 
 export interface RestrictedSpotEntry {
   spot: Pick<FishingSpot, "slug" | "name" | "region">;
+  /** 市区町村（「大分 佐賀関」のような地名で探す人のために表に出す）。住所から取れなければ null */
+  municipality: string | null;
   restriction: SpotRestrictionSummary;
 }
 
@@ -22,13 +25,26 @@ export function getPrefectureRestrictedSpots(prefName: string): RestrictedSpotEn
     if (spot.region.prefecture !== prefName) continue;
     const restriction = getSpotRestrictionSummary(spot);
     if (!restriction) continue;
-    entries.push({ spot: { slug: spot.slug, name: spot.name, region: spot.region }, restriction });
+    entries.push({
+      spot: { slug: spot.slug, name: spot.name, region: spot.region },
+      municipality: extractMunicipality(spot.address, prefName),
+      restriction,
+    });
   }
   return entries.sort(
     (a, b) =>
       RESTRICTION_LEVEL_ORDER[a.restriction.level] - RESTRICTION_LEVEL_ORDER[b.restriction.level] ||
       a.spot.name.localeCompare(b.spot.name, "ja"),
   );
+}
+
+/** 市区町村ごとの件数（多い順、同数は表の並び順）。県別ルールページの「市区町村別の件数」に使う */
+export function countRestrictedByMunicipality(entries: readonly Pick<RestrictedSpotEntry, "municipality">[]): { name: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const { municipality } of entries) {
+    if (municipality) counts.set(municipality, (counts.get(municipality) ?? 0) + 1);
+  }
+  return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
 }
 
 export interface PrefectureBanCount {

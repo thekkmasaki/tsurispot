@@ -21,7 +21,7 @@ describe("川・湖の遊漁券と「無料」", () => {
   });
 
   it("漁協を確かめられていない川は、必要と言い切らず確認を促す", () => {
-    const spot = bySlug("tanzawa-ko6");
+    const spot = bySlug("okutama-ko6");
     expect(spot.fishingTicket).toBe("check");
     expect(feeShortLabel(spot)).toBe("遊漁券を確認");
     expect(feeShortLabel(toListSpot(spot))).toBe("遊漁券を確認");

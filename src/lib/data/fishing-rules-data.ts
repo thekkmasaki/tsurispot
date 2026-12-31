@@ -67,7 +67,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "hokkaido",
     prefName: "北海道",
-    yugyokenRivers: ["石狩川", "十勝川", "天塩川", "釧路川", "尻別川"],
+    yugyokenRivers: ["阿寒湖・阿寒川", "支笏湖（ヒメマス）", "洞爺湖", "朱鞠内湖"],
     closedSeasons: [
       { fish: "サケ・マス", period: "河川での釣りは原則禁止（一部区間で期間限定許可）", note: "サケは河川での採捕が原則禁止。海でのサケ釣りは地域により可。" },
       { fish: "ヤマメ・イワナ", period: "10月1日〜翌3月31日", note: "河川により異なる場合あり" },
@@ -91,7 +91,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
         "ケガニ（毛ガニ）は全道で漁業権の対象。遊漁者の採捕は禁止されています。",
         "ウニ・アワビ・ナマコは漁業権の対象。採取すると密漁になります。",
         "昆布・ワカメ等の海藻類も漁業権の対象地域が多く、採取は禁止です。",
-        "タコは一部海域で漁業権が設定されています。事前に確認してください。",
       ],
       chumFromShore: "unknown",
       closedSeasons: [
@@ -287,7 +286,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     lastVerified: "2026-08-10",
     seaRules: {
       fishingRightsNotes: [
-        "タコは一部海域で漁業権が設定されています。タコ釣りの可否を事前に確認してください。",
         "アワビ・サザエ・ウニは漁業権の対象。採取は密漁となります。",
         "ワカメ・昆布等の海藻類も漁業権区域があります。",
       ],
@@ -335,7 +333,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     lastVerified: "2026-08-10",
     seaRules: {
       fishingRightsNotes: [
-        "タコは庄内地方の沿岸で漁業権が設定されているエリアがあります。タコ釣りの可否を事前に確認してください。",
         "アワビ・サザエ・ウニは漁業権の対象。採取は密漁となります。",
         "貝類（岩ガキ等）の採取も禁止されている区域があります。",
         "ワカメ等の海藻類の採取も漁業権区域では禁止です。",
@@ -632,7 +629,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     seaRules: {
       fishingRightsNotes: [
         "イセエビは相模湾沿岸で漁業権が設定されています。遊漁者の採捕は禁止です。",
-        "タコは東京湾側（横須賀・横浜周辺）で漁業権が設定されているエリアがあります。",
         "サザエ・アワビ・ウニは全域で漁業権の対象。採取は密漁となります。",
         "テングサ・ワカメ等の海藻類の採取も禁止区域があります。",
       ],
@@ -986,7 +982,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     seaRules: {
       fishingRightsNotes: [
         "アサリは三河湾・知多半島全域で漁業権の対象。許可された潮干狩り場以外での採取は密漁です。",
-        "タコは一部海域で漁業権が設定されています。特に篠島・日間賀島周辺は注意。",
         "ワカメ・ノリ等の海藻類も漁業権が設定されています。",
       ],
       chumRegulation:
@@ -1064,7 +1059,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "shiga",
     prefName: "滋賀県",
-    yugyokenRivers: ["琵琶湖及び流入河川全般"],
+    yugyokenRivers: ["安曇川", "愛知川の上流", "野洲川の上流", "余呉湖"],
     closedSeasons: [
       { fish: "ヤマメ・イワナ", period: "10月1日〜翌2月末日" },
       { fish: "アユ", period: "10月〜翌5月" },
@@ -1128,7 +1123,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "osaka",
     prefName: "大阪府",
-    yugyokenRivers: ["淀川", "大和川"],
+    yugyokenRivers: ["芥川", "安威川", "余野川", "水無瀬川", "大路次川"],
     closedSeasons: [
       { fish: "アユ", period: "10月〜翌5月" },
     ],
@@ -1144,7 +1139,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     lastVerified: "2026-08-10",
     seaRules: {
       fishingRightsNotes: [
-        "タコは大阪湾の一部海域で漁業権が設定されています。特に泉南地域の磯場周辺は注意。",
         "アワビ・サザエ・ウニは漁業権の対象（大阪湾では生息数は少ないが規制は全国共通）。",
         "ワカメ等の海藻類も漁業権が設定されている場合があります。",
       ],
@@ -1189,10 +1183,9 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     lastVerified: "2026-08-10",
     seaRules: {
       fishingRightsNotes: [
-        "明石のタコは漁業権の対象。明石海峡周辺でのタコ釣り（タコエギ・タコテンヤ含む）は禁止されています。",
         "日本海側（香住・浜坂・竹野等）のサザエ・アワビ・ウニは漁業権の対象。",
         "瀬戸内海側でもワカメ・ノリ等の海藻類は漁業権が設定されています。",
-        "淡路島周辺もタコ・サザエ等に漁業権が設定されている区域があります。",
+        "淡路島周辺ではサザエ等に漁業権が設定されている区域があります。",
       ],
       chumRegulation:
         "兵庫県漁業調整規則第40条第1号は、遊漁で使用できる漁具・漁法を「さお釣又は手釣り（船舶を使用してのまき餌釣りを除く）」と定めています（兵庫県公表）。陸からのまき餌釣りは可能ですが、船を使用してのまき餌釣りはできません。最新の区域・条件は兵庫県の公式ページでご確認ください。",
@@ -1209,7 +1202,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
       ],
       restrictedAreas: [
         "神戸港（ポートアイランド・六甲アイランド含む）の多くの護岸は釣り禁止。",
-        "明石海峡周辺はタコの漁業権区域。タコ釣りは禁止です。",
         "姫路港周辺の一部区域は立入禁止。",
         "日本海側の各漁港は釣り禁止・制限がある場合があります。事前確認を。",
       ],
@@ -1398,7 +1390,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     lastVerified: "2026-08-10",
     seaRules: {
       fishingRightsNotes: [
-        "タコは全域で漁業権の対象。竿釣り・タコエギでも採捕禁止です。",
         "アサリ・ワカメ・カキは養殖漁業権が設定されています。",
         "ウニ・ナマコ・サザエも漁業権の対象地域があります。",
       ],
@@ -1408,7 +1399,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
       closedSeasons: [],
       sizeLimits: [],
       methodRestrictions: [
-        "タコ釣り（タコエギ・タコジグ含む）は漁業権侵害となるため、岡山県沿岸では行わないでください。",
       ],
       restrictedAreas: [
         "下津井瀬戸周辺は漁業権区域が広く設定されています。",
@@ -1442,7 +1432,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     lastVerified: "2026-08-10",
     seaRules: {
       fishingRightsNotes: [
-        "タコは漁業権の対象。タコエギ・タコジグでの採捕も禁止されています。",
         "カキは養殖漁業権が設定されており、養殖区域への立入・採取は厳禁です。",
         "アサリ・ワカメも漁業権の対象地域があります。",
         "ウニ・ナマコ・サザエの採取も漁業権侵害となります。",
@@ -1453,7 +1442,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
       closedSeasons: [],
       sizeLimits: [],
       methodRestrictions: [
-        "タコ釣りは漁業権侵害となるため、広島県沿岸では行わないでください。",
         "カキ養殖区域付近での投げ釣りは、養殖ロープに絡まる恐れがあるため避けてください。",
       ],
       restrictedAreas: [
@@ -1518,7 +1506,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "tokushima",
     prefName: "徳島県",
-    yugyokenRivers: ["吉野川", "那賀川", "勝浦川"],
+    yugyokenRivers: ["那賀川", "勝浦川", "鮎喰川", "海部川"],
     closedSeasons: [
       { fish: "ヤマメ（アマゴ）", period: "10月1日〜翌2月末日" },
       { fish: "アユ", period: "10月〜翌5月" },
@@ -1566,7 +1554,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "kagawa",
     prefName: "香川県",
-    yugyokenRivers: ["土器川", "綾川"],
+    yugyokenRivers: ["財田川"],
     closedSeasons: [
       { fish: "ヤマメ（アマゴ）", period: "10月1日〜翌2月末日" },
       { fish: "アユ", period: "10月〜翌5月" },
@@ -1582,7 +1570,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     lastVerified: "2026-08-10",
     seaRules: {
       fishingRightsNotes: [
-        "香川県漁業調整規則では、船を使用してのまだこ釣りが禁止されています。陸からのタコ釣りは規則上の禁止対象ではありませんが、共同漁業権が設定されている区域ではタコが漁業権の対象となっている場合があるため、現地の掲示や地元漁協の指示に従ってください。",
         "サザエ・アワビ・ウニも漁業権の対象です。",
         "ワカメ・ヒジキなどの海藻類も漁業権区域があります。",
       ],
@@ -1592,7 +1579,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
       closedSeasons: [],
       sizeLimits: [],
       methodRestrictions: [
-        "船を使用してのまだこ釣りは香川県漁業調整規則で禁止されています。陸からのタコ釣りは規則上の禁止対象ではありませんが、漁業権区域では地元漁協のルールに従ってください。",
       ],
       restrictedAreas: [
         "瀬戸大橋周辺は釣り禁止区域が設定されています。橋脚付近での釣りはできません。",
@@ -1626,7 +1612,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     seaRules: {
       fishingRightsNotes: [
         "アワビ・サザエは漁業権の対象。遊漁者の採取は密漁となります。",
-        "タコは一部海域で漁業権が設定されています。事前に確認してください。",
         "ウニ・ナマコ・ワカメも漁業権区域があります。",
       ],
       chumRegulation:
@@ -1705,7 +1690,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "fukuoka",
     prefName: "福岡県",
-    yugyokenRivers: ["筑後川", "遠賀川", "矢部川"],
+    yugyokenRivers: ["筑後川", "矢部川", "今川"],
     closedSeasons: [
       { fish: "ヤマメ（アマゴ）", period: "10月1日〜翌2月末日" },
       { fish: "アユ", period: "10月〜翌5月" },
@@ -1724,7 +1709,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
       fishingRightsNotes: [
         "サザエ・アワビは漁業権の対象。遊漁者の採取は密漁となります。",
         "ウニ・ナマコ・ワカメも漁業権が設定されている区域があります。",
-        "タコは一部海域で漁業権が設定されています。玄界灘側は特に注意。",
       ],
       chumRegulation:
         "まき餌（コマセ）釣りについて、福岡県の漁業調整規則および海区漁業調整委員会指示では県独自の禁止規定は確認されていません。ただし漁港・港湾施設の管理者が独自にまき餌を禁止している場合があります。個別の区域の扱いについては福岡県漁業管理課または各施設の管理者にご確認ください。最新の区域・条件は福岡県の公式ページでご確認ください。",
@@ -1752,7 +1736,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
   {
     prefSlug: "saga",
     prefName: "佐賀県",
-    yugyokenRivers: ["嘉瀬川", "松浦川"],
+    yugyokenRivers: ["嘉瀬川の上流", "玉島川", "伊岐佐川", "筑後川"],
     closedSeasons: [
       { fish: "ヤマメ（アマゴ）", period: "10月1日〜翌2月末日" },
       { fish: "アユ", period: "10月〜翌5月" },
@@ -1867,7 +1851,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     lastVerified: "2026-08-10",
     seaRules: {
       fishingRightsNotes: [
-        "天草ではタコに漁業権が設定されているエリアがあります。タコ釣りは事前に確認を。",
         "サザエ・アワビ・ウニは漁業権の対象。遊漁者の採取は密漁となります。",
         "ナマコ・ワカメも漁業権区域があります。",
         "車エビの養殖区域は立入禁止です。",
@@ -1881,7 +1864,6 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
         "車エビ養殖区域付近での投げ釣りは、養殖施設への被害防止のため避けてください。",
       ],
       restrictedAreas: [
-        "天草のタコ漁業権設定エリアでは、タコ釣り（タコエギ含む）が禁止されている場合があります。",
         "車エビ養殖区域は立入禁止。養殖施設には近づかないでください。",
         "熊本港・八代港の一部は立入禁止区域です。",
       ],

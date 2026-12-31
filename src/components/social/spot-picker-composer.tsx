@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { contactHref } from "@/lib/contact-prefill";
 import nextDynamic from "next/dynamic";
 import { Map, MapPin, PlusCircle, Search, X } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -161,7 +162,7 @@ export function SpotPickerComposer() {
               )}
               <Link
                 prefetch={false}
-                href={`/contact?from=spot-request&q=${encodeURIComponent(query.trim())}`}
+                href={contactHref({ from: "spot-request", q: query.trim() })}
                 className="inline-flex items-center gap-1.5 rounded-full bg-sky-700 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-sky-800"
               >
                 <PlusCircle className="size-3.5" aria-hidden="true" />

@@ -5,6 +5,8 @@ import type { ParkingGuide, AlternateParking } from "@/types";
 interface ParkingGuideCardProps {
   parkingGuide?: ParkingGuide;
   hasParking: boolean;
+  /** 駐車場の有無を確かめていない（「ありません」と言い切らない） */
+  unconfirmed?: boolean;
   parkingDetail?: string;
   spotName: string;
   spotLatitude: number;
@@ -80,6 +82,7 @@ function AlternateParkingItem({ alt }: { alt: AlternateParking }) {
 export function ParkingGuideCard({
   parkingGuide,
   hasParking,
+  unconfirmed = false,
   parkingDetail,
   spotName,
   spotLatitude,
@@ -94,7 +97,11 @@ export function ParkingGuideCard({
           <h4 className="text-sm font-semibold">駐車場ガイド</h4>
         </div>
         <div className="rounded-lg border border-orange-200 bg-orange-50 p-3">
-          <p className="text-sm text-orange-800">{spotName}には専用駐車場がありません。</p>
+          <p className="text-sm text-orange-800">
+            {unconfirmed
+              ? `${spotName}の駐車場の有無は未確認です。出かける前に施設へご確認ください。`
+              : `${spotName}には専用駐車場がありません。`}
+          </p>
           <a
             href={`https://www.google.com/maps/search/駐車場/@${spotLatitude},${spotLongitude},15z`}
             target="_blank"
@@ -102,7 +109,7 @@ export function ParkingGuideCard({
             className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-orange-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-orange-700"
           >
             <MapPin className="size-3.5" />
-            周辺のコインパーキングを検索
+            {unconfirmed ? "周辺の駐車場を地図で見る" : "周辺のコインパーキングを検索"}
             <ExternalLink className="size-3" />
           </a>
         </div>

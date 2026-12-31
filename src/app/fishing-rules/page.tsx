@@ -29,6 +29,7 @@ import { FOREIGN_LANG_LABELS, FOREIGN_RULES_PATHS } from "@/lib/data/foreign-fis
 import type { ForeignLang } from "@/lib/data/foreign-prefecture-names";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
+import { getTakoRule, TAKO_VERDICT_LABELS } from "@/lib/data/tako-rules";
 
 export const dynamic = "force-static";
 export const revalidate = 604800;
@@ -455,6 +456,43 @@ export default function FishingRulesPage() {
         <InArticleAd className="my-8" />
 
         {/* 都道府県別の釣りルール */}
+        <section id="tako" aria-labelledby="tako-heading" className="mt-10 scroll-mt-20 sm:mt-14">
+          <div className="mb-4 flex items-center gap-2">
+            <Fish className="h-5 w-5 text-primary" aria-hidden="true" />
+            <h2 id="tako-heading" className="text-xl font-bold sm:text-2xl">タコ釣りが禁止の都道府県（一覧）</h2>
+          </div>
+          <p className="mb-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            タコは、多くの海で漁協などが持つ「共同漁業権」の対象です。許可なくとると、釣りでも漁業権の侵害になることがあります。海のある39都道府県の公式資料を2026年12月31日に確かめました。区域や期限は、それぞれのページで出典と一緒に見られます。
+          </p>
+          <div className="overflow-hidden rounded-xl border">
+            <table className="w-full text-sm">
+              <caption className="sr-only">都道府県ごとのタコ釣りの決まり</caption>
+              <thead className="bg-muted/40 text-left">
+                <tr>
+                  <th scope="col" className="w-28 px-3 py-2 font-medium">都道府県</th>
+                  <th scope="col" className="px-3 py-2 font-medium">タコ釣りの決まり</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                {prefectures.map((pref) => {
+                  const tako = getTakoRule(pref.slug);
+                  if (!tako) return null;
+                  return (
+                    <tr key={pref.slug}>
+                      <th scope="row" className="px-3 py-2 text-left font-medium">
+                        <Link prefetch={false} href={`/fishing-rules/${pref.slug}#tako`} className="text-primary underline-offset-2 hover:underline">
+                          {pref.name}
+                        </Link>
+                      </th>
+                      <td className="px-3 py-2">{TAKO_VERDICT_LABELS[tako.verdict]}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         <section className="mt-10 sm:mt-14">
           <div className="mb-4 flex items-center gap-2">
             <MapPin className="h-5 w-5 text-primary" />

@@ -150,7 +150,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
   },
   {
     id: "fw-524", name: "岩洞湖", slug: "iwate-gandoko-lake",
-    description: "岩手県盛岡市薮川の山あいに広がる人造湖で、東北を代表するワカサギ釣りのメッカ。厳寒期の1〜3月は結氷した湖面での氷上穴釣りが最盛期を迎え、テント内で暖を取りながらの数釣りが楽しめる。5〜9月はイワナがルアーで狙え、周囲を原生林に囲まれた静かな環境も魅力だ。遊漁券は玉山漁協の日券600円で、湖畔には無料駐車場とトイレを完備。東北自動車道盛岡ICから約40分と車でのアクセスも良好。氷上釣りは解禁日と氷の状態を必ず確認し、防寒装備を万全に整えて向かいたい初心者向けフィールド。",
+    description: "岩手県盛岡市薮川の山あいに広がる人造湖で、東北を代表するワカサギ釣りのメッカ。厳寒期の1〜3月は結氷した湖面での氷上穴釣りが最盛期を迎え、テント内で暖を取りながらの数釣りが楽しめる。5〜9月はイワナがルアーで狙え、周囲を原生林に囲まれた静かな環境も魅力だ。釣りには岩洞湖漁協の遊漁券が必要で、湖畔には無料駐車場とトイレを完備。東北自動車道盛岡ICから約40分と車でのアクセスも良好。氷上釣りは解禁日と氷の状態を必ず確認し、防寒装備を万全に整えて向かいたい初心者向けフィールド。",
     latitude: 39.8072, longitude: 141.2661, address: "岩手県盛岡市薮川字外山",
     accessInfo: "東北自動車道盛岡ICから約40分。",
     region: lr("r5105"), spotType: "river", difficulty: "beginner",
@@ -167,7 +167,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:00", springSunset: "18:25", summerSunrise: "04:10", summerSunset: "19:10", autumnSunrise: "05:10", autumnSunset: "17:15", winterSunrise: "06:50", winterSunset: "16:15", tip: "冬のワカサギは朝イチが好調。テント・暖房器具を準備すると快適。" },
-    safetyLevel: "caution", safetyNotes: ["遊漁券必要（玉山漁協）", "氷上釣りは解禁日と氷の状態を必ず確認", "防寒装備は万全に"],
+    safetyLevel: "caution", safetyNotes: ["遊漁券必要（岩洞湖漁協）", "氷上釣りは解禁日と氷の状態を必ず確認", "防寒装備は万全に"],
   },
   {
     id: "fw-525", name: "白樺湖", slug: "nagano-shirakabako-lake",
@@ -215,7 +215,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
   },
   {
     id: "fw-527", name: "九頭竜湖", slug: "fukui-kuzuryuko-lake",
-    description: "遊漁券は日券大人1,500円、イワナやヤマメは流入河川との合流点が好ポイント。福井県大野市にある九頭竜ダムのダム湖で、渓流魚の釣期は3月から9月。周囲の山々は紅葉の名所でもあり、秋の釣行は景色も楽しめる。九頭竜川本流の鮎釣りと合わせて訪れる人も多い。",
+    description: "釣りには奥越漁協の遊漁券が必要で、イワナやヤマメは流入河川との合流点が好ポイント。福井県大野市にある九頭竜ダムのダム湖で、渓流魚の釣期は3月から9月。周囲の山々は紅葉の名所でもあり、秋の釣行は景色も楽しめる。九頭竜川本流の鮎釣りと合わせて訪れる人も多い。",
     latitude: 35.9228, longitude: 136.6767, address: "福井県大野市長野",
     accessInfo: "東海北陸自動車道白鳥ICから約30分。JR九頭竜線九頭竜湖駅から徒歩約15分。",
     region: lr("r5110"), spotType: "river", difficulty: "intermediate",
@@ -233,7 +233,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:20", springSunset: "18:25", summerSunrise: "04:40", summerSunset: "19:10", autumnSunrise: "05:30", autumnSunset: "17:15", winterSunrise: "06:55", winterSunset: "16:40", tip: "九頭竜川本流の鮎シーズンと合わせて計画すると充実した釣行に。" },
-    safetyLevel: "caution", safetyNotes: ["遊漁券必要（九頭竜川漁協）", "ダム放水に注意"],
+    safetyLevel: "caution", safetyNotes: ["遊漁券必要（奥越漁協）", "ダム放水に注意"],
   },
   {
     id: "fw-528", name: "釜房ダム（釜房湖）", slug: "miyagi-kamafusa-dam-lake",
@@ -390,7 +390,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
   },
   {
     id: "fw-535", name: "日高川", slug: "wakayama-hidakagawa-river",
-    description: "和歌山県中部を貫く清流で、上流の龍神温泉付近には美しい渓谷が続く。3〜9月はアマゴをルアーやフライで、6〜10月は鮎を友釣りで狙え、ウグイはエサ釣りで春から晩秋まで長く楽しめる。良型のアマゴが期待できる渓流として知られ、温泉宿に泊まって朝マヅメを攻めるのも人気の過ごし方だ。遊漁券は日高川漁協が管轄し鮎日券は大人2,500円。河川沿いに駐車スペースとトイレがある。阪和自動車道有田ICから約70分。増水時の入川は禁止で、山間部は携帯電波が不安定なため単独釣行は装備を整えて臨みたい中級者向けの川。",
+    description: "和歌山県中部を貫く清流で、上流の龍神温泉付近には美しい渓谷が続く。3〜9月はアマゴをルアーやフライで、6〜10月は鮎を友釣りで狙え、ウグイはエサ釣りで春から晩秋まで長く楽しめる。良型のアマゴが期待できる渓流として知られ、温泉宿に泊まって朝マヅメを攻めるのも人気の過ごし方だ。日高川漁協の遊漁券が必要。河川沿いに駐車スペースとトイレがある。阪和自動車道有田ICから約70分。増水時の入川は禁止で、山間部は携帯電波が不安定なため単独釣行は装備を整えて臨みたい中級者向けの川。",
     latitude: 33.9267, longitude: 135.4408, address: "和歌山県田辺市龍神村龍神",
     accessInfo: "阪和自動車道有田ICから約70分。",
     region: lr("r5128"), spotType: "river", difficulty: "intermediate",
@@ -412,7 +412,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
   },
   {
     id: "fw-536", name: "西城川", slug: "hiroshima-saijogawa-river",
-    description: "広島県庄原市を流れる江の川水系の清流。3〜9月はアマゴのルアー釣り、4〜9月はテンカラで狙うイワナ、6〜10月は友釣りのアユと、中国山地の川魚を一通り追える渓流フィールド。特に比婆山周辺の上流域は自然度が高く、数は少ないものの良型イワナの実績がある。遊漁券は大人2,000円（日券）で西城川漁協の管轄。河川沿いに駐車スペースはあるがトイレ・コンビニはなく、装備と食料は事前に整えたい。渓流部は足場に注意し、熊の出没情報にも警戒を。中国道庄原ICから約20分で、広島市内からの日帰り渓流釣りに人気のエリア。",
+    description: "広島県庄原市を流れる江の川水系の清流。4〜8月はアマゴのルアー釣り、4〜8月はテンカラで狙うイワナ、6〜10月は友釣りのアユと、中国山地の川魚を一通り追える渓流フィールド。特に比婆山周辺の上流域は自然度が高く、数は少ないものの良型イワナの実績がある。西城川漁協の遊漁券が必要。河川沿いに駐車スペースはあるがトイレ・コンビニはなく、装備と食料は事前に整えたい。渓流部は足場に注意し、熊の出没情報にも警戒を。中国道庄原ICから約20分で、広島市内からの日帰り渓流釣りに人気のエリア。",
     latitude: 34.8747, longitude: 133.0361, address: "広島県庄原市西城町",
     accessInfo: "中国自動車道庄原ICから約20分。",
     region: lr("r5129"), spotType: "river", difficulty: "intermediate",
@@ -450,7 +450,7 @@ export const freshwaterSpotsAdd3: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:40", springSunset: "18:25", summerSunrise: "05:10", summerSunset: "19:20", autumnSunrise: "05:50", autumnSunset: "17:20", winterSunrise: "07:05", winterSunset: "17:05", tip: "秘境の天然ヤマメは警戒心が強い。ステルスアプローチが必須。" },
-    safetyLevel: "danger", safetyNotes: ["遊漁券必要（耳川漁協）", "携帯電波が通じないエリアが多い", "単独行動は避ける", "増水時は致命的な危険"],
+    safetyLevel: "danger", safetyNotes: ["遊漁券必要（椎葉村漁協など）", "携帯電波が通じないエリアが多い", "単独行動は避ける", "増水時は致命的な危険"],
   },
   {
     id: "fw-538", name: "菊池川上流（菊池渓谷）", slug: "kumamoto-kikuchigawa-upper-stream",

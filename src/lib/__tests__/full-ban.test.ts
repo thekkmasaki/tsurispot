@@ -126,7 +126,7 @@ describe("スポット詳細の文章", () => {
   it("FAQ は釣りの可否だけに答え、勧める文を含まない", () => {
     for (const s of banned) {
       const faqs = generateImprovedFAQs(s);
-      expect(faqs[0].question, s.slug).toBe(`${s.name}で釣りはできますか？`);
+      expect(faqs[0].question, s.slug).toBe(`${s.name}は釣り禁止ですか？`);
       expect(faqs[0].answer, s.slug).toContain(s.fishingBan!.reason);
       // reason は禁止の説明として人が書いた文なので、テンプレ側だけを検査する
       const generated = faqs.map((f) => `${f.question}${f.answer}`).join("").replaceAll(s.fishingBan!.reason, "");

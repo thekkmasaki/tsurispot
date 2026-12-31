@@ -1,7 +1,7 @@
 import type { InlandFisheryCoop, InlandFisherySpotLink } from "./types";
 
 /**
- * 京都府の内水面漁協（2026-11-21 確認）。
+ * 京都府の内水面漁協（2026-11-21 確認。和知川漁協・上林漁協と、日吉ダム・園部川は 2026-12-31 確認）。
  * 出典: 京都府が公開する各漁協の遊漁規則（令和6年1月1日施行ほか）、
  *       京都府内水面漁連「令和8年 京都府内河川あゆ遊漁一覧」、
  *       水産庁「漁業権に関する情報」、京都府「内水面漁場計画（素案）」、漁協の公式サイト。
@@ -25,6 +25,9 @@ const KIZU_RULES = "https://www.pref.kyoto.jp/suisan/documents/07kizugawa.pdf";
 const MIYAMA_PAGE = "https://miyama-gyokyou.jp/?page_id=83";
 const MIYAMA_RULES = "https://www.pref.kyoto.jp/suisan/documents/miyamar7-2.pdf";
 const YURA_RULES = "https://www.pref.kyoto.jp/suisan/documents/yuragawar6-2.pdf";
+const WACHI_RULES = "https://www.pref.kyoto.jp/suisan/documents/09wachigawa.pdf";
+const KANBAYASHI_RULES = "https://www.pref.kyoto.jp/suisan/documents/10kanbayasi.pdf";
+const HIYOSHI_DAM = "https://www.water.go.jp/kansai/hiyoshi/html/notice/notice.html";
 const KYOTO_SEA_RIGHTS = "https://www.pref.kyoto.jp/suisan/documents/kyodo.pdf";
 
 const ONSITE ="現場で監視員に払う場合は加算あり";
@@ -286,6 +289,66 @@ export const KYOTO_COOPS: InlandFisheryCoop[] = [
     seasonYear: "2026",
     verifiedAt: VERIFIED,
   },
+  {
+    id: "wachigawa",
+    name: "和知川漁業協同組合",
+    shortName: "和知川漁協",
+    prefecture: "京都府",
+    officialUrl: WACHI_RULES,
+    jurisdiction: {
+      text: "大野ダムから綾部市の由良川ダムまでの由良川と支流（高屋川は、京丹波町富田の壬午橋より上流を除く）。",
+      source: JFA_RIGHTS,
+    },
+    fees: [
+      { label: "アユ 年券", price: "9,000円", note: ONSITE, source: WACHI_RULES },
+      { label: "アユ 日券", price: "3,000円", source: WACHI_RULES },
+      { label: "コイ 年券", price: "5,000円", source: WACHI_RULES },
+      { label: "コイ 日券", price: "2,000円", source: WACHI_RULES },
+    ],
+    seasons: [
+      { fish: "アユ", period: "6/1〜9/30と11/1〜12/31のうち、漁協が公表する期間", source: WACHI_RULES },
+      { fish: "アマゴ・ヤマメ・ニジマス", period: "3/1〜9/30", source: WACHI_RULES },
+      { fish: "イワナ", period: "3/16〜9/30", source: WACHI_RULES },
+      { fish: "コイ", period: "1/1〜4/30、6/1〜12/31", source: WACHI_RULES },
+    ],
+    rules: [
+      { text: "通年の禁止区域: 京丹波町市場の和知ダムの下流50m", source: WACHI_RULES },
+      { text: "全長制限: コイ15cm・アマゴ/ヤマメ12cm・ニジマス/イワナ15cm（以下は採捕禁止）", source: WACHI_RULES },
+      { text: "アユの竿は1人1本、コイは3本まで", source: WACHI_RULES },
+      { text: "アマゴなどのます類の遊漁料は、漁協で確認", source: WACHI_RULES },
+    ],
+    seasonYear: "2026",
+    verifiedAt: "2026-12-31",
+  },
+  {
+    id: "kanbayashi",
+    name: "上林漁業協同組合",
+    shortName: "上林漁協",
+    prefecture: "京都府",
+    officialUrl: KANBAYASHI_RULES,
+    jurisdiction: { text: "綾部市の山家発電所えん堤より上流の上林川と支流。", source: JFA_RIGHTS },
+    fees: [
+      { label: "アユ 年券", price: "12,000円", note: ONSITE, source: KANBAYASHI_RULES },
+      { label: "アユ 日券", price: "3,500円", note: "解禁後10日間は発売なし", source: KANBAYASHI_RULES },
+      { label: "アマゴ 年券", price: "6,000円", source: KANBAYASHI_RULES },
+      { label: "アマゴ 日券", price: "2,000円", source: KANBAYASHI_RULES },
+      { label: "コイ・フナ・ウナギ・ハエ 日券", price: "500円", note: "年券は2,000円", source: KANBAYASHI_RULES },
+    ],
+    seasons: [
+      { fish: "アユ", period: "2026年は釣 6/20 午前5時解禁", source: AYU_LIST_2026 },
+      { fish: "アマゴ", period: "3/1〜9/30", source: KANBAYASHI_RULES },
+      { fish: "コイ", period: "1/1〜4/30、6/1〜12/31", source: KANBAYASHI_RULES },
+      { fish: "フナ", period: "1/1〜4/19、5/21〜12/31", source: KANBAYASHI_RULES },
+    ],
+    rules: [
+      { text: "通年の禁止区域: 山家発電所えん堤の上流端から上流180m", source: KANBAYASHI_RULES },
+      { text: "アユの友釣専用区あり: 上佃橋〜野林井堰、八代井堰〜早稲谷口えん堤、十倉志茂橋〜十倉井堰", source: KANBAYASHI_RULES },
+      { text: "全長制限: コイ15cm・フナ6cm・ウナギ30cm・アマゴ12cm（以下は採捕禁止）", source: KANBAYASHI_RULES },
+      { text: "竿は1人1本", source: KANBAYASHI_RULES },
+    ],
+    seasonYear: "2026",
+    verifiedAt: "2026-12-31",
+  },
 ];
 
 export const KYOTO_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
@@ -348,6 +411,23 @@ export const KYOTO_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   "yuragawa-river": {
     coopId: "yuragawa",
     evidence: { text: "福知山市・綾部市街の由良川本流は京内共第11号の区域", source: JFA_RIGHTS },
+  },
+  "sonobegawa-river-kyoto": {
+    coopId: "ooigawa",
+    evidence: { text: "園部川は、世木ダム〜寅天堰の桂川に入る支流（京内共第2号）", source: JFA_RIGHTS },
+  },
+  "amanjakuko-hiyoshi-dam": {
+    coopId: "ooigawa",
+    evidence: { text: "日吉ダムの湖での釣りは、大堰川漁協に問い合わせるよう案内されている（世木ダムより下流は京内共第2号）", source: HIYOSHI_DAM },
+    note: "日吉ダムの上流500m・下流200mと、湖の中の世木ダムの上流200m・下流100mは、釣りも立入も禁止です。世木ダムより上流は上桂川漁協の区域で、遊漁券が別です。",
+  },
+  "wachigawa-river-kyoto": {
+    coopId: "wachigawa",
+    evidence: { text: "京丹波町本庄は、大野ダム〜由良川ダムの由良川（京内共第9号）", source: JFA_RIGHTS },
+  },
+  "ayabe-kanbayashigawa-k8": {
+    coopId: "kanbayashi",
+    evidence: { text: "綾部市睦合町の上林川は、山家発電所えん堤より上流の上林川（京内共第10号）", source: JFA_RIGHTS },
   },
   "yuragawa-kakou": {
     outside: true,

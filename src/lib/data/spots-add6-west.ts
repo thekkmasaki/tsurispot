@@ -5504,12 +5504,12 @@ export const westAdd6Spots: FishingSpot[] = [
   },
   {
     id: "sw6280", name: "嬉野・塩田川", slug: "ureshino-shiodagawa-w6",
-    description: "嬉野市を流れる塩田川。嬉野温泉で有名な町の河川で、アユの友釣りが楽しめる。温泉と釣りのセットプランが魅力。遊漁券が必要。",
+    description: "嬉野市を流れる塩田川。嬉野温泉で有名な町の河川で、アユの友釣りが楽しめる。温泉と釣りのセットプランが魅力。",
     latitude: 33.1, longitude: 130.03,
     address: "〒843-0301 佐賀県嬉野市嬉野町",
     accessInfo: "JR武雄温泉駅から車で約20分",
     region: localRegion("rw6033"), spotType: "river", difficulty: "intermediate",
-    isFree: false, hasParking: true, parkingDetail: "河川沿いに駐車スペースあり",
+    isFree: true, hasParking: true, parkingDetail: "河川沿いに駐車スペースあり",
     hasToilet: false, hasConvenienceStore: false, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "/images/spots/placeholder.svg", images: [], rating: 3.3, reviewCount: 0,
     catchableFish: [
