@@ -125,7 +125,7 @@ function localAddress(s: FishingSpot): string {
 
 /**
  * 住所がその市町村のものか。「蒲郡市」「四日市市」のように名前に郡・市を含む市があるため、
- * 先頭一致か「◯◯郡」の直後だけを認める（extractMunicipality は蒲郡市を「市竹島町」と読む）。
+ * 先頭一致か「◯◯郡」の直後だけを認める。
  */
 export function isInMunicipality(s: FishingSpot, municipality: string): boolean {
   const a = localAddress(s);

@@ -8,6 +8,7 @@
 import type { FishingSpot } from "@/types";
 import { getSpotCategory, getSpotCategoryDetail, SPOT_CATEGORY_LABELS } from "./spot-category";
 import { composeMetaDescription } from "./seo/meta-description";
+import { matchIrregularMunicipality } from "./geo/municipality";
 import { TITLE_MAX } from "./utils/seo";
 
 type ManagedInput = Pick<
@@ -95,8 +96,33 @@ export function phoneText(spot: ManagedInput): string | undefined {
   return clean(spot.managementInfo?.contactPhone);
 }
 
-/** 確認日（managementInfo.notes の「確認日 YYYY-MM-DD」から） */
+const VERIFIED_ITEM_LABELS = { fee: "料金", hours: "営業時間", closedDays: "定休日" } as const;
+
+function verifiedParts(mi: NonNullable<FishingSpot["managementInfo"]>) {
+  const [y, m, d] = mi.verifiedAt!.split("-").map(Number);
+  return {
+    date: `${y}年${m}月${d}日`,
+    items: (mi.verifiedItems ?? []).map((k) => VERIFIED_ITEM_LABELS[k]).join("・"),
+    by: mi.verifiedBy === "municipal" ? "自治体・観光協会の案内" : mi.verifiedBy === "sns" ? "公式SNS" : "公式サイト",
+  };
+}
+
+/** 「2026年12月31日（料金・営業時間を公式サイトで確認）」。確かめた項目だけを書く */
+export function verifiedText(mi: FishingSpot["managementInfo"]): string | undefined {
+  if (!mi?.verifiedAt) return undefined;
+  const { date, items, by } = verifiedParts(mi);
+  return `${date}（${items ? `${items}を` : ""}${by}で確認）`;
+}
+
+/** 「確認日 YYYY-MM-DD(出典)」の出典が公式・自治体・漁協・観光協会か。「公式なし」「公式サイトなし」は公式ではない */
+export function isOfficialCheckNote(note: string): boolean {
+  const src = note.replace(/^確認日\s*\d{4}-\d{2}-\d{2}/, "").replace(/公式(?:サイト|ページ|情報)?(?:は)?(?:なし|無し|がない|でない|ではない|未確認)/g, "");
+  return /公式|観光|漁協|漁連|商工会|施設ブログ|施設のお知らせ|施設提供情報|[市町村](?:ページ|役所|役場|[)）・])/.test(src);
+}
+
+/** 確認日。公式で確かめた managementInfo.verifiedAt を優先し、無ければ notes の「確認日 YYYY-MM-DD」から */
 export function verifiedDate(spot: ManagedInput): string | undefined {
+  if (spot.managementInfo?.verifiedAt) return spot.managementInfo.verifiedAt;
   for (const n of spot.managementInfo?.notes ?? []) {
     const m = n.match(/確認日\s*(\d{4}-\d{2}-\d{2})/);
     if (m) return m[1];
@@ -132,7 +158,9 @@ export function addressText(spot: Pick<FishingSpot, "address">): string {
 
 /** 市区町村（住所から）。取れなければ areaName */
 export function municipality(spot: Pick<FishingSpot, "address" | "region">): string {
-  const addr = spot.address.replace(spot.region.prefecture, "");
+  const addr = spot.address.replace(/^〒?\s*\d{3}-?\d{4}\s*/, "").replace(spot.region.prefecture, "");
+  const irregular = matchIrregularMunicipality(addr);
+  if (irregular) return irregular;
   const m = addr.match(/^(.+?[市区町村])/);
   return m ? m[1] : spot.region.areaName;
 }
@@ -210,9 +238,18 @@ export function buildManagedLead(spot: ManagedInput): string {
   if (fish.length > 0) parts.push(`釣れる魚: ${fish.join("・")}。`);
   if (spot.hasRentalRod) parts.push("レンタルタックルあり。");
   const v = verifiedDate(spot);
-  if (v) {
+  if (spot.managementInfo?.verifiedAt && spot.managementInfo.verifiedItems?.length) {
+    const { date, items, by } = verifiedParts(spot.managementInfo);
+    parts.push(`（${items}は${date}に${by}で確認）`);
+  } else if (v) {
     const [y, mo, d] = v.split("-").map(Number);
-    parts.push(`（${y}年${mo}月${d}日時点の公式情報より）`);
+    const note = (spot.managementInfo?.notes ?? []).find((n) => /^確認日/.test(n));
+    const official = Boolean(spot.managementInfo?.verifiedAt) || (note !== undefined && isOfficialCheckNote(note));
+    parts.push(
+      official
+        ? `（${y}年${mo}月${d}日時点の公式情報より）`
+        : `（${y}年${mo}月${d}日時点。公式サイト以外の案内による情報）`,
+    );
   }
   return parts.join("");
 }

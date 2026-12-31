@@ -32,6 +32,12 @@ import { InArticleAd } from "@/components/ads/ad-unit";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { getPrefectureRestrictedSpots } from "@/lib/data/prefecture-restricted-spots";
 import { PrefectureRulesOverview } from "@/components/rules/prefecture-rules-overview";
+import {
+  buildRestrictedCountHeading,
+  buildRestrictedCountSentence,
+  buildRestrictedCountTitle,
+} from "@/lib/seo/pref-rules-meta";
+import { trimDescription } from "@/lib/utils/seo";
 
 interface Props {
   params: Promise<{ prefecture: string }>;
@@ -106,8 +112,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hasSea = Boolean(rule?.seaRules);
   const prefSpotCount = fishingSpots.filter((s) => s.region.prefecture === pref.name).length;
 
+  const restrictedSpots = getPrefectureRestrictedSpots(pref.name);
+
   const title = hasSea
-    ? `${pref.name}の釣り禁止区域・禁漁期間まとめ【2026年最新】タコ釣りの可否・漁業権・遊漁券`
+    ? (buildRestrictedCountTitle(pref.name, hasSea, restrictedSpots) ??
+      `${pref.name}の釣り禁止区域・禁漁期間まとめ【2026年最新】タコ釣りの可否・漁業権・遊漁券`)
     : `${pref.name}の禁漁期間・遊漁券まとめ【2026年最新】川釣り・渓流釣りのルール規制`;
 
   const details: string[] = [];
@@ -127,7 +136,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (riverNames.length > 0) details.push(`遊漁券が必要な河川（${riverNames.join("・")}など）`);
   const detailText = details.length > 0 ? details.join("、") : "禁漁期間・遊漁券・サイズ制限などの釣りルール";
 
-  const description = `${pref.name}の${detailText}を2026年最新版でまとめ。${hasSea ? "タコ・貝類の漁業権など海釣りのルールも網羅。" : ""}${prefSpotCount > 0 ? `${pref.name}の釣り場${prefSpotCount}箇所の情報も掲載。` : ""}違反すると罰則の対象になる場合もあるため、必ず事前にチェックしましょう。`;
+  const baseDescription = `${pref.name}の${detailText}を2026年最新版でまとめ。${hasSea ? "タコ・貝類の漁業権など海釣りのルールも網羅。" : ""}${prefSpotCount > 0 ? `${pref.name}の釣り場${prefSpotCount}箇所の情報も掲載。` : ""}違反すると罰則の対象になる場合もあるため、必ず事前にチェックしましょう。`;
+
+  // 件数を出す県は、ページの表と同じ件数を1文目に置く（県の海面ルールの件数だけだと「4件」に見えるため）
+  const countSentence = buildRestrictedCountSentence(pref.name, hasSea, restrictedSpots);
+  const countDetails = details.filter((d) => !d.startsWith("釣り禁止・注意区域"));
+  const description = countSentence
+    ? trimDescription(
+        `${countSentence}規制の内容と、確認できたものは出典も載せています。${countDetails.length > 0 ? `${countDetails.join("、")}もまとめています。` : ""}釣行前に現地の掲示も確認してください。`,
+      )
+    : baseDescription;
 
   return {
     title,
@@ -199,7 +217,8 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: hasSea
-      ? `${pref.name}の釣り禁止区域・禁漁期間・釣りルール｜漁業権・遊漁券・サイズ制限`
+      ? (buildRestrictedCountHeading(pref.name, hasSea, restrictedSpots) ??
+        `${pref.name}の釣り禁止区域・禁漁期間・釣りルール｜漁業権・遊漁券・サイズ制限`)
       : `${pref.name}の禁漁期間・遊漁券・釣りルール｜川釣り・渓流釣りの規制情報`,
     description: `${pref.name}で釣りをする前に知っておきたいルールと規制。${hasSea ? "釣り禁止区域、タコ・貝類の漁業権、" : ""}禁漁期間、遊漁券が必要な河川、サイズ制限に関する注意事項を解説。`,
     datePublished: "2025-06-01",
@@ -327,7 +346,8 @@ export default async function PrefectureFishingRulesPage({ params }: Props) {
         <div className="mb-8 text-center sm:mb-10">
           <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
             {hasSea
-              ? `${pref.name}の釣り禁止区域・禁漁期間・釣りルール`
+              ? (buildRestrictedCountHeading(pref.name, hasSea, restrictedSpots) ??
+                `${pref.name}の釣り禁止区域・禁漁期間・釣りルール`)
               : `${pref.name}の禁漁期間・遊漁券・釣りルール`}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground sm:mt-3 sm:text-base">

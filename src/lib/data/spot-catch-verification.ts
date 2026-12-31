@@ -2458,6 +2458,9 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "kurosoi", months: [5], source: "釣果報告（uosoku.com 2024-05-20）" },
     { fish: "mebaru", months: [8], source: "釣果報告（uosoku.com 2025-08-04）" },
     { fish: "saba", months: [8,9,10,11], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-08-04 ほか2件）" } },
+    { fish: "chika", months: [8, 9, 10, 11], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-11-16 ほか6件）" } },
+    { fish: "komai", months: [6, 9, 10, 11], add: { method: "投げ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2023-06-20 ほか4件）" } },
+    { fish: "nishin", months: [8, 11], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-08-04 ほか1件）" } },
   ],
   "jintsugawa-toyama": [ // 神通川（富山市）
     { fish: "ayu", months: [6], source: "釣果報告（uosoku.com 2026-06-28）" },
@@ -2810,6 +2813,8 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "saba", months: [8], source: "釣果報告（uosoku.com 2026-08-06）" },
     { fish: "ainame", months: [7], source: "釣果報告（uosoku.com 2026-07-08）" },
     { fish: "hirame", months: [5,6,8,9,10], add: { method: "ルアー・泳がせ", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-10-24 ほか2件）" } },
+    { fish: "nishin", months: [5], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-05-27 ほか5件）" } },
+    { fish: "chika", months: [11], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-11-12 ほか1件）" } },
   ],
   "iwase-gyoko": [ // 岩瀬漁港
     { fish: "aji", months: [10], source: "釣果報告（uosoku.com 2025-10-22）" },
@@ -3405,6 +3410,7 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "saba", months: [7,8,9,10], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-08-14 ほか2件）" } },
     { fish: "buri", months: [8,9,10,11], add: { method: "ショアジギング", catchDifficulty: "hard", source: "釣果報告（uosoku.com 2026-08-04 ほか2件）" } },
     { fish: "sayori", months: [10], add: { method: "サビキ釣り・ウキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-10-08 ほか1件）" } },
+    { fish: "chika", months: [10], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2021-10-08 ほか1件）" } },
   ],
   "shioya-gyoko": [ // 塩屋漁港
     { fish: "kasago", months: [8], source: "釣果報告（uosoku.com 2022-08-28）" },
@@ -3692,6 +3698,9 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "saba", months: [7,10], source: "釣果報告（uosoku.com 2026-10-10 ほか2件）" },
     { fish: "haze", months: [8,9,10,11,12], add: { method: "ちょい投げ", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-08-24 ほか2件）" } },
     { fish: "kurosoi", months: [9,10,11], add: { method: "", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-09-26 ほか1件）" } },
+    { fish: "nishin", months: [2, 3, 4, 5, 6, 12], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-12-06 ほか19件）" } },
+    { fish: "chika", months: [2,5], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-02-19 ほか1件）" } },
+    { fish: "sake", months: [9], add: { method: "ウキルアー／ぶっこみ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-09-26 ほか1件）" } }, // 北海道の河口規制の一覧に留萌川は無い（2026-12-31 確認）
   ],
   "iwanai-port": [ // 岩内港
     { fish: "karei", months: [3], source: "釣果報告（uosoku.com 2026-03-05 ほか1件）" },
@@ -3915,6 +3924,8 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   "akkeshi-ko": [ // 厚岸港
     { fish: "karei", months: [5,7], source: "釣果報告（uosoku.com 2025-05-19 ほか1件）" },
     { fish: "kurosoi", months: [8,9,10], add: { method: "夜釣り・ルアー", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-10-27 ほか2件）" } },
+    { fish: "komai", months: [7, 10, 11], add: { method: "投げ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2023-07-01 ほか3件）" } },
+    { fish: "chika", months: [10, 11], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2021-11-08 ほか1件）" } },
   ],
   "kakkaku-dam": [ // 合角ダム（西秩父桃湖）
     { fish: "wakasagi", months: [10], source: "釣果報告（uosoku.com 2026-10-29 ほか1件）" },
@@ -4674,6 +4685,9 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "karei", months: [12], source: "釣果報告（uosoku.com 2021-12-11）" },
     { fish: "saba", months: [9,8], source: "釣果報告（uosoku.com 2023-09-17 ほか1件）" },
     { fish: "kurosoi", months: [9,10,11], add: { method: "ルアー(ロックフィッシュ)", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2025-10-12 ほか2件）" } },
+    { fish: "chika", months: [6, 8, 9, 10, 11, 12], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-06-26 ほか11件）" } },
+    { fish: "komai", months: [6, 7, 8, 10, 11, 12], add: { method: "投げ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-07-17 ほか9件）" } },
+    { fish: "nishin", months: [11, 12], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-11-30 ほか1件）" } },
   ],
   "namerikawa-gyoko": [ // 滑川漁港
     { fish: "yariika", months: [2], source: "釣果報告（uosoku.com 2025-02-12）" },
@@ -5936,6 +5950,8 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "karei", months: [10,9], source: "釣果報告（uosoku.com 2026-09-29 ほか1件）" },
     { fish: "ainame", months: [11,5], source: "釣果報告（uosoku.com 2025-11-04 ほか1件）" },
     { fish: "saba", months: [7,8], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2025-08-22 ほか1件）" } },
+    { fish: "komai", months: [7, 9], add: { method: "投げ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-09-29 ほか1件）" } },
+    { fish: "sake", months: [7, 8, 9], add: { method: "ウキルアー／ぶっこみ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2026-09-29 ほか3件）" } }, // 北海道の河口規制の一覧で、花咲港の周りに対象の川は無い（2026-12-31 確認）
   ],
   "nishitsu-gyoko": [ // 西津漁港
     { fish: "aji", months: [7], source: "釣果報告（uosoku.com 2020-07-23）" },
@@ -6013,6 +6029,7 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   ],
   "nemuro-port": [ // 根室港
     { fish: "karei", months: [4,7], source: "釣果報告（uosoku.com 2026-04-15 ほか1件）" },
+    { fish: "chika", months: [11], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-11-23 ほか1件）" } },
   ],
   "zaimokuza-beach": [ // 材木座海岸
     { fish: "kisu", months: [5], source: "釣果報告（uosoku.com 2023-05-12）" },
@@ -6711,6 +6728,7 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "karei", months: [3,5], source: "釣果報告（uosoku.com 2026-03-26 ほか1件）" },
     { fish: "ainame", months: [11,4], source: "釣果報告（uosoku.com 2025-11-17 ほか1件）" },
     { fish: "hokke", months: [3,4,5], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-03-26 ほか3件）" } },
+    { fish: "chika", months: [1, 3], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2021-03-20 ほか2件）" } },
   ],
   "mogamigawa-upper-keiryu": [ // 最上川上流（米沢）
     { fish: "iwana", months: [7,5], source: "釣果報告（uosoku.com 2023-07-16 ほか1件）" },
@@ -7828,6 +7846,8 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "kurosoi", months: [10,9], source: "釣果報告（uosoku.com 2026-10-21 ほか1件）" },
     { fish: "sakuramasu", months: [], source: "釣果報告（uosoku.com 2025-07-21）" },
     { fish: "saba", months: [8,9,10,11], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-11-05 ほか2件）" } },
+    { fish: "nishin", months: [4, 5, 6], add: { method: "サビキ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-06-03 ほか5件）" } },
+    { fish: "komai", months: [5, 6, 9, 11, 12], add: { method: "投げ釣り", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-06-21 ほか5件）" } },
   ],
   "setana-kou6": [ // 瀬棚港
     { fish: "sakuramasu", months: [3], source: "釣果報告（uosoku.com 2025-03-15）" },
