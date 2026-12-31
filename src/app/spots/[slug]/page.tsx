@@ -987,7 +987,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
       {/* 釣り禁止の告知はファーストビューに出す。広告より前に置く。 */}
       {spot.fishingBan && (
         <div className="mt-4">
-          <FishingBanNotice ban={spot.fishingBan} spotName={spot.name} />
+          <FishingBanNotice ban={spot.fishingBan} spot={spot} />
         </div>
       )}
       {spot.fishingLimit && !fullBan && (
