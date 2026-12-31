@@ -22,6 +22,11 @@ function muniKeyOf(spot: FishingSpot): string | null {
 
 const regionSlugSet = new Set(regions.map((r) => r.slug));
 
+// 市区町村ごとに1件ずつで同数になる slug のうち、名前順で選ぶと別の市になるもの
+const MUNI_KEY_OVERRIDES: Record<string, string> = {
+  "aichi-mikawa-gamagori": "愛知県|蒲郡市",
+};
+
 // 市区町村キー → その市区町村の全スポット（評価降順）
 const spotsByMuni = new Map<string, FishingSpot[]>();
 // region.slug → その region が属する主市区町村キー（region内スポットの最頻）
@@ -52,6 +57,8 @@ const repSlugByMuni = new Map<string, string>();
         bestN = n;
       }
     }
+    const override = MUNI_KEY_OVERRIDES[slug];
+    if (override && mc.has(override)) best = override;
     if (best) muniKeyBySlug.set(slug, best);
   }
 

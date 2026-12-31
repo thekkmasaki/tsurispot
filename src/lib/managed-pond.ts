@@ -8,6 +8,7 @@
 import type { FishingSpot } from "@/types";
 import { getSpotCategory, getSpotCategoryDetail, SPOT_CATEGORY_LABELS } from "./spot-category";
 import { composeMetaDescription } from "./seo/meta-description";
+import { matchIrregularMunicipality } from "./geo/municipality";
 import { TITLE_MAX } from "./utils/seo";
 
 type ManagedInput = Pick<
@@ -157,7 +158,9 @@ export function addressText(spot: Pick<FishingSpot, "address">): string {
 
 /** 市区町村（住所から）。取れなければ areaName */
 export function municipality(spot: Pick<FishingSpot, "address" | "region">): string {
-  const addr = spot.address.replace(spot.region.prefecture, "");
+  const addr = spot.address.replace(/^〒?\s*\d{3}-?\d{4}\s*/, "").replace(spot.region.prefecture, "");
+  const irregular = matchIrregularMunicipality(addr);
+  if (irregular) return irregular;
   const m = addr.match(/^(.+?[市区町村])/);
   return m ? m[1] : spot.region.areaName;
 }
