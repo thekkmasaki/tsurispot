@@ -114,7 +114,7 @@ function RestrictionBadge({ spot }: { spot: FishingSpot }) {
   const summary = getSpotRestrictionSummary(spot);
   if (!summary) return null;
   return (
-    <Badge variant="outline" className="border-amber-300 bg-amber-50 text-[11px] text-amber-900">
+    <Badge variant="outline" className="shrink border-amber-300 bg-amber-50 text-left text-[11px] whitespace-normal text-amber-900">
       {summary.label}
     </Badge>
   );
@@ -523,8 +523,8 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
                         variant="outline"
                         className={
                           summary.level === "ban-full"
-                            ? "border-red-300 bg-red-50 text-[11px] text-red-800"
-                            : "border-amber-300 bg-amber-50 text-[11px] text-amber-900"
+                            ? "shrink border-red-300 bg-red-50 text-left text-[11px] whitespace-normal text-red-800"
+                            : "shrink border-amber-300 bg-amber-50 text-left text-[11px] whitespace-normal text-amber-900"
                         }
                       >
                         {summary.label}
