@@ -92,7 +92,7 @@ export const fishMetadata: Record<string, FishMeta> = {
   // ホッケ: 北海道の定番
   hokke:          { aliases: ["𩸽", "アオボッケ", "ロウソクボッケ"], popularity: 40 },
   // 北海道・青森の港の魚（2026-12 追加）
-  chika:          { aliases: ["ツカ", "千魚"], popularity: 40 },
+  chika:          { aliases: [], popularity: 40 },
   nishin:         { aliases: ["鰊", "春告魚", "カド", "カドイワシ"], popularity: 40 },
   komai:          { aliases: ["氷下魚", "カンカイ", "ゴタッペ"], popularity: 41 },
   sake:           { aliases: ["鮭", "シロザケ", "アキアジ", "秋鮭", "トキシラズ"], popularity: 39 },
