@@ -46,6 +46,8 @@ export interface InlandFisheryCoop {
   prefecture: string;
   /** 県境をまたぐ漁業権の区域で、となりの県の掲載地にも当てはまるとき、その県 */
   alsoPrefectures?: string[];
+  /** 漁業権の区域ではなく、釣り場を管理する団体が釣り券を出しているとき true（奥日光の湯川など） */
+  withoutFisheryRight?: true;
   /** 公式サイト（無ければ県の漁協一覧など、連絡先が分かる一次情報） */
   officialUrl: string;
   /** 管轄区域（出典の表現を要約） */

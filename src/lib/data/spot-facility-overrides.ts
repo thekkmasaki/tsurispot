@@ -604,7 +604,7 @@ export const spotFacilityOverrides: Record<string, SpotFacilityOverride> = {
     longitude: 139.788,
     description:
       "栃木県宇都宮市福岡町、赤川をせき止めた赤川ダムのダム湖。鬼怒川漁協の遊漁規則で、ダムから上流の赤川が「赤川ダム特別漁場」に指定されている。釣りは竿釣・手釣で1人1組まで、組合の設備や組合が指定した船以外の船は使えない。ヘラブナやコイが狙える。",
-    feeDetail: "鬼怒川漁協の赤川ダム特別漁場（料金・釣期は漁協に確認）",
+    feeDetail: "鬼怒川漁協の遊漁券が必要です（赤川ダム特別漁場。料金・釣期は漁協に確認）",
     managementInfo: {
       organizationName: "鬼怒川漁業協同組合（赤川ダム特別漁場）",
       notes: ["竿釣・手釣は1人1組まで。それ以外の漁法と、組合の設備・組合指定以外の船の使用は禁止"],
@@ -681,7 +681,6 @@ export const spotFacilityOverrides: Record<string, SpotFacilityOverride> = {
   },
   "watarase-yusuichi": {
     isFree: false,
-    feeDetail: "釣りには下都賀漁業協同組合の釣り券が必要です（渡良瀬遊水地アクリメーション振興財団）",
     rules: {
       nightFishing: false,
       fishingLicenseRequired: true,

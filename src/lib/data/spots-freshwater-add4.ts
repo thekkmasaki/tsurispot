@@ -491,7 +491,7 @@ export const freshwaterSpotsAdd4: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:10", springSunset: "18:20", summerSunrise: "04:25", summerSunset: "19:05", autumnSunrise: "05:20", autumnSunset: "17:10", winterSunrise: "06:45", winterSunset: "16:25", tip: "川治温泉・湯西川温泉の宿に泊まって早朝から攻めるのが効率的。" },
-    safetyLevel: "caution", safetyNotes: ["遊漁券必要（鬼怒川漁協）", "熊出没注意"],
+    safetyLevel: "caution", safetyNotes: ["遊漁券必要（おじか・きぬ漁協）", "熊出没注意"],
   },
   {
     id: "fw-560", name: "吾妻川（東吾妻町）", slug: "gunma-agatsumagawa-stream",

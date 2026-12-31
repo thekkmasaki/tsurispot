@@ -872,7 +872,7 @@ export const kantoAdd8Spots: FishingSpot[] = [
   },
   {
     id: "se8245", name: "大栗川合流点", slug: "okurigawa-goryuten-e8",
-    description: "多摩川と大栗川の合流点付近は、コイやナマズの好ポイント。流れの変化がベイトを集め、夕方から夜にかけてナマズのトップウォーターが特に熱い。",
+    description: "多摩川と大栗川の合流点付近は、コイやナマズの好ポイント。流れの変化がベイトを集める。漁協の規則で、日没から日の出までは釣り禁止。",
     latitude: 35.655, longitude: 139.435,
     address: "〒206-0011 東京都多摩市関戸",
     accessInfo: "京王線聖蹟桜ヶ丘駅から徒歩約10分",
