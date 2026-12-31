@@ -650,9 +650,8 @@ export default async function PrefectureMonthFishPage({
                   {fish.name}（{fish.nameKana}）
                 </h2>
                 <p className="mb-3 text-sm leading-relaxed text-muted-foreground">
-                  {pref.name}の{month.name}（{month.season}）は{fish.name}
-                  を狙うのに
-                  {hasPeak ? "最高のシーズンです" : "適したシーズンです"}。
+                  {pref.name}の{month.name}（{month.season}）は、{fish.name}
+                  {hasPeak ? "を狙うのに最高のシーズンです" : "の釣れる時期に入っていますが、最盛期ではありません"}。
                   水温{WATER_TEMP[month.num]}の環境で、
                   {methodBreakdown.length > 0
                     ? `${methodBreakdown[0].method}を中心に楽しめます。`
