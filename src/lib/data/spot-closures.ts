@@ -28,4 +28,11 @@ export const spotClosures: Readonly<Record<string, SpotClosure>> = {
     sourceUrls: ["https://www.city.joetsu.niigata.jp/soshiki/nosuisei/park-fishing.html", "https://www.joetsutj.com/2024/10/29/174740"],
     confirmedAt: "2026-12-31",
   },
+  // 篠島釣り天国（篠島の海上釣り堀）。登録の本文は「島の南端の磯」と書いていたが、同じ名前の施設は釣り堀だけ
+  "shinojima-tsuri-tengoku": {
+    closedOn: "2025-12-25",
+    note: "篠島の海上釣り堀で、篠島観光協会が「令和7年12月25日をもって閉店」と案内していると、愛知の釣り堀をまとめたサイトが2026年9月30日時点で確認しています。中日新聞も2025年12月に閉業を伝えています。このページは以前、島の磯として紹介していましたが、誤りでした。",
+    sourceUrls: ["http://www.shinojima-aichi.com/turitengoku/", "https://cat-land-fishing.jp/aichi-tsuribori/", "https://www.chunichi.co.jp/article/1179666"],
+    confirmedAt: "2026-12-31",
+  },
 };

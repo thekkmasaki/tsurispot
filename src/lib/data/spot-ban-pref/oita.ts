@@ -50,37 +50,92 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
   "saiki-port": {
     fishingBan: {
       scope: "partial",
-      reason: "佐伯市は、佐伯港の女島岸壁を、国際条約（SOLAS条約）に基づく立入制限エリアだと案内しています。ふだんから関係者以外は立入禁止で、車だけでなく自転車や徒歩でも入れません。",
-      sourceUrls: ["https://www.city.saiki.oita.jp/kiji00310875/3_10875_49189_up_61s0qgqz.pdf", "https://www.city.saiki.oita.jp/kiji00310875/index.html", "https://uosoku.com/saiki/"],
+      reason: "佐伯市は、佐伯港の女島岸壁を、国際条約（SOLAS条約）に基づく立入制限エリアだと案内しています。ふだんから関係者以外は立入禁止で、車だけでなく自転車や徒歩でも入れません。また大分県は、港湾区域の中で釣りができる場所は別府港の「オリアナ桟橋」だけだと案内しています（2020年3月、この港の名指しはありません）。",
+      sourceUrls: ["https://www.city.saiki.oita.jp/kiji00310875/3_10875_49189_up_61s0qgqz.pdf", "https://www.city.saiki.oita.jp/kiji00310875/index.html", "https://uosoku.com/saiki/", "https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※佐伯港の女島岸壁は、ふだんから関係者以外立入禁止です。徒歩でも入れません。港内には釣り禁止の場所もあると釣りサイトが伝えています。竿を出す前に現地の表示を確かめてください。大分県南部の港。リアス式海岸で魚種が豊富。",
+    description: "※佐伯港の女島岸壁は、ふだんから関係者以外立入禁止です。徒歩でも入れません。港内には釣り禁止の場所もあると釣りサイトが伝えています。竿を出す前に現地の表示を確かめてください。大分県は、港湾で釣りができる場所として別府港の桟橋だけを挙げています。大分県南部の、リアス式海岸にある港です。",
+    limitedAccess: true,
+  },
+  // 臼杵港
+  "usuki-port": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。臼杵港は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。臼杵港も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。臼杵市の臼杵湾に面した港です。",
+    limitedAccess: true,
+  },
+  // 津久見港
+  "tsukumi-port": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。津久見港は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。津久見港も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。津久見市にある工業港です。",
+    limitedAccess: true,
+  },
+  // 佐賀関港
+  "saganoseki-port": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。佐賀関港は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。佐賀関港も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。大分市の佐賀関にある、豊後水道に面した港です。",
+    limitedAccess: true,
+  },
+  // 国東・武蔵港
+  "kunisaki-musashi-port": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。国東港（武蔵地区）は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html", "https://www.pref.oita.jp/soshiki/17300/regionalports.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。国東港（武蔵地区）も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。国東市武蔵町にある、国東半島の東側の港です。",
     limitedAccess: true,
   },
   // 大分・西大分港
   "nishi-oita-kou-w6": {
     fishingBan: {
       scope: "partial",
-      reason: "西大分港では、白灯台側の堤防がホーバークラフトの運航に関わって立入禁止になっていると、大分の釣りサイトが伝えています。別のサイトも、かんたん港園から白灯台の根元までに釣り・立入禁止の場所があるとしています。",
+      reason: "西大分港では、白灯台側の堤防がホーバークラフトの運航に関わって立入禁止になっていると、大分の釣りサイトが伝えています。別のサイトも、かんたん港園から白灯台の根元までに釣り・立入禁止の場所があるとしています。また大分県は、港湾区域の中で釣りができる場所は別府港の「オリアナ桟橋」だけだと案内しています（2020年3月、この港の名指しはありません）。",
       basis: "unofficial",
-      sourceUrls: ["https://oitaturi.net/archives/288", "https://enoha-tei.com/oitakou-umituri-point/"],
+      sourceUrls: ["https://oitaturi.net/archives/288", "https://enoha-tei.com/oitakou-umituri-point/", "https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html"],
       sourceNote: "釣りサイト2件（1件は日付なし、もう1件は2021年3月更新）の情報。大分県の公式の公表は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※西大分港の白灯台側の堤防は立入禁止と、釣りサイトが伝えています。ホーバークラフトやフェリーの乗り場の周辺では竿を出さず、柵や看板の先には入らないでください。大分市の西大分港。別府湾に面した港で、JR西大分駅から徒歩圏内。",
+    description: "※西大分港の白灯台側の堤防は立入禁止と、釣りサイトが伝えています。ホーバークラフトやフェリーの乗り場の周辺では竿を出さず、柵や看板の先には入らないでください。大分県は、港湾で釣りができる場所として別府港の桟橋だけを挙げています。大分市の西大分港。別府湾に面した港で、JR西大分駅から徒歩圏内。",
+    limitedAccess: true,
+  },
+  // 富来漁港
+  "tomiku-gyokou-a12": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。国東港（富来地区）は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html", "https://www.pref.oita.jp/soshiki/17300/regionalports.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。国東港（富来地区）も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。国東市国東町の富来にある港です。",
     limitedAccess: true,
   },
   // 大分港5号地
   "oita-kou-5gouchi": {
     fishingBan: {
       scope: "partial",
-      reason: "大分港5号地の西側の岸壁は関係者以外立入禁止だと、大分の釣りサイトが伝えています。国の一覧では、5号地にあたる住吉地区の1〜3号岸壁が国際ふ頭施設として承認されています。夜間は駐停車禁止の場所もあります。",
+      reason: "大分港5号地の西側の岸壁は関係者以外立入禁止だと、大分の釣りサイトが伝えています。国の一覧では、5号地にあたる住吉地区の1〜3号岸壁が国際ふ頭施設として承認されています。夜間は駐停車禁止の場所もあります。また大分県は、港湾区域の中で釣りができる場所は別府港の「オリアナ桟橋」だけだと案内しています（2020年3月、この港の名指しはありません）。",
       basis: "unofficial",
-      sourceUrls: ["https://oitaturi.net/archives/3175", "https://k.turihiroba.com/turiba1/ooitaooitasi.html", "https://www.mlit.go.jp/common/001370882.pdf"],
+      sourceUrls: ["https://oitaturi.net/archives/3175", "https://k.turihiroba.com/turiba1/ooitaooitasi.html", "https://www.mlit.go.jp/common/001370882.pdf", "https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html"],
       sourceNote: "立入禁止は釣りサイト1件、夜間の駐停車禁止は釣りサイト2件（いずれも日付なし）の情報。大分県が公表した範囲の図は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※大分港5号地の西側の岸壁は、関係者以外立入禁止と伝えられています。柵や看板の先には入らないでください。夜9時半から朝4時までは駐停車禁止の場所もあります。大分市の工業地帯に隣接する港湾エリア。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    description: "※大分港5号地の西側の岸壁は、関係者以外立入禁止と伝えられています。柵や看板の先には入らないでください。夜9時半から朝4時までは駐停車禁止の場所もあります。大分県は、港湾で釣りができる場所として別府港の桟橋だけを挙げています。大分市の工業地帯に隣接する港湾エリア。",
     limitedAccess: true,
   },
   // 大入島漁港
@@ -122,17 +177,39 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
     description: "※風成港の北側の波止は、漁業関係者以外立入禁止・釣り禁止と釣りサイトが伝えています。フェンスの先には入らず、南側の波止でも現地の看板を確かめてください。臼杵市の風成港。工事や行事で入れる範囲が変わることもあります。",
     limitedAccess: true,
   },
+  // 日出・日出港
+  "hiji-kou-w6": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。日出港は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。日出港も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。別府湾に面した日出町の港です。",
+    limitedAccess: true,
+  },
+  // 杵築・守江港
+  "morie-kou-kitsuki-w6": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。守江港は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。守江港も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。杵築市の守江湾に面した港です。",
+    limitedAccess: true,
+  },
   // 大分・大在公共ふ頭
   "ozai-futo-w6": {
     fishingBan: {
       scope: "partial",
-      reason: "大在の公共ふ頭には立入禁止の区域があると、3つの釣りサイトが伝えています。西側の岸壁や東の先端、北向きに延びるふ頭が挙がっています。国の一覧では、大在の岸壁の一部が国際ふ頭施設として承認されています。",
+      reason: "大在の公共ふ頭には立入禁止の区域があると、3つの釣りサイトが伝えています。西側の岸壁や東の先端、北向きに延びるふ頭が挙がっています。国の一覧では、大在の岸壁の一部が国際ふ頭施設として承認されています。また大分県は、港湾区域の中で釣りができる場所は別府港の「オリアナ桟橋」だけだと案内しています（2020年3月、この港の名指しはありません）。",
       basis: "unofficial",
-      sourceUrls: ["https://oitaturi.net/archives/332", "https://uosoku.com/home/kyuu/ooita/oozai/", "https://k.turihiroba.com/turiba1/ooitaooitasi.html", "https://www.mlit.go.jp/common/001370882.pdf"],
+      sourceUrls: ["https://oitaturi.net/archives/332", "https://uosoku.com/home/kyuu/ooita/oozai/", "https://k.turihiroba.com/turiba1/ooitaooitasi.html", "https://www.mlit.go.jp/common/001370882.pdf", "https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html"],
       sourceNote: "立入禁止の範囲は釣りサイト3件（1件は2026年11月更新、2件は日付なし）の情報。大分県が公表した範囲の図は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※大在公共ふ頭には、西側の岸壁や東の先端など立入禁止の区域があると伝えられています。フェンスの中には入らないでください。北側は夜に門が閉まることもあるので、現地の表示を確かめてください。大分市の大在公共ふ頭。",
+    description: "※大在公共ふ頭には、西側の岸壁や東の先端など立入禁止の区域があると伝えられています。フェンスの中には入らないでください。北側は夜に門が閉まることもあるので、現地の表示を確かめてください。大分県は、港湾で釣りができる場所として別府港の桟橋だけを挙げています。大分市の大在公共ふ頭。",
     limitedAccess: true,
   },
   // 津久見・落ノ浦漁港
@@ -160,17 +237,50 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
     },
     description: "※田ノ浦ビーチの人工島と湾内（公園内）は釣り禁止と、釣りサイトが伝えています。釣りができるとされるのは外側の波止です。海水浴の時期は特に、現地の看板に従ってください。大分市の田ノ浦ビーチ。別府湾に面した人工ビーチで、整備された護岸から投げ釣りが楽しめる。キスやハゼの実績が良く、駐車場やトイレ完備。",
   },
+  // 国東・伊美港
+  "imi-kou-kunisaki-w6": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。国東港（伊美地区）は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html", "https://www.pref.oita.jp/soshiki/17300/regionalports.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。国東港（伊美地区）も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。姫島行きのフェリーが出る、国東市国見町の港です。",
+    limitedAccess: true,
+  },
   // 大分港・大在ふ頭
   "oita-ozai-futo-s8": {
     fishingBan: {
       scope: "partial",
-      reason: "大在の公共ふ頭には立入禁止の区域があると、3つの釣りサイトが伝えています。西側の岸壁や東の先端、北向きに延びるふ頭が挙がっています。国の一覧では、大在の岸壁の一部が国際ふ頭施設として承認されています。",
+      reason: "大在の公共ふ頭には立入禁止の区域があると、3つの釣りサイトが伝えています。西側の岸壁や東の先端、北向きに延びるふ頭が挙がっています。国の一覧では、大在の岸壁の一部が国際ふ頭施設として承認されています。また大分県は、港湾区域の中で釣りができる場所は別府港の「オリアナ桟橋」だけだと案内しています（2020年3月、この港の名指しはありません）。",
       basis: "unofficial",
-      sourceUrls: ["https://oitaturi.net/archives/332", "https://uosoku.com/home/kyuu/ooita/oozai/", "https://k.turihiroba.com/turiba1/ooitaooitasi.html", "https://www.mlit.go.jp/common/001370882.pdf"],
+      sourceUrls: ["https://oitaturi.net/archives/332", "https://uosoku.com/home/kyuu/ooita/oozai/", "https://k.turihiroba.com/turiba1/ooitaooitasi.html", "https://www.mlit.go.jp/common/001370882.pdf", "https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html"],
       sourceNote: "立入禁止の範囲は釣りサイト3件（1件は2026年11月更新、2件は日付なし）の情報。大分県が公表した範囲の図は確認できていません",
       confirmedAt: CONFIRMED,
     },
-    description: "※大在公共ふ頭には、西側の岸壁や東の先端など立入禁止の区域があると伝えられています。フェンスの中には入らないでください。北側は夜に門が閉まることもあるので、現地の表示を確かめてください。大分市大在の工業ふ頭。",
+    description: "※大在公共ふ頭には、西側の岸壁や東の先端など立入禁止の区域があると伝えられています。フェンスの中には入らないでください。北側は夜に門が閉まることもあるので、現地の表示を確かめてください。大分県は、港湾で釣りができる場所として別府港の桟橋だけを挙げています。大分市大在の工業ふ頭。",
+    limitedAccess: true,
+  },
+  // 国東・富来港
+  "kunisaki-tomiku-kou-s8": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。国東港（富来地区）は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html", "https://www.pref.oita.jp/soshiki/17300/regionalports.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。国東港（富来地区）も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。国東市国東町の富来にある港です。",
+    limitedAccess: true,
+  },
+  // 佐伯・米水津港
+  "saiki-yonouzu-kou-s8": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。浦代港は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。浦代港も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。佐伯市米水津の浦代浦にある港です。",
     limitedAccess: true,
   },
   // 佐伯・大入島
@@ -208,6 +318,61 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※落ノ浦の外側の波止は、先端部が立入禁止と釣りサイトが伝えています。先端には入らず、竿を出す前に現地の看板を確かめてください。津久見市の豊後水道に面した落ノ浦。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
+  },
+  // 臼杵港（導流堤・テトラ）
+  "oita-usuki-port-bulk": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。臼杵港は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。臼杵港も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。臼杵湾の奥にある港で、岸壁や導流堤、テトラがあります。",
+    limitedAccess: true,
+  },
+  // 佐伯・浦代港（米水津）
+  "oita-saiki-urashiro-port-bulk": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。浦代港は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。浦代港も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。佐伯市米水津の、リアス式海岸の入り江にある港です。",
+    limitedAccess: true,
+  },
+  // 姫島港
+  "oita-himeshima-port-bulk": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。姫島港は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。姫島港も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。国東半島の沖に浮かぶ姫島の、フェリーが発着する港です。",
+    limitedAccess: true,
+  },
+  // 臼杵港護岸
+  "usuki-kou-gogan-a10": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。臼杵港は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。臼杵港も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。臼杵市の臼杵湾に面した護岸です。",
+    limitedAccess: true,
+  },
+  // 武蔵漁港
+  "musashi-gyokou-kunisaki-a13": {
+    fishingBan: {
+      scope: "partial",
+      reason: "大分県は、港湾区域の中で釣りができる場所は、別府港餅ヶ浜地区の「オリアナ桟橋」（今の餅ケ浜桟橋）だけだと案内しています（2020年3月）。国東港（武蔵地区）は県の港湾の一覧に載っています。ただし、案内にこの港の名前は書かれておらず、この港だけの禁止の告知は見つかっていません。",
+      sourceUrls: ["https://www.pref.oita.jp/soshiki/17300/anatanojinseitaisetuni.html", "https://www.pref.oita.jp/soshiki/17300/branchoffice.html", "https://www.pref.oita.jp/soshiki/17300/regionalports.html"],
+      confirmedAt: CONFIRMED,
+    },
+    description: "※大分県は、県内の港湾で釣りができる場所は別府港の餅ケ浜桟橋だけで、防波堤や護岸は人が立ち入る前提の安全性を確保していないと案内しています。国東港（武蔵地区）も県の港湾の一つですが、名指しの禁止は見つかっていません。竿を出す前に、県の港湾課の案内と現地の表示を確かめてください。国東市の武蔵にある、周防灘に面した港です。",
     limitedAccess: true,
   },
   // 鶴見半島梶寄港
