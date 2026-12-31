@@ -305,6 +305,34 @@ export const seaRootHataAptitude: Record<string, FishRegionalAptitude> = {
       "北海道の防波堤・磯釣り実績",
     ],
   },
+  chika: {
+    default: 0,
+    prefectureOverrides: { hokkaido: 4, aomori: 3, iwate: 2, miyagi: 1 },
+    rationale:
+      "チカは北海道の沿岸・陸奥湾・三陸に分布する冷水性の小魚で、港内のサビキ釣りの定番。日本海側の本州中部以南と関東以西には分布しない。",
+    sources: ["Honda 釣り倶楽部 魚種別図鑑（チカ）", "魚速の岸釣り釣果（紋別港・網走港・石狩湾新港ほか、2020〜2026年）"],
+  },
+  nishin: {
+    default: 0,
+    prefectureOverrides: { hokkaido: 4, aomori: 2, akita: 1, iwate: 1, miyagi: 1 },
+    rationale:
+      "ニシンは北海道の日本海側からオホーツク海・釧路にかけて分布し、冬の終わりから初夏に産卵で接岸する。道内では港のサビキ釣りの対象。北東北は境界域で、関東以西の岸釣りの対象にはならない。",
+    sources: ["北海道水産林務部 魚の図鑑（ニシン）", "魚速の岸釣り釣果（留萌港・石狩湾新港・十勝港ほか、2021〜2026年）"],
+  },
+  komai: {
+    default: 0,
+    prefectureOverrides: { hokkaido: 4, aomori: 1 },
+    rationale:
+      "コマイは根室海峡とオホーツク海沿岸を中心に北海道の全沿岸で釣れる冷水性のタラ科の魚。本州の日本海側・三陸にも分布するが、岸釣りの対象になるのはほぼ北海道に限られる。",
+    sources: ["北海道水産林務部 魚の図鑑（コマイ）", "Honda 釣り倶楽部 魚種別図鑑（コマイ）", "魚速の岸釣り釣果（紋別港・網走港・十勝港・花咲港ほか、2021〜2026年）"],
+  },
+  sake: {
+    default: 0,
+    prefectureOverrides: { hokkaido: 3, aomori: 1, iwate: 1 },
+    rationale:
+      "サケは北海道の海岸・港で8月ごろから秋に釣れるが、川での採捕は禁止で、海でも河口ごとに禁止の区域と期間がある。規制の範囲外と確かめた釣り場にだけ付けるため、適性は北海道でも控えめにする。",
+    sources: ["北海道水産林務部 フィッシングルール（河口付近等におけるさけ・ます採捕禁止区域一覧）", "Honda 釣り倶楽部 魚種別図鑑（シロザケ）"],
+  },
   akamutsu: {
     default: 1,
     seaOverrides: { 日本海: 2, 瀬戸内海: 0, 有明海: 0 },
