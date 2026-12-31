@@ -1,0 +1,20 @@
+name: 見本の画面（一時）
+on:
+  push:
+    branches: [preview/area-names]
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - run: npx playwright test e2e/pages/area-guide-shots.spec.ts --project=chromium --reporter=line
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots/, retention-days: 3 }
