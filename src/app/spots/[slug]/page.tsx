@@ -117,7 +117,7 @@ const SpotPhotoGallery = nextDynamic(
   // CLS対策: ほぼファーストビュー圏にあるギャラリーの高さを予約（他の遅延importと同様）
   { loading: () => <div className="aspect-video w-full animate-pulse rounded-xl bg-muted" /> },
 );
-import { areaGuides } from "@/lib/data/area-guides";
+import { areaDisplayName, getAreaNamesForSpot } from "@/lib/data/area-regions";
 // エリアリンクは市区町村の代表slugへ直接向ける（非代表slugは canonical で代表へ集約されるため、
 // リンクするとGSC「代替ページ」を積み増す＋クロール予算を浪費する）
 import { getAreaRepSlug } from "@/lib/data/area-groups";
@@ -2379,6 +2379,12 @@ export default async function SpotDetailPage({ params }: PageProps) {
                     <Compass className="size-3" />
                     {spot.region.areaName}エリアガイド
                   </Link>
+                  {getAreaNamesForSpot(spot.slug).slice(0, 2).map((d) => (
+                    <Link prefetch={false} key={d.slug} href={`/area-guide/${d.slug}`} className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/5">
+                      <MapPin className="size-3" />
+                      {areaDisplayName(d)}の釣り場一覧
+                    </Link>
+                  ))}
                   <Link prefetch={false} href="/fishing-calendar" className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/5">
                     <Fish className="size-3" />
                     月別釣りカレンダー

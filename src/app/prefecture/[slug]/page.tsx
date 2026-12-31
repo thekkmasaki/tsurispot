@@ -1362,10 +1362,10 @@ export default async function PrefecturePage({ params }: PageProps) {
         <section className="mb-8 sm:mb-10">
           <h2 className="mb-3 flex items-center gap-2 text-base font-bold sm:text-lg">
             <Compass className="size-5 text-primary" />
-            {pref.name}のエリア別釣りガイド
+            {pref.name}を地域の呼び名で探す
           </h2>
           <p className="mb-4 text-sm text-muted-foreground">
-            {pref.name}に関連するエリアの釣り場ガイドです。各エリアの特徴・おすすめ魚種・ベストシーズンなどを詳しく解説しています。
+            市町村をまたぐ地域ごとに、釣り場の一覧、市町ごとのちがい、釣り禁止の場所をまとめています。
           </p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {prefAreaGuides.map((guide) => (
@@ -1374,10 +1374,10 @@ export default async function PrefecturePage({ params }: PageProps) {
                   <CardContent className="p-4">
                     <h3 className="text-sm font-semibold group-hover:text-primary sm:text-base">
                       <Compass className="mr-1.5 inline size-4 text-primary" />
-                      {guide.name}の釣り場ガイド
+                      {guide.name}の釣り場
                     </h3>
                     <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                      {guide.description.slice(0, 80)}...
+                      {guide.description}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1">
                       {guide.mainFish.slice(0, 3).map((fish) => (
@@ -1391,7 +1391,7 @@ export default async function PrefecturePage({ params }: PageProps) {
                       ))}
                     </div>
                     <p className="mt-2 text-[10px] text-muted-foreground">
-                      ベストシーズン: {guide.bestSeason}
+                      釣り場{guide.spotCount}か所・釣れる魚が多い時期 {guide.bestSeason}
                     </p>
                   </CardContent>
                 </Card>
@@ -1764,7 +1764,7 @@ export default async function PrefecturePage({ params }: PageProps) {
                   href={`/area-guide/${guide.slug}`}
                   className="rounded-full border px-4 py-2 text-sm transition-colors hover:bg-primary hover:text-primary-foreground"
                 >
-                  {guide.name}の釣り場完全ガイド
+                  {guide.name}の釣り場
                 </Link>
               ))}
             </div>

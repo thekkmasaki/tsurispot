@@ -1264,7 +1264,7 @@ export default async function MonthlyGuidePage({ params }: Props) {
               { href: "/map", label: "地図で探す" },
               { href: "/spots", label: "全国釣りスポット" },
               { href: "/fish", label: "魚種図鑑" },
-              { href: "/area-guide", label: "エリア別ガイド" },
+              { href: "/area-guide", label: "地域の呼び名で探す" },
               { href: "/monthly", label: "月別ガイド一覧" },
               { href: "/fishing-rules", label: "都道府県別ルール" },
               { href: "/gear", label: "おすすめ釣り道具" },
