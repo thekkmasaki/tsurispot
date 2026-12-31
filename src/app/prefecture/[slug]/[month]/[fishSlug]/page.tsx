@@ -178,6 +178,7 @@ export async function generateMetadata({
   const methodCount = new Map<string, number>();
   for (const { matchingCf } of matchingSpots) {
     for (const cf of matchingCf) {
+      if (!cf.method) continue;
       methodCount.set(cf.method, (methodCount.get(cf.method) || 0) + 1);
     }
   }
@@ -193,6 +194,7 @@ export async function generateMetadata({
     topMethods,
     waterTemp: WATER_TEMP[month.num],
     isPeak: matchingSpots.some((m) => m.isPeak),
+    peakMonths: [...(fish.peakMonths ?? [])].sort((a, b) => a - b).map((m) => `${m}月`),
   });
   const pageUrl = `https://tsurispot.com/prefecture/${slug}/${monthSlug}/${fishSlug}`;
 
@@ -256,6 +258,8 @@ export default async function PrefectureMonthFishPage({
   const methodCountMap = new Map<string, number>();
   for (const { matchingCf } of matchingSpots) {
     for (const cf of matchingCf) {
+      // 釣り方が空の登録は数えない（空文字はどの釣り方にも一致し、無関係なガイドへのリンクになる）
+      if (!cf.method) continue;
       methodCountMap.set(cf.method, (methodCountMap.get(cf.method) || 0) + 1);
     }
   }
@@ -396,7 +400,7 @@ export default async function PrefectureMonthFishPage({
               .map(({ spot }) => spot.name)
               .join("・")}などがおすすめです。${
               matchingSpots.length >= 5
-                ? `他にも${matchingSpots.length}件のスポットで${fish.name}を狙えます。`
+                ? `他にも${matchingSpots.length - 3}件のスポットで${fish.name}を狙えます。`
                 : ""
             }`
           : `${month.name}の${pref.name}での${fish.name}釣りスポット情報は現在準備中です。`,
@@ -646,9 +650,8 @@ export default async function PrefectureMonthFishPage({
                   {fish.name}（{fish.nameKana}）
                 </h2>
                 <p className="mb-3 text-sm leading-relaxed text-muted-foreground">
-                  {pref.name}の{month.name}（{month.season}）は{fish.name}
-                  を狙うのに
-                  {hasPeak ? "最高のシーズンです" : "適したシーズンです"}。
+                  {pref.name}の{month.name}（{month.season}）は、{fish.name}
+                  {hasPeak ? "を狙うのに最高のシーズンです" : "の釣れる時期に入っていますが、最盛期ではありません"}。
                   水温{WATER_TEMP[month.num]}の環境で、
                   {methodBreakdown.length > 0
                     ? `${methodBreakdown[0].method}を中心に楽しめます。`

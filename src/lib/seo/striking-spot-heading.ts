@@ -17,6 +17,22 @@ import { buildSpotTitle, TITLE_MAX } from "@/lib/utils/seo";
 /** 2026-12-31 の時点で狙った語の1位。題名を変えて落とすおそれのほうが大きいので触らない */
 const KEEP_CURRENT_TITLE = new Set(["akashi-shinhato"]);
 
+/**
+ * 一部禁止なのに題名でそれが分からず、検索結果に多く出てもクリックされにくい釣り場
+ * （Search Console 2026-09-30〜12-29: 表示2,000以上・CTR4%未満）。題名だけで「一部区域が禁止」と分かるようにして試す。
+ * 理由の推測なので、この8か所だけで4週間後に比べてから広げるか決める。H1 は変えない。
+ */
+export const PARTIAL_BAN_TITLE_TRIAL = new Set([
+  "tsuruga-shinko-fukui",
+  "chiba-port-chuo-futo",
+  "nata-port-breakwater",
+  "hakozaki-futou-a12",
+  "rokko-island-marine-park",
+  "kashimanada-surf",
+  "nogi-gyokou-itoshima-w6",
+  "futami-jinkoutou",
+]);
+
 const strikingBySlug = new Map(strikingSpots.map((s) => [s.slug, s]));
 
 type HeadingSpot = Pick<FishingSpot, "slug" | "name" | "catchableFish" | "hasParking" | "fishingBan" | "isManagedPond">;
@@ -33,7 +49,14 @@ export function buildStrikingSpotTitle(
   latestCatch?: Parameters<typeof buildSpotTitle>[1],
 ): string | null {
   const label = getStrikingSpotLabel(spot);
-  if (!label) return null;
+  if (!label) {
+    if (!latestCatch && spot.fishingBan?.scope === "partial" && PARTIAL_BAN_TITLE_TRIAL.has(spot.slug)) {
+      const head = `${spot.name}の釣果・釣り情報`;
+      const full = `${head}｜${banShortLabel(spot.fishingBan)}・釣れる魚${spot.catchableFish.length}種`;
+      return full.length <= TITLE_MAX ? full : `${head}｜${banShortLabel(spot.fishingBan)}`;
+    }
+    return null;
+  }
   // 実在する最新釣果があるときは、これまでどおり日付・件数を見せる（名前だけそろえる）
   if (latestCatch) return buildSpotTitle({ ...spot, name: label }, latestCatch);
   const fish = `釣れる魚${spot.catchableFish.length}種`;

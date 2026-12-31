@@ -249,7 +249,7 @@ export default async function PrefectureMonthPage({ params }: PageProps) {
   const methodMap = new Map<string, number>();
   for (const spot of prefSpots) {
     for (const cf of spot.catchableFish) {
-      if (isMonthInRange(month.num, cf.monthStart, cf.monthEnd)) {
+      if (cf.method && isMonthInRange(month.num, cf.monthStart, cf.monthEnd)) {
         methodMap.set(cf.method, (methodMap.get(cf.method) || 0) + 1);
       }
     }
