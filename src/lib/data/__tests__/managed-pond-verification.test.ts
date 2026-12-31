@@ -65,6 +65,21 @@ describe("管理釣り場・釣り堀の公式確認（managed-pond-verification
     expect(isClosedOn("休業中の可能性あり(再開未確認)", "2027-01-09")).toBe(false);
   });
 
+  it("雪国の冬休みと、氷上ワカサギの期間外を休みと判定する", () => {
+    const closed = (slug: string, ymd: string) => isClosedOn(bySlug.get(slug)!.managementInfo?.closedDays, ymd);
+    // ながわ: 11/23で終了し、来春の雪解け後に再開
+    expect(closed("nagano-matsumoto-nagawa-fishing-area", "2027-01-10")).toBe(true);
+    // 網走湖・女満別: 今季は 1/30 開始。始まる前と春以降は休み
+    for (const slug of ["hokkaido-abashiri-yobitoura-wakasagi", "hokkaido-ozora-memanbetsu-wakasagi"]) {
+      expect(closed(slug, "2027-01-10")).toBe(true);
+      expect(closed(slug, "2027-02-13")).toBe(false);
+      expect(closed(slug, "2027-06-10")).toBe(true);
+    }
+    // 秋保: 月・火曜休み(祝日は営業)
+    expect(closed("miyagi-sendai-akiu-fishing-area", "2027-01-12")).toBe(true);
+    expect(closed("miyagi-sendai-akiu-fishing-area", "2027-01-13")).toBe(false);
+  });
+
   it("「公式の営業カレンダーで告知」と添えてあっても、定休曜日を読む", () => {
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-06")).toBe(true);
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-07")).toBe(false);
