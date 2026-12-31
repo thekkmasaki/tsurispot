@@ -35,6 +35,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※七尾港では、地震の被害で護岸や野積場の一部を国が立入禁止としていました（2024年2月時点）。今の範囲の公表は見つかりません。看板と工事の囲いに従ってください。能登半島内浦の港町。和倉温泉に近く観光も楽しめる。",
+    limitedAccess: true,
   },
   // 金沢港大浜釣り護岸
   "kanazawa-ohama-fishing": {
@@ -67,6 +68,7 @@ export const ISHIKAWA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※矢田新埠頭では、地震の被害で先端の護岸や野積場の一部を国が立入禁止としていました（2024年2月時点）。今の範囲は不明です。看板と工事の囲いに従ってください。七尾湾に面した穏やかな港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 黒島漁港
   "kuroshima-gyoko": {

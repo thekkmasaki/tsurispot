@@ -81,6 +81,7 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※大分港5号地の西側の岸壁は、関係者以外立入禁止と伝えられています。柵や看板の先には入らないでください。夜9時半から朝4時までは駐停車禁止の場所もあります。大分市の工業地帯に隣接する港湾エリア。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 大入島漁港
   "onyujima-gyokou": {
@@ -93,6 +94,7 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※大入島の守後地区の波止は、関係者以外立入禁止・釣り禁止と伝えられています。看板のある波止には入らず、ほかの場所でも駐車や騒音に気をつけ、現地の表示に従ってください。大分県佐伯市、佐伯港の沖に浮かぶ大入島の漁港。マダイは朝マヅメが勝負どころで難易度は高めの中級者向け。港にはトイレあり。コンビニや釣具店は島内にないため、エサ・仕掛け・食料は本土側で調達しておきたい。",
+    limitedAccess: true,
   },
   // 佐伯・蒲江漁港
   "kamae-gyokou-w6": {
@@ -118,6 +120,7 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※風成港の北側の波止は、漁業関係者以外立入禁止・釣り禁止と釣りサイトが伝えています。フェンスの先には入らず、南側の波止でも現地の看板を確かめてください。臼杵市の風成港。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 大分・大在公共ふ頭
   "ozai-futo-w6": {
@@ -130,6 +133,7 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※大在公共ふ頭には、西側の岸壁や東の先端など立入禁止の区域があると伝えられています。フェンスの中には入らないでください。北側は夜に門が閉まることもあるので、現地の表示を確かめてください。大分市の大在公共ふ頭。",
+    limitedAccess: true,
   },
   // 津久見・落ノ浦漁港
   "ochinoura-gyokou-w6": {
@@ -142,6 +146,7 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※落ノ浦の外側の波止は、先端部が立入禁止と釣りサイトが伝えています。先端には入らず、竿を出す前に現地の看板を確かめてください。津久見市の落ノ浦漁港。豊後水道に面した小さな漁港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
   // 大分・田ノ浦ビーチ
   "tanoura-beach-oita-w6": {
@@ -166,6 +171,7 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※大在公共ふ頭には、西側の岸壁や東の先端など立入禁止の区域があると伝えられています。フェンスの中には入らないでください。北側は夜に門が閉まることもあるので、現地の表示を確かめてください。大分市大在の工業ふ頭。",
+    limitedAccess: true,
   },
   // 佐伯・大入島
   "saiki-oonyujima-s8": {
@@ -178,6 +184,7 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※大入島の守後地区の波止は、関係者以外立入禁止・釣り禁止と伝えられています。看板のある波止には入らず、ほかの場所でも駐車や騒音に気をつけ、現地の表示に従ってください。佐伯湾に浮かぶ大入島。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 別府・上人ヶ浜
   "beppu-shonin-ga-hama-s8": {
@@ -201,6 +208,7 @@ export const OITA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※落ノ浦の外側の波止は、先端部が立入禁止と釣りサイトが伝えています。先端には入らず、竿を出す前に現地の看板を確かめてください。津久見市の豊後水道に面した落ノ浦。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 鶴見半島梶寄港
   "tsurumi-kajiyose-port": {

@@ -28,6 +28,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※垂水港（垂水新港）の南北2本の波止は、どちらも釣り禁止・立入禁止との情報があります。波止には入らず、岸壁でも港の作業を避け、現地の看板に従ってください。鹿児島県垂水市、桜島を正面に望む垂水港のフェリー乗り場周辺。鹿児島港からフェリーで約40分、東九州道国分ICから約40分。フェリー駐車場・トイレ・コンビニが揃い利便性が高い。料金は無料。",
+    limitedAccess: true,
   },
   // 枕崎港
   "makurazaki-port": {
@@ -52,6 +53,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※志布志港の防波堤（南）と護岸は、開放日のほかは立入禁止です。沖堤防と、国際船の岸壁の制限区域にも入れません。港公園の護岸などは釣り場とされていますが、現地の看板を確かめてください。トイレ・駐車場・コンビニ完備。",
+    limitedAccess: true,
   },
   // 垂水フェリー港
   "tarumizu-ferry-port": {
@@ -64,6 +66,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※垂水港（垂水新港）の南北2本の波止は、どちらも釣り禁止・立入禁止との情報があります。波止には入らず、岸壁でも港の作業を避け、現地の看板に従ってください。錦江湾を挟んで桜島の対岸に位置する垂水市のフェリー港。",
+    limitedAccess: true,
   },
   // 桜島フェリー港（桜島側）
   "sakurajima-ferry-port": {
@@ -75,6 +78,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※港の岸壁は原則として関係者以外立入禁止です。桜島港の入り口に「立入禁止・釣り禁止」の看板があるとの情報もあります。釣りは近くの桜島海づり公園を利用してください。溶岩地帯が形成する複雑な海底地形に根魚が豊富。",
+    limitedAccess: true,
   },
   // 奄美大島名瀬港
   "amami-naze-port": {
@@ -87,6 +91,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※名瀬港のフェリーの岸壁は、関係者以外立入禁止との情報があります。岸壁には入らず、港のほかの場所でも、柵や看板のある所は避けて、現地の案内に従ってください。奄美群島の中心・奄美大島の名瀬港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 谷山港
   "taniyama-port": {
@@ -136,6 +141,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※垂水港（垂水新港）の南北2本の波止は、どちらも釣り禁止・立入禁止との情報があります。波止には入らず、岸壁でも港の作業を避け、現地の看板に従ってください。垂水市の垂水港は桜島の対岸に位置するフェリー港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 錦江湾・鴨池港
   "kamoike-kou-w6": {
@@ -146,6 +152,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※鹿児島港の岸壁は原則として関係者以外立入禁止です。鴨池港の岸壁や堤防には看板に従って入らず、釣りは近くの鴨池海づり公園の決められた場所でしてください。鹿児島市鴨池の港。錦江湾に面した港で、垂水行きフェリーの発着港。",
+    limitedAccess: true,
   },
   // 霧島・国分港
   "kokubu-kou-kirishima-w6": {
@@ -169,6 +176,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※川内港の国際船の岸壁には、関係者以外立入禁止の制限区域があります。南側の導流堤と京泊埠頭の一部も立入禁止との情報があります。フェンスや看板の先には入らないでください。薩摩川内市の港。甑島行きフェリーの発着港でもある。",
+    limitedAccess: true,
   },
   // 阿久根・阿久根港
   "akune-kou-w6": {
@@ -181,6 +189,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※阿久根旧港の波止は、立入禁止との情報があります。この波止には入らず、ほかの場所でも、現地の看板や漁船の作業を確かめてください。阿久根市の港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 桜島・袴腰港
   "hakamakoshi-kou-sakurajima-w6": {
@@ -192,6 +201,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※港の岸壁は原則として関係者以外立入禁止です。桜島港の入り口に「立入禁止・釣り禁止」の看板があるとの情報もあります。釣りは近くの桜島海づり公園を利用してください。鹿児島市桜島の袴腰港。活火山桜島の港で、溶岩が作り出した独特の地形。",
+    limitedAccess: true,
   },
   // 南大隅・根占港
   "nejime-kou-w6": {
@@ -204,6 +214,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※根占港の波止は、中ほどから先が立入禁止との情報があります。先端へは入らず、ほかの場所でも、現地の看板を確かめてください。肝属郡南大隅町の根占港。大隅半島南部の港で、錦江湾の入口に位置。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 大根占港
   "onejime-kou-s8": {
@@ -216,6 +227,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※大根占港の波止は、関係者以外立入禁止との情報があります。波止には入らず、ほかの場所でも、現地の看板と錦江町・県の案内を確かめてください。錦江町の大根占港。ごみは持ち帰り、車は決められた場所に止めてください。",
+    limitedAccess: true,
   },
   // 枕崎港（松之尾岸壁）
   "kagoshima-makurazaki-port-bulk": {
@@ -254,6 +266,7 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※名瀬港のフェリーの岸壁は、関係者以外立入禁止との情報があります。岸壁には入らず、港のほかの場所でも、柵や看板のある所は避けて、現地の案内に従ってください。奄美大島の中心地にある港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    limitedAccess: true,
   },
   // 桜島フェリーターミナル護岸
   "sakurajima-ferry-gogan-a12": {
@@ -265,5 +278,6 @@ export const KAGOSHIMA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※港の岸壁は原則として関係者以外立入禁止です。桜島港の入り口に「立入禁止・釣り禁止」の看板があるとの情報もあります。釣りは近くの桜島海づり公園を利用してください。桜島の玄関口にある護岸。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    limitedAccess: true,
   },
 };

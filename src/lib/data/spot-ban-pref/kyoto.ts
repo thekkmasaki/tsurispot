@@ -13,6 +13,7 @@ export const KYOTO_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※舞鶴西港の第2〜第4ふ頭と喜多ふ頭の制限区域は立入禁止です（京都府）。柵やゲートの中には入らず、それ以外の岸壁でも立入禁止の表示がないか確かめてください。舞鶴湾西側の港。赤れんが倉庫群の観光と合わせて楽しめる。",
+    limitedAccess: true,
   },
   // 宮津港
   "miyazu-port": {
@@ -36,6 +37,7 @@ export const KYOTO_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※久美浜湾の湾口は魚釣りが全面禁止です（京都府）。湾内も、一般の釣りは禁止との情報があります（地元紙）。岸からは竿を出さず、釣りたいときは筏の営業者や漁協に確かめてください。京丹後市の久美浜湾に面した漁港。",
+    limitedAccess: true,
   },
   // 久美浜湾小天橋
   "kumihama-shoutenkyo-a10": {
@@ -46,6 +48,7 @@ export const KYOTO_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※久美浜湾の湾口は魚釣りが全面禁止で（京都府）、湾内も一般の釣りは禁止との情報があります（地元紙）。湾の側では竿を出さず、日本海側でも立入禁止や海水浴場の表示を確かめてください。京丹後市の久美浜湾に架かる砂州。温泉宿も近い。",
+    limitedAccess: true,
   },
   // 久美浜港
   "kumihama-kou-a11": {
@@ -56,6 +59,7 @@ export const KYOTO_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※久美浜湾の湾口は魚釣りが全面禁止です（京都府）。湾内も、一般の釣りは禁止との情報があります（地元紙）。岸からは竿を出さず、釣りたいときは筏の営業者や漁協に確かめてください。久美浜湾に面した穏やかな漁港。",
+    limitedAccess: true,
   },
   // 島陰漁港
   "shimakage-gyokou-a12": {

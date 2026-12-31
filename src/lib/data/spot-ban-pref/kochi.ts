@@ -13,6 +13,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※安芸漁港の東波止は、先端部が立入禁止です（高知県の公式サイト）。途中にフェンスがあるので、その先へは入らないでください。釣りは手前までにし、現地の看板を確かめてください。高知県東部の港。工事や行事で入れる範囲が変わることもあります。",
+    limitedAccess: true,
   },
   // 中土佐町久礼漁港
   "nakatosa-kure-port": {
@@ -47,6 +48,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※安芸漁港の東波止は、先端部が立入禁止です（高知県の公式サイト）。途中にフェンスがあるので、その先へは入らないでください。釣りは手前までにし、現地の看板を確かめてください。高知県安芸市矢ノ丸にある場所です。",
+    limitedAccess: true,
   },
   // 中土佐町・久礼港堤防
   "nakatosa-kure-kou-teihou": {
@@ -93,6 +95,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※安芸漁港の東波止は、先端部が立入禁止です（高知県の公式サイト）。途中にフェンスがあるので、その先へは入らないでください。釣りは手前までにし、現地の看板を確かめてください。安芸市の太平洋に面した漁港堤防。",
+    limitedAccess: true,
   },
   // 上川口漁港
   "kamikawaguchi-gyokou-a13": {
@@ -105,6 +108,7 @@ export const KOCHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "※上川口の港の西波止は、立入禁止との情報があります。西側の波止には入らないでください。ほかの場所でも、柵や看板のある所には入らず、現地の表示を確かめてください。黒潮町の太平洋に面した漁港。入れる場所でも、作業中の人や船を優先してください。",
+    limitedAccess: true,
   },
   // 海上釣堀 幸丸
   "kochi-susaki-kaijo-tsuribori-sachimaru": {
