@@ -1,6 +1,7 @@
 import type { FishingBan } from "@/types";
 import { AUDIT_1225_OVERRIDES } from "./spot-ban-audit-1225";
 import { BENCHMARK_1226_OVERRIDES } from "./spot-ban-benchmark-1226";
+import { PREF_BAN_OVERRIDES } from "./spot-ban-pref";
 
 /**
  * 釣り禁止の監査結果（2026-11）。重複統合後の slug → 禁止情報。spots.ts の applyBanOverrides で適用する。
@@ -1308,4 +1309,5 @@ export const spotBanOverrides: Record<string, SpotBanOverride> = {
   ...CHIBA_1221_OVERRIDES,
   ...AUDIT_1225_OVERRIDES,
   ...BENCHMARK_1226_OVERRIDES,
+  ...PREF_BAN_OVERRIDES,
 };
