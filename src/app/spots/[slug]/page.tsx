@@ -108,6 +108,10 @@ import { FacilityOwnerNote } from "@/components/spots/facility-owner-note";
 import { SpotEeatFooter } from "@/components/spots/spot-eeat-footer";
 import { LastConfirmedLabel, LastConfirmedNote } from "@/components/spots/last-confirmed-label";
 import { getLastConfirmedMonths } from "@/lib/data/last-confirmed-catch";
+import { SpotFishSections } from "@/components/spots/spot-fish-sections";
+import { splitFishByRecord } from "@/lib/spot-fish-records";
+import { ParentSpotLink, SubSpotsSection } from "@/components/spots/sub-spots-section";
+import { findParentSpot, findSubSpots } from "@/lib/sub-spots";
 import { showsLastConfirmed } from "@/lib/last-confirmed-ab";
 import { SpotBasicDataTable } from "@/components/spots/spot-basic-data-table";
 import { SpotContributionForm } from "@/components/spots/spot-contribution-form";
@@ -388,6 +392,8 @@ export default async function SpotDetailPage({ params }: PageProps) {
     showsLastConfirmed(slug) && !spot.isManagedPond && !fullBan
       ? getLastConfirmedMonths(slug, spot.catchableFish, weeklyCatchesBySpot[slug])
       : null;
+  // 日付つきの釣果で確かめられた魚と、そうでない魚に分ける（管理釣り場と全面釣り禁止は前者が空になる）
+  const { entries: fishEntries, rest: unrecordedFish } = splitFishByRecord(spot, weeklyCatchesBySpot[slug]);
   const nearbyRecentCatches = latestCatch
     ? []
     : pickNearbyRecentCatches(spot, weeklyCatchesBySpot, (s) => {
@@ -566,6 +572,10 @@ export default async function SpotDetailPage({ params }: PageProps) {
   const shakurhythmCtx = getShakurhythmSpotContext(spot);
   // ルール上禁止されている釣法（おすすめ・ガイドリンクから除外する）
   const forbiddenMethods = getForbiddenMethods(spot);
+
+  // 「○○港」の中の堤防・岸壁の一覧と、その逆向きの案内
+  const subSpots = findSubSpots(spot, fishingSpots);
+  const parentSpot = findParentSpot(spot, fishingSpots);
 
   // Single getNearbySpots call for both internal links and GPS search
   const allNearby: NearbySpot[] = getNearbySpots(spot.latitude, spot.longitude, 21)
@@ -1187,6 +1197,13 @@ export default async function SpotDetailPage({ params }: PageProps) {
         allowPosting
       />}
 
+      <SubSpotsSection
+        spotName={spot.name}
+        subSpots={subSpots}
+        recordedFish={new Map(subSpots.map((s) => [s.slug, splitFishByRecord(s, weeklyCatchesBySpot[s.slug]).entries.map((e) => e.name)]))}
+      />
+      {parentSpot && <ParentSpotLink parent={parentSpot} />}
+
       {/* タブレイアウト */}
       <SpotDetailTabs
         fullBan={fullBan}
@@ -1428,10 +1445,20 @@ export default async function SpotDetailPage({ params }: PageProps) {
           {layoutB && satelliteSection}
           {spot.catchableFish.length > 0 && (
             <section>
-              <h3 className="mb-3 text-lg font-bold">魚種別の釣り方</h3>
+              {/* 日付つきの釣果がこの釣り場で確かめられた魚だけ、「沼津港のアジ」の欄にする。
+                  それ以外の魚は時期や釣り方がどの釣り場でもほぼ同じになるので、これまでどおりの短い行のままにする */}
+              {fishEntries.length > 0 && (
+                <div className="mb-6">
+                  <h3 className="mb-3 text-lg font-bold">{spot.name}で釣果の記録がある魚</h3>
+                  <SpotFishSections spotSlug={slug} spotName={spot.name} entries={fishEntries} />
+                </div>
+              )}
+              {unrecordedFish.length > 0 && (
+                <>
+              <h3 className="mb-3 text-lg font-bold">{fishEntries.length > 0 ? "そのほかの魚（目安）" : "魚種別の釣り方"}</h3>
               {lastConfirmed && <LastConfirmedNote confirmedCount={lastConfirmed.size} />}
               <div className="space-y-2">
-                {spot.catchableFish.map((cf, idx) => {
+                {unrecordedFish.map((cf, idx) => {
                   const methodExplanation = explainMethod(cf.method);
                   return (
                     <div key={`${cf.fish.id}-${cf.method}-${idx}`} className="rounded-lg border p-3 text-sm">
@@ -1450,6 +1477,8 @@ export default async function SpotDetailPage({ params }: PageProps) {
                   );
                 })}
               </div>
+                </>
+              )}
               {shakurhythmCtx && (
                 <ShakurhythmSpotNote ctx={shakurhythmCtx} source="spot_fish" className="mt-4" />
               )}
