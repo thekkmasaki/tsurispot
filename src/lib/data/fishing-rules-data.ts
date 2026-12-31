@@ -456,8 +456,8 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     prefName: "栃木県",
     yugyokenRivers: ["鬼怒川", "那珂川", "渡良瀬川"],
     closedSeasons: [
-      { fish: "ヤマメ・イワナ", period: "10月1日〜翌2月末日" },
-      { fish: "アユ", period: "10月〜翌5月" },
+      { fish: "ヤマメ・イワナ", period: "9月20日〜翌2月末日（解禁日は漁協ごとに違い、4月の所もある）" },
+      { fish: "アユ", period: "漁協ごとに違う（解禁は6月ごろが多い）" },
     ],
     sizeLimits: [
       { fish: "ヤマメ", minSize: "15cm" },
@@ -469,15 +469,15 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     authority: "栃木県",
     referenceText: "栃木県の内水面漁業調整規則は栃木県庁のウェブサイトで確認できます。",
     referenceUrl: "https://www.pref.tochigi.lg.jp/g02/suisan/r6gyogyouken.html",
-    lastVerified: "2026-08-10",
+    lastVerified: "2026-12-31",
   },
   {
     prefSlug: "gunma",
     prefName: "群馬県",
     yugyokenRivers: ["利根川", "渡良瀬川", "吾妻川"],
     closedSeasons: [
-      { fish: "ヤマメ・イワナ", period: "10月1日〜翌2月末日" },
-      { fish: "アユ", period: "10月〜翌5月" },
+      { fish: "ヤマメ・イワナ", period: "9月21日〜翌2月末日" },
+      { fish: "アユ", period: "漁協ごとに違う（解禁は6月〜7月上旬が多い）" },
     ],
     sizeLimits: [
       { fish: "ヤマメ", minSize: "15cm" },
@@ -489,7 +489,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     authority: "群馬県",
     referenceText: "群馬県の内水面漁業調整規則は群馬県庁のウェブサイトで確認できます。",
     referenceUrl: "https://www.pref.gunma.jp/page/217085.html",
-    lastVerified: "2026-08-10",
+    lastVerified: "2026-12-31",
   },
   {
     prefSlug: "saitama",
@@ -876,8 +876,8 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     prefName: "長野県",
     yugyokenRivers: ["千曲川", "犀川", "天竜川"],
     closedSeasons: [
-      { fish: "ヤマメ・イワナ", period: "10月1日〜翌2月末日" },
-      { fish: "アユ", period: "10月〜翌5月" },
+      { fish: "ヤマメ・イワナ", period: "10月1日〜翌2月15日（漁協によっては2月末日や3月まで）" },
+      { fish: "アユ", period: "漁協ごとに違う（解禁は6月〜7月が多い）" },
     ],
     sizeLimits: [
       { fish: "ヤマメ", minSize: "15cm" },
@@ -891,15 +891,15 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     authority: "長野県",
     referenceText: "長野県の内水面漁業調整規則は長野県庁のウェブサイトで確認できます。",
     referenceUrl: "https://www.pref.nagano.lg.jp/enchiku/sangyo/nogyo/engei-suisan/suisan/2020tyouseikisoku/2020tyouseikisoku.html",
-    lastVerified: "2026-08-10",
+    lastVerified: "2026-12-31",
   },
   {
     prefSlug: "gifu",
     prefName: "岐阜県",
     yugyokenRivers: ["長良川", "揖斐川", "飛騨川"],
     closedSeasons: [
-      { fish: "ヤマメ・イワナ", period: "10月1日〜翌2月末日" },
-      { fish: "アユ", period: "10月〜翌5月" },
+      { fish: "ヤマメ・イワナ", period: "10月1日〜翌1月末日か2月末日（宮川・高原川・庄川などは9月10日から）" },
+      { fish: "アユ", period: "漁協ごとに違う（解禁は5月11日以降で漁協が決める）" },
     ],
     sizeLimits: [
       { fish: "ヤマメ", minSize: "15cm" },
@@ -911,7 +911,7 @@ export const prefectureFishingRules: PrefectureFishingRule[] = [
     authority: "岐阜県",
     referenceText: "岐阜県の内水面漁業調整規則は岐阜県庁のウェブサイトで確認できます。",
     referenceUrl: "https://www.pref.gifu.lg.jp/page/5270.html",
-    lastVerified: "2026-08-10",
+    lastVerified: "2026-12-31",
   },
   {
     prefSlug: "shizuoka",

@@ -47,6 +47,85 @@ describe("管理釣り場・釣り堀の公式確認（managed-pond-verification
     expect(isClosedOn(closed, "2027-03-10")).toBe(false);
   });
 
+  it("冬季休業・休業中の施設に、休みの日の釣行指数を出さない", () => {
+    const closed = (slug: string, ymd: string) => isClosedOn(bySlug.get(slug)!.managementInfo?.closedDays, ymd);
+    // 上野原市営: 2026-12-01〜2027-03-12 が冬期休業、3/13(土)再開。8月は水曜も開く
+    expect(closed("yamanashi-uenohara-akiyama-masu-tsuriba", "2027-01-09")).toBe(true);
+    expect(closed("yamanashi-uenohara-akiyama-masu-tsuriba", "2027-03-13")).toBe(false);
+    expect(closed("yamanashi-uenohara-akiyama-masu-tsuriba", "2027-04-07")).toBe(true); // 水曜
+    expect(closed("yamanashi-uenohara-akiyama-masu-tsuriba", "2027-08-04")).toBe(false); // 8月の水曜
+    // 日川渓谷: 12〜3月は冬季休業
+    expect(closed("yamanashi-koshu-nikkawa-keikoku-leisure", "2027-02-11")).toBe(true);
+    expect(closed("yamanashi-koshu-nikkawa-keikoku-leisure", "2027-04-10")).toBe(false);
+    // 米沢池: 営業期間の外は休み、年末年始は営業
+    expect(closed("shizuoka-hamamatsu-tenryu-yonezawa-ike", "2027-01-01")).toBe(false);
+    expect(closed("shizuoka-hamamatsu-tenryu-yonezawa-ike", "2027-06-01")).toBe(true);
+    // 開成水辺: 施設ごと休業中
+    expect(closed("kanagawa-kaisei-forest-springs", "2027-01-09")).toBe(true);
+    expect(isClosedOn("休業中の可能性あり(再開未確認)", "2027-01-09")).toBe(false);
+  });
+
+  it("雪国の冬休みと、氷上ワカサギの期間外を休みと判定する", () => {
+    const closed = (slug: string, ymd: string) => isClosedOn(bySlug.get(slug)!.managementInfo?.closedDays, ymd);
+    // ながわ: 11/23で終了し、来春の雪解け後に再開
+    expect(closed("nagano-matsumoto-nagawa-fishing-area", "2027-01-10")).toBe(true);
+    // 網走湖・女満別: 今季は 1/30 開始。始まる前と春以降は休み
+    for (const slug of ["hokkaido-abashiri-yobitoura-wakasagi", "hokkaido-ozora-memanbetsu-wakasagi"]) {
+      expect(closed(slug, "2027-01-10")).toBe(true);
+      expect(closed(slug, "2027-02-13")).toBe(false);
+      expect(closed(slug, "2027-06-10")).toBe(true);
+    }
+    // 秋保: 月・火曜休み(祝日は営業)
+    expect(closed("miyagi-sendai-akiu-fishing-area", "2027-01-12")).toBe(true);
+    expect(closed("miyagi-sendai-akiu-fishing-area", "2027-01-13")).toBe(false);
+  });
+
+  it("西日本と東海の釣り場の、冬休みと年末年始を休みと判定する", () => {
+    const closed = (slug: string, ymd: string) => isClosedOn(bySlug.get(slug)!.managementInfo?.closedDays, ymd);
+    // 近江あまごの里: 12〜3月は冬季休業
+    expect(closed("shiga-takashima-omi-amagonosato", "2027-01-09")).toBe(true);
+    expect(closed("shiga-takashima-omi-amagonosato", "2027-04-10")).toBe(false);
+    // 安威川: 秋は12/13で終わり、春は3/6から
+    expect(closed("osaka-ibaraki-aigawa-masu-amago", "2027-01-09")).toBe(true);
+    expect(closed("osaka-ibaraki-aigawa-masu-amago", "2027-03-07")).toBe(false);
+    // 地蔵原: 年末年始の長い休み
+    expect(closed("oita-kokonoe-jizobaru-tsuribori-center", "2027-01-08")).toBe(true);
+    expect(closed("oita-kokonoe-jizobaru-tsuribori-center", "2027-01-09")).toBe(false);
+  });
+
+  it("釣り堀と海上釣り堀の、冬の休業と定休日を休みと判定する", () => {
+    const closed = (slug: string, ymd: string) => isClosedOn(bySlug.get(slug)!.managementInfo?.closedDays, ymd);
+    // 湯浅: 2027年は1・2月を休む
+    expect(closed("wakayama-yuasa-kaijo-tsuribori-yuasa", "2027-02-10")).toBe(true);
+    expect(closed("wakayama-yuasa-kaijo-tsuribori-yuasa", "2027-03-10")).toBe(false);
+    // フィッシングレインボー: 1/31まで営業し、3/19に再開
+    expect(closed("fukui-mihama-fishing-rainbow", "2027-01-03")).toBe(true);
+    expect(closed("fukui-mihama-fishing-rainbow", "2027-01-08")).toBe(false);
+    expect(closed("fukui-mihama-fishing-rainbow", "2027-02-10")).toBe(true);
+    // 小さな釣り堀屋: 火・水・木曜は貸切だけ
+    expect(closed("osaka-konohana-chiisana-tsuriboriya", "2027-01-13")).toBe(true);
+    expect(closed("osaka-konohana-chiisana-tsuriboriya", "2027-01-15")).toBe(false);
+  });
+
+  it("冬は休む釣り場と、工事で長く休む釣り場を、休みと判定する", () => {
+    const closed = (slug: string, ymd: string) => isClosedOn(bySlug.get(slug)!.managementInfo?.closedDays, ymd);
+    // 段戸湖: 2027/1/1から2028年秋ごろまで工事で休業
+    expect(closed("aichi-shitara-dandoko-lure-fly", "2027-05-02")).toBe(true);
+    // 養沢: 12/5〜2月末は休業、3月から無休
+    expect(closed("yozawa-kebari-senyo", "2027-02-10")).toBe(true);
+    expect(closed("yozawa-kebari-senyo", "2027-03-02")).toBe(false);
+    // 平谷湖: 冬は休業、春からは水曜休み
+    expect(closed("nagano-hirayako-fishing-spot", "2027-01-16")).toBe(true);
+    expect(closed("nagano-hirayako-fishing-spot", "2027-07-14")).toBe(true);
+    expect(closed("nagano-hirayako-fishing-spot", "2027-07-15")).toBe(false);
+    // 氷川国際: 冬も営業し、1/5までは年末年始の休み
+    expect(closed("tokyo-okutama-hikawa-kokusai-masu-tsuriba", "2027-01-05")).toBe(true);
+    expect(closed("tokyo-okutama-hikawa-kokusai-masu-tsuriba", "2027-01-16")).toBe(false);
+    // 日進のプール: 冬だけ営業
+    expect(closed("aichi-nisshin-sogo-undokoen-pool-fishing", "2027-01-16")).toBe(false);
+    expect(closed("aichi-nisshin-sogo-undokoen-pool-fishing", "2027-05-16")).toBe(true);
+  });
+
   it("「公式の営業カレンダーで告知」と添えてあっても、定休曜日を読む", () => {
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-06")).toBe(true);
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-07")).toBe(false);

@@ -533,7 +533,7 @@ export const eastAdd11Spots: FishingSpot[] = [
   },
   {
     id: "ss11228", name: "四万川（四万温泉）", slug: "shimagawa-shima-onsen-a11",
-    description: "四万温泉を流れるコバルトブルーの清流。イワナの宝庫として知られ、温泉街のすぐ裏手から渓流釣りが楽しめる。",
+    description: "四万温泉を流れるコバルトブルーの清流。イワナの宝庫として知られ、温泉街のすぐ裏手から渓流釣りが楽しめる。上流の奥四万湖（四万川ダム）は酸性が強く、魚がすんでいないと群馬県が案内している。",
     latitude: 36.6550, longitude: 138.8150,
     address: "〒377-0601 群馬県吾妻郡中之条町四万",
     accessInfo: "関越道渋川伊香保ICから車で約50分",
