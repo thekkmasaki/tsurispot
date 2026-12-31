@@ -808,7 +808,6 @@ const UNIFY_1128_OVERRIDES: Record<string, SpotBanOverride> = {
       "basis": "unofficial",
       "sourceUrls": [
         "https://www.turi-search.jp/2018/09/14/%E4%B8%8B%E9%96%A2%E5%B8%82-%E5%8D%97%E9%A2%A8%E6%B3%8A%E6%B8%AF/",
-        "https://fishcast.jp/restrictions/yamaguchi",
         "https://tsuriyoho.com/port/shimonoseki-kou"
       ],
       "sourceNote": "現地の掲示を伝える釣りサイト（2018年の記事が中心）",
@@ -823,7 +822,6 @@ const UNIFY_1128_OVERRIDES: Record<string, SpotBanOverride> = {
       "basis": "unofficial",
       "sourceUrls": [
         "https://www.turi-search.jp/2018/09/14/%E4%B8%8B%E9%96%A2%E5%B8%82-%E5%8D%97%E9%A2%A8%E6%B3%8A%E6%B8%AF/",
-        "https://fishcast.jp/restrictions/yamaguchi",
         "http://d-tako0701.cocolog-nifty.com/blog/2017/10/post-82aa.html"
       ],
       "sourceNote": "現地の掲示を伝える釣りサイト・ブログ",

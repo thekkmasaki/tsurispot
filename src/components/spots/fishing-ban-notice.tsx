@@ -97,7 +97,7 @@ export function FishingBanNotice({
         {unofficial && (
           <p className={cn("mt-2 text-xs leading-relaxed", isFull ? "text-red-700/90" : "text-amber-700/90")}>
             港の管理者（県・市など）の公式の公表は確認できていません。
-            {ban.sourceNote ? `情報の出どころ: ${ban.sourceNote}。` : ""}
+            {ban.sourceNote ? `情報の出どころ: ${ban.sourceNote.replace(/。$/, "")}。` : ""}
             立入禁止の掲示やフェンスがある場所には入らないでください。
           </p>
         )}
