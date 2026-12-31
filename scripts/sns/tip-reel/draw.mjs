@@ -3,7 +3,7 @@
  * 魚は SVG の絵で描く（AI生成の魚写真は使わない＝リポジトリの決まり）。文字は少なく、画面の主役は水の中の動き。
  */
 export const W = 1080, H = 1920;
-const N = "#0E2A43", SUN = "#FFC53D", RED = "#FF5A4E", GREEN = "#35B36B";
+const N = "#0E2A43", SUN = "#FFC53D", RED = "#FF5A4E", GREEN = "#35B36B", POISON = "#FF3B30";
 const FONT = `font-family="'M PLUS 1', 'Noto Sans CJK JP', IPAGothic, sans-serif"`;
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -62,6 +62,34 @@ const FISH = {
   <path d="M-100 5 Q-60 13 -10 13 Q46 13 84 3 Q40 8 -10 8 Q-64 9 -100 5Z" fill="#EFE6CF"/>
   <g fill="#E8D5A4" opacity=".8"><circle cx="-24" cy="-14" r="5"/><circle cx="6" cy="-18" r="6"/><circle cx="34" cy="-10" r="5"/><circle cx="-4" cy="-3" r="4"/><circle cx="56" cy="-5" r="4"/></g>
   <path d="M-104 2 Q-90 7 -76 0" fill="none" stroke="${N}" stroke-width="3.5" stroke-linecap="round"/>${eye(-70, -20, 8)}${eye(-54, -25, 8)}`,
+  // 毒のとげがあるひれは赤（POISON）で塗る。背びれの前のほうがとげ
+  gonzui: (w) => `
+  <path d="M-34 -30 L-26 -66 L-8 -32Z" fill="${POISON}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>
+  ${tailWag(`<path d="M-4 -27 Q50 -44 112 -4 Q116 0 112 4 Q50 40 -2 25Z" fill="#4A3A2C" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>`, 0, w * 0.35)}
+  <path d="M-100 6 Q-92 -26 -52 -32 Q20 -32 104 -2 Q30 28 -44 31 Q-88 30 -100 6Z" fill="#5B4632" stroke="${N}" stroke-width="3.5"/>
+  <path d="M-94 16 Q-70 31 -44 30 Q14 27 60 13 Q0 18 -46 18 Q-76 20 -94 16Z" fill="#EFE3C2"/>
+  <path d="M-88 -14 Q-20 -24 98 -3 M-96 6 Q-20 4 92 1" fill="none" stroke="#F5D54A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M-98 6 q-22 -14 -30 -30 M-100 9 q-24 0 -36 -8 M-97 14 q-20 10 -34 8 M-92 19 q-12 16 -26 20" fill="none" stroke="${N}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-48 14 L-12 40 L-34 46 Q-52 34 -48 14Z" fill="${POISON}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>${eye(-74, -6, 8)}`,
+  haokoze: (w) => `
+  ${tailWag(`<path d="M74 -11 L104 -24 Q112 0 104 24 L74 11Z" fill="#C97B52" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>`, 74, w)}
+  <path d="M-70 -30 L-72 -70 L-58 -46 L-50 -82 L-38 -48 L-26 -72 L-16 -46 L-4 -64 L6 -44 L18 -58 L28 -38 L40 -50 L50 -28 L66 -34 L70 -10 L-60 -16Z" fill="${POISON}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M18 28 L24 52 L36 32 L46 48 L60 14Z" fill="${POISON}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M-46 32 L-34 60 L-18 34Z" fill="${POISON}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M-98 10 Q-92 -24 -64 -34 Q0 -44 78 -12 L78 12 Q20 38 -40 38 Q-84 36 -98 10Z" fill="#B9683F" stroke="${N}" stroke-width="3.5" stroke-linejoin="round"/>
+  <g fill="#7C3F25" opacity=".7"><path d="M-36 -36 L-18 -38 L-22 -4 L-34 0Z M6 -36 L24 -32 L16 0 L4 -4Z M46 -22 L58 -18 L54 6 L42 4Z"/></g><g fill="#F3DDC4" opacity=".8"><circle cx="-6" cy="8" r="6"/><circle cx="30" cy="8" r="6"/><circle cx="-46" cy="20" r="6"/></g>
+  <path d="M-98 10 Q-84 18 -68 14" fill="none" stroke="${N}" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M-32 6 Q0 0 12 22 Q-2 44 -32 26Z" fill="#E0A070" stroke="${N}" stroke-width="3"/>${eye(-64, -12, 12)}`,
+  aigo: (w) => `
+  ${tailWag(`<path d="M78 -8 L108 -34 L102 0 L108 34 L78 8Z" fill="#8C8347" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>`, 78, w)}
+  <path d="M-50 -36 L-48 -62 L-34 -48 L-30 -72 L-16 -52 L-10 -74 L4 -52 L12 -70 L22 -48 L32 -62 L42 -36 L54 -46 L70 -10 L-44 -28Z" fill="${POISON}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M-2 40 L4 64 L14 42 L24 60 L34 34 L46 48 L68 10 L0 28Z" fill="${POISON}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M-44 36 L-34 66 L-16 40Z" fill="${POISON}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M-102 4 Q-78 -36 -30 -44 Q34 -46 80 -9 L80 9 Q34 46 -26 45 Q-76 38 -102 4Z" fill="#9A9152" stroke="${N}" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M-94 12 Q-70 36 -26 43 Q30 44 74 12 Q24 26 -26 26 Q-66 24 -94 12Z" fill="#D9D4A6"/>
+  <g fill="#F4F2DC" opacity=".9">${Array.from({ length: 21 }, (_, i) => `<circle cx="${-34 + (i % 7) * 14 + (Math.floor(i / 7) % 2) * 7}" cy="${-26 + Math.floor(i / 7) * 17}" r="3.6"/>`).join("")}</g>
+  <path d="M-102 4 q8 6 14 4" fill="none" stroke="${N}" stroke-width="3.5" stroke-linecap="round"/><path d="M-46 -30 Q-36 0 -46 30" fill="none" stroke="${N}" stroke-width="2.5" opacity=".5"/>
+  <path d="M-40 2 Q-14 -4 -10 12 Q-22 24 -40 16Z" fill="#C7BE7A" stroke="${N}" stroke-width="2.5"/>${eye(-70, -9, 12)}`,
   bait: (w) => `${tailWag(`<path d="M66 0 L98 -22 L98 22Z" fill="#9FC2D2"/>`, 66, w)}<path d="M-90 0 Q-20 -34 72 0 Q-20 34 -90 0Z" fill="#CFE3EC"/><path d="M-86 -3 Q-20 -30 70 -2Z" fill="#7FB0C6"/><circle cx="-58" cy="-3" r="7" fill="#111"/>`,
 };
 const RIG = {
@@ -157,19 +185,19 @@ function caption(tip, t) {
   return `<g opacity="${f1(p)}"><rect x="60" y="${y}" width="830" height="${h}" rx="34" fill="${N}" opacity=".9"/>${lines.map((l, i) => text(l, 475, y + 90 + i * 84, 62, { sw: 0, anchor: "middle", max: 770, fill: i === lines.length - 1 && lines.length > 1 ? SUN : "#fff" })).join("")}</g>`;
 }
 const cardIn = (i, n, t, start, step) => ({ on: t >= start + i * step && (i === n - 1 || t < start + (i + 1) * step), local: t - start - i * step });
-/** 3つ並べる型（見直す3つ・知っておきたい）。写真があれば写真、なければ番号だけ */
-function cards(tip, t, img) {
+/** 3つ並べる型（見直す3つ・知っておきたい）。draw があれば魚の絵、なければ番号だけ */
+function cards(tip, t) {
   const { start, step } = tip.cards, n = tip.items.length;
   return tip.items.map((it, i) => {
     const c = cardIn(i, n, t, start, step);
     if (!c.on || t > tip.end) return "";
-    const p = ease(c.local / 0.3), y = 640 + (1 - p) * 80, photo = it.photo && img[it.photo];
-    const h = photo ? 780 : 430;
+    const p = ease(c.local / 0.3), y = 640 + (1 - p) * 80;
+    const h = it.draw ? 780 : 430;
     return `<g opacity="${f1(p)}"><rect x="70" y="${f1(y)}" width="840" height="${h}" rx="44" fill="#fff" stroke="${N}" stroke-width="8"/>
-    ${photo ? `<clipPath id="c${i}"><rect x="94" y="${f1(y + 24)}" width="792" height="446" rx="28"/></clipPath><image x="94" y="${f1(y + 24)}" width="792" height="446" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${i})" href="${photo}"/>` : ""}
+    ${it.draw ? `<rect x="94" y="${f1(y + 24)}" width="792" height="446" rx="28" fill="#BFE6F2"/><g transform="translate(512 ${f1(y + 226 + Math.sin(t * 2) * 6)}) scale(2.55)">${FISH[it.draw](Math.sin(t * 5))}</g>${text("赤いひれに毒のとげ", 866, y + 454, 40, { fill: "#C2372C", stroke: "#fff", anchor: "end", max: 420 })}` : ""}
     <circle cx="104" cy="${f1(y + 14)}" r="62" fill="${RED}" stroke="#fff" stroke-width="8"/>${text(String(i + 1), 104, y + 44, 84, { sw: 0, anchor: "middle" })}
-    ${text(it.title, 490, y + (photo ? 574 : 170), 92, { fill: N, sw: 0, anchor: "middle", max: 760 })}
-    ${[].concat(it.detail).map((l, j) => text(l, 490, y + (photo ? 654 : 266) + j * 70, 52, { fill: j ? "#C2372C" : "#35536B", sw: 0, anchor: "middle", max: 760, weight: 800 })).join("")}</g>`;
+    ${text(it.title, 490, y + (it.draw ? 574 : 170), 92, { fill: N, sw: 0, anchor: "middle", max: 760 })}
+    ${[].concat(it.detail).map((l, j) => text(l, 490, y + (it.draw ? 654 : 266) + j * 70, 52, { fill: j ? "#C2372C" : "#35536B", sw: 0, anchor: "middle", max: 760, weight: 800 })).join("")}</g>`;
   }).join("");
 }
 function ending(tip, t, mascot) {
@@ -188,9 +216,9 @@ function opening(tip, t, mascotWow) {
   return `<g opacity="${f1(p)}" transform="translate(${f1(300 + Math.sin(t * 2) * 14)} ${f1(790 + Math.sin(t * 5) * 14)}) scale(3.4)">${mascotWow}</g>`;
 }
 
-/** tip（tips.mjs の1件）の t 秒目を描く。img: { ファイル名: data URI }、mascot / mascotWow: さかなっちの SVG の中身 */
-export function frame(tip, t, { img = {}, mascot = "", mascotWow = "" } = {}) {
+/** tip（tips.mjs の1件）の t 秒目を描く。mascot / mascotWow: さかなっちの SVG の中身 */
+export function frame(tip, t, { mascot = "", mascotWow = "" } = {}) {
   const behind = (tip.actors ?? []).filter((a) => a.behind), front = (tip.actors ?? []).filter((a) => !a.behind);
   const [bg, bed] = water(tip.env ?? {}, t).split("<!--bed-->");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${bg}${behind.map((a) => actor(a, t)).join("")}${bed}${front.map((a) => actor(a, t)).join("")}${(tip.marks ?? []).map((m) => mark(m, t)).join("")}${opening(tip, t, mascotWow)}${tip.items ? cards(tip, t, img) : ""}${t < tip.end ? hook(tip, t) + caption(tip, t) : ""}${ending(tip, t, mascot)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${bg}${behind.map((a) => actor(a, t)).join("")}${bed}${front.map((a) => actor(a, t)).join("")}${(tip.marks ?? []).map((m) => mark(m, t)).join("")}${opening(tip, t, mascotWow)}${tip.items ? cards(tip, t) : ""}${t < tip.end ? hook(tip, t) + caption(tip, t) : ""}${ending(tip, t, mascot)}</svg>`;
 }

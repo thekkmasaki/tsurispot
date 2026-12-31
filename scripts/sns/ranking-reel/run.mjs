@@ -164,9 +164,9 @@ if (platforms.has("threads") && thToken) {
 // X: 動画をそのまま投稿（本文に URL なし）。写真の出典は返信で出す
 if (platforms.has("x") && xConfigured()) {
   await attempt("x", () => postXVideo({
-    videoBuffer: fs.readFileSync(path.join(outDir, "reel.mp4")),
+    videoBuffer: fs.readFileSync(path.join(outDir, tip ? "reel-x.mp4" : "reel.mp4")), // 夜のリールは X だけ無音（曲の条件）
     text: fs.readFileSync(path.join(outDir, "caption-x.txt"), "utf8"),
-    replyText: fs.readFileSync(path.join(outDir, "caption-x-credits.txt"), "utf8"),
+    replyText: tip ? "" : fs.readFileSync(path.join(outDir, "caption-x-credits.txt"), "utf8"),
   }));
 } else if (platforms.has("x")) result.x = { skipped: "認証情報なし" };
 

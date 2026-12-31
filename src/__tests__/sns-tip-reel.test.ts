@@ -9,8 +9,8 @@ import { xLen } from "../../scripts/sns/ranking-reel/platforms.mjs";
 
 type Tip = {
   slug: string; type: string; dur: number; end: number; hook: string[]; take: string[]; tags: string[]; caption: string;
-  beats: { at: number; to: number; text: string[] }[]; cards?: { start: number; step: number }; items?: { title: string; photo?: string; detail: string[] }[];
-  sources: string[]; checked: string; expires?: string; credits?: string[];
+  beats: { at: number; to: number; text: string[] }[]; cards?: { start: number; step: number }; items?: { title: string; draw?: string; detail: string[] }[];
+  sources: string[]; checked: string; expires?: string;
 };
 const tips = TIPS as unknown as Tip[];
 const root = path.resolve(__dirname, "../..");
@@ -37,9 +37,7 @@ describe("夜のリールの台本", () => {
     }
     if (t.items) {
       expect(t.cards!.start + t.cards!.step * t.items.length).toBeLessThanOrEqual(t.end + 0.5);
-      const photos = t.items.filter((i) => i.photo);
-      for (const p of photos) expect(fs.existsSync(path.join(root, "public/images/fish", p.photo!))).toBe(true);
-      expect(t.credits?.length ?? 0).toBe(photos.length); // 写真には必ず出典
+      for (const it of t.items) expect(it).not.toHaveProperty("photo"); // 魚は絵で描く（写真の条件に縛られない）
     }
   });
 
@@ -67,7 +65,7 @@ describe("夜のリールの描画", () => {
 
   it.each(tips.map((t) => [t.slug, t] as const))("%s: どの秒でも壊れた値が入らず、正しい SVG になる", (_, t) => {
     for (let s = 0; s < t.dur; s += 0.5) {
-      const svg = frame(t, s, { img: {}, mascot: "", mascotWow: "" });
+      const svg = frame(t, s, { mascot: "", mascotWow: "" });
       expect(svg).not.toMatch(/NaN|undefined|Infinity/);
       expect(new DOMParser().parseFromString(svg, "image/svg+xml").querySelector("parsererror")).toBeNull();
     }
@@ -81,6 +79,10 @@ describe("投稿の仕組みとのつながり", () => {
     expect(read("plan-week.mjs")).toContain("findTip(d.tip)");
     expect(read("run.mjs")).toContain("approval?.tip");
     expect(read("run.mjs")).toContain("date > tip.expires");
+  });
+  it("X には曲の入っていない動画を出す", () => {
+    expect(read("run.mjs")).toContain('tip ? "reel-x.mp4" : "reel.mp4"');
+    expect(read("../tip-reel/render.mjs")).toMatch(/"-map", "0:v", "-c", "copy".*reel-x\.mp4/);
   });
   it("夜のリールは県×魚の重複回避に数えない", () => {
     expect(read("run.mjs")).toContain("ledger.filter((e) => !e.tip)");
