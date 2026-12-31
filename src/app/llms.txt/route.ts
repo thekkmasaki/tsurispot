@@ -76,6 +76,7 @@ ${prefFiles.map((p) => `- ${p.name}（${p.spots.length}件）: ${prefFileUrl(p.s
 - 釣りスポットマップ: https://tsurispot.com/map
 - 人気ランキング: https://tsurispot.com/ranking
 - 近くの釣り場: https://tsurispot.com/fishing-spots/near-me
+- 今日の風を避けやすい釣り場（県別）: https://tsurispot.com/fishing-spots/wind-shelter
 - 釣り場診断: https://tsurispot.com/fish-finder
 
 ### 釣りスポット

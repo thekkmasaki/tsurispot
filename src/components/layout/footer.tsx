@@ -86,6 +86,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-blue-100/90">
               <li><Link href="/spots" prefetch={false} className="hover:text-white">全国の釣りスポット一覧</Link></li>
               <li><Link href="/fishing-spots/near-me" prefetch={false} className="hover:text-white">近くの釣り場を探す</Link></li>
+              <li><Link href="/fishing-spots/wind-shelter" prefetch={false} className="hover:text-white">今日の風を避けやすい釣り場</Link></li>
               <li><Link href="/ranking" prefetch={false} className="hover:text-white">釣りスポット人気ランキング</Link></li>
               <li><Link href="/fishing-spots/breakwater-beginner" prefetch={false} className="hover:text-white">堤防釣り初心者おすすめ</Link></li>
               <li><Link href="/fishing-spots/best-saltwater" prefetch={false} className="hover:text-white">海釣りおすすめスポット</Link></li>

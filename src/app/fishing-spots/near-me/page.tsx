@@ -522,6 +522,11 @@ export default function NearMePage() {
             車なしで行ける「電車で行ける釣り場」を見る →
           </Link>
         </div>
+        <div className="mt-3 text-right">
+          <Link prefetch={false} href="/fishing-spots/wind-shelter" className="text-sm text-primary hover:underline">
+            風が当たりにくい地形で選ぶ「今日の風を避けやすい釣り場」を見る →
+          </Link>
+        </div>
       </section>
 
       {/* ===== 5. 近くの釣り場の探し方ガイド ===== */}
