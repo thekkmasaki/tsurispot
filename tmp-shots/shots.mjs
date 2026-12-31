@@ -7,7 +7,7 @@ const M = await browser.newContext({ viewport: { width: 390, height: 844 }, devi
 await M.route("**/*", (r) => (new URL(r.request().url()).hostname === "localhost" ? r.continue() : r.abort()));
 const log = [];
 async function run(name, path, marks = [], grep = []) {
-  const p = await M.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message.slice(0, 200)));
+  const p = await M.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message.slice(0, 3500)));
   try {
     const res = await p.goto(B + path, { waitUntil: "domcontentloaded", timeout: 240000 }); await p.waitForTimeout(4000);
     await p.addStyleTag({ content: "nextjs-portal{display:none!important}" });
@@ -34,14 +34,10 @@ async function run(name, path, marks = [], grep = []) {
   log.push(name + " エラー=" + (errs.join(" | ") || "なし")); await p.close();
 }
 const S = ["出典", "は釣り禁止ですか"];
-await run("01-niihama", "/spots/niihama-marina", S);
-await run("02-hijiriko", "/spots/hijiriko-nagano", [...S, "漁協"]);
-await run("03-manno", "/spots/manno-mannoike", S);
-await run("04-marunuma", "/spots/marunuma-tsuri6", ["出典", "環湖荘"], ["遊漁券", "まき餌", "コマセ"]);
-await run("05-tenjingawa", "/spots/tenjingawa-kakou", S);
-await run("06-shinanogawa", "/spots/shinanogawa-nagaoka", S);
-await run("07-naoetsu", "/spots/naoetsu-daisan-higashi-teibo", ["出典"]);
-await run("08-toyohama", "/spots/toyohama-fishing-pier", ["隣の人との間隔"], ["キャスト時"]);
-await run("09-rules-tokyo", "/fishing-rules/tokyo", ["遊漁券がいらない"]);
-await run("10-shakujii", "/spots/shakujii-sanpoji6", S);
+await run("01-hijiriko", "/spots/hijiriko-nagano", ["基本データ"]);
+await run("02-marunuma", "/spots/marunuma-tsuri6", ["基本データ", "環湖荘の釣り場"]);
+await run("03-niidagawa", "/spots/hachinohe-niidagawa-kakou", ["基本データ", "新井田川漁業協同組合"]);
+await run("04-omono", "/spots/akita-omonogawa-left-a12", ["基本データ", "岩見川漁業協同組合"]);
+await run("05-tenjin", "/spots/tenjingawa-kakou", ["基本データ", "天神川漁業協同組合"]);
+await run("06-control", "/spots/kisarazu-kou", []);
 await browser.close(); fs.writeFileSync("tmp-shots/out/log.txt", log.join("\n"));
