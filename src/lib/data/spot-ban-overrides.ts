@@ -1,4 +1,5 @@
 import type { FishingBan } from "@/types";
+import { PREF_BAN_OVERRIDES } from "./spot-ban-pref";
 import { AUDIT_1225_OVERRIDES } from "./spot-ban-audit-1225";
 import { BENCHMARK_1226_OVERRIDES } from "./spot-ban-benchmark-1226";
 import { RIVERS_1231_OVERRIDES } from "./spot-ban-rivers-1231";
@@ -917,7 +918,6 @@ const UNIFY_1128_OVERRIDES: Record<string, SpotBanOverride> = {
       "reason": "釣りサイトによると、塩屋漁港の大波止は立入禁止で、釣りができるのは短波止・東波止など一部に限られます（2026年7月確認との記載あり）。大波止の全体か先端だけかはサイトにより異なります。神戸市の公式告知は見つかっていません。",
       "basis": "unofficial",
       "sourceUrls": [
-        "https://fishcast.jp/restrictions/hyogo",
         "https://fishingnavi-kansai.com/shioya-fishing-point-underwater/",
         "https://tsuriba-navi.com/shioya-gyoko/"
       ],
@@ -1003,8 +1003,7 @@ const UNIFY_1128_OVERRIDES: Record<string, SpotBanOverride> = {
       "basis": "unofficial",
       "sourceUrls": [
         "https://ameblo.jp/salt-angler1990/entry-12427661120.html",
-        "https://suzuki-shounika.com/fishing-prohibited-at-numazu-port/",
-        "https://fishcast.jp/spots/numazu-port"
+        "https://suzuki-shounika.com/fishing-prohibited-at-numazu-port/"
       ],
       "sourceNote": "釣りサイト・ブログ",
       "confirmedAt": "2026-11-28"
@@ -1309,6 +1308,7 @@ export const spotBanOverrides: Record<string, SpotBanOverride> = {
   ...UNIFY_1128_OVERRIDES,
   ...AYUKAWA_OVERRIDES,
   ...INUBASHIRI_OVERRIDES,
+  ...PREF_BAN_OVERRIDES,
   ...CHIBA_1221_OVERRIDES,
   ...AUDIT_1225_OVERRIDES,
   ...BENCHMARK_1226_OVERRIDES,

@@ -1,41 +1,10 @@
-import {
-  Cloud,
-  CloudDrizzle,
-  CloudFog,
-  CloudLightning,
-  CloudRain,
-  CloudSnow,
-  Sun,
-  CloudSun,
-} from "lucide-react";
-
-export interface HourlyWeatherData {
-  temp: number;
-  weatherCode: number;
-  windSpeed: number; // km/h
-  windDirection: number;
-}
-
-export interface DailyWeatherData {
-  weatherCode: number;
-  maxTemp: number;
-  minTemp: number;
-  sunrise: string;
-  sunset: string;
-  windSpeedMax: number;
-  windDirection: number;
-  seaTemp: number | null;
-  hourly: HourlyWeatherData[]; // 24時間分
-}
-
-export interface WeatherData {
-  // Current (today only)
-  currentTemp: number;
-  currentWeatherCode: number;
-  currentWindSpeed: number;
-  currentWindDirection: number;
-  // Daily forecasts (14 days)
-  daily: DailyWeatherData[];
+/** 1時間ぶんの条件（気象庁の3時間ごとの予報を、その3時間のそれぞれに当てたもの） */
+export interface HourCondition {
+  /** 雨・雪・雷の予報か */
+  wet: boolean;
+  /** 風速の幅（m/s）。max が null のときは min 以上 */
+  windMin: number;
+  windMax: number | null;
 }
 
 export interface TideInfo {
@@ -56,53 +25,24 @@ export interface BestTimeResult {
   detail: string; // 具体的な根拠説明
 }
 
-// 体感温度（Wind Chill）計算
-// JAG/TI方式: T: 気温(℃), V: 風速(km/h)
-export function calcWindChill(tempC: number, windKmh: number): number {
-  // 風速1.3m/s(≒4.8km/h)未満 or 気温10℃超の場合は体感温度≒気温
-  if (windKmh < 4.8 || tempC > 10) return tempC;
-  const wc = 13.12 + 0.6215 * tempC - 11.37 * Math.pow(windKmh, 0.16) + 0.3965 * tempC * Math.pow(windKmh, 0.16);
-  return Math.round(wc * 10) / 10;
-}
-
-// 風向（度）→ 日本語ラベル
-export function getWindDirectionLabel(deg: number): string {
-  const dirs = ["北", "北北東", "北東", "東北東", "東", "東南東", "南東", "南南東", "南", "南南西", "南西", "西南西", "西", "西北西", "北西", "北北西"];
-  return dirs[Math.round(deg / 22.5) % 16];
-}
-
-// 風向（度）→ CSSの回転角度（北=0°を上として時計回り）
-export function getWindRotation(deg: number): number {
-  return deg;
-}
-
-// WMO天気コード → アイコン & ラベル
-export function getWeatherInfo(code: number) {
-  if (code === 0) return { icon: Sun, label: "快晴", color: "text-amber-500" };
-  if (code <= 2) return { icon: CloudSun, label: "晴れ", color: "text-amber-400" };
-  if (code === 3) return { icon: Cloud, label: "曇り", color: "text-gray-500" };
-  if (code <= 49) return { icon: CloudFog, label: "霧", color: "text-gray-400" };
-  if (code <= 59) return { icon: CloudDrizzle, label: "小雨", color: "text-blue-400" };
-  if (code <= 69) return { icon: CloudRain, label: "雨", color: "text-blue-500" };
-  if (code <= 79) return { icon: CloudSnow, label: "雪", color: "text-blue-200" };
-  if (code <= 84) return { icon: CloudRain, label: "にわか雨", color: "text-blue-500" };
-  if (code <= 94) return { icon: CloudSnow, label: "にわか雪", color: "text-blue-300" };
-  return { icon: CloudLightning, label: "雷雨", color: "text-purple-500" };
-}
-
 // 月齢・潮回りの計算は @/lib/tide/moon（朔テーブル由来）、満干時刻は気象庁 潮位表データ
 // （@/lib/tide/tide-data・tide-info）へ移行済み。
 // 旧「月齢×0.8h＋経度補正」の近似式は実際の満干と数時間ずれるため削除した（復活させないこと）。
 
-// おすすめ時間帯の算出
+const isCalm = (h: HourCondition) => h.windMax !== null && h.windMax <= 2;
+
+/**
+ * おすすめ時間帯の算出。hourly は0〜23時の24個で、予報の無い時間（過ぎた時間など）は null。
+ * null を含む時間帯はすすめない。
+ */
 export function calcBestFishingTime(
-  hourly: HourlyWeatherData[],
+  hourly: readonly (HourCondition | null)[],
   sunriseStr: string,
   sunsetStr: string,
   highTides: string[],
   lowTides: string[],
 ): BestTimeResult | null {
-  if (!hourly || hourly.length < 24) return null;
+  if (hourly.length < 24) return null;
 
   const sunriseH = parseInt(sunriseStr.split(":")[0], 10);
   const sunsetH = parseInt(sunsetStr.split(":")[0], 10);
@@ -115,9 +55,9 @@ export function calcBestFishingTime(
 
   // 各時間のスコア計算
   const scores = hourly.map((h, hour) => {
+    if (!h) return null;
     let s = 0;
     const reasons: string[] = [];
-    const windMs = h.windSpeed / 3.6;
 
     // マズメ（日出前後1h、日没前後1h）
     if (Math.abs(hour - sunriseH) <= 1) {
@@ -138,20 +78,16 @@ export function calcBestFishingTime(
     }
 
     // 天気: 晴れ〜曇りは良い、雨は減点
-    if (h.weatherCode <= 3) {
-      s += 1;
-    } else if (h.weatherCode >= 51) {
-      s -= 2;
-    }
+    s += h.wet ? -2 : 1;
 
     // 風速: 弱風は良い、強風は減点
-    if (windMs < 3) {
+    if (isCalm(h)) {
       s += 2;
-    } else if (windMs < 5) {
+    } else if (h.windMin < 6) {
       s += 1;
-    } else if (windMs >= 10) {
+    } else if (h.windMin >= 10) {
       s -= 3;
-    } else if (windMs >= 7) {
+    } else {
       s -= 1;
     }
 
@@ -164,34 +100,29 @@ export function calcBestFishingTime(
   });
 
   // 連続2時間の最高スコアウィンドウを探す
-  let bestStart = 0;
-  let bestSum = -Infinity;
+  let best: { start: number; sum: number } | null = null;
   for (let i = 0; i < 23; i++) {
-    const sum = scores[i].score + scores[i + 1].score;
-    if (sum > bestSum) {
-      bestSum = sum;
-      bestStart = i;
-    }
+    const [first, second] = [scores[i], scores[i + 1]];
+    if (!first || !second) continue;
+    const sum = first.score + second.score;
+    if (!best || sum > best.sum) best = { start: i, sum };
   }
+  if (!best) return null;
+  const window = [best.start, best.start + 1];
 
   // 理由を集約（重複排除、具体時刻付き）
-  const reasonSet = new Set<string>();
-  for (let i = bestStart; i <= bestStart + 1; i++) {
-    scores[i].reasons.forEach((r) => reasonSet.add(r));
-  }
+  const reasonSet = new Set<string>(window.flatMap((i) => scores[i]?.reasons ?? []));
 
-  // 風情報
-  const avgWind = (hourly[bestStart].windSpeed + hourly[bestStart + 1].windSpeed) / 2 / 3.6;
-
-  // 詳細説明を生成
-  const detailParts: string[] = [];
-  for (const r of reasonSet) {
-    detailParts.push(r);
-  }
-  if (avgWind < 3) {
-    detailParts.push(`風速${avgWind.toFixed(1)}m/sで穏やか`);
-  } else if (avgWind < 5) {
-    detailParts.push(`風速${avgWind.toFixed(1)}m/s`);
+  // 風は予報の幅のまま伝える
+  const strongest = window
+    .map((i) => hourly[i])
+    .reduce((top, h) => (h && (!top || h.windMin > top.windMin) ? h : top), null);
+  const calm = strongest !== null && isCalm(strongest);
+  const detailParts = [...reasonSet];
+  if (calm) {
+    detailParts.push(`風は${strongest.windMin}〜${strongest.windMax}m/sの予報で穏やか`);
+  } else if (strongest && strongest.windMin < 6) {
+    detailParts.push(`風は${strongest.windMin}〜${strongest.windMax ?? ""}m/sの予報`);
   }
 
   // reasonsはタグ用（短いラベル）
@@ -201,12 +132,12 @@ export function calcBestFishingTime(
     else if (r.includes("夕マズメ")) tags.push("夕マズメ");
     else if (r.includes("満潮") || r.includes("干潮")) tags.push("潮の変わり目");
   }
-  if (avgWind < 3) tags.push("風が穏やか");
+  if (calm) tags.push("風が穏やか");
 
   return {
-    startHour: bestStart,
-    endHour: bestStart + 2,
-    score: bestSum,
+    startHour: best.start,
+    endHour: best.start + 2,
+    score: best.sum,
     reasons: tags,
     detail: detailParts.join("、"),
   };

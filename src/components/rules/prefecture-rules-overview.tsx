@@ -4,8 +4,6 @@ import type { PrefectureFishingRule } from "@/lib/data/fishing-rules-data";
 import type { RestrictedSpotEntry } from "@/lib/data/prefecture-restricted-spots";
 import { sourceHostOf } from "@/lib/spot-restrictions";
 
-const MAX_SPOT_ROWS = 40;
-
 function joinLimited(items: string[], n: number): string {
   return items.length > n ? `${items.slice(0, n).join("、")} ほか${items.length - n}件` : items.join("、");
 }
@@ -80,8 +78,6 @@ export function PrefectureRulesOverview({
       ),
     });
 
-  const shown = restricted.slice(0, MAX_SPOT_ROWS);
-
   return (
     <div className="space-y-8">
       {/* 答えファーストの要約 */}
@@ -120,7 +116,7 @@ export function PrefectureRulesOverview({
             {prefName}の釣り禁止・制限情報があるスポット
           </h2>
         </div>
-        {shown.length > 0 ? (
+        {restricted.length > 0 ? (
           <>
             <div className="overflow-x-auto rounded-xl border">
               <table className="w-full min-w-[520px] text-sm">
@@ -133,7 +129,7 @@ export function PrefectureRulesOverview({
                   </tr>
                 </thead>
                 <tbody className="divide-y">
-                  {shown.map(({ spot, restriction }) => (
+                  {restricted.map(({ spot, restriction }) => (
                     <tr key={spot.slug} className="align-top">
                       <th scope="row" className="px-3 py-2 text-left font-medium">
                         <Link prefetch={false} href={`/spots/${spot.slug}`} className="text-primary underline-offset-2 hover:underline">
@@ -168,9 +164,6 @@ export function PrefectureRulesOverview({
                 </tbody>
               </table>
             </div>
-            {restricted.length > shown.length && (
-              <p className="mt-1.5 text-xs text-muted-foreground">ほか{restricted.length - shown.length}件は各スポットページをご確認ください。</p>
-            )}
           </>
         ) : (
           <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">

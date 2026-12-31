@@ -5,6 +5,7 @@ import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
 import { getPrefectureByName } from "@/lib/data/prefectures";
 import { getFishingRuleByPrefName } from "@/lib/data/fishing-rules-data";
 import { isFullyBanned } from "@/lib/full-ban";
+import { verifiedText } from "@/lib/managed-pond";
 import { isNightFishingBanned } from "@/lib/utils/spot-rule-consistency";
 import { getCatchTier } from "@/lib/data/fish-aptitude";
 import { getTideStationForSpot } from "@/lib/tide/nearest-station";
@@ -86,8 +87,7 @@ export function SpotBasicDataTable({ spot }: { spot: FishingSpot }) {
   }
   // 料金・営業時間を公式で確認した日。古い情報のまま信じて出かけないよう、いつの情報かを表に出す。
   if (spot.managementInfo?.verifiedAt) {
-    const [y, m, d] = spot.managementInfo.verifiedAt.split("-").map(Number);
-    rows.push({ label: "情報の確認日", value: `${y}年${m}月${d}日（公式サイトで確認）` });
+    rows.push({ label: "情報の確認日", value: verifiedText(spot.managementInfo)! });
   }
 
   if (spot.hasParking) {
