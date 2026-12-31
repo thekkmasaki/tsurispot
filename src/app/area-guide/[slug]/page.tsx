@@ -14,6 +14,7 @@ import {
   getAreaChildren,
   getAreaPicks,
   getAreaRegion,
+  getExtraPrefectureRegions,
   getNearbyAreas,
   getParentAreas,
   summarizeForHub,
@@ -190,6 +191,7 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
   const name = areaDisplayName(def);
   const isHub = def.kind === "hub";
   const children = getAreaChildren(def);
+  const extras = getExtraPrefectureRegions(def);
   const picks = getAreaPicks(r);
   const parents = getParentAreas(slug);
   const nearby = getNearbyAreas(slug);
@@ -207,7 +209,9 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
     topFish,
   );
 
-  const countSentence = `ツリスポには、${def.name}で釣りができる${placeWord(r)}を${spots.length}か所載せています。`;
+  const countSentence = isHub
+    ? `${def.name}を${children.length + extras.length}つの地域に分け、釣りができる${placeWord(r)}を合わせて${spots.length}か所載せています。`
+    : `ツリスポには、${def.name}で釣りができる${placeWord(r)}を${spots.length}か所載せています。`;
   const banSentence =
     r.bannedCount > 0
       ? `全面釣り禁止の${r.bannedCount}か所はこの数に入れず、下の「釣り禁止・制限のある場所」に分けました。`
@@ -371,6 +375,15 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
                 </tr>
               </thead>
               <tbody>
+                {extras.map(({ prefecture, region }) => (
+                  <CompareRow
+                    key={prefecture}
+                    name={prefecture}
+                    href={`/prefecture/${getPrefectureByName(prefecture)?.slug}`}
+                    count={region.spots.length}
+                    {...summarizeForHub(region)}
+                  />
+                ))}
                 {isHub
                   ? children.map((c) => (
                       <CompareRow
@@ -501,6 +514,21 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
                     >
                       {c.def.name}
                       <span className="text-xs text-muted-foreground">{c.restricted.length}か所</span>
+                      <ChevronRight className="size-3.5" />
+                    </Link>
+                  </li>
+                ))}
+              {extras
+                .filter((e) => e.region.restricted.length > 0)
+                .map((e) => (
+                  <li key={e.prefecture}>
+                    <Link
+                      prefetch={false}
+                      href={`/fishing-rules/${getPrefectureByName(e.prefecture)?.slug}`}
+                      className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm hover:bg-muted"
+                    >
+                      {e.prefecture}
+                      <span className="text-xs text-muted-foreground">{e.region.restricted.length}か所</span>
                       <ChevronRight className="size-3.5" />
                     </Link>
                   </li>
