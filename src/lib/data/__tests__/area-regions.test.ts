@@ -116,6 +116,12 @@ describe("地域の呼び名の釣り場（area-regions）", () => {
     expect(slugsOf("shonan").has("enoshima-breakwater")).toBe(true);
   });
 
+  it("東北に北海道が混ざらず、6県がそろう", () => {
+    const r = getAreaRegion("tohoku")!;
+    expect([...r.prefectures].sort()).toEqual(["青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"].sort());
+    expect(new Set(r.spots.map((s) => s.region.prefecture)).size).toBe(6);
+  });
+
   it("半島の内と外、湾の表と裏を取り違えない", () => {
     const has = (area: string, name: string) => getAreaRegion(area)!.spots.some((s) => s.name.includes(name));
     expect(has("sotobo", "布良漁港")).toBe(true);

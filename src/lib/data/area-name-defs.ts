@@ -19,6 +19,8 @@ export interface AreaNameDef {
   members?: Record<string, string[]>;
   /** hub だけ。比べる呼び名の slug */
   children?: string[];
+  /** hub だけ。当てはまる呼び名のページが無く、県まるごとで加える県（東北の秋田県） */
+  extraPrefectures?: string[];
   range: string;
   source: { title: string; url: string };
   facts: { text: string; url: string }[];
@@ -1296,6 +1298,7 @@ export const AREA_NAME_DEFS: AreaNameDef[] = [
         url: "https://kotobank.jp/word/%E7%80%AC%E6%88%B8%E5%86%85%E6%B5%B7-87477",
       },
     ],
+    note: "松山市や山口県の周防灘側など、ここに挙げた地域に入らない海岸は県のページにあります。",
   },
   {
     slug: "osaka-bay",
@@ -2094,7 +2097,7 @@ export const AREA_NAME_DEFS: AreaNameDef[] = [
     slug: "tohoku",
     name: "東北",
     kind: "hub",
-    children: ["tsugaru-strait", "tsugaru-west", "tsugaru-peninsula", "mutsu-bay", "shimokita", "sanriku", "oshika", "sendai-bay", "hamadori", "shonai"],
+    children: ["tsugaru-west", "tsugaru-peninsula", "mutsu-bay", "shimokita", "sanriku", "oshika", "sendai-bay", "hamadori", "shonai"],
     range:
       "本州の北の端から、青森県・岩手県・宮城県・秋田県・山形県・福島県の6県。日本海、津軽海峡、太平洋の3つの海に面する。",
     source: {
@@ -2107,6 +2110,7 @@ export const AREA_NAME_DEFS: AreaNameDef[] = [
         url: "https://kotobank.jp/word/%E6%9D%B1%E5%8C%97%E5%9C%B0%E6%96%B9",
       },
     ],
+    extraPrefectures: ["秋田県"],
   },
 ];
 

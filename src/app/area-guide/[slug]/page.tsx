@@ -14,6 +14,7 @@ import {
   getAreaChildren,
   getAreaPicks,
   getAreaRegion,
+  getExtraPrefectureRegions,
   getNearbyAreas,
   getParentAreas,
   summarizeForHub,
@@ -169,12 +170,17 @@ function CompareRow({
           name
         )}
         <span className="block text-xs font-normal text-muted-foreground">{count}か所</span>
+        {/* スマホでは右端の「制限」まで1画面に収めるため、海の様子と種類を名前の下に出す */}
+        <span className="mt-1 block text-xs leading-relaxed font-normal text-muted-foreground sm:hidden">
+          {text && <span className="block">{text}</span>}
+          {terrain}
+        </span>
       </th>
-      <td className="min-w-40 px-3 py-3 text-xs leading-relaxed sm:text-sm">
+      <td className="hidden min-w-40 px-3 py-3 text-xs leading-relaxed sm:table-cell sm:text-sm">
         {text && <span className="mb-1 block">{text}</span>}
         <span className={text ? "text-muted-foreground" : undefined}>{terrain}</span>
       </td>
-      <td className="min-w-32 px-3 py-3 text-xs sm:text-sm">{topFish.join("・")}</td>
+      <td className="min-w-20 px-3 py-3 text-xs sm:min-w-32 sm:text-sm">{topFish.join("・")}</td>
       <td className="px-3 py-3 text-right tabular-nums">{easyCount}</td>
       <td className="px-3 py-3 text-right tabular-nums">{restrictedCount}</td>
     </tr>
@@ -190,6 +196,7 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
   const name = areaDisplayName(def);
   const isHub = def.kind === "hub";
   const children = getAreaChildren(def);
+  const extras = getExtraPrefectureRegions(def);
   const picks = getAreaPicks(r);
   const parents = getParentAreas(slug);
   const nearby = getNearbyAreas(slug);
@@ -207,7 +214,9 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
     topFish,
   );
 
-  const countSentence = `ツリスポには、${def.name}で釣りができる${placeWord(r)}を${spots.length}か所載せています。`;
+  const countSentence = isHub
+    ? `${def.name}を${children.length + extras.length}つの地域に分け、釣りができる${placeWord(r)}を合わせて${spots.length}か所載せています。`
+    : `ツリスポには、${def.name}で釣りができる${placeWord(r)}を${spots.length}か所載せています。`;
   const banSentence =
     r.bannedCount > 0
       ? `全面釣り禁止の${r.bannedCount}か所はこの数に入れず、下の「釣り禁止・制限のある場所」に分けました。`
@@ -364,13 +373,24 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
               <thead className="bg-muted/50 text-xs">
                 <tr>
                   <th className="px-3 py-2 text-left font-medium">{isHub ? "地域" : "市町村"}</th>
-                  <th className="px-3 py-2 text-left font-medium">{isHub ? "海の様子と釣り場" : "釣り場の種類"}</th>
+                  <th className="hidden px-3 py-2 text-left font-medium sm:table-cell">
+                    {isHub ? "海の様子と釣り場" : "釣り場の種類"}
+                  </th>
                   <th className="px-3 py-2 text-left font-medium">多い魚</th>
                   <th className="px-3 py-2 text-right font-medium whitespace-nowrap">家族向け</th>
                   <th className="px-3 py-2 text-right font-medium whitespace-nowrap">制限</th>
                 </tr>
               </thead>
               <tbody>
+                {extras.map(({ prefecture, region }) => (
+                  <CompareRow
+                    key={prefecture}
+                    name={prefecture}
+                    href={`/prefecture/${getPrefectureByName(prefecture)?.slug}`}
+                    count={region.spots.length}
+                    {...summarizeForHub(region)}
+                  />
+                ))}
                 {isHub
                   ? children.map((c) => (
                       <CompareRow
@@ -501,6 +521,21 @@ export default async function AreaGuideDetailPage({ params }: PageProps) {
                     >
                       {c.def.name}
                       <span className="text-xs text-muted-foreground">{c.restricted.length}か所</span>
+                      <ChevronRight className="size-3.5" />
+                    </Link>
+                  </li>
+                ))}
+              {extras
+                .filter((e) => e.region.restricted.length > 0)
+                .map((e) => (
+                  <li key={e.prefecture}>
+                    <Link
+                      prefetch={false}
+                      href={`/fishing-rules/${getPrefectureByName(e.prefecture)?.slug}`}
+                      className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm hover:bg-muted"
+                    >
+                      {e.prefecture}
+                      <span className="text-xs text-muted-foreground">{e.region.restricted.length}か所</span>
                       <ChevronRight className="size-3.5" />
                     </Link>
                   </li>

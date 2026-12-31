@@ -332,7 +332,8 @@ export function getAreaRegion(slug: string): AreaRegion | undefined {
     for (const c of children) {
       for (const s of [...c.spots, ...c.others, ...c.restricted.map((r) => r.spot)]) seen.set(s.slug, s);
     }
-    const prefectures = [...new Set(children.flatMap((c) => c.prefectures))];
+    for (const p of def.extraPrefectures ?? []) for (const s of spotsByPref.get(p) ?? []) seen.set(s.slug, s);
+    const prefectures = [...new Set([...children.flatMap((c) => c.prefectures), ...(def.extraPrefectures ?? [])])];
     region = summarize(def, prefectures, [...seen.values()], []);
   } else {
     const limit = AREA_LIMITS[slug];
@@ -367,6 +368,14 @@ export function getAreaRegion(slug: string): AreaRegion | undefined {
 /** hub に含まれる呼び名 */
 export function getAreaChildren(def: AreaNameDef): AreaRegion[] {
   return (def.children ?? []).flatMap((c) => getAreaRegion(c) ?? []);
+}
+
+/** hub に県まるごとで加える県。比較表に県の行として出す */
+export function getExtraPrefectureRegions(def: AreaNameDef): { prefecture: string; region: AreaRegion }[] {
+  return (def.extraPrefectures ?? []).map((prefecture) => ({
+    prefecture,
+    region: summarize(def, [prefecture], spotsByPref.get(prefecture) ?? [], []),
+  }));
 }
 
 /** hub の比較表に出す1行分 */
