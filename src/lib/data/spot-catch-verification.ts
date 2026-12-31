@@ -9254,7 +9254,6 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
   ],
   "sakawagawa-kakko6": [ // 酒匂川河口
     { fish: "suzuki", months: [9,10], source: "釣果報告（uosoku.com 2026-10-29 ほか1件）" },
-    { fish: "ayu", months: [10], source: "釣果報告（uosoku.com 2026-10-29）" },
     { fish: "kamasu", months: [9], add: { method: "ジグサビキ", catchDifficulty: "easy", source: "釣果報告（uosoku.com 2026-09-28 ほか1件）" } },
   ],
   "enoshima-katase-gyoko6": [ // 江の島片瀬漁港

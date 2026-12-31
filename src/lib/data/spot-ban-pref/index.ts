@@ -82,6 +82,8 @@ import { MIYAZAKI_ENTRIES } from "./miyazaki";
 import { KAGOSHIMA_ENTRIES } from "./kagoshima";
 // 沖縄県
 import { OKINAWA_ENTRIES } from "./okinawa";
+// 川・湖・河口の残り
+import { INLAND_ENTRIES } from "./inland";
 
 export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 北海道
@@ -163,6 +165,8 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   ...KAGOSHIMA_ENTRIES,
   // 沖縄県
   ...OKINAWA_ENTRIES,
+  // 川・湖・河口の残り
+  ...INLAND_ENTRIES,
 };
 
 /** 釣り禁止（全面・一部）の分。spot-ban-overrides.ts の一覧に合流する */
