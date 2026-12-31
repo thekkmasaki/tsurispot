@@ -59,7 +59,7 @@ export function SpotInlandFisheryCard({ fishery }: { fishery: SpotInlandFishery 
         <div className="flex items-start gap-2">
           <Ticket className="mt-0.5 size-5 shrink-0 text-emerald-600" />
           <div>
-            <p className="text-sm font-bold sm:text-base">遊漁券が必要です（{coop.shortName}の漁業権の区域）</p>
+            <p className="text-sm font-bold sm:text-base">遊漁券が必要です（{coop.shortName}{coop.withoutFisheryRight ? "が管理する釣り場" : "の漁業権の区域"}）</p>
             <p className="text-xs text-muted-foreground sm:text-sm">
               管轄：
               <a href={coop.officialUrl} target="_blank" rel="noopener noreferrer nofollow" className="font-medium text-primary hover:underline">

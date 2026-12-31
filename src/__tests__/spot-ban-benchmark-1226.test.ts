@@ -11,8 +11,8 @@ const bySlug = new Map(fishingSpots.map((s) => [s.slug, s]));
 const entries = Object.entries(BENCHMARK_1226_OVERRIDES);
 
 describe("採点表で見つかった見逃しの直し（2026-12-26）", () => {
-  it("55か所すべてに、公式の出典つきの表示が出る", () => {
-    expect(entries.length).toBe(55);
+  it("58か所すべてに、公式の出典つきの表示が出る", () => {
+    expect(entries.length).toBe(58);
     for (const [slug, o] of entries) {
       const spot = bySlug.get(slug);
       expect(spot, `${slug}: 公開中のスポットに無い`).toBeDefined();
@@ -54,7 +54,7 @@ describe("採点表で見つかった見逃しの直し（2026-12-26）", () => 
     expect(getAdvisableCatchableFish(hayama).some((cf) => ["サビキ釣り", "投げ釣り"].includes(cf.method))).toBe(false);
   });
 
-  it("AI向けの窓口でも、55か所すべてが引けて制限が返る（葉山港・室生ダムは転送表のせいで引けなかった）", () => {
+  it("AI向けの窓口でも、58か所すべてが引けて制限が返る（葉山港・室生ダムは転送表のせいで引けなかった）", () => {
     for (const [slug] of entries) {
       const res = checkFishingRules({ slug }) as { restriction: { summary: string; sources: string[] } };
       expect(res.restriction.summary, slug).toContain("釣り禁止");

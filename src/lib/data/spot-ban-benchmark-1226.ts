@@ -332,6 +332,34 @@ export const BENCHMARK_1226_OVERRIDES: Record<string, SpotBanOverride> = {
     },
     notice: "※長浜港では、突堤が立入禁止です。突堤には入らないでください。釣った魚や釣具を放置すること、スロープに駐車することも禁止されています。",
   },
+  // 同じ長浜港の別の掲載（2026-12-31 に追加）
+  "biwako-nagahama-ko": {
+    fishingBan: {
+      scope: "partial",
+      reason: "滋賀県は、長浜港の突堤への立入を禁止しています。突堤以外の危険な場所にも立ち入らず、釣った魚や釣具を港に放置しないよう求めています。",
+      sourceUrls: ["https://www.pref.shiga.lg.jp/ippan/kendoseibi/machizukuri/19446.html"],
+      confirmedAt: "2026-12-31",
+    },
+    notice: "※長浜港では、突堤が立入禁止です。突堤には入らないでください。釣った魚や釣具を放置すること、スロープに駐車することも禁止されています。",
+  },
+  "nagahama-kou-shuhen-a10": {
+    fishingBan: {
+      scope: "partial",
+      reason: "滋賀県は、長浜港の突堤への立入を禁止しています。突堤以外の危険な場所にも立ち入らず、釣った魚や釣具を港に放置しないよう求めています。",
+      sourceUrls: ["https://www.pref.shiga.lg.jp/ippan/kendoseibi/machizukuri/19446.html"],
+      confirmedAt: "2026-12-31",
+    },
+    notice: "※長浜港では、突堤が立入禁止です。突堤には入らないでください。釣った魚や釣具を放置すること、スロープに駐車することも禁止されています。",
+  },
+  "biwako-hokuko-nagahama": {
+    fishingBan: {
+      scope: "partial",
+      reason: "滋賀県は、長浜港の突堤への立入を禁止しています。突堤以外の危険な場所にも立ち入らず、釣った魚や釣具を港に放置しないよう求めています。",
+      sourceUrls: ["https://www.pref.shiga.lg.jp/ippan/kendoseibi/machizukuri/19446.html"],
+      confirmedAt: "2026-12-31",
+    },
+    notice: "※長浜港では、突堤が立入禁止です。突堤には入らないでください。釣った魚や釣具を放置すること、スロープに駐車することも禁止されています。",
+  },
   // 安曇川
   "adogawa-river": {
     fishingBan: {

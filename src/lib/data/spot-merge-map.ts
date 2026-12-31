@@ -608,10 +608,15 @@ export const spotMergeMap: Readonly<Record<string, string>> = {
   // 2026-11-27 福岡アオリイカのリールに「西浦は福岡市西区ですが？」とコメント。糸島・西浦漁港は
   // 住所「糸島市西浦」・座標とも誤り（実在の西浦漁港は福岡市西区西浦の1港のみ）→ 正しい住所のページへ統合。
   "nishiura-gyokou-itoshima-w6": "nishiura-gyoko-teibo-fukuoka", // 糸島・西浦漁港 → 西浦漁港堤防
+  // 重複ではないが、釣り場として載せられないので、下流で釣りができる四万川の案内へ送る。
+  // 群馬県「奥四万湖（四万川ダム）湖面利用ルール」に「酸性が強いため魚が生息していません」とある（2026-12-31 確認）
+  // https://www.pref.gunma.jp/uploaded/attachment/137623.pdf
+  "oku-shimako6": "shimagawa-shima-onsen-a11", // 奥四万湖 → 四万川（四万温泉）
 };
 
 // 敗者の釣れる魚を勝者へ引き継がない統合（敗者の魚種に出典が無く、勝者に無い魚を足すと裏付けの無い魚が増えるもの）。
 export const spotMergeNoFishInherit: ReadonlySet<string> = new Set([
+  "oku-shimako6", // 魚がすんでいない湖に、イワナ・ヤマメ・ニジマス・コイ・ウグイが登録されていた
   "tosa-usa-port", // カマス・マダイ・イサキ・メバル・ブリ・カンパチ（出典なし）
   "aki-gyokou-w6", // ハゼ（出典なし）
   "nishiura-gyokou-fukuoka", // 位置が誤り・出典なし（クロダイ・ヒラメ）
