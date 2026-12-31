@@ -211,6 +211,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
     },
     description: "※魚市場の前の堤防は立入禁止、投げ釣りとダンゴ釣りも禁止との情報があります。船が近づいたら竿を上げ、作業の場所を避けて、足元を釣ってください。南知多町の豊浜漁港。",
     limitedAccess: true,
+    methods: { kisu: "" },
   },
   // 常滑りんくう
   "tokoname-rinku-tsuri": {
@@ -549,6 +550,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "渥美半島先端部に位置する田原市福江町の漁港で、潮通しの良さが持ち味。5〜11月は夕方のサビキ釣りでアジ、3〜11月はウキフカセでクロダイの実績があり、カサゴは一年を通して夜の穴釣りで拾える。釣り場は無料で港周辺に無料駐車場があるが、トイレやコンビニは近くにないため、装備と食料は事前に準備しておきたい。アクセスは豊橋鉄道渥美線三河田原駅からバス約25分。回遊待ちの青物からファミリー向けのサビキまで楽しみ方の幅が広く、半島先端まで足を延ばす価値のある釣り場。投げ釣りは禁止との情報があります。",
+    methods: { inada: "" },
   },
   // 内海新港
   "utsumi-shinkou": {
@@ -562,6 +564,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "南知多の海水浴場近くにある港。夏はサビキでアジ・イワシ、冬はメバリングが楽しめる四季を通じた釣り場。港内は投げ釣りとダンゴ釣りが禁止との情報があります。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
+    methods: { kisu: "", kasago: "", karei: "" },
   },
   // 南知多・山海港
   "yamami-kou": {
@@ -587,6 +590,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "渥美半島の三河湾側にある福江漁港。穏やかな湾内でハゼやキスが手軽に釣れる。冬場はカレイの実績もある穴場の漁港。投げ釣りは禁止との情報があります。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。漁の作業と船の出入りを優先し、立入禁止の場所には入らないでください。",
+    methods: { haze: "", kisu: "", karei: "" },
   },
   // 知多・内海港
   "chita-utsumi-kou-a12": {
@@ -600,6 +604,7 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "南知多の内海は海水浴でも有名な港で、堤防からのサビキ釣りでアジやイワシが手軽に楽しめる。ファミリーに人気の定番。港内は投げ釣りとダンゴ釣りが禁止との情報があります。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。",
+    methods: { kisu: "" },
   },
   // 三河湾・佐久島
   "mikawawan-sakushima-a12": {

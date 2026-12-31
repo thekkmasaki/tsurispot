@@ -610,6 +610,7 @@ export const MIE_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
     description: "明和町の小さな漁港で地元民に愛される穴場。ハゼ釣りの名所で、秋にはサイズの良いマハゼが揃う。港内の投げ釣りは禁止との情報があります。決まりの範囲は、上の表示の出典と現地の看板で確かめてください。漁の作業と船の出入りを優先し、立入禁止の場所には入らないでください。",
+    methods: { haze: "", kisu: "" },
   },
   // 鬼ヶ城・木本港
   "onigajo-kinomoto-kou": {
