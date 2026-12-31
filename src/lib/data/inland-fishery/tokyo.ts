@@ -133,6 +133,7 @@ export const TOKYO_COOPS: InlandFisheryCoop[] = [
     name: "多摩川漁業協同組合・川崎河川漁業協同組合",
     shortName: "多摩川漁協・川崎河川漁協",
     prefecture: "東京都",
+    alsoPrefectures: ["神奈川県"],
     officialUrl: "https://tamagawafca.com/",
     jurisdiction: {
       text: "多摩川原橋からガス橋までの多摩川。2つの漁協が共同で管理。ガス橋より下流には、アユ・コイ・ウナギなど魚の漁業権がない。",

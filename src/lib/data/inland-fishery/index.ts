@@ -14,6 +14,11 @@ import { KYUSHU_COOPS, KYUSHU_SPOT_LINKS } from "./kyushu";
 import { NARA_COOPS, NARA_SPOT_LINKS } from "./nara";
 import { HYOGO_COOPS, HYOGO_SPOT_LINKS } from "./hyogo";
 import { WAKAYAMA_MIE_OSAKA_COOPS, WAKAYAMA_MIE_OSAKA_SPOT_LINKS } from "./wakayama-mie-osaka";
+import { IBARAKI_COOPS, IBARAKI_SPOT_LINKS } from "./ibaraki";
+import { CHIBA_COOPS, CHIBA_SPOT_LINKS } from "./chiba";
+import { KANAGAWA_COOPS, KANAGAWA_SPOT_LINKS } from "./kanagawa";
+import { SHIZUOKA_COOPS, SHIZUOKA_SPOT_LINKS } from "./shizuoka";
+import { AICHI_COOPS, AICHI_SPOT_LINKS } from "./aichi";
 
 export type { InlandFisheryCoop, InlandFisherySpotLink } from "./types";
 
@@ -34,6 +39,11 @@ const PREFECTURES: { coops: InlandFisheryCoop[]; links: Record<string, InlandFis
   { coops: NARA_COOPS, links: NARA_SPOT_LINKS },
   { coops: HYOGO_COOPS, links: HYOGO_SPOT_LINKS },
   { coops: WAKAYAMA_MIE_OSAKA_COOPS, links: WAKAYAMA_MIE_OSAKA_SPOT_LINKS },
+  { coops: IBARAKI_COOPS, links: IBARAKI_SPOT_LINKS },
+  { coops: CHIBA_COOPS, links: CHIBA_SPOT_LINKS },
+  { coops: KANAGAWA_COOPS, links: KANAGAWA_SPOT_LINKS },
+  { coops: SHIZUOKA_COOPS, links: SHIZUOKA_SPOT_LINKS },
+  { coops: AICHI_COOPS, links: AICHI_SPOT_LINKS },
 ];
 
 export const inlandFisheryCoops: InlandFisheryCoop[] = PREFECTURES.flatMap((p) => p.coops);

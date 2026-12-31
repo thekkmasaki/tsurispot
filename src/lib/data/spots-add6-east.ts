@@ -4438,7 +4438,7 @@ export const eastAdd6Spots: FishingSpot[] = [
   },
   {
     id: "se6219", name: "牛久沼", slug: "ushikunuma-tsuri6",
-    description: "牛久市と龍ケ崎市にまたがる牛久沼は、バス釣りの名所として全国に知られる関東の淡水フィールド。ブラックバスは4〜11月がシーズンで朝マヅメのルアーが定石、同時期には朝のヘラブナ釣りも実績が高い。ほかにコイの吸い込み釣り、ブルーギルのウキ釣り、夜のルアーで狙うナマズと対象魚は5種に及ぶ。料金不要で沼畔に駐車場があり、トイレのほか近隣にコンビニ・釣具店が揃いレンタル竿も利用できるため、初めての遠征でも準備しやすい。JR牛久駅から車約15分、圏央道牛久阿見ICから約10分とアクセスも良好。",
+    description: "牛久市と龍ケ崎市にまたがる牛久沼は、バス釣りの名所として全国に知られる関東の淡水フィールド。ブラックバスは4〜11月がシーズンで朝マヅメのルアーが定石、同時期には朝のヘラブナ釣りも実績が高い。ほかにコイの吸い込み釣り、ブルーギルのウキ釣り、夜のルアーで狙うナマズと対象魚は5種に及ぶ。沼畔に駐車場があり、トイレのほか近隣にコンビニ・釣具店が揃いレンタル竿も利用できるため、初めての遠征でも準備しやすい。JR牛久駅から車約15分、圏央道牛久阿見ICから約10分とアクセスも良好。",
     latitude: 35.933, longitude: 140.083,
     address: "〒300-1234 茨城県牛久市上太田町",
     accessInfo: "JR牛久駅から車で約15分。圏央道牛久阿見ICから約10分。",
@@ -8464,7 +8464,7 @@ export const eastAdd6Spots: FishingSpot[] = [
     accessInfo: "JR富士宮駅から車で30分",
     region: localRegion("re6039"),
     spotType: "river", difficulty: "beginner",
-    isFree: true, hasParking: true, parkingDetail: "湖畔に駐車場あり（有料）",
+    isFree: false, feeDetail: "田貫湖キャンプ場が「田貫湖魚釣年間証」を売っています。料金と買い方は、キャンプ場で確認してください", hasParking: true, parkingDetail: "湖畔に駐車場あり（有料）",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: [], rating: 3.6, reviewCount: 0,
     catchableFish: [
