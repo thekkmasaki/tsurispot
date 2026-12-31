@@ -44,12 +44,14 @@ function BanItem({ spot, showPref }: { spot: BannedSpot; showPref?: boolean }) {
       <Link prefetch={false} href={`/spots/${spot.slug}`} className="font-medium text-primary underline-offset-2 hover:underline">
         {spot.name}
       </Link>
-      <span className="ml-2 text-xs text-muted-foreground">
-        {showPref ? `${spot.prefecture}・` : ""}
-        {spot.areaName}
+      <span className={`ml-2 inline-block text-xs ${spot.scope === "full" ? "font-bold text-destructive" : "text-amber-700"}`}>{spot.label}</span>
+      <span className="mt-0.5 flex flex-wrap gap-x-2 text-xs text-muted-foreground">
+        <span>
+          {showPref ? `${spot.prefecture}・` : ""}
+          {spot.areaName}
+        </span>
+        {showPref && <span className="whitespace-nowrap">確認 {jaDate(spot.confirmedAt)}</span>}
       </span>
-      <span className={`ml-2 text-xs ${spot.scope === "full" ? "font-bold text-destructive" : "text-amber-700"}`}>{spot.label}</span>
-      {showPref && <span className="ml-2 text-xs text-muted-foreground">確認 {jaDate(spot.confirmedAt)}</span>}
     </li>
   );
 }
@@ -122,14 +124,14 @@ export default function FishingBansPage() {
       <section className="mt-8">
         <h2 className="text-lg font-bold sm:text-xl">都道府県別の件数</h2>
         <div className="mt-3 overflow-x-auto rounded-xl border">
-          <table className="w-full min-w-[420px] text-sm">
+          <table className="w-full text-sm">
             <caption className="sr-only">都道府県別の釣り禁止の件数</caption>
             <thead className="bg-muted/40 text-left">
               <tr>
                 <th scope="col" className="px-3 py-2 font-medium">都道府県</th>
                 <th scope="col" className="px-3 py-2 text-right font-medium">全面禁止</th>
                 <th scope="col" className="px-3 py-2 text-right font-medium">一部禁止</th>
-                <th scope="col" className="px-3 py-2 text-right font-medium">掲載している釣り場</th>
+                <th scope="col" className="px-3 py-2 text-right font-medium">掲載数</th>
               </tr>
             </thead>
             <tbody className="divide-y">
@@ -149,7 +151,7 @@ export default function FishingBansPage() {
           </table>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
-          件数が多い県は禁止が多い県とは限りません。確認が進んでいる県ほど多くなります。0の県も、禁止がないという意味ではありません。
+          「掲載数」は、ツリスポに載せている釣り場の数です。件数が多い県は禁止が多い県とは限りません。確認が進んでいる県ほど多くなります。0の県も、禁止がないという意味ではありません。
         </p>
       </section>
 

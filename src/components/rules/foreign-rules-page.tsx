@@ -52,7 +52,8 @@ const CHINESE_FONTS: Partial<Record<ForeignLang, string>> = {
 function fontStyle(lang: ForeignLang): CSSProperties | undefined {
   const fonts = CHINESE_FONTS[lang];
   if (!fonts) return undefined;
-  return { fontFamily: `${fonts}, sans-serif`, "--font-zkg": fonts } as CSSProperties;
+  // body の palt（詰め組）のままだと、中国語の「，」「。」が半角幅につまって読みにくい
+  return { fontFamily: `${fonts}, sans-serif`, "--font-zkg": fonts, fontFeatureSettings: "normal" } as CSSProperties;
 }
 
 function Ja({ children }: { children: ReactNode }) {
