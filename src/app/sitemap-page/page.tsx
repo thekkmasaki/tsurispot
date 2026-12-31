@@ -4,6 +4,7 @@ import { Map, MapPin, Fish, BookOpen, Anchor, ShieldCheck, Store, Globe, Buildin
 import { fishingSpots } from "@/lib/data/spots";
 import { fishSpecies } from "@/lib/data/fish";
 import { getAllAreaGroups } from "@/lib/data/area-groups";
+import { areaGuides } from "@/lib/data/area-guides";
 import { tackleShops, isSampleShopSlug } from "@/lib/data/shops";
 import { prefectures } from "@/lib/data/prefectures";
 import { safeJsonLd } from "@/lib/safe-json-ld";
@@ -140,6 +141,11 @@ export default function SitemapPage() {
         href: `/fish/${fish.slug}`,
         label: fish.name,
       })),
+    },
+    {
+      title: "地域の呼び名別（湘南・房総など）",
+      icon: <Map className="size-5 text-primary" />,
+      links: areaGuides.map((a) => ({ href: `/area-guide/${a.slug}`, label: a.name })),
     },
     {
       title: "エリア別",

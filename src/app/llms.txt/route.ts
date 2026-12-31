@@ -95,7 +95,7 @@ ${prefFiles.map((p) => `- ${p.name}（${p.spots.length}件）: ${prefFileUrl(p.s
 ### 地域別
 - 都道府県別: https://tsurispot.com/prefecture
 - エリア別（市区町村）: https://tsurispot.com/area
-- エリアガイド: https://tsurispot.com/area-guide
+- 地域の呼び名別（湘南・房総など）: https://tsurispot.com/area-guide
 ${areaGuides.map((g) => `  - ${g.name}: https://tsurispot.com/area-guide/${g.slug}`).join("\n")}
 
 ### 釣り方・ガイド

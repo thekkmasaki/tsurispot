@@ -56,7 +56,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/methods", label: "釣り方ガイド", icon: Anchor },
       { href: "/guide", label: "釣りガイド", icon: GraduationCap },
       { href: "/monthly", label: "月別ガイド", icon: Calendar },
-      { href: "/area-guide", label: "エリアガイド", icon: MapPin },
+      { href: "/area-guide", label: "地域の呼び名で探す", icon: MapPin },
       { href: "/gear", label: "おすすめ道具", icon: Package },
       { href: "/fishing-rules", label: "ルール・マナー", icon: Scale },
     ],
