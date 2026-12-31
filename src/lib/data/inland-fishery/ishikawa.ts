@@ -69,7 +69,7 @@ export const ISHIKAWA_COOPS: InlandFisheryCoop[] = [
     rules: [
       { text: "手取川ダムの湖岸で釣りができるのは、漁協が指定した釣り場だけ", source: SHIRAMINE_RULES },
       { text: "三ツ谷川の支流の西俣谷川は、小倉谷の合流点のすぐ下の谷止工から上流が、1年中、イワナ釣り禁止", source: SHIRAMINE_RULES },
-      { text: "1人1日50尾まで。15cm以下はとれない", source: SHIRAMINE_RULES },
+      { text: "1人1日50尾まで。15cm未満はとれない", source: SHIRAMINE_RULES },
       { text: "竿は1人2本まで", source: SHIRAMINE_RULES },
       { text: "未就学児は無料。小・中学生は半額", source: SHIRAMINE_RULES },
     ],

@@ -5,7 +5,7 @@ import type { InlandFisheryCoop, InlandFisherySpotLink } from "./types";
  * 出典: 富山県告示第251号（2026年4月24日。2026年9月1日からの第5種共同漁業権14件の川と区間）、
  *       県が公開する漁協ごとの遊漁規則（2026年9月1日施行）。
  * 神通川・庄川・小矢部川の遊漁料は、2027年1月1日から上がる。これからの釣りで使う額なので、新しい額だけを書いて年度を2027にした。
- * 常願寺川と早月川は14件に入っていないので outside。
+ * 常願寺川と早月川、有峰湖は14件に入っていないので outside。有峰湖のボート禁止は、県の有峰の案内図（documents/6531/arimineannaizu.pdf）で確かめた。
  */
 
 const VERIFIED = "2026-12-31";
@@ -228,4 +228,11 @@ export const TOYAMA_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   "joganji-river": noRight("常願寺川"),
   "jouganji-kakou-toyama": noRight("常願寺川"),
   "hayatsukigawa-river": noRight("早月川"),
+  "toyama-arimine-lake": {
+    outside: true,
+    reason: {
+      text: "有峰湖は、富山県が漁業権の区域に決めた14の川（2026年9月1日から）に入っていません。ボートなどで湖に出ることは禁止です。岸で釣りができる場所と禁漁期間は、有峰ビジターセンターか現地の看板で確かめてください。",
+      source: RIGHTS,
+    },
+  },
 };

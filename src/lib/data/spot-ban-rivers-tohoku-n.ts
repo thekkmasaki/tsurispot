@@ -19,6 +19,7 @@ const IWAKI_RULES = "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/
 const GANDO_RULES = "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/008/532/0901gandoukokisoku.pdf";
 const OIRASE_RULES = "https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/files/20260520kouji.pdf";
 const KITAGATA_RULES = "https://www.pref.fukui.lg.jp/doc/suisan/yugyokisoku/yugyokisoku_d/fil/kitagata_r70508kaisei.pdf";
+const FUKUI_PREF_RULES = "https://info.pref.fukui.lg.jp/suisan/rlmn/umi/kenri/naisuikisoku.pdf";
 const SHUMARINAI = "https://www.shumarinai.jp/lakeshumarinai/fisherycooperative/";
 const IWATE_ORDERS = "https://www.pref.iwate.jp/sangyoukoyou/suisan/kikan/naisuimen/1008620.html";
 const HOKKAIDO_RULES = "https://www.pref.hokkaido.lg.jp/fs/6/0/9/2/1/7/9/_/20220408_tyouseikisoku_1.pdf";
@@ -112,6 +113,19 @@ export const RIVERS_TOHOKU_N_OVERRIDES: Record<string, SpotBanOverride> = {
     },
     description:
       "金沢市の中心部を流れる犀川です。犀川大橋の上流98mから新橋までは、金沢漁協の遊漁規則で1年中、釣り禁止です。片町のあたりは、この区間に入るとみられます。釣りをするなら、禁止区間の外で、金沢漁協の遊漁券（年券だけ）を買ってください。伏見川の合流点の近くなど、ほかにも禁止の区間があります。増水時は川に近づかないでください。",
+    limitedAccess: true,
+  },
+  // 本文が「鳴鹿堰堤下流」をアユの好場所としてすすめていて、堰のすぐ下が禁止区域に入る
+  "kuzuryugawa-middle": {
+    fishingBan: {
+      scope: "partial",
+      reason:
+        "福井県の漁業調整規則は、九頭竜川の鳴鹿大堰の管理橋の下流およそ200m（左岸177m、右岸234m）から鳴鹿橋までを、1年中、すべての魚の採捕禁止にしています。市荒川発電所の放水口から下流400mも禁止です。",
+      sourceUrls: [FUKUI_PREF_RULES],
+      confirmedAt: CONFIRMED,
+    },
+    description:
+      "福井県永平寺町・福井市を流れる九頭竜川の中流域です。鳴鹿大堰の管理橋の下流およそ200mから鳴鹿橋までは、1年中、釣り禁止です。市荒川発電所の放水口から下流400mも禁止です。釣りができるのは、その外側だけです。アユの友釣りで知られ、解禁日は漁協が決めます。ヤマメとイワナは2月16日から9月30日までです。九頭竜川中部漁協の遊漁券が必要です。川幅が広く流れが強いので、増水時は川に入らないでください。",
     limitedAccess: true,
   },
   // 掲載の住所はひがし茶屋街。浅野川小橋はその近くにある

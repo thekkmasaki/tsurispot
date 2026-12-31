@@ -49,7 +49,7 @@ export const FUKUI_COOPS: InlandFisheryCoop[] = [
       { fish: "コイ・フナ", period: "2/16〜11/14（高屋橋〜北陸道の橋は1年中）", source: CHUBU_RULES },
     ],
     rules: [
-      banned("鳴鹿大堰の管理橋〜鳴鹿橋、市荒川発電所の放水口の下流400m"),
+      banned("鳴鹿大堰の管理橋の下流およそ200m〜鳴鹿橋、市荒川発電所の放水口の下流400m"),
       { text: "アユのルアー釣りとリールは使えない（高屋橋〜北陸道の橋を除く）", source: CHUBU_RULES },
       { text: "布施田橋から上流の本流では、ヤマメ・イワナのエサ釣りは禁止", source: CHUBU_RULES },
       SIZE,
@@ -118,7 +118,7 @@ export const FUKUI_COOPS: InlandFisheryCoop[] = [
     shortName: "奥越漁協",
     prefecture: "福井県",
     officialUrl: LIST,
-    jurisdiction: { text: "大野市下打波と下山の境から上流の九頭竜川と、その支流（九頭竜ダムの近くや、石徹白川の一部などを除く）。", source: PLAN },
+    jurisdiction: { text: "大野市下打波と下山の境から上流の九頭竜川と、その支流（九頭竜ダムから下流の一部の区間や、石徹白川の一部などを除く）。", source: PLAN },
     fees: [
       { label: "イワナ・ヤマメ 日券", price: "1,000円", note: "現場で払うと1,000円加算", source: OKUETSU_RULES },
       { label: "アユ 日券", price: "1,500円", source: OKUETSU_RULES },
@@ -259,7 +259,7 @@ export const FUKUI_COOPS: InlandFisheryCoop[] = [
 ];
 
 const CHUBU_EVIDENCE = { text: "永平寺町の九頭竜川は、河口〜市荒川発電所の放水路を管轄する九頭竜川中部漁協の区域（内共第1号）", source: CHUBU_RULES };
-const NARUKA = "鳴鹿大堰の管理橋から鳴鹿橋までは、1年中、釣り禁止です。";
+const NARUKA = "鳴鹿大堰の管理橋の下流およそ200mから鳴鹿橋までは、1年中、釣り禁止です。";
 const HINO_EVIDENCE = { text: "九頭竜川の合流点から上流の日野川は、日野川漁協の区域（内共第3号）", source: PLAN };
 const ASUWA_EVIDENCE = { text: "日野川の合流点から上流の足羽川は、足羽川漁協の区域（内共第5号）", source: PLAN };
 const SUIGETSU: InlandFisherySpotLink = { coopId: "umiyama", evidence: { text: "水月湖と菅湖は海山漁協の区域（内共第20号）", source: PLAN }, note: "となりの三方湖は鳥浜漁協、久々子湖は南西郷漁協と美浜町漁協の区域です。" };
@@ -270,7 +270,7 @@ export const FUKUI_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   "kuzuryugawa-katsuyama-a11": { coopId: "katsuyamashi", evidence: { text: "勝山市の九頭竜川は勝山市漁協の区域（内共第1号）", source: KATSUYAMA_RULES } },
   "kuzuryugawa-middle": { coopId: "kuzuryugawa-chubu", evidence: CHUBU_EVIDENCE, note: NARUKA },
   "fukui-kuzuryugawa-eiheiji-a13": { coopId: "kuzuryugawa-chubu", evidence: CHUBU_EVIDENCE, note: NARUKA },
-  "fukui-kuzuryuko-lake": { coopId: "okuetsu", evidence: { text: "下打波と下山の境から上流の九頭竜川は、旧和泉村の区間も奥越漁協の区域（内共第2号）", source: PLAN }, note: "九頭竜ダムの近くは、漁業権の区域から外れています。" },
+  "fukui-kuzuryuko-lake": { coopId: "okuetsu", evidence: { text: "下打波と下山の境から上流の九頭竜川は、旧和泉村の区間も奥越漁協の区域（内共第2号）", source: PLAN }, note: "九頭竜ダムから下流の一部の区間は、漁業権の区域から外れています。" },
   "asuwa-river": { coopId: "asuwagawa", evidence: ASUWA_EVIDENCE },
   "asuwa-gawa-fukui-sakae-a12": { coopId: "asuwagawa", evidence: ASUWA_EVIDENCE },
   "hinogawa-fukui": { coopId: "hinogawa-fukui", evidence: HINO_EVIDENCE },

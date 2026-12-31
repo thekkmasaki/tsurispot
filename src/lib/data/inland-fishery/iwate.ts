@@ -132,7 +132,7 @@ export const IWATE_COOPS: InlandFisheryCoop[] = [
       { fish: "ウグイ・コイ", period: ALL_YEAR, source: SATETSU_RULES },
     ],
     rules: [
-      { text: "大東町摺沢の小沼発電所の取水えん堤の上流100m〜下流100mは、1年中、釣り禁止", source: SATETSU_RULES },
+      { text: "大東町摺沢の小沼発電所の取水えん堤の上流100m〜下流100mは、1年中、釣り禁止（9/10〜10/10のアユの友釣りなどを除く）", source: SATETSU_RULES },
       { text: "北上川の合流点〜川崎町の砂鉄橋は、県の規則で釣り禁止", source: PREF_RULES },
       { text: "まき餌は使えない", source: SATETSU_RULES },
       { text: "中学生以下は無料。75歳以上は半額", source: SATETSU_RULES },
@@ -237,7 +237,11 @@ export const IWATE_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
     evidence: HEI_EVIDENCE,
     note: "川井の発電用の取水えん堤の上流100m〜下流100mは、1年中、釣り禁止です。",
   },
-  "kesengawa-keiryu": { coopId: "kesengawa", evidence: { text: "気仙川の本流と支流は気仙川漁協の区域（内共第15号）", source: KESEN_RULES } },
+  "kesengawa-keiryu": {
+    coopId: "kesengawa",
+    evidence: { text: "気仙川の本流と支流は気仙川漁協の区域（内共第15号）", source: KESEN_RULES },
+    note: "横田町の金成橋の上流50mから下流100mまでは、1年中、釣り禁止です。",
+  },
   "kesengawa-river-a11": {
     coopId: "kesengawa",
     evidence: { text: "気仙川の本流と支流は気仙川漁協の区域（内共第15号）", source: KESEN_RULES },

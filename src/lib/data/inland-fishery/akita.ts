@@ -16,7 +16,7 @@ const GUIDE = "https://www.pref.akita.lg.jp/uploads/public/archive_0000066119_00
 const OMONO_RULES = `${RULE}%E5%86%85%E5%85%B1%E7%AC%AC%EF%BC%94%E5%8F%B7%E9%81%8A%E6%BC%81%E8%A6%8F%E5%89%87.pdf`;
 const KAKUNODATE_RULES = `${RULE}%E2%91%A9%E8%A7%92%E9%A4%A8%E3%80%80%E9%81%8A%E6%BC%81%E8%A6%8F%E5%89%87.pdf`;
 const ANI_RULES = `${RULE}%E2%91%B2%E2%91%B3%E9%98%BF%E4%BB%81%E5%B7%9D%E3%80%80%E9%81%8A%E6%BC%81%E8%A6%8F%E5%89%87.pdf`;
-const KOYOSHI_RULES = `${RULE}%E3%89%93%E5%AD%90%E5%90%89%E5%B7%9D%E6%B0%B4%E7%B3%BB%E3%80%80%E9%81%8A%E6%BC%81%E8%A6%8F%E5%89%87.pdf`;
+const KOYOSHI_RULES = `${RULE}23%E5%8F%B7%E9%81%8A%E6%BC%81%E8%A6%8F%E5%89%87.pdf`;
 const YONESHIRO_MASU_RULES = `${RULE}%E5%86%85%E5%85%B1%E7%AC%AC22%E5%8F%B7%E9%81%8A%E6%BC%81%E8%A6%8F%E5%89%87.pdf`;
 const HACHIROKO_MINUTES = "https://www.pref.akita.lg.jp/uploads/public/archive_0000058258_00/21-05gijiroku-nai_.pdf";
 
@@ -101,6 +101,7 @@ export const AKITA_COOPS: InlandFisheryCoop[] = [
     ],
     rules: [
       { text: "森吉山ダムの中の指定場所や、杉沢発電所の取水口の上下50mなど、1年中、釣り禁止の区域あり", source: ANI_RULES },
+      { text: "アユのルアー釣りは禁止", source: ANI_RULES },
       { text: "小・中学生は無料。高校生は半額", source: ANI_RULES },
     ],
     seasonYear: "2026",
@@ -141,6 +142,7 @@ export const AKITA_COOPS: InlandFisheryCoop[] = [
     seasons: [{ fish: "サクラマス", period: "4/1〜7/31", source: YONESHIRO_MASU_RULES }],
     rules: [
       { text: "1人が1シーズンにとれるのは10尾まで。15cm以下はとれない", source: YONESHIRO_MASU_RULES },
+      { text: "常盤川の本流と支流のほか、それぞれの漁協の決めた区間は、1年中、サクラマス釣り禁止", source: YONESHIRO_MASU_RULES },
       { text: "船を使ったサクラマス釣りは禁止", source: GUIDE },
       { text: "河口から半径1,000m以内の海は、3/1〜5/31にサクラマスをとってはいけない（県の規則）", source: GUIDE },
     ],
@@ -168,7 +170,7 @@ export const AKITA_COOPS: InlandFisheryCoop[] = [
       { fish: "コイ・フナ・ウグイ", period: ALL_YEAR, source: KOYOSHI_RULES },
     ],
     rules: [
-      { text: "滝沢頭首工から矢島町の小坂戸の標木までは、県の規則で1年中、釣り禁止", source: GUIDE },
+      { text: "滝沢頭首工から矢島町の標木までは、1年中、釣り禁止", source: KOYOSHI_RULES },
       { text: "鮎川の産卵場（標木の上流300m〜下流1,500m）は、9/1〜10/31が釣り禁止", source: KOYOSHI_RULES },
       { text: "全長制限: イワナ・ヤマメ・サクラマス・コイ15cm（以下は採捕禁止）", source: KOYOSHI_RULES },
       { text: "小・中学生は無料。高校生は半額", source: KOYOSHI_RULES },
@@ -216,7 +218,7 @@ export const AKITA_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   "yurihonjo-koyoshi-mid-a13": {
     coopId: "koyoshigawa",
     evidence: { text: "子吉川の本流は、上流から河口まで子吉川水系漁協の区域（内共第23号）", source: PLAN },
-    note: "滝沢頭首工から矢島町の小坂戸の標木までは、1年中、釣り禁止です。",
+    note: "滝沢頭首工から矢島町の標木までは、1年中、釣り禁止です。",
   },
   "hachirogata-zansontou6": HACHIROKO,
   "hachirogata-choseiike-e8": HACHIROKO,

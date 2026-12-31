@@ -233,11 +233,11 @@ export const freshwaterSpotsAdd4: FishingSpot[] = [
   },
   {
     id: "fw-548", name: "有峰湖", slug: "toyama-arimine-lake",
-    description: "富山県富山市の有峰林道内にあるダム湖。標高1090mに位置し、北アルプス薬師岳を望む絶景の中で釣りが楽しめる。イワナやニジマスが生息し、特に秋の紅葉期は湖面と山のコントラストが美しい。林道通行は有料で冬季閉鎖。",
+    description: "富山県富山市の有峰林道内にあるダム湖。標高1090mに位置し、北アルプス薬師岳を望む。イワナやニジマスが生息する。ボートなどで湖に出ることは禁止されている。秋の紅葉期は湖面と山のコントラストが美しい。林道通行は有料で冬季閉鎖。",
     latitude: 36.4722, longitude: 137.3953, address: "富山県富山市有峰",
     accessInfo: "北陸自動車道立山ICから有峰林道経由約90分（有峰林道通行料2,000円）。",
     region: lr("r5211"), spotType: "river", difficulty: "intermediate",
-    isFree: false, feeDetail: "遊漁券 大人1,000円（日券）",
+    isFree: true, feeDetail: "漁協の遊漁券はいりません",
     hasParking: true, parkingDetail: "有峰湖畔駐車場（無料）",
     hasToilet: true, hasConvenienceStore: false, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: [],
