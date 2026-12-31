@@ -94,7 +94,7 @@ export const freshwaterSpotsLowland: FishingSpot[] = [
   },
   {
     id: "fw-327", name: "多摩川中流（調布〜二子玉川）", slug: "tamagawa-middle-unagi",
-    description: "都心からアクセス抜群の多摩川中流域。調布から二子玉川にかけてはウナギの生息密度が高く、護岸のテトラや水門周辺が好ポイント。5月〜10月の夜のぶっ込み釣りが基本で、梅雨〜晩夏には60cmオーバーの大物実績もある。4月〜10月は同じ仕掛けでナマズ、3月〜11月は吸い込み釣りのコイも狙え、5月〜9月の日中はテナガエビのミャク釣りが家族連れに人気。ガス橋から下流は遊漁券不要で手軽に楽しめる。河川敷駐車場（一部有料）や近隣コインパーキングがあり、トイレ・コンビニも近く設備面も安心。東急田園都市線二子玉川駅から徒歩約10分。夜釣りはヘッドライト必携で足元に注意。",
+    description: "都心からアクセス抜群の多摩川中流域。調布から二子玉川にかけてはウナギの生息密度が高く、護岸のテトラや水門周辺が好ポイント。漁協の規則で日没から日の出までは釣り禁止なので、5月〜10月のウナギ、4月〜10月のナマズは、日没前の夕方までに楽しむ。3月〜11月は吸い込み釣りのコイも狙え、5月〜9月の日中はテナガエビのミャク釣りが家族連れに人気。ガス橋から下流は遊漁券不要で手軽に楽しめる。河川敷駐車場（一部有料）や近隣コインパーキングがあり、トイレ・コンビニも近く設備面も安心。東急田園都市線二子玉川駅から徒歩約10分。",
     latitude: 35.6142, longitude: 139.6283, address: "〒158-0091 東京都世田谷区中町4丁目20-13",
     accessInfo: "東急田園都市線二子玉川駅から徒歩約10分。多摩川沿いの河川敷。",
     region: lr("r2301"), spotType: "river", difficulty: "beginner",
@@ -113,9 +113,9 @@ export const freshwaterSpotsLowland: FishingSpot[] = [
     bestTimes: [{ label: "夜釣り", timeRange: "19:00〜24:00", rating: "best" }, { label: "夕マヅメ", timeRange: "17:00〜19:00", rating: "good" }],
     tackleRecommendations: [],
     tideAdvice: tideFresh,
-    mazumeInfo: { springSunrise: "05:10", springSunset: "18:10", summerSunrise: "04:30", summerSunset: "19:00", autumnSunrise: "05:25", autumnSunset: "17:10", winterSunrise: "06:45", winterSunset: "16:30", tip: "雨後の濁りが入ったタイミングはウナギの活性が上がる。夏場のムシムシした夜が狙い目。" },
+    mazumeInfo: { springSunrise: "05:10", springSunset: "18:10", summerSunrise: "04:30", summerSunset: "19:00", autumnSunrise: "05:25", autumnSunset: "17:10", winterSunrise: "06:45", winterSunset: "16:30", tip: "雨後の濁りが入ったタイミングはウナギの活性が上がる。日没から日の出までは釣り禁止。" },
     gearGuides: [{ targetFish: "ウナギ", method: "ぶっ込み釣り", difficulty: "beginner", rod: "投げ竿 2.4〜3m", reel: "スピニングリール 3000番", line: "ナイロン4号", hook: "ウナギ針13号", otherItems: ["中通しオモリ8〜12号", "ドバミミズ", "ケミホタル", "バケツ"], tip: "テトラ際や護岸のえぐれに仕掛けを落とす。竿は2〜3本出して待つスタイルが基本。" }],
-    safetyLevel: "safe", safetyNotes: ["夜釣りのためヘッドライト必須", "河川敷は暗いので足元注意"],
+    safetyLevel: "safe", safetyNotes: ["日没までに片づけを終える"],
     youtubeLinks: [{ label: "多摩川ウナギ釣り", searchQuery: "多摩川 ウナギ釣り ぶっ込み 夜 二子玉川", description: "多摩川中流域でのウナギ夜釣り動画" }],
   },
   {
@@ -165,7 +165,7 @@ export const freshwaterSpotsLowland: FishingSpot[] = [
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:10", springSunset: "18:10", summerSunrise: "04:30", summerSunset: "19:00", autumnSunrise: "05:25", autumnSunset: "17:10", winterSunrise: "06:45", winterSunset: "16:30", tip: "柳原水門周辺は潮の影響を受けやすく、上げ潮時がチャンス。" },
     gearGuides: [{ targetFish: "ウナギ", method: "ぶっ込み釣り", difficulty: "beginner", rod: "投げ竿 2.7m", reel: "スピニングリール 3000番", line: "ナイロン4号", hook: "ウナギ針13号", otherItems: ["中通しオモリ10号", "青イソメまたはドバミミズ", "ケミホタル", "竿立て"], tip: "橋脚の影や水門周辺に仕掛けを投入。ゴロタ石周りも狙い目。" }],
-    safetyLevel: "safe", safetyNotes: ["夜間のヘッドライト必須", "河川敷は暗いので複数人での釣行推奨"],
+    safetyLevel: "safe", safetyNotes: ["日没までに片づけを終える"],
     youtubeLinks: [{ label: "江戸川ウナギ釣り", searchQuery: "江戸川 ウナギ 夜釣り ぶっ込み 柴又", description: "江戸川でのウナギ釣り実釣動画" }],
   },
   {

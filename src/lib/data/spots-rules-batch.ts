@@ -1632,8 +1632,7 @@ export const spotRulesBatch: Record<string, SpotRules> = {
     castingAllowed: true,
     lureAllowed: true,
     chumAllowed: true,
-    nightFishing: true,
-    fishingLicenseRequired: false,
+    fishingLicenseRequired: true,
     otherRules: ["増水時は危険なため釣行中止"],
   },
   "binnuma-gawa": {
@@ -2160,9 +2159,8 @@ export const spotRulesBatch: Record<string, SpotRules> = {
     castingAllowed: true,
     lureAllowed: true,
     chumAllowed: true,
-    nightFishing: true,
-    fishingLicenseRequired: false,
-    otherRules: ["下流域は遊漁券不要"],
+    nightFishing: false,
+    fishingLicenseRequired: true,
   },
   "ojikagawa": {
     castingAllowed: true,

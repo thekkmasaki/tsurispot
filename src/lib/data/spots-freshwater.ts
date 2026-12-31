@@ -1207,7 +1207,7 @@ export const freshwaterSpots: FishingSpot[] = [
     tackleRecommendations: [],
     tideAdvice: tideFresh,
     mazumeInfo: { springSunrise: "05:20", springSunset: "18:10", summerSunrise: "04:30", summerSunset: "19:00", autumnSunrise: "05:30", autumnSunset: "17:10", winterSunrise: "06:45", winterSunset: "16:30", tip: "都心から電車で行ける淡水フィールド。" },
-    gearGuides: [{ targetFish: "ナマズ", method: "トップウォーター", difficulty: "intermediate", rod: "ナマズロッド 6.6ft MH", reel: "ベイトリール", line: "PE4号", hook: "フロッグ・ジッターバグ", otherItems: ["ヘッドライト", "フィッシュグリップ"], tip: "夜のトップウォーターゲーム。バフッというバイトが最高。" }],
+    gearGuides: [{ targetFish: "ナマズ", method: "トップウォーター", difficulty: "intermediate", rod: "ナマズロッド 6.6ft MH", reel: "ベイトリール", line: "PE4号", hook: "フロッグ・ジッターバグ", otherItems: ["ヘッドライト", "フィッシュグリップ"], tip: "日没から日の出までは釣り禁止。日没前の夕方が時合い。" }],
     safetyLevel: "safe", safetyNotes: ["河川敷は整備されている", "増水時は近づかない"],
     youtubeLinks: [{ label: "多摩川 ナマズ釣り", searchQuery: "多摩川 ナマズ釣り トップウォーター", description: "多摩川でのナマズ釣り動画" }],
   },

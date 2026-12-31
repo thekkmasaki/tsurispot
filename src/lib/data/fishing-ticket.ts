@@ -83,7 +83,10 @@ function ticketFeeDetail(spot: FishingSpot, status: FishingTicketStatus): string
   // 規則で確かめた漁協の料金があるときはそちらを出す（漁協の料金を年つきで書き直した文は残す）
   if (fishery?.kind === "coop" && !spot.feeDetail?.startsWith(`${fishery.coop.shortName}の遊漁券`)) {
     const { shortName, seasonYear } = fishery.coop;
-    return `${shortName}の遊漁券が必要です。${seasonYear}年の日券: ${dayTickets(fishery.coop)}`;
+    const tickets = dayTickets(fishery.coop);
+    return tickets
+      ? `${shortName}の遊漁券が必要です。${seasonYear}年の日券: ${tickets}`
+      : `${shortName}の遊漁券が必要です。料金は公式の案内で確認してください`;
   }
   if (spot.feeDetail) return spot.feeDetail;
   const coop = CONFIRMED_LAKES[spot.slug];
