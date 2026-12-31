@@ -37,11 +37,12 @@ test("wind", async ({ page, request }) => {
       await page.locator("#wind-prefecture").selectOption(p);
       await page.getByRole("group", { name: "日にち" }).waitFor({ timeout: 60_000 }).catch(() => {});
       await page.waitForTimeout(1500);
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: `shots/${p}-${name}.png`, fullPage: true });
       const chips = page.getByRole("group", { name: "日にち" }).getByRole("button");
-      if ((await chips.count()) > 1) {
-        await chips.nth(1).click();
-        await page.screenshot({ path: `shots/${p}-day2-${name}.png`, fullPage: true });
+      if ((await chips.count()) > 2) {
+        await chips.nth(2).click(); await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
+        await page.screenshot({ path: `shots/${p}-day3-${name}.png`, fullPage: true });
       }
       if (p === "shizuoka") {
         await page.getByText("風向きを自分で選ぶ").click();
