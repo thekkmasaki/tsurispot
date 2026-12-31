@@ -7,7 +7,7 @@ import type { InlandFisheryCoop, InlandFisherySpotLink } from "./types";
  *
  * - 檜枝岐村漁協の規則は 2027-01-01 施行の新しいもの。
  * - 阿武隈川漁協は、料金表の魚種と金額の対応を確かめられなかったので、料金を書いていない。会津非出資漁協は、確かめられたアユの日券だけ書いた。
- * - 河口の5か所（真野川・新田川・請戸川・夏井川・鮫川）は、川の中が県の規則で1年中採捕禁止。遊漁券を買っても釣れないので、
+ * - 河口の5か所（真野川・新田川・請戸川・夏井川・鮫川。夏井川は全面禁止なので、ここには結びつけない）は、川の中が県の規則で1年中採捕禁止。遊漁券を買っても釣れないので、
  *   漁協に結びつけず outside で理由を書く。
  */
 
@@ -282,7 +282,6 @@ const HINOEMATAGAWA = link("hinoemata", "檜枝岐村の檜枝岐川は檜枝岐
 
 /** 川の中が1年中採捕禁止の河口。海で釣れる時期だけを書く */
 const closedMouth = (text: string) => outside(`${text}川の中では、遊漁券があっても釣りはできません。海は、内水面の漁業権の区域の外です。`, PREF_RULE);
-const NATSUI_MOUTH = closedMouth("夏井川は、磐城舞子橋から下流が、1年中、採捕禁止です。");
 
 export const FUKUSHIMA_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   "hibarako-tsuri6": HIBARAKO,
@@ -311,9 +310,6 @@ export const FUKUSHIMA_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
     "籠場の滝から愛谷堰までの夏井川と支流では、放射性物質の検査の結果により、県がイワナの採捕の自粛を求めています（2026年11月13日現在。小玉ダムより上流は除く）。イワナをねらわず、釣る前に県の最新の一覧を確かめてください。",
   ),
   "nanko-tsuri6": outside("南湖は、阿武隈川漁協の漁業権の区域から除かれています。公園の決まりは、現地の看板で確かめてください。", PLAN),
-  "natsuigawa-kakou-e8": NATSUI_MOUTH,
-  "iwaki-natsuigawa-left-a12": NATSUI_MOUTH,
-  "iwaki-natsuigawa-right-a13": NATSUI_MOUTH,
   "nittakawa-kakou-e8": closedMouth("新田川は、鮭川橋から下流が、1年中、採捕禁止です。"),
   "manogawa-river-a11": closedMouth("真野川は、真島橋から下流が、1年中、採捕禁止です。"),
   "namie-ukedo-river-a11": closedMouth("請戸川は、請戸橋から下流が、1年中、採捕禁止です。"),
