@@ -1678,11 +1678,11 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "tenjingawa-kakou": {
     fishingBan: {
       scope: "partial",
-      reason: "鳥取県漁業調整規則により、天神川の河口付近では毎年3月1日から5月31日まで、アユなどの遡上を守るため魚などを採ることが禁止されています。海側は、河口の両岸からそれぞれ100メートル、沖へ80メートルまでが対象です。",
-      sourceUrls: ["https://www.pref.tottori.lg.jp/305750.htm", "https://www.pref.tottori.lg.jp/305500.htm"],
-      confirmedAt: CONFIRMED,
+      reason: "鳥取県漁業調整規則により、天神川の河口付近では毎年3月1日から5月31日まで、魚などを採ることが禁止されています。海側は、河口の両岸からそれぞれ100メートル、沖へ80メートルまでが対象です。天神川漁協の規則では、郡山えん堤（倉吉市）から下流の川も、11月1日から翌年1月31日まで、アユ・コイ・マス類など漁協の対象の魚の釣りが禁止です。",
+      sourceUrls: ["https://www.pref.tottori.lg.jp/305750.htm", "https://www.pref.tottori.lg.jp/305500.htm", "https://www.pref.tottori.lg.jp/secure/1333357/tenjinyuugyoR90101.pdf"],
+      confirmedAt: "2027-01-01",
     },
-    notice: "※毎年3月1日から5月31日までは、天神川の河口付近（海側は両岸から100メートル、沖へ80メートルまで）で、釣りを含めて魚などを採ることが禁止されています。川側の範囲は鳥取県の区域図で確かめてください。",
+    notice: "※天神川の河口付近（海側は両岸から100メートル、沖へ80メートルまで）は、毎年3月1日から5月31日まで、すべての魚の釣りが禁止です。郡山えん堤から下流の川は、11月から1月まで、アユやコイ、マス類の釣りも禁止です。川側の範囲は鳥取県の区域図で確かめてください。",
   },
 
   // 鹿児島県

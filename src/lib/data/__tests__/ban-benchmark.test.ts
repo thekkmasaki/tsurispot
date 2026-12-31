@@ -24,7 +24,7 @@ describe("釣り禁止の採点表", () => {
   });
 
   it("前は出ていた禁止情報が消えていない", () => {
-    const known = new Set(knownMisses);
+    const known = new Set<string>(knownMisses);
     const fresh = score.missed.filter((q) => !known.has(q.slug)).map(label);
     expect(
       fresh,

@@ -297,6 +297,8 @@ export const TOCHIGI_COOPS: InlandFisheryCoop[] = [
     name: "栃木県下都賀漁業協同組合",
     shortName: "下都賀漁協",
     prefecture: "栃木県",
+    // 遊水地の群馬県板倉町の側の掲載にも当てはまる
+    alsoPrefectures: ["群馬県"],
     officialUrl: RULES_LIST,
     jurisdiction: {
       text: "埼玉県境から三杉川の合流点までの渡良瀬川（渡良瀬遊水地を含む）と、その支流（巴波川、壬生町の桑原用水堰から下流の思川、上都賀郡境から下流の黒川、鹿沼市下永野の倉本橋から下流の永野川など）。",
