@@ -12,6 +12,7 @@ import type { PrefBanEntry } from "./types";
 // 福島県
 // 茨城県
 // 千葉県
+import { CHIBA_ENTRIES } from "./chiba";
 // 東京都
 // 神奈川県
 // 新潟県
@@ -54,6 +55,7 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 福島県
   // 茨城県
   // 千葉県
+  ...CHIBA_ENTRIES,
   // 東京都
   // 神奈川県
   // 新潟県
