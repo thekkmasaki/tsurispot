@@ -336,7 +336,9 @@ describe("需要判定ルール（A topFish / B prefecture-info / C 海水人気
     // 総称: 青物 → 青物ルアーの代表種
     expect(resolveFishSlugsByName("青物")).toEqual(expect.arrayContaining(["buri", "inada"]));
     // 魚種データに無い種は空（誤って別の魚に倒さない）
-    expect(resolveFishSlugsByName("サケ")).toEqual([]);
+    expect(resolveFishSlugsByName("サンマ")).toEqual([]);
+    // 2026-12 に登録したサケは解決される
+    expect(resolveFishSlugsByName("サケ")).toEqual(["sake"]);
     expect(resolveFishSlugsByName("")).toEqual([]);
     // 実データ: prefecture-info の popularFish に別名・総称で書かれた魚が、その県で
     // "pref-info-alias" として需要判定に乗っている（alias 対応が機能している）
