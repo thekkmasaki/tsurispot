@@ -30,6 +30,7 @@ import { applyPrefTop20Fixes } from "./spot-pref-top20-fixes";
 import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
 import { spotRuleSourceFixes } from "./spot-rule-source-fixes";
+import { RULE_SOURCES_CONFIRMED_AT, spotRuleSources } from "./spot-rule-sources";
 import { spotLocationFixes } from "./spot-location-fixes";
 import { spotPlaceTextFixes } from "./spot-place-text-fixes";
 import { spotClosures } from "./spot-closures";
@@ -509,12 +510,24 @@ function applyRuleSourceFixes(spots: FishingSpot[]): FishingSpot[] {
   });
 }
 
+/** 釣り方の禁止に公式の出典を付け、公式と食い違っていた印を直す（spot-rule-sources.ts） */
+function applyRuleSources(spots: FishingSpot[]): FishingSpot[] {
+  return spots.map((spot) => {
+    const src = spotRuleSources[spot.slug];
+    if (!src || !spot.rules) return spot;
+    const restriction = src.label && src.sourceUrls
+      ? { label: src.label, detail: src.detail, sourceUrls: src.sourceUrls, confirmedAt: RULE_SOURCES_CONFIRMED_AT }
+      : undefined;
+    return { ...spot, rules: { ...spot.rules, ...src.rules, ...(restriction ? { restriction } : {}) } };
+  });
+}
+
 /**
  * 県のまき餌規制・遊漁券と食い違う案内を直してから、本文を補う。
  * 本文は「釣れる魚」の釣り方から組み立てるので、必ず釣り方を直した後に通す。
  */
 function enrichWithRuleFixes(spots: FishingSpot[]): FishingSpot[] {
-  return enrichDescriptions(applyFishingTickets(applyNightBan(applyPrefectureChumBan(spots))));
+  return enrichDescriptions(applyFishingTickets(applyNightBan(applyPrefectureChumBan(applyRuleSources(spots)))));
 }
 
 /**

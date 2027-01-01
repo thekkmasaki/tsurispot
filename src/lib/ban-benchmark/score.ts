@@ -23,8 +23,8 @@ export interface BanQuestion {
   quote: string;
   sourceDate: string | null;
   checkedAt: string;
-  /** agreed=答えを伏せた2人目も同じ判定 / adjudicated=割れたので理由を付けて決めた / second-read=2人目が答えを見て確認 */
-  review: "agreed" | "adjudicated" | "second-read";
+  /** agreed=答えを伏せた2人目も同じ判定 / adjudicated=割れたので理由を付けて決めた / second-read=2人目が答えを見て確認 / single=1人だけ */
+  review: "agreed" | "adjudicated" | "second-read" | "single";
   note?: string;
 }
 

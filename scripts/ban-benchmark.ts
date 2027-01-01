@@ -10,7 +10,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { banQuestions, predictLive, resolveBenchmarkSpot } from "../src/lib/ban-benchmark/live";
+import { banQuestions, banQuestions2701, predictLive, resolveBenchmarkSpot } from "../src/lib/ban-benchmark/live";
 import { formatBanScore, scoreBanBenchmark, type BanPrediction } from "../src/lib/ban-benchmark/score";
 import banAudit from "./sns/ranking-reel/ban-audit.json";
 
@@ -52,6 +52,10 @@ if (mode === "--questions") {
 } else {
   const s = scoreBanBenchmark(banQuestions, predictLive);
   console.log(formatBanScore("サイトのデータ（check_fishing_rules も同じデータ）", banQuestions, s));
+  const s2 = scoreBanBenchmark(banQuestions2701, predictLive);
+  console.log(`\n${formatBanScore("サイトのデータ（2027年1月の99問）", banQuestions2701, s2)}`);
+  for (const q of [...s.missed, ...s2.missed]) console.log(`見逃し: ${q.slug} ${q.pref} ${q.name} ${q.sourceUrl}`);
+  for (const q of [...s.falseBan, ...s2.falseBan]) console.log(`誤禁止: ${q.slug} ${q.pref} ${q.name} ${q.sourceUrl}`);
   console.log(`\n${formatBanScore("2026年11月のAI調査（2回分を合わせた判定）", banQuestions, scoreBanBenchmark(banQuestions, novemberSurvey()))}`);
   if (mode === "--update") {
     const missed = new Set(s.missed.map((q) => q.slug));

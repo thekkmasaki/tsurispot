@@ -242,7 +242,7 @@ export const AOMORI_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   },
   "takahokonuma": notInPlan("鷹架沼"),
   "rokkasho-obuchinuma-lake-a13": notInPlan("尾駮沼"),
-  "tsuruta-fujimiko-lake-a12": notInPlan("津軽富士見湖（廻堰大溜池）"),
+  // 津軽富士見湖（tsuruta-fujimiko-lake-a12）は計画の一覧に無いが、鶴田町が遊漁券が必要と案内しているので「いらない」側に入れない（spot-ban-pref/lakes.ts）
   "noheji-makado-river-a12": notInPlan("馬門川"),
   "aomori-tsutsumigawa-kakou6": TSUTSUMIGAWA,
   "aomori-tsutsumigawa-river-a12": TSUTSUMIGAWA,

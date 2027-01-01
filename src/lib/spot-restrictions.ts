@@ -16,9 +16,9 @@ export interface SpotRestrictionSummary {
   label: string;
   /** 補足（禁止理由・区域の説明） */
   detail?: string;
-  /** 出典（fishingBan の一次情報URLのみ。rules には出典フィールドが無い） */
+  /** 出典。rules の禁止は、公式で確かめたもの（rules.restriction）だけに付く */
   sourceUrls: string[];
-  /** 確認日 YYYY-MM-DD（fishingBan のみ） */
+  /** 確認日 YYYY-MM-DD */
   confirmedAt?: string;
 }
 
@@ -77,14 +77,19 @@ export function getSpotRestrictionSummary(
       confirmedAt: limit.confirmedAt,
     };
   }
+  const sourced = spot.rules?.restriction;
   const areas = spot.rules?.restrictedAreas?.filter((a) => a.trim().length > 0) ?? [];
   if (areas.length > 0) {
     return {
       level: "area",
       label: "釣り禁止・立入禁止の区域あり",
-      detail: areas.join("／"),
-      sourceUrls: [],
+      detail: [areas.join("／"), sourced?.detail].filter(Boolean).join("。"),
+      sourceUrls: sourced?.sourceUrls ?? [],
+      confirmedAt: sourced?.confirmedAt,
     };
+  }
+  if (sourced) {
+    return { level: "method", label: sourced.label, detail: sourced.detail, sourceUrls: sourced.sourceUrls, confirmedAt: sourced.confirmedAt };
   }
   const forbidden = getForbiddenRuleLabels(spot);
   if (forbidden.length > 0) {

@@ -547,7 +547,6 @@ export const YAMANASHI_SPOT_LINKS: Record<string, InlandFisherySpotLink> = {
   "hokuto-obukawa-a13": link("kyohoku", "大武川は釜無川の支流で、峡北漁協の区域（山梨県内共第1号）"),
   "sutamagawa6": link("kyohoku", "須玉川は塩川の支流で、峡北漁協の区域（山梨県内共第1号）", "塩川ダムの貯水池では、アマゴ・イワナ・ニジマス釣りが1年中禁止です。"),
   "shiokawa-kai6": link("kyohoku", "塩川は釜無川の支流で、峡北漁協の区域（山梨県内共第1号）"),
-  "daimon-dam6": outside(`大門ダムの湖（清里湖）は、峡北漁協の漁業権の区域から除かれています。${DAM_ASK}`),
   "kai-shosenkyo-arakawa-a11": CHUO_ARAKAWA,
   "kai-mitake-shosenkyo-arakawa-a12": CHUO_ARAKAWA,
   "kofu-arakawa-shosenkyo-a13": CHUO_ARAKAWA,
