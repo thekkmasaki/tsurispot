@@ -33,11 +33,21 @@ async function run(name, path, marks = [], grep = []) {
   } catch (e) { log.push(name + " 失敗 " + String(e).slice(0, 300)); }
   log.push(name + " エラー=" + (errs.join(" | ") || "なし")); await p.close();
 }
-const S = ["出典", "は釣り禁止ですか"];
-await run("01-hijiriko", "/spots/hijiriko-nagano", ["基本データ"]);
-await run("02-marunuma", "/spots/marunuma-tsuri6", ["基本データ", "環湖荘の釣り場"]);
-await run("03-niidagawa", "/spots/hachinohe-niidagawa-kakou", ["基本データ", "新井田川漁業協同組合"]);
-await run("04-omono", "/spots/akita-omonogawa-left-a12", ["基本データ", "岩見川漁業協同組合"]);
-await run("05-tenjin", "/spots/tenjingawa-kakou", ["基本データ", "天神川漁業協同組合"]);
-await run("06-control", "/spots/kisarazu-kou", []);
+const J = [
+["01-daimon","/spots/daimon-dam6",["基本データ","釣り禁止ですか"]],
+["02-umino","/spots/umi-no-koen",["基本データ","ルール"]],
+["03-wakasu","/spots/wakasu-seaside-park",["基本データ","足元のエサ釣り"]],
+["04-ashinoko","/spots/ashinoko-lake",["基本データ"]],
+["05-kurohae","/spots/kurohae-port",["基本データ","未確認情報"]],
+["06-fujimiko","/spots/tsuruta-fujimiko-lake-a12",["基本データ","遊漁券"]],
+["07-suwako","/spots/suwako-nagano-add5",["基本データ"]],
+["08-odaiba","/spots/odaiba-seaside-park",["基本データ","出典"]],
+["09-method","/spots/wakasa-oshima-tsuri-koen",["基本データ","観光協会"]],
+["10-asokai","/spots/amanohashidate-asokai",["基本データ"]],
+["11-kanagawa","/fishing-rules/kanagawa",["出典","出典未記載"]],
+["12-tokyo","/fishing-rules/tokyo",["お台場"]],
+["13-akatsuki","/spots/akatsuki-futo-park",["基本データ"]],
+["14-control","/spots/kisarazu-kou",[]],
+];
+for (let i = 0; i < J.length; i += 2) await Promise.all(J.slice(i, i + 2).map((j) => run(...j, ["出典未記載", "現地掲示で要確認"])));
 await browser.close(); fs.writeFileSync("tmp-shots/out/log.txt", log.join("\n"));
