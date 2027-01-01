@@ -7,21 +7,22 @@
  *
  * - 季節限定の商品は入れない（ページは作り置きで、季節をまたいで残るため）
  * - 竿・リール付きの入門セットを出す釣り方では、竿とリールを重ねて出さない
+ * - 登録のリールは2500番（ナイロン2.5号付き）、竿は1.8m、おもりは15号。
+ *   ショアジギング・遠投カゴ・穴釣りなど、大きさの合わない釣り方には入れない
  */
 import { affiliateProducts, type AffiliateProduct } from "./affiliate-products";
 
 export const METHOD_GEAR_IDS: Record<string, string[]> = {
   sabiki: ["af-beginner-set", "af-amihime", "af-rod-holder", "af-lifejacket"],
   choinage: ["af-beginner-set", "af-jet-sinker", "af-rod-stand", "af-lifejacket"],
-  "float-fishing": ["af-beginner-set", "af-harris", "af-sinker", "af-lifejacket"],
+  "float-fishing": ["af-beginner-set", "af-harris", "af-tackle-box", "af-lifejacket"],
   eging: ["af-eging-rod", "af-egi-set", "af-reel-shimano", "af-fluorocarbon-line"],
   lure: ["af-reel-shimano", "af-shimano-polarized-wellington", "af-fluorocarbon-line", "af-snap"],
-  anazuri: ["af-sinker", "af-tackle-box", "af-fishing-vest", "af-lifejacket"],
-  jigging: ["af-reel-shimano", "af-lifejacket", "af-fluorocarbon-line", "af-snap"],
+  anazuri: ["af-lifejacket", "af-fishing-vest", "af-fishing-bag-large", "af-tackle-box"],
+  jigging: ["af-shimano-polarized-wellington", "af-lifejacket", "af-fluorocarbon-line", "af-snap"],
   oyogase: ["af-rod-stand", "af-rod-holder", "af-tackle-box", "af-lifejacket"],
-  "entou-kago": ["af-rod-shimano", "af-reel-shimano", "af-amihime", "af-harris"],
-  // アジングは夜の釣りが中心なので、ライトやスマホの電源を入れる
-  ajing: ["af-fluorocarbon-line", "af-snap", "af-mobile-battery", "af-lifejacket"],
+  "entou-kago": ["af-amihime", "af-harris", "af-tackle-box", "af-lifejacket"],
+  ajing: ["af-fluorocarbon-line", "af-fishing-vest", "af-fishing-bag-large", "af-lifejacket"],
 };
 
 const productById = new Map(affiliateProducts.map((p) => [p.id, p]));

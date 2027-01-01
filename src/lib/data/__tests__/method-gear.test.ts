@@ -28,6 +28,15 @@ describe("釣り方ごとの道具", () => {
     });
   });
 
+  it("大きさの合わない竿・リール・おもりを、その釣り方に出さない", () => {
+    const ids = (slug: string) => getMethodGear(slug).map((p) => p.id);
+    ["jigging", "entou-kago"].forEach((slug) => {
+      expect(ids(slug)).not.toContain("af-reel-shimano");
+      expect(ids(slug)).not.toContain("af-rod-shimano");
+    });
+    ["float-fishing", "anazuri", "ajing"].forEach((slug) => expect(ids(slug)).not.toContain("af-sinker"));
+  });
+
   it("登録のない釣り方では何も出ない", () => {
     expect(getMethodGear("unknown")).toEqual([]);
   });
