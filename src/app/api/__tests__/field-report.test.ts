@@ -58,6 +58,15 @@ describe("field-report", () => {
     expect(revalidatePath).not.toHaveBeenCalled();
   });
 
+  it("「釣れた」と「釣れなかった」は同じ重複キーになり、1日にどちらか1回だけ数える", async () => {
+    await post({ spotSlug: "test-port", kind: "caught" });
+    await post({ spotSlug: "test-port", kind: "no_catch" });
+    await post({ spotSlug: "test-port", kind: "parking_ok" });
+    const keys = vi.mocked(dbConditionalPut).mock.calls.map((c) => c[1]);
+    expect(keys[0]).toBe(keys[1]);
+    expect(keys[2]).not.toBe(keys[0]);
+  });
+
   it("禁止の看板は運営に知らせる", async () => {
     await post({ spotSlug: "test-port", kind: "ban_sign" });
     expect(notifyModeration).toHaveBeenCalledWith(expect.stringContaining("禁止の登録なし・要確認"));
