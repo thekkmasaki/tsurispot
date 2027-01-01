@@ -33,6 +33,14 @@ jobs:
             echo "::error::push/send-index 失敗 (HTTP $CODE)"
             exit 1
           fi
+          # 80点以上の人がいない朝は sent=0 が正しい。送ろうとして全部失敗したときだけ失敗にする
+          SENT=$(echo "$BODY" | jq -r '.sent // 0')
+          FAILED=$(echo "$BODY" | jq -r '.failed // 0')
+          echo "登録者 $(echo "$BODY" | jq -r '.total // 0') 人 / 送れた数 ${SENT} / 失敗 ${FAILED}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$FAILED" -gt 0 ] && [ "$SENT" -eq 0 ]; then
+            echo "::error::${FAILED} 人に送れませんでした"
+            exit 1
+          fi
 
       - name: Discord通知（失敗時のみ）
         if: failure() && env.DISCORD_WEBHOOK_URL != ''

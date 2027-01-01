@@ -63,6 +63,7 @@ export function buildWelcomeFlex(): LineFlexReply {
         { type: "separator", margin: "lg" },
         txt("こんなことができます", { size: "xs", weight: "bold", color: C.brand, margin: "lg" }),
         sendRow("釣果", "今週の釣果", "あなたのエリアで今釣れている魚", "md"),
+        sendRow("いつもの", "いつもの釣り場", "よく行く釣り場の釣果・風・禁止"),
         sendRow("アジ", "魚の名前を送る（例：アジ）", "その魚が今釣れている場所"),
         sendRow("スポット", "近くの釣り場", "位置情報を送ると近い順に5か所"),
       ],
@@ -80,6 +81,7 @@ export function buildWelcomeText(): string {
     "都道府県名（例：神奈川）を送るか、位置情報を送ると登録できます。",
     "",
     "・「釣果」→ 今週の釣果",
+    "・「いつもの」→ よく行く釣り場の釣果・風・禁止",
     "・魚の名前（例：アジ）→ 今その魚が釣れている場所",
     "・位置情報 → 近くの釣り場",
   ].join("\n");
@@ -93,6 +95,7 @@ export function buildHelpFlex(myPrefName?: string | null): LineFlexReply {
       header("使い方", "タップすると、その言葉を送ります"),
       [
         sendRow("釣果", "釣果", "今週の釣果（マイエリア優先）", "none"),
+        sendRow("いつもの", "いつもの釣り場", "よく行く釣り場の釣果・風・禁止"),
         sendRow("アジ", "魚の名前（例：アジ）", "今その魚が釣れている場所"),
         sendRow("スポット", "スポット", "位置情報で近くの釣り場"),
         sendRow("今釣れる", "今釣れる", "今月釣れる魚"),
@@ -108,7 +111,7 @@ export function buildHelpFlex(myPrefName?: string | null): LineFlexReply {
       ],
       [primary("ツリスポを開く", lineUrl("/", "help"))],
     ),
-    quickReply: ["釣果", "アジ", "道具"],
+    quickReply: ["いつもの", "釣果", "アジ", "道具"],
     askLocation: LOCATION_LABEL,
   };
 }
@@ -118,6 +121,7 @@ export function buildHelpText(myPrefName?: string | null): string {
     "ツリスポ LINE の使い方",
     "",
     "・「釣果」→ 今週の釣果",
+    "・「いつもの」→ よく行く釣り場の釣果・風・禁止",
     "・魚の名前（例：アジ）→ 今その魚が釣れている場所",
     "・「スポット」または位置情報 → 近くの釣り場",
     "・「今釣れる」→ 今月釣れる魚",
@@ -171,4 +175,4 @@ export function buildUnknownText(text: string): string {
   const shown = text.length > 15 ? `${text.slice(0, 14)}…` : text;
   return `「${shown}」はうまく分かりませんでした🙏\n\n魚の名前（例：アジ）や、下のボタンを送ってみてください。`;
 }
-export const UNKNOWN_QUICK = ["釣果", "アジ", "スポット", "道具", "使い方"];
+export const UNKNOWN_QUICK = ["いつもの", "釣果", "アジ", "スポット", "道具", "使い方"];

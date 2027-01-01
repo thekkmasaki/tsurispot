@@ -1,0 +1,50 @@
+name: SNSランキング 承認済みの回の点検（投稿しない）
+
+# 承認したリールが、そのあとに入ったデータ（釣り禁止・休業など）のせいで作れなくなっていないかを先に試す。
+# 2027-01-01 夜のワカサギは、投稿の24分前に入った禁止の登録で載せられる釣り場が足りなくなり、投稿の時刻に初めて分かった。
+# - 本番（master）に釣り場のデータや選定の仕組みが入るたびに動く。毎日昼にも1回動く（GitHub の定時は遅れたり飛んだりする）
+# - 投稿も、承認の変更もしない。作れない回・釣り場が変わる回があれば Discord に1回だけ知らせる
+# - 結果はログの「作れない回:」「釣り場が変わる回:」の行で読める
+# - 失敗にしない: GitHub の失敗メールがリポジトリの持ち主に届くため。確認できなかったときは警告と Discord で知らせる
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'src/lib/**'
+      - 'scripts/sns/ranking-reel/**'
+      - '.github/workflows/sns-reel-approved-check.yml'
+  schedule:
+    - cron: '17 3 * * *'   # JST 12:17
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 続けて本番に入ったときは、最新だけ確かめれば足りる
+concurrency:
+  group: sns-reel-approved-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+      UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 承認済みの回を今のデータで試す
+        run: |
+          for i in 1 2; do
+            node scripts/sns/ranking-reel/plan-week.mjs check && exit 0
+            sleep 20
+          done
+          echo "::warning::承認済みのリールを点検できなかった"
+          [ -n "$DISCORD_WEBHOOK_URL" ] && curl -s -H "Content-Type: application/json" \
+            -d "{\"content\":\"⚠️ **SNSランキング** 承認済みの回を点検できませんでした\\n$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}" \
+            "$DISCORD_WEBHOOK_URL" || true

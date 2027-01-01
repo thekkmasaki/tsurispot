@@ -114,7 +114,7 @@ export function SpotBasicDataTable({ spot }: { spot: FishingSpot }) {
       label: "釣り禁止・ルール",
       value: (
         <>
-          <span className={restriction.level.startsWith("ban") ? "font-bold text-destructive" : "font-medium"}>
+          <span className={restriction.level.startsWith("ban") && !restriction.open ? "font-bold text-destructive" : "font-medium"}>
             {restriction.label}
           </span>
           {firstSource && (
