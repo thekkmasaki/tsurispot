@@ -8,6 +8,8 @@ import type { WeeklyReportSummary } from "@/lib/weekly-report-areas";
 import { MAIN_WEEKLY_AREA_SLUGS, weeklyAreaHubPath } from "@/lib/weekly-report-areas";
 import type { NearbyRecentCatch, SpotCatchSummary, SpotWeeklyCatchRow } from "@/lib/spot-catch-summary";
 import { formatCatchMonthDay } from "@/lib/spot-catch-summary";
+import type { SpotPublicCatches } from "@/lib/spot-public-catches";
+import { SpotPublicCatchList } from "@/components/spots/spot-public-catches";
 
 interface SpotRecentCatchProps {
   spotName: string;
@@ -21,6 +23,12 @@ interface SpotRecentCatchProps {
   latestCatch?: SpotCatchSummary | null;
   /** 釣果週報の表でこのスポットにリンクされた行（新しい順） */
   spotWeeklyCatches?: SpotWeeklyCatchRow[];
+  /** 釣具店などの公開情報で確かめた釣果（対象の釣り場だけ） */
+  publicCatches?: SpotPublicCatches | null;
+  /** 一部禁止・立入禁止の情報がある釣り場 */
+  hasBan?: boolean;
+  /** 現地ガイドに、これまでの日付つきの釣果がある */
+  hasOlderInGuide?: boolean;
   /** 自スポットに最新釣果が無いときの、近くの釣り場の直近釣果 */
   nearbyRecentCatches?: NearbyRecentCatch[];
   /** 今月シーズン中の対象魚（釣れる度順） */
@@ -37,13 +45,23 @@ const TIER_CLASS: Record<MonthTargetFish["tier"], string> = {
   fair: "text-muted-foreground",
 };
 
+/** 件数の内訳。出どころが1種類ならその名前だけ、混ざるときは種類ごとの件数を出す */
+function catchBreakdown(c: SpotCatchSummary): string {
+  const parts = [
+    { label: "投稿", single: "ユーザー投稿", n: c.ugcCount },
+    { label: "釣果週報", single: "釣果週報", n: c.weeklyCount },
+    { label: "公開情報", single: "公開情報で確認", n: c.publicCount },
+  ].filter((p) => p.n > 0);
+  return parts.length === 1 ? parts[0].single : parts.map((p) => `${p.label}${p.n}`).join("・");
+}
+
 /**
  * 「◯◯の釣果・最近の様子」ブロック（サーバーコンポーネント・タブ外で SSR 本文に必ず入る）。
  *
  * 「[地名] 釣果」クエリは“最近いつ何が釣れたか”を求めているのに、既存ページは
  * 釣果報告がタブ内の下部に置かれ、投稿ゼロのスポットでは釣果に答える本文が無かった。
  * ここでは実在データのみを優先順に出す:
- *   (a) 最新UGC釣果 → (b) エリア最新週報（リンク＋冒頭要約） → (c) 今月の対象魚（既存の季節データ）
+ *   (a) 最新UGC釣果 → 釣果週報・公開情報で確かめたこの釣り場の釣果 → (b) エリア最新週報（リンク＋冒頭要約） → (c) 今月の対象魚（既存の季節データ）
  * (a)(b) が無いスポットは (c) と投稿導線だけを出し、空の見出し・架空の釣果は出さない。
  */
 export function SpotRecentCatch({
@@ -53,6 +71,9 @@ export function SpotRecentCatch({
   weekly,
   latestCatch = null,
   spotWeeklyCatches = [],
+  publicCatches = null,
+  hasBan = false,
+  hasOlderInGuide = false,
   nearbyRecentCatches = [],
   monthTargets,
   month,
@@ -63,7 +84,7 @@ export function SpotRecentCatch({
   const hasWeeklyRows = spotWeeklyCatches.length > 0;
   const hasNearby = nearbyRecentCatches.length > 0;
   // 出せる実データが何も無いときはブロックごと非表示（空見出しを出さない）
-  if (!hasCatches && !weekly && !hasTargets && !hasWeeklyRows && !hasNearby) return null;
+  if (!hasCatches && !weekly && !hasTargets && !hasWeeklyRows && !hasNearby && !publicCatches) return null;
   // 釣果ハブ（/chouka）への導線: 週報エリアのハブがあればそこ、無ければ全国の一覧
   const hubAreaSlug = weekly?.areaSlug ?? spotWeeklyCatches[0]?.areaSlug;
   const choukaHref =
@@ -85,13 +106,7 @@ export function SpotRecentCatch({
             <p className="text-sm">
               <span className="font-bold">最新釣果 {formatCatchMonthDay(latestCatch.latestDate)}</span>
               <span className="text-muted-foreground">（直近4週間で{latestCatch.count}件</span>
-              <span className="text-muted-foreground">
-                {latestCatch.ugcCount > 0 && latestCatch.weeklyCount > 0
-                  ? `：投稿${latestCatch.ugcCount}・釣果週報${latestCatch.weeklyCount}）`
-                  : latestCatch.ugcCount > 0
-                    ? "：ユーザー投稿）"
-                    : "：釣果週報）"}
-              </span>
+              <span className="text-muted-foreground">：{catchBreakdown(latestCatch)}）</span>
               {latestCatch.fishNames.length > 0 && (
                 <span className="ml-1">最近釣れた魚: <span className="font-medium">{latestCatch.fishNames.join("・")}</span></span>
               )}
@@ -155,9 +170,16 @@ export function SpotRecentCatch({
             </div>
           )}
 
+          {/* (a3) 釣具店などの公開情報で確かめた釣果 */}
+          {publicCatches && (
+            <div className={hasCatches || hasWeeklyRows ? "border-t pt-4" : undefined}>
+              <SpotPublicCatchList data={publicCatches} hasBan={hasBan} hasOlderInGuide={hasOlderInGuide} />
+            </div>
+          )}
+
           {/* (b) エリアの最新週報 */}
           {weekly && (
-            <div className={hasCatches || hasWeeklyRows ? "border-t pt-4" : undefined}>
+            <div className={hasCatches || hasWeeklyRows || publicCatches ? "border-t pt-4" : undefined}>
               <h3 className="mb-1.5 flex items-center gap-1.5 text-sm font-bold">
                 <Newspaper className="size-4 text-primary" aria-hidden="true" />
                 {weekly.areaLabel}エリアの最新釣果週報
@@ -183,7 +205,7 @@ export function SpotRecentCatch({
 
           {/* (c) 今月の対象魚 */}
           {hasTargets && (
-            <div className={hasCatches || weekly || hasWeeklyRows ? "border-t pt-4" : undefined}>
+            <div className={hasCatches || weekly || hasWeeklyRows || publicCatches ? "border-t pt-4" : undefined}>
               <h3 className="mb-1.5 flex items-center gap-1.5 text-sm font-bold">
                 <CalendarDays className="size-4 text-primary" aria-hidden="true" />
                 {month}月に{spotName}で狙える魚
@@ -218,7 +240,7 @@ export function SpotRecentCatch({
                 近くの別の釣り場の最新釣果
               </h3>
               <p className="mb-1.5 text-xs text-muted-foreground">
-                この釣り場の最近の釣果報告はまだありません。以下は近くにある別の釣り場の釣果です。
+                {!publicCatches && "この釣り場の最近の釣果報告はまだありません。"}以下は近くにある別の釣り場の釣果です。
               </p>
               <ul className="space-y-1 text-sm">
                 {nearbyRecentCatches.map((n) => (

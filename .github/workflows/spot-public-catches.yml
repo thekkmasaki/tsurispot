@@ -1,0 +1,82 @@
+name: 釣り場の公開釣果を更新
+
+# 釣具店などの公開情報で確かめた釣果を、マージも本番の反映もせずに釣り場ページへ出す。
+# 手順は ops/spot-catches/README.md。週1回、spot-catches/data ブランチの
+# ops/spot-catches/request.json を書き換えて push すると動く。
+# 中身の点検は本番の API（/api/admin/spot-public-catches）が行い、問題があれば何も保存しない。
+on:
+  push:
+    branches: ['spot-catches/**']
+    paths: ['ops/spot-catches/request.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spot-public-catches
+  cancel-in-progress: false
+
+env:
+  SITE_BASE_URL: https://tsurispot.com
+  REQUEST: ops/spot-catches/request.json
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 保存する
+        env:
+          ADMIN_RECONCILE_TOKEN: ${{ secrets.ADMIN_RECONCILE_TOKEN }}
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o resp.json -w '%{http_code}' -X POST "${SITE_BASE_URL}/api/admin/spot-public-catches" \
+            -H "Authorization: Bearer ${ADMIN_RECONCILE_TOKEN}" -H 'Content-Type: application/json' \
+            --data-binary "@${REQUEST}")
+          echo "HTTP ${code}"; cat resp.json; echo
+          [ "$code" = "200" ] || { echo "::error::保存できませんでした"; exit 1; }
+
+      # エッジの古いページを消し、新しい確認日が見えるまで確かめる。
+      # サーバーが複数台あると、ほかの台に残った古いページが最大10分返ることがあるため、見えるまで消し直す。
+      - name: 古いページを消して、表示を確かめる
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+        run: |
+          set -euo pipefail
+          purge() {
+            curl -sS -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
+              -H "Authorization: Bearer ${CF_API_TOKEN}" -H 'Content-Type: application/json' \
+              --data "$(jq -nc --arg p "tsurispot.com/spots/$1" '{prefixes: [$p]}')" | jq -e '.success' > /dev/null
+          }
+          jq -r 'to_entries[] | "\(.key) \(.value.checkedAt)"' "$REQUEST" > pending.txt
+          for attempt in $(seq 1 15); do
+            : > next.txt
+            while read -r slug checked; do purge "$slug"; done < pending.txt
+            sleep 20
+            while read -r slug checked; do
+              curl -sS --compressed "${SITE_BASE_URL}/spots/${slug}" -o page.html || true
+              if grep -q "data-public-catches-checked=\"${checked}\"" page.html; then
+                echo "OK ${slug}（${checked}）"
+              else
+                echo "${slug} ${checked}" >> next.txt
+              fi
+            done < pending.txt
+            mv next.txt pending.txt
+            [ -s pending.txt ] || exit 0
+            echo "まだ古いページ（${attempt}回目）:"; cat pending.txt
+            sleep 60
+          done
+          echo "::error::新しい表示を確かめられませんでした"; exit 1
+
+      - name: Discord通知（失敗時のみ）
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$DISCORD_WEBHOOK_URL" ] || exit 0
+          jq -n --arg c "❌ 釣り場の公開釣果の更新に失敗: ${RUN_URL}" '{content: $c, allowed_mentions: {parse: []}}' \
+            | curl -sS -H 'Content-Type: application/json' -d @- "$DISCORD_WEBHOOK_URL"

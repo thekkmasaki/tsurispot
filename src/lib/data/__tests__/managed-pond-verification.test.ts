@@ -126,6 +126,23 @@ describe("管理釣り場・釣り堀の公式確認（managed-pond-verification
     expect(closed("aichi-nisshin-sogo-undokoen-pool-fishing", "2027-05-16")).toBe(true);
   });
 
+  it("もう一度見て確かめた施設の、冬の休みと定休日を休みと判定する", () => {
+    const closed = (slug: string, ymd: string) => isClosedOn(bySlug.get(slug)!.managementInfo?.closedDays, ymd);
+    // 作並: 2026年は11/29で終わり、2027年は3月に再開
+    expect(closed("miyagi-sendai-sakunami-keiryu-tsuriba", "2027-01-16")).toBe(true);
+    expect(closed("miyagi-sendai-sakunami-keiryu-tsuriba", "2027-05-02")).toBe(false);
+    // 神流川の冬季釣り場: 2/23まで営業し、火曜が休み
+    expect(closed("uenomura-kannagawa-winter-hakosuchi", "2027-01-16")).toBe(false);
+    expect(closed("uenomura-kannagawa-winter-hakosuchi", "2027-01-12")).toBe(true);
+    expect(closed("uenomura-kannagawa-winter-hakosuchi", "2027-05-02")).toBe(true);
+    // 互いの森PARK: 不定休ではなく水曜休み
+    expect(closed("aichi-toyota-tagainomori-park-tsuribori", "2027-01-13")).toBe(true);
+  });
+
+  it("「公式サイトを見る」が、釣り場の情報サイトにつながらない", () => {
+    for (const s of fishingSpots) if (s.isManagedPond) expect(s.officialUrl ?? "", s.slug).not.toContain("herabunatengoku.com");
+  });
+
   it("「公式の営業カレンダーで告知」と添えてあっても、定休曜日を読む", () => {
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-06")).toBe(true);
     expect(isClosedOn("水曜(臨時休業は公式の営業カレンダーで告知)", "2027-01-07")).toBe(false);
