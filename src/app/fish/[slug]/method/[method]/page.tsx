@@ -23,12 +23,9 @@ import {
   getMethodBySlug,
   catchMatchesMethod,
 } from "@/lib/data/fishing-methods";
-import {
-  affiliateProducts,
-  getSeasonFromMonth,
-} from "@/lib/data/affiliate-products";
 import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
 import { InArticleAd } from "@/components/ads/ad-unit";
+import { MethodGearSection } from "@/components/affiliate/method-gear-section";
 import type { FishingMethod } from "@/types";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 
@@ -190,20 +187,6 @@ export default async function FishMethodPage({ params }: PageProps) {
       }
     }
   }
-
-  // アフィリエイト商品（釣り方に関連する商品）
-  const currentMonth = new Date().getMonth() + 1;
-  const currentSeason = getSeasonFromMonth(currentMonth);
-  const relevantProducts = affiliateProducts
-    .filter((p) => {
-      if (!p.seasons.includes("all") && !p.seasons.includes(currentSeason)) return false;
-      if (p.methodKeywords.length === 0) return true;
-      return p.methodKeywords.some((kw) =>
-        methodDef.methods.some((m) => m.includes(kw)) ||
-        matchingMethods.some((fm) => fm.methodName.includes(kw))
-      );
-    })
-    .slice(0, 4);
 
   // メインのタックル情報（最初のマッチングメソッドを使用）
   const primaryMethod = matchingMethods[0];
@@ -491,6 +474,8 @@ export default async function FishMethodPage({ params }: PageProps) {
         </section>
       )}
 
+      <MethodGearSection method={methodDef} fishName={fish.name} />
+
       {/* シーズンカレンダー */}
       <section className="mb-8 sm:mb-10">
         <h2 className="mb-4 flex items-center gap-2 text-base font-bold sm:text-lg">
@@ -534,33 +519,6 @@ export default async function FishMethodPage({ params }: PageProps) {
       </section>
 
       <InArticleAd />
-
-      {/* アフィリエイト商品 */}
-      {relevantProducts.length > 0 && (
-        <section className="mb-8 sm:mb-10">
-          <h2 className="mb-4 text-base font-bold sm:text-lg">
-            {fish.name}の{methodDef.name}におすすめの道具
-          </h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {relevantProducts.map((product) => (
-              <Card key={product.id} className="gap-0 py-0">
-                <CardContent className="p-4">
-                  <h3 className="mb-1 text-sm font-bold">{product.name}</h3>
-                  <p className="mb-3 text-xs text-muted-foreground">{product.description}</p>
-                  <a
-                    href={product.url}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1 rounded bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90"
-                  >
-                    詳細を見る
-                  </a>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* おすすめスポット一覧 */}
       {matchingSpots.length > 0 && (

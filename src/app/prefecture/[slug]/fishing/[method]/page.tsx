@@ -30,6 +30,7 @@ import { compareRecommend, uniqueFish } from "@/lib/data/recommend-order";
 import { formatCheckedMonth, formatMonthRuns, getMethodPageCheck } from "@/lib/data/pref-page-checks";
 import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS, type FishingSpot } from "@/types";
 import { InArticleAd } from "@/components/ads/ad-unit";
+import { MethodGearSection } from "@/components/affiliate/method-gear-section";
 import { buildPrefMethodDescription } from "@/lib/seo/meta-description";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { getTitleYearJst } from "@/lib/seo/title-year";
@@ -624,6 +625,8 @@ export default async function PrefectureFishingMethodPage({
           )}
         </section>
       )}
+
+      <MethodGearSection method={method} />
 
       <InArticleAd />
 
