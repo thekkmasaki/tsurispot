@@ -28,7 +28,7 @@ import { MONTHS, getMonthBySlug, isMonthInRange } from "@/lib/data/fishing-metho
 import { MATRIX_MIN_SPOTS, isDemandPrefMonthFish } from "@/lib/data";
 import { isFishListedAtSpot } from "@/lib/data/fish-aptitude";
 import { SPOT_TYPE_LABELS } from "@/types";
-import { compareRecommend, uniqueFish } from "@/lib/data/recommend-order";
+import { compareMonthRecommend, uniqueFish } from "@/lib/data/recommend-order";
 import { isMonthPageChecked } from "@/lib/data/pref-page-checks";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { getRelevantAffiliateProducts } from "@/lib/data/affiliate-products";
@@ -114,7 +114,7 @@ const getMonthAggregates = cache((prefName: string, prefSlug: string, monthNum: 
     return b.count - a.count;
   });
 
-  const evidenceFirst = isMonthPageChecked(prefSlug, monthNum);
+  const checked = isMonthPageChecked(prefSlug, monthNum);
   const spotsWithMatchCount = prefSpots
     .map((spot) => ({
       spot,
@@ -126,7 +126,7 @@ const getMonthAggregates = cache((prefName: string, prefSlug: string, monthNum: 
       ),
     }))
     .filter(({ catches }) => catches.length > 0)
-    .sort((a, b) => compareRecommend(a, b, evidenceFirst))
+    .sort((a, b) => compareMonthRecommend(a, b, checked))
     .map(({ spot, catches }) => ({ spot, matchCount: uniqueFish(catches).length }));
 
   return { catchableFishList, spotsWithMatchCount };

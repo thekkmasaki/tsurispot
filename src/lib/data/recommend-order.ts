@@ -12,7 +12,7 @@ export function uniqueFish(catches: readonly CatchableFish[]): CatchableFish[] {
 }
 
 interface Candidate {
-  spot: Pick<FishingSpot, "slug" | "rating">;
+  spot: Pick<FishingSpot, "slug" | "rating" | "isManagedPond">;
   /** このページの条件（釣り方・月・魚）に合う登録 */
   catches: readonly CatchableFish[];
 }
@@ -30,4 +30,13 @@ export function compareRecommend(a: Candidate, b: Candidate, evidenceFirst = fal
     if (diff !== 0) return diff;
   }
   return uniqueFish(b.catches).length - uniqueFish(a.catches).length || b.spot.rating - a.spot.rating;
+}
+
+/**
+ * 「◯◯県の12月の釣り」のページの並び。確かめたページでは、自然の釣り場を釣り堀・管理釣り場より先にする。
+ * 釣り堀は放した魚が一年中いるので、魚の種類の数で比べると、その月に岸から釣れる所より上に来てしまう。
+ */
+export function compareMonthRecommend(a: Candidate, b: Candidate, checked = false): number {
+  const pond = checked ? Number(a.spot.isManagedPond ?? false) - Number(b.spot.isManagedPond ?? false) : 0;
+  return pond || compareRecommend(a, b, checked);
 }

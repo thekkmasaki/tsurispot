@@ -4,7 +4,7 @@ import { getFishBySlug } from "../fish";
 import { formatMonthRuns, getMethodPageCheck, getPrefFishCheck, prefPageCheckKeys } from "../pref-page-checks";
 import { getPrefectureBySlug } from "../prefectures";
 import { isRecommendLast, recommendLastSlugs } from "../recommend-last";
-import { compareRecommend, uniqueFish } from "../recommend-order";
+import { compareMonthRecommend, compareRecommend, uniqueFish } from "../recommend-order";
 import { REGION_GROUPS } from "../regions-group";
 import { spotPrefTop20Fixes } from "../spot-pref-top20-fixes";
 import { getSpotBySlug } from "../spots";
@@ -57,6 +57,15 @@ describe("おすすめの並び", () => {
     const proven = { spot: { slug: "b", rating: 3 }, catches: [cf("kasago", "穴釣り", "釣果報告")] };
     expect(compareRecommend(two, proven)).toBeLessThan(0);
     expect(compareRecommend(two, proven, true)).toBeGreaterThan(0);
+  });
+});
+
+describe("月のページの並び", () => {
+  it("確かめたページでは、釣り堀より自然の釣り場が先", () => {
+    const pond = { spot: { slug: "p", rating: 5, isManagedPond: true }, catches: [cf("madai", "釣り堀", "公式"), cf("aji", "釣り堀", "公式")] };
+    const sea = { spot: { slug: "s", rating: 3 }, catches: [cf("kasago")] };
+    expect(compareMonthRecommend(pond, sea)).toBeLessThan(0);
+    expect(compareMonthRecommend(pond, sea, true)).toBeGreaterThan(0);
   });
 });
 
