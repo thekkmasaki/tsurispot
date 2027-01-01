@@ -4,7 +4,7 @@ on:
   push:
     branches: [tmp/spot-public-catches-screens]
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-24.04
@@ -27,9 +27,8 @@ jobs:
           node tmp-shots/shots.mjs
       - if: always()
         run: tail -60 dev.log
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: shots
-          path: tmp-shots/out/
-          retention-days: 3
+      - name: 画像をこの一時的なブランチに足す
+        if: always()
+        run: |
+          git config user.email dev@tsurispot.jp && git config user.name thekkmasaki
+          git add -f tmp-shots/out && git commit -qm "画面の見本（一時的）" && git push -q origin HEAD:tmp/spot-public-catches-screens
