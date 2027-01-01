@@ -46,4 +46,11 @@ jobs:
             -f target_url="$GITHUB_SERVER_URL/$GH_REPO/actions/workflows/ci.yml"
 
       - name: CI を起動する
-        run: gh workflow run ci.yml --ref "$GITHUB_REF_NAME"
+        # GitHub 側の一時的な失敗だけでメールにならないよう、3回まで試す
+        run: |
+          for i in 1 2 3; do
+            gh workflow run ci.yml --ref "$GITHUB_REF_NAME" && exit 0
+            sleep 10
+          done
+          echo "::error::CI を起動できなかった"
+          exit 1
