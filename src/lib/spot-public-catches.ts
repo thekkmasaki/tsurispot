@@ -7,6 +7,7 @@
  * 更新の手順は ops/spot-catches/README.md。
  */
 import { isFullyBanned } from "@/lib/full-ban";
+import { NO_LINK_SHOPS } from "@/lib/no-link-shops";
 import type { FishingBan } from "@/types";
 
 export interface PublicCatchRow {
@@ -33,8 +34,7 @@ export const PUBLIC_CATCH_MAX_ROWS = 12;
 
 /** 規約で転載・リンク・情報収集を断っている、または釣果の一次の出どころではないサイト */
 const BLOCKED_HOSTS = [
-  "ishiguro-gr.com",
-  "point-i.jp",
+  ...NO_LINK_SHOPS.map((s) => s.host),
   "anglers.jp",
   "fishing.ne.jp",
   "fishcast.jp",

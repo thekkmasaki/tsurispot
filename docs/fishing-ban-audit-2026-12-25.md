@@ -1,5 +1,7 @@
 # 釣り禁止・制限208か所の確かめ直し（2026-12-25）
 
+2027-01-01 追記: 釣具店イシグロの規約が無断のリンクを断っているため、同じ内容を確かめられる別の出典に替えた。「残る疑問」などの欄の「イシグロ」は、調べたときの記録。
+
 2026-11-25の監査（`scripts/sns/ranking-reel/ban-audit.json`）で禁止・制限の指摘があったのに、画面に出していなかった208か所を、元の情報で1か所ずつ確かめ直した。解除・開放の有無も調べた。
 
 | 判定 | 公式で確認 | 未確認情報 | 計 |
@@ -76,9 +78,9 @@
 | 徳島県 吉野川河口・板野側 | yoshinogawa-kakou-itano-a11 | 一部禁止 | 公式 | 不明 | <https://www.skr.mlit.go.jp/tokushima/river/event/yoshikouza/no15/text15-7-2.pdf> |
 | 徳島県 松茂・旧吉野川河口 | matsushige-kyuyoshinogawa-w6 | 一部禁止 | 公式 | 不明 | <https://www.skr.mlit.go.jp/tokushima/river/event/yoshikouza/no15/text15-7-2.pdf> |
 | 徳島県 吉野川河口 | yoshinogawa-kakou-w6 | 釣り方・魚種の制限 | 公式 | 不明（県の案内は2026年） | <https://www.skr.mlit.go.jp/tokushima/river/event/yoshikouza/no15/text15-7-2.pdf> <https://www.pref.tokushima.lg.jp/file/attachment/1056722.pdf> |
-| 愛知県 渥美半島伊良湖港 | atsumi-irago-port | 一部禁止 | 未確認情報 | イシグロは2025年5月8日に再確認 | <https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=43> <https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port> |
-| 愛知県 伊良湖港 | irago-ko-add3 | 一部禁止 | 未確認情報 | イシグロは2025年5月8日に再確認 | <https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=43> <https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port> |
-| 愛知県 伊良湖港堤防 | irago-ko-teibo | 一部禁止 | 未確認情報 | イシグロは2025年5月8日に再確認 | <https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=43> <https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port> |
+| 愛知県 渥美半島伊良湖港 | atsumi-irago-port | 一部禁止 | 未確認情報 | イシグロは2025年5月8日に再確認 | <https://tokyo360photo.com/irago-port-fishing> <https://turi-camp.net/2023/04/11/irago-port-fishing/> <https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port> |
+| 愛知県 伊良湖港 | irago-ko-add3 | 一部禁止 | 未確認情報 | イシグロは2025年5月8日に再確認 | <https://tokyo360photo.com/irago-port-fishing> <https://turi-camp.net/2023/04/11/irago-port-fishing/> <https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port> |
+| 愛知県 伊良湖港堤防 | irago-ko-teibo | 一部禁止 | 未確認情報 | イシグロは2025年5月8日に再確認 | <https://tokyo360photo.com/irago-port-fishing> <https://turi-camp.net/2023/04/11/irago-port-fishing/> <https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port> |
 | 愛知県 篠島 | shinojima-tsuri | 一部禁止 | 未確認情報 | 不明 | <https://rurubu.jp/andmore/spot/80024360> |
 | 愛知県 衣浦港 高浜エリア | kinuura-ko-takahama | 一部禁止 | 公式 | 2021年10月1日更新 | <https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html> <https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html> |
 | 愛知県 西尾・寺部海岸 | nishio-terabe-kaigan-a13 | 一部禁止 | 公式 | 2026年の案内 | <https://www.aichinow.pref.aichi.jp/spots/detail/1375/> |
@@ -175,10 +177,10 @@
 | 青森県 青森港堤川河口 | aomori-tsutsumigawa-kakou6 | 一部禁止 | 公式 | 2014年7月10日(FAQ)、2020年10月27日(港湾施設の利用) | <https://www.pref.aomori.lg.jp/soshiki/kendo/ao-kokan/port-FAQ.html> <https://www.pref.aomori.lg.jp/soshiki/kendo/ao-kokan/port-09-riyou.html> |
 | 青森県 今別漁港 | imabetsu-gyokou6 | 釣り方・魚種の制限 | 公式 | 2026年3月4日 | <https://www.pref.aomori.lg.jp/kenhou/files/20260304b0012.pdf> <https://www.pref.aomori.lg.jp/soshiki/nourin/sshinko/suisan_yugyo_makie.html> |
 | 静岡県 初島堤防 | hatsushima-breakwater | 一部禁止 | 未確認情報 | 2022年10月20日(TSURI HACK) | <https://tsurihack.com/738> <https://tsuriba.info/spot/76> |
-| 静岡県 戸田漁港 | heda-gyokou | 一部禁止 | 未確認情報 | 2022年10月20日(TSURI HACK) | <https://tsurihack.com/2741> <https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=62> |
+| 静岡県 戸田漁港 | heda-gyokou | 一部禁止 | 未確認情報 | 2022年10月20日(TSURI HACK) | <https://tsurihack.com/2741> <https://fish-beginner.com/heda> |
 | 静岡県 松崎漁港 | matsuzaki-gyokou | 一部禁止 | 未確認情報 | 2026年9月(開放の発表資料) | <https://prtimes.jp/main/html/rd/p/000000001.000190204.html> <https://bunshun.jp/articles/-/83083> <https://fish-beginner.com/nishiizu-matsuzaki> |
 | 静岡県 富士川河口 | fujikawa-kakou | 一部禁止 | 公式 | 2025年1月10日改正の現行規則 | <https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/028/135/r6gyogyoutyousei_kisoku_kaisei.pdf> <https://www.city.fuji.shizuoka.jp/documents/4652/fujikawadeturiwosuruminasamahe.pdf> |
-| 静岡県 戸田港堤防 | heda-ko-teibo | 一部禁止 | 未確認情報 | 2022年10月20日(TSURI HACK) | <https://tsurihack.com/2741> <https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=62> |
+| 静岡県 戸田港堤防 | heda-ko-teibo | 一部禁止 | 未確認情報 | 2022年10月20日(TSURI HACK) | <https://tsurihack.com/2741> <https://fish-beginner.com/heda> |
 | 静岡県 清水港 | shimizu-port | 一部禁止 | 公式 | 2026年12月11日(静岡市のページ) | <https://www.mlit.go.jp/kowan/content/002026827.pdf> <https://www.city.shizuoka.lg.jp/s2431/s004730.html> <https://fishingoody.com/shimizu-port-fishing/> |
 | 静岡県 由比漁港 | yui-gyokou-shizuoka | 一部禁止 | 未確認情報 | 2022年10月20日(TSURI HACK) | <https://tsurihack.com/2581> <https://tsurihack.com/2581/2> <https://tokyo360photo.com/yui-port-fishing> |
 | 静岡県 初島港 | hatsushima-kou | 一部禁止 | 未確認情報 | 2022年10月20日(TSURI HACK) | <https://tsurihack.com/738> <https://tsuriba.info/spot/76> |
