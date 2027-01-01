@@ -104,7 +104,7 @@ const md = (ymd: string) => {
   return `${m}/${d}`;
 };
 const catchLine = (b: SpotBrief) =>
-  b.catches ? `${md(b.catches.latestDate)} ${b.catches.fishNames.join("・") || "釣果あり"}（4週間で${b.catches.count}件）` : "この4週間の釣果はまだありません";
+  b.catches ? `${md(b.catches.latestDate)} ${b.catches.fishNames.join("・") || "釣果あり"}（4週間で${b.catches.count}件）` : "この4週間は釣果の登録なし";
 const banLine = (b: SpotBrief) =>
   b.restriction
     ? `${b.restriction.label}${b.restriction.confirmedAt ? `（${md(b.restriction.confirmedAt)}確認）` : ""}`

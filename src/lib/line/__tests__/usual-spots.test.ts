@@ -28,7 +28,7 @@ const brief = (slug: string, over: Partial<SpotBrief> = {}): SpotBrief => ({
   slug, name: `釣り場${slug}`, prefecture: "兵庫県",
   catches: { latestDate: "2026-12-30", count: 3, fishNames: ["アジ", "メバル"] },
   restriction: null,
-  forecast: { areaName: "兵庫県南部", days: [{ date: "2027-01-02", weather: "晴れ", wind: "15〜18時 北西の風 6〜9m/s" }] },
+  forecast: { areaName: "兵庫県南部", days: [{ date: "2027-01-02", weather: "晴れ", wind: "15〜18時 北西 6〜9m/s" }] },
   ...over,
 });
 
@@ -100,7 +100,7 @@ describe("返事", () => {
     withinLimits(f);
     const s = JSON.stringify(f.contents);
     expect(s).toContain("12/30 アジ・メバル（4週間で3件）");
-    expect(s).toContain("1/2 15〜18時 北西の風 6〜9m/s");
+    expect(s).toContain("1/2 15〜18時 北西 6〜9m/s");
     expect(s).toContain("一部区域・条件付きで釣り禁止（1/1確認）");
     expect(s).toContain("気象庁");
     expect(s).toContain("utm_campaign=usual");
@@ -109,7 +109,7 @@ describe("返事", () => {
 
   it("無いものを「ある」ようにも「安全」なようにも書かない", () => {
     const t = buildUsualText([brief("a", { catches: null, forecast: null })]);
-    expect(t).toContain("この4週間の釣果はまだありません");
+    expect(t).toContain("この4週間は釣果の登録なし");
     expect(t).toContain("予報を読めませんでした");
     expect(t).toContain("禁止の登録なし（現地の看板を優先）");
   });
