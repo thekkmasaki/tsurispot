@@ -9,11 +9,12 @@ const log = [];
 async function run(name, path, marks = [], grep = []) {
   const p = await M.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message.slice(0, 3500)));
   try {
-    const res = await p.goto(B + path, { waitUntil: "domcontentloaded", timeout: 240000 }); await p.waitForTimeout(4000);
+    const res = await p.goto(B + path, { waitUntil: "domcontentloaded", timeout: 240000 }); await p.waitForFunction(() => document.querySelector("main h1")?.getClientRects().length, null, { timeout: 120000 }).catch(() => {}); await p.waitForTimeout(4000);
     await p.addStyleTag({ content: "nextjs-portal{display:none!important}" });
     await p.getByRole("button", { name: "拒否" }).click({ timeout: 2000 }).catch(() => {});
     const w = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth, document.title, document.querySelector('meta[name=description]')?.content]);
     log.push(`${name} ${res.status()} 幅${w[0]}/${w[1]} ${w[2]} | ${w[3]}`);
+    if (w[0] > 390) log.push(name + " はみ出し " + await p.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => { if (e.getBoundingClientRect().right <= 391) return false; for (let a = e.parentElement; a; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o !== "visible" && a !== document.body && a !== document.documentElement) return false; } return true; }).slice(0, 6).map((e) => e.tagName + "." + String(e.className).slice(0, 60) + " " + Math.round(e.getBoundingClientRect().right) + " " + (e.textContent || "").slice(0, 30)).join(" / ")));
     await p.screenshot({ type: "jpeg", quality: 70, path: `tmp-shots/out/${name}-0.jpg` });
     let i = 0;
     for (const m of marks) {
