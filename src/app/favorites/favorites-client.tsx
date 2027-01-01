@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import type { ListSpot } from "@/types";
 import { useFavorites, getFavorites } from "@/hooks/use-favorites";
 import { DisplayAd } from "@/components/ads/ad-unit";
+import { IndexPushButton } from "@/components/fishing-index/index-push-button";
 
 export function FavoritesClient({ spotMap }: { spotMap: Record<string, ListSpot> }) {
   const { favorites: favoritesSlugs, removeFavorite } = useFavorites();
@@ -41,6 +42,7 @@ export function FavoritesClient({ spotMap }: { spotMap: Record<string, ListSpot>
           <p className="mb-4 text-sm text-muted-foreground">
             {favoriteSpots.length}件のお気に入り
           </p>
+          <IndexPushButton card favorites={favoritesSlugs} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {favoriteSpots.map((spot) => (
               <SpotCard key={spot.id} spot={spot} />

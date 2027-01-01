@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { redis } from "@/lib/redis";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { isAllowedPushEndpoint, parsePushSubscription } from "@/lib/push-endpoint";
+import { sendPush } from "@/lib/push";
 
 /**
  * 毎朝の釣行指数 Push の購読（案③）。認証不要（匿名 OK）。
@@ -68,7 +69,7 @@ export async function POST(request: Request) {
       ? { lat: body.location.lat, lng: body.location.lng }
       : null;
 
-  await redis.hset(KEY, {
+  const added = await redis.hset(KEY, {
     [sub.endpoint]: JSON.stringify({
       sub: { endpoint: sub.endpoint, keys: sub.keys },
       favorites,
@@ -78,6 +79,22 @@ export async function POST(request: Request) {
     }),
   });
 
+  // 初めての登録のときだけ、本人に確認の通知を1通送る（お気に入りの変更で送り直すときは added が 0）
+  if (added !== 0 && added !== 1) {
+    return NextResponse.json({ error: "登録を保存できませんでした" }, { status: 503 });
+  }
+  if (added === 0) return NextResponse.json({ ok: true });
+  const res = await sendPush(sub, {
+    title: "朝の釣行指数の通知を登録しました",
+    body: "お気に入りの釣り場が80点以上の朝に、お知らせします。",
+    url: "/favorites",
+    tag: "morning-index",
+  });
+  if (!res.ok) {
+    console.error("[push/subscribe-index] 確認の通知を送れない", res.status, res.error);
+    await redis.hdel(KEY, sub.endpoint);
+    return NextResponse.json({ error: "通知を送れませんでした" }, { status: 502 });
+  }
   return NextResponse.json({ ok: true });
 }
 
