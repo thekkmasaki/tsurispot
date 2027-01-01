@@ -33,7 +33,7 @@ export default async function PostPage({
         <Link prefetch={false} href="/timeline" className="mx-1 text-sky-700 hover:underline">
           タイムライン
         </Link>
-        に表示されます。
+        に表示されます。場所を付けて選ぶと、釣り場のページにも載せられます。
       </p>
 
       <div className="mt-4">
