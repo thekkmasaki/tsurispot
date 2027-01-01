@@ -33,8 +33,8 @@ export type BottomLayerId = "cookie" | "compare" | "location" | "followup" | "pw
 const LAYER_PRIORITY: Record<BottomLayerId, number> = {
   cookie: 100, // 法的同意が最優先
   compare: 80, // ユーザーの能動操作の結果
+  followup: 70, // 行く予定を入れた人だけに、行った日のあと1回。トップで毎回出る位置情報の案内より先に出す
   location: 60,
-  followup: 50, // 行く予定を入れた人だけに、行った日のあと1回
   pwa: 40,
 };
 
