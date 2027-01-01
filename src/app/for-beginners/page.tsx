@@ -255,14 +255,14 @@ export default function ForBeginnersPage() {
                         detail:
                           "万能竿またはサビキセット用。2.7〜3.6m程度。",
                         affiliateUrl: "https://amzn.to/4s4i64m",
-                        affiliateLabel: "シマノ ロッド",
+                        affiliateLabel: "シマノ ホリデーパック（1.8m）",
                       },
                       {
                         name: "リール",
                         detail:
                           "小型スピニングリール（2000〜3000番）。糸付きが便利。",
                         affiliateUrl: "https://amzn.to/4atW7Om",
-                        affiliateLabel: "シマノ リール",
+                        affiliateLabel: "シマノ 19 FX 2500（糸付き）",
                       },
                       {
                         name: "仕掛け",

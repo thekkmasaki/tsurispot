@@ -1,5 +1,6 @@
 "use client";
 
+import { PrBadge } from "@/components/affiliate/pr-badge";
 import { useMemo } from "react";
 import { ShoppingBag } from "lucide-react";
 import {
@@ -56,6 +57,7 @@ export function MapAffiliateRecommend({
       <h3 className="flex items-center gap-1.5 text-xs font-bold text-foreground">
         <ShoppingBag className="size-4 text-primary" />
         この辺りで釣れる魚におすすめの道具
+        <PrBadge />
       </h3>
       <ul className="mt-2 space-y-1.5">
         {products.map((product) => {

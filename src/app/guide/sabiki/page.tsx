@@ -967,7 +967,7 @@ export default function SabikiGuidePage() {
                 <span>2〜3mの万能竿や磯竿2〜3号。初心者セットに含まれていることが多く、振り出し式のコンパクトロッドが持ち運びに便利です。長すぎると取り回しが難しいので、最初は2.4〜2.7mがおすすめ。{" "}
                 <a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">
                   <ShoppingBag className="size-3" />
-                  シマノ ロッドを見る
+                  シマノ ホリデーパック（1.8m）を見る
                   <ExternalLink className="size-2.5" />
                 </a></span>
               </li>
@@ -976,7 +976,7 @@ export default function SabikiGuidePage() {
                 <span>スピニングリール2000〜3000番。ナイロンライン2〜3号が100m以上巻けるもの。糸付きリールでもサビキ釣りなら十分です。{" "}
                 <a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">
                   <ShoppingBag className="size-3" />
-                  シマノ リールを見る
+                  シマノ 19 FX 2500を見る
                   <ExternalLink className="size-2.5" />
                 </a></span>
               </li>

@@ -985,11 +985,11 @@ export default function BeginnerSetupGuidePage() {
               <div className="mt-4 flex flex-wrap gap-2">
                 <AffiliateLink
                   href="https://amzn.to/4s4i64m"
-                  label="おすすめロッド（シマノ）"
+                  label="シマノ ホリデーパック（1.8m）"
                 />
                 <AffiliateLink
                   href="https://amzn.to/4atW7Om"
-                  label="おすすめリール（シマノ）"
+                  label="シマノ 19 FX 2500（糸付き）"
                 />
               </div>
             </CardContent>
@@ -1202,7 +1202,7 @@ export default function BeginnerSetupGuidePage() {
               <div className="mt-4">
                 <AffiliateLink
                   href="https://amzn.to/4c9oMcU"
-                  label="スナップ（まとめ買い）"
+                  label="スナップ付きサルカン"
                 />
               </div>
             </CardContent>
@@ -1374,7 +1374,7 @@ export default function BeginnerSetupGuidePage() {
               <div className="mt-3">
                 <AffiliateLink
                   href="https://amzn.to/4cFGDbl"
-                  label="おもりセット"
+                  label="おもり（15号）"
                 />
               </div>
               <p className="mt-3">

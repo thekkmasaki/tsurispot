@@ -43,7 +43,7 @@ export const GEAR_METHODS: GearMethod[] = [
   },
   {
     key: "ウキ", name: "ウキ釣り", guide: "/guide/float-fishing", lead: "ウキが沈む瞬間が楽しい。メジナ・クロダイ",
-    items: [["af-reel-shimano", "リール"], ["af-nylon-line", "道糸"], ["af-harris", "ハリス"], ["af-sinker", "おもり"]],
+    items: [["af-reel-shimano", "リール"], ["af-nylon-line", "道糸"], ["af-harris", "ハリス"]],
     rodNote: "竿は磯竿（3〜4m）が基本。選び方はガイドで",
   },
   {
@@ -57,12 +57,12 @@ export const GEAR_METHODS: GearMethod[] = [
   },
   {
     key: "ジギング", name: "ショアジギング", short: "ジギング", guide: "/guide/jigging", lead: "遠投して青物。ブリ・サワラ",
-    items: [["af-reel-shimano", "リール"], ["af-pe-line", "道糸（PE）"], ["af-sagoshiz", "サワラ狙いのミノー"], ["af-snap", "ルアー交換用"]],
-    rodNote: "竿は専用ロッド（9〜10ft）を。選び方はガイドで",
+    items: [["af-pe-line", "道糸（PE）"], ["af-sagoshiz", "サワラ狙いのミノー"], ["af-snap", "ルアー交換用"]],
+    rodNote: "竿は専用ロッド（9〜10ft）、リールは4000番前後を。選び方はガイドで",
   },
   {
     key: "穴釣り", name: "穴釣り", guide: "/guide/anazuri", lead: "テトラの隙間を探る。カサゴ・ソイ",
-    items: [["af-sinker", "根掛かりで減るので多めに"], ["af-nylon-line", "道糸"], ["af-lifejacket", "テトラでは必須"]],
+    items: [["af-nylon-line", "道糸"], ["af-lifejacket", "テトラでは必須"], ["af-fishing-vest", "小物をすぐ出せる"]],
     rodNote: "竿は1〜1.5mの短い竿で十分。選び方はガイドで",
   },
   {

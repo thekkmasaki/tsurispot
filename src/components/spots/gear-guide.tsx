@@ -33,16 +33,16 @@ const GEAR_AFFILIATE_LINKS: { pattern: RegExp; url: string; label: string }[] = 
 ];
 
 // ロッド・リールのアフィリエイトリンク
-const ROD_AFFILIATE = { url: "https://amzn.to/4s4i64m", label: "おすすめロッド" };
-const REEL_AFFILIATE = { url: "https://amzn.to/4atW7Om", label: "おすすめリール" };
+const ROD_AFFILIATE = { url: "https://amzn.to/4s4i64m", label: "シマノ ホリデーパック（1.8m）" };
+const REEL_AFFILIATE = { url: "https://amzn.to/4atW7Om", label: "シマノ 19 FX 2500" };
 
 // その他アイテムのアフィリエイトマッチング
 const ITEM_AFFILIATE_LINKS: { pattern: RegExp; url: string; label: string }[] = [
   { pattern: /コマセ|アミエビ|アミ姫/, url: "https://amzn.to/4c6gaUn", label: "アミ姫" },
-  { pattern: /おもり|オモリ|ガン玉|割りビシ|ナス型/, url: "https://amzn.to/4cFGDbl", label: "おもりセット" },
+  { pattern: /おもり|オモリ|ナス型/, url: "https://amzn.to/4cFGDbl", label: "おもり（15号）" },
   { pattern: /エギ|餌木/, url: "https://amzn.to/3Nc9r10", label: "エギセット" },
-  { pattern: /スナップ/, url: "https://amzn.to/4c9oMcU", label: "スナップ" },
-  { pattern: /タックルボックス|釣りボックス/, url: "https://amzn.to/4rvRhGx", label: "釣りボックス" },
+  { pattern: /スナップ/, url: "https://amzn.to/4c9oMcU", label: "スナップ付きサルカン" },
+  { pattern: /タックルボックス|釣りボックス/, url: "https://amzn.to/4rvRhGx", label: "バケットマウス BM-5000" },
   { pattern: /ロッドスタンド|竿受け|竿立て/, url: "https://amzn.to/3OwwVy8", label: "ロッドスタンド" },
 ];
 
