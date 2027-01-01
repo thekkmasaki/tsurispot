@@ -7,6 +7,8 @@ import { banHeadlinesOpen } from "./ban-headlines-open";
  *
  * 本文が書き換わったら、古い見出しが残らないように、いつもの見出しへ自動で戻る（reasonKey で見分ける）。
  * 本文を直したときは、見出しを読み直し、banReasonKey(reason) で reasonKey も直すこと。
+ *
+ * 見出しのほかに最新の発表日も要る "azure-maiko" だけは、spot-ban-audit-1225.ts の登録に直接書いてある。
  */
 export interface BanHeadline {
   slugs: string[];
