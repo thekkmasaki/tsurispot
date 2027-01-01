@@ -12,12 +12,12 @@
  *     [{ "date":"2026-12-03", "slot":"am", "pref":"hyogo", "fish":"kasago", "excludeSpots":["slug",...], "note":"..." }, ...]
  *     excludeSpots の代わりに "spots":["slug",...]（確かめた釣り場3〜10件だけで作る）、"lead":"画像に出すひとこと" も使える。
  *     "spare":["slug",...] は予備（spots の釣り場があとから載せられなくなったときだけ、その数だけ入れ替わる）。
+ *     を検証して Redis のハッシュ sns:ranking:approved（フィールド "日付-枠"）に保存し、Discord に要約を送る。
+ *     run.mjs は投稿時にこれを読み、承認されたお題・除外スポットで投稿する。承認のない枠は投稿しない。
  *
  *   node plan-week.mjs check
  *     承認済みでこれから出る枠を、今のデータで作れるか試す（投稿も承認の変更もしない）。作れない枠・釣り場が減った枠を知らせる。
  *     本番にデータが入るたびに sns-reel-approved-check.yml が動かす（2027-01-01 夜のワカサギが、承認後の禁止登録で直前に止まったため）
- *     を検証して Redis のハッシュ sns:ranking:approved（フィールド "日付-枠"）に保存し、Discord に要約を送る。
- *     run.mjs は投稿時にこれを読み、承認されたお題・除外スポットで投稿する。承認のない枠は投稿しない。
  *
  *   node plan-week.mjs request   （precheck-request.json に { "mode":"plan", "from":..., "days":7 } か { "mode":"apply", "decisions":[...] }）
  *     sns-precheck/** ブランチへの push で動く sns-reel-precheck.yml が使う。中身は上の plan / apply と同じ。
