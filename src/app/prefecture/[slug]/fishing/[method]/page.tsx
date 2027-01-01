@@ -26,6 +26,8 @@ import {
   catchMatchesMethod,
 } from "@/lib/data/fishing-methods";
 import { REGION_GROUPS } from "@/lib/data/regions-group";
+import { compareRecommend, uniqueFish } from "@/lib/data/recommend-order";
+import { formatCheckedMonth, formatMonthRuns, getMethodPageCheck } from "@/lib/data/pref-page-checks";
 import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS, type FishingSpot } from "@/types";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { buildPrefMethodDescription } from "@/lib/seo/meta-description";
@@ -50,11 +52,14 @@ type MethodFish = { slug: string; name: string; count: number };
 const getMethodAggregates = cache(
   (
     prefName: string,
+    prefSlug: string,
     methodSlug: string
   ): { matchingSpots: MethodMatchingSpot[]; catchableFishList: MethodFish[] } => {
     const method = getMethodBySlug(methodSlug);
     if (!method) return { matchingSpots: [], catchableFishList: [] };
 
+    // 時期を釣果の記録と照らして確かめたページでは、出典のある釣り場を先に並べる
+    const evidenceFirst = getMethodPageCheck(prefSlug, methodSlug) !== undefined;
     const matchingSpots: MethodMatchingSpot[] = fishingSpots
       .filter(
         (s) =>
@@ -66,28 +71,26 @@ const getMethodAggregates = cache(
           )
       )
       .map((spot) => {
-        const matchingFish = spot.catchableFish.filter(
+        const catches = spot.catchableFish.filter(
           (cf) =>
             catchMatchesMethod(method, cf) &&
             isFishListedAtSpot(spot, cf.fish.slug)
         );
-        return {
-          spot,
-          matchingFishCount: matchingFish.length,
-          matchingFishNames: matchingFish.map((cf) => cf.fish.name),
-        };
+        return { spot, catches };
       })
-      .sort((a, b) => {
-        if (b.matchingFishCount !== a.matchingFishCount)
-          return b.matchingFishCount - a.matchingFishCount;
-        return b.spot.rating - a.spot.rating;
+      .sort((a, b) => compareRecommend(a, b, evidenceFirst))
+      .map(({ spot, catches }) => {
+        // 同じ魚の二重の登録を「2種」と数えない
+        const names = uniqueFish(catches).map((cf) => cf.fish.name);
+        return { spot, matchingFishCount: names.length, matchingFishNames: names };
       });
 
     const fishCountMap = new Map<string, MethodFish>();
     for (const { spot } of matchingSpots) {
-      for (const cf of spot.catchableFish) {
-        if (!catchMatchesMethod(method, cf)) continue;
-        if (!isFishListedAtSpot(spot, cf.fish.slug)) continue; // 釣れる度ゲート
+      const listed = spot.catchableFish.filter(
+        (cf) => catchMatchesMethod(method, cf) && isFishListedAtSpot(spot, cf.fish.slug) // 釣れる度ゲート
+      );
+      for (const cf of uniqueFish(listed)) {
         const existing = fishCountMap.get(cf.fish.slug);
         if (existing) {
           existing.count++;
@@ -151,6 +154,7 @@ export async function generateMetadata({
   // 実データ（対応スポット件数・実績スポット名・狙える魚）を織り込んだ description。集計は cache() で本体と共有。
   const { matchingSpots, catchableFishList } = getMethodAggregates(
     pref.name,
+    slug,
     methodSlug
   );
   const description =
@@ -201,6 +205,7 @@ export default async function PrefectureFishingMethodPage({
   // スポット・釣れる魚の集計は generateMetadata と cache() で共有
   const { matchingSpots, catchableFishList } = getMethodAggregates(
     pref.name,
+    slug,
     methodSlug
   );
 
@@ -224,9 +229,22 @@ export default async function PrefectureFishingMethodPage({
       return { month: m, count };
     });
 
-  const bestMonths = [...monthlyCount]
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 3);
+  const maxMonthCount = Math.max(...monthlyCount.map((m) => m.count));
+  // ベストシーズン。釣果の記録と照らして確かめたページはその月、ほかは対象魚が釣れるスポットの多い3か月（暦の順）
+  const check = getMethodPageCheck(pref.slug, method.slug);
+  const bestSeason = check
+    ? formatMonthRuns(check.peakMonths)
+    : [...monthlyCount]
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 3)
+        .sort((a, b) => a.month.num - b.month.num)
+        .map(({ month }) => month.name)
+        .join("・");
+  const fishSummary = (limit: number) => {
+    const names = catchableFishList.slice(0, limit).map((f) => f.name).join("・");
+    const total = catchableFishList.length;
+    return total === 1 ? names : `${names}${total > limit ? "など" : "の"}${total}種`;
+  };
 
   // 難易度分布
   const difficultyMap = new Map<string, number>();
@@ -263,7 +281,7 @@ export default async function PrefectureFishingMethodPage({
               .map(({ spot }) => spot.name)
               .join("・")}など${matchingSpots.length}件のスポットで${method.name}が楽しめます。${
               topSpots[0].matchingFishCount > 0
-                ? `${topSpots[0].spot.name}では${topSpots[0].matchingFishNames.slice(0, 3).join("・")}などが狙えます。`
+                ? `${topSpots[0].spot.name}では${topSpots[0].matchingFishNames.slice(0, 3).join("・")}${topSpots[0].matchingFishCount > 3 ? "など" : ""}が狙えます。`
                 : ""
             }`
           : `${pref.name}の${method.name}スポット情報は現在準備中です。`,
@@ -272,19 +290,18 @@ export default async function PrefectureFishingMethodPage({
       question: `${pref.name}の${method.name}で何が釣れますか？`,
       answer:
         catchableFishList.length > 0
-          ? `${pref.name}の${method.name}では${catchableFishList
-              .slice(0, 6)
-              .map((f) => f.name)
-              .join("・")}など${catchableFishList.length}種の魚が狙えます。`
+          ? `${pref.name}の${method.name}では${fishSummary(6)}${catchableFishList.length > 1 ? "の魚" : ""}が狙えます。`
           : `${pref.name}の${method.name}で釣れる魚の情報は現在準備中です。`,
     },
     {
       question: `${pref.name}で${method.name}のベストシーズンはいつですか？`,
       answer:
-        bestMonths.length > 0
-          ? `${pref.name}の${method.name}は${bestMonths
-              .map(({ month }) => month.name)
-              .join("・")}が特におすすめです。この時期は対象魚が多く、好釣果が期待できます。`
+        bestSeason
+          ? `${pref.name}の${method.name}は${bestSeason}が特におすすめです。${
+              check
+                ? `${check.note ?? ""}`
+                : "この時期は対象魚が多く、好釣果が期待できます。"
+            }`
           : `${pref.name}の${method.name}のシーズン情報は現在準備中です。`,
     },
   ];
@@ -402,12 +419,8 @@ export default async function PrefectureFishingMethodPage({
           {pref.name}で{method.name}ができるおすすめの釣り場・ポイントを
           {matchingSpots.length}件紹介します。
           {catchableFishList.length > 0 &&
-            `${method.name}では${catchableFishList
-              .slice(0, 3)
-              .map((f) => f.name)
-              .join("・")}など${catchableFishList.length}種が狙え、`}
-          ベストシーズンは
-          {bestMonths.map(({ month }) => month.name).join("・")}。
+            `${method.name}では${fishSummary(3)}が狙え、`}
+          ベストシーズンは{bestSeason}。{check?.note}
           {method.description}
         </p>
       </div>
@@ -452,10 +465,12 @@ export default async function PrefectureFishingMethodPage({
                 ベストシーズン
               </h2>
               <p className="text-lg font-bold text-primary">
-                {bestMonths.map(({ month }) => month.name).join("・")}
+                {bestSeason}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                対象魚が多い時期
+                {check
+                  ? `釣具店や釣果サイトの記録と照らして確認（${formatCheckedMonth(check.checkedAt)}）`
+                  : "対象魚が多い時期"}
               </p>
             </CardContent>
           </Card>
@@ -500,9 +515,9 @@ export default async function PrefectureFishingMethodPage({
             const intensity =
               count === 0
                 ? "bg-muted text-muted-foreground"
-                : count >= bestMonths[0].count * 0.8
+                : count >= maxMonthCount * 0.8
                   ? "bg-primary text-primary-foreground"
-                  : count >= bestMonths[0].count * 0.5
+                  : count >= maxMonthCount * 0.5
                     ? "bg-primary/60 text-white"
                     : "bg-primary/20";
             return (
