@@ -143,10 +143,15 @@ export function trackTideCalendar(params: { method: TideCalendarMethod; station:
 }
 
 /** 現地の1タップ報告の完了をカスタムイベント `field_report` として送信（目標: 月300件） */
-export function trackFieldReport(params: { spotSlug: string; kind: string }) {
+/** 1タップ報告。釣行の結果は、件数をイベント名だけで数えられるように trip_caught / trip_no_catch も送る */
+export function trackFieldReport(params: { spotSlug: string; kind: string; source?: "spot" | "followup" }) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") return;
   window.gtag("event", "field_report", {
     item_id: params.spotSlug,
     report_kind: params.kind,
+    report_source: params.source ?? "spot",
   });
+  if (params.kind === "caught" || params.kind === "no_catch") {
+    window.gtag("event", `trip_${params.kind}`, { item_id: params.spotSlug, report_source: params.source ?? "spot" });
+  }
 }

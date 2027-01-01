@@ -67,6 +67,24 @@ describe("field-report", () => {
     expect(keys[2]).not.toBe(keys[0]);
   });
 
+  it("行った日をあとから答えられる（今日から7日前まで、釣行の結果だけ）", async () => {
+    const ago = (days: number) =>
+      new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date(Date.now() - days * 86_400_000));
+    expect((await post({ spotSlug: "test-port", kind: "no_catch", date: ago(1) })).status).toBe(200);
+    const mutate = vi.mocked(dbUpdateList).mock.calls[0][2] as (c: unknown[]) => unknown[];
+    expect(mutate([])).toEqual([{ kind: "no_catch", date: ago(1) }]);
+    expect((await post({ spotSlug: "test-port", kind: "caught", date: ago(7) })).status).toBe(200);
+    for (const bad of [
+      { kind: "caught", date: ago(8) },
+      { kind: "caught", date: ago(-1) },
+      { kind: "caught", date: "昨日" },
+      { kind: "caught", date: 20270101 },
+      { kind: "parking_ok", date: ago(1) },
+    ]) {
+      expect((await post({ spotSlug: "test-port", ...bad })).status, JSON.stringify(bad)).toBe(400);
+    }
+  });
+
   it("禁止の看板は運営に知らせる", async () => {
     await post({ spotSlug: "test-port", kind: "ban_sign" });
     expect(notifyModeration).toHaveBeenCalledWith(expect.stringContaining("禁止の登録なし・要確認"));
