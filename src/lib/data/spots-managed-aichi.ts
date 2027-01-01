@@ -371,7 +371,7 @@ export const managedAichiSpots: FishingSpot[] = [
     reviewCount: 0,
     officialUrl: "https://x.com/hojoji_fishing",
     catchableFish: [
-      { fish: fish("koi"), monthStart: 1, monthEnd: 12, peakSeason: true, catchDifficulty: "easy", recommendedTime: "日中", method: "エサ釣り(スレバリ1本針)", source: "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=46955 (釣具のイシグロ 釣行レポート 2026-03-17)" },
+      { fish: fish("koi"), monthStart: 1, monthEnd: 12, peakSeason: true, catchDifficulty: "easy", recommendedTime: "日中", method: "エサ釣り(スレバリ1本針)", source: "釣具のイシグロ 釣行レポート 2026-03-17" },
     ],
     bestTimes: [
       { label: "日中", timeRange: "営業時間内", rating: "good" },

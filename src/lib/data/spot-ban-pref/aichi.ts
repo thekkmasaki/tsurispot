@@ -82,9 +82,9 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
   "tokoname-rinku-gokan": {
     fishingBan: {
       scope: "partial",
-      reason: "常滑りんくうビーチの公式の利用ルールは、海水浴場の中での魚釣りを禁止しています。りんくうで釣りができるのは釣り護岸だけで、空港の連絡橋に向けた投げ釣りも禁止だと、釣具店や釣りサイトが伝えています。",
-      sourceUrls: ["https://rinku-beach.jp/rules", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=195", "https://hama-angler.com/archives/34638"],
-      confirmedAt: CONFIRMED,
+      reason: "常滑りんくうビーチの公式の利用ルールは、海水浴場の中での魚釣りを禁止しています。りんくうで釣りができるのは釣り護岸だけで、空港の連絡橋に向けた投げ釣りも禁止だと、釣りサイトが伝えています。",
+      sourceUrls: ["https://rinku-beach.jp/rules", "https://hama-angler.com/archives/34638", "https://www.chitamaru.jp/art/4517/"],
+      confirmedAt: "2027-01-01",
     },
     description: "※りんくうビーチの海水浴場の中は魚釣り禁止です。釣りは釣り護岸だけでし、空港の連絡橋に向けて投げないでください。柵や立入禁止の表示の先には入らないでください。中部国際空港に隣接したりんくう港の護岸。入れる場所でも、作業中の人や船を優先してください。",
     limitedAccess: true,
@@ -136,13 +136,13 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
   "isshiki-gyoko-teibo": {
     fishingBan: {
       scope: "partial",
-      reason: "一色漁港では、西側の一色さかな広場のまわりに立入禁止・釣り禁止の区域が多いと、釣具店のイシグロが伝えています。漁協の建物側の岸壁と、佐久島行きの船乗り場の近くにも禁止の場所があるとされています。",
+      reason: "一色漁港では、漁協の建物側の岸壁が立入禁止で、佐久島行きの船乗り場の近くの岸壁にも釣り禁止の場所があると、釣りサイトが伝えています。高速船の乗り場と漁港の倉庫の近くは立入禁止とするサイトや、港の中に立入禁止・釣り禁止の場所が多いと注意するサイトもあります。",
       basis: "unofficial",
-      sourceUrls: ["https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=118", "https://aichi-turi.com/nishioshi-issikigyokou-point/"],
-      sourceNote: "釣具店のイシグロと釣りサイトの2件（日付なし、イシグロの地図は2024年11月ごろ）。愛知県の公式の告知は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://aichi-turi.com/nishioshi-issikigyokou-point/", "https://tsurigood.com/nishio/", "https://turihiroba.com/turiba/nisioiltusiki.html"],
+      sourceNote: "釣りサイト3件（日付なし）。愛知県の公式の告知は確認できていない",
+      confirmedAt: "2027-01-01",
     },
-    description: "※一色さかな広場のまわり、漁協の建物側、佐久島行きの船乗り場の近くには、立入禁止・釣り禁止の場所があるとの情報があります。看板のない場所だけで釣ってください。西尾市の一色漁港は三河湾に面した大規模漁港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
+    description: "※漁協の建物側、佐久島行きの船乗り場、漁港の倉庫の近くには、立入禁止・釣り禁止の場所があるとの情報があります。一色さかな広場のまわりも看板を確かめ、看板のない場所だけで釣ってください。西尾市の一色漁港は三河湾に面した大規模漁港。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
   },
   // 東幡豆港堤防
@@ -188,11 +188,11 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
   "centrair-tokoname-maejima": {
     fishingBan: {
       scope: "partial",
-      reason: "空港島では、セントレア東ICの近くがすべて立入禁止だと、釣りサイトが伝えています。対岸の前島（りんくう町）でも、釣り護岸のほかでの釣りは禁止だと、釣具店のイシグロが伝えています。空港会社や常滑市の公式の告知は確認できていません。",
+      reason: "空港島では、セントレア東ICの近くがすべて立入禁止だと、釣りサイトが伝えています。対岸の前島（りんくう町）でも、釣り護岸のほかでの釣りは禁止だと、別の釣りサイトが伝えています。空港会社や常滑市の公式の告知は確認できていません。",
       basis: "unofficial",
-      sourceUrls: ["https://tsurigood.com/kinshi/", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=195", "https://hama-angler.com/archives/34638"],
-      sourceNote: "釣りサイト2件と釣具店のイシグロ（2026年時点）。空港会社・常滑市の公式の告知は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://tsurigood.com/kinshi/", "https://hama-angler.com/archives/34638"],
+      sourceNote: "釣りサイト2件（2026年11月更新、日付なし1件）。空港会社・常滑市の公式の告知は確認できていない",
+      confirmedAt: "2027-01-01",
     },
     description: "※空港島の東IC付近は立入禁止、前島でも釣り護岸のほかは釣り禁止との情報があります。竿を出すなら、対岸の常滑りんくう釣り護岸を選んでください。中部国際空港に近い常滑港の前島埋立地。夜の常夜灯周りはメバリングが好調で、秋（9〜12月）はエギングでアオリイカ、夏〜秋はタコエギでマダコやショアジギングでサワラなど青物も狙える。コンビニが近く（トイレなし）、空港の離着陸を間近に見られるユニークな釣り場。",
   },
@@ -223,9 +223,9 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
   "tokoname-rinku-tsuri": {
     fishingBan: {
       scope: "partial",
-      reason: "常滑りんくうビーチの公式の利用ルールは、海水浴場の中での魚釣りを禁止しています。りんくうで釣りができるのは釣り護岸だけで、空港の連絡橋に向けた投げ釣りも禁止だと、釣具店や釣りサイトが伝えています。",
-      sourceUrls: ["https://rinku-beach.jp/rules", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=195", "https://hama-angler.com/archives/34638"],
-      confirmedAt: CONFIRMED,
+      reason: "常滑りんくうビーチの公式の利用ルールは、海水浴場の中での魚釣りを禁止しています。りんくうで釣りができるのは釣り護岸だけで、空港の連絡橋に向けた投げ釣りも禁止だと、釣りサイトが伝えています。",
+      sourceUrls: ["https://rinku-beach.jp/rules", "https://hama-angler.com/archives/34638", "https://www.chitamaru.jp/art/4517/"],
+      confirmedAt: "2027-01-01",
     },
     description: "※りんくうビーチの海水浴場の中は魚釣り禁止です。釣りは釣り護岸だけでし、空港の連絡橋に向けて投げないでください。柵や立入禁止の表示の先には入らないでください。中部国際空港セントレア対岸のりんくうエリア。工事や行事で入れる範囲が変わることもあります。",
     limitedAccess: true,
@@ -280,13 +280,13 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
   "nishiura-kou": {
     fishingBan: {
       scope: "partial",
-      reason: "西浦漁港では、長い波止の途中から先へ入れないようにするフェンスの工事が始まったと、2026年8月に釣り人のブログが伝えています。乗船場の周りには立入禁止の看板があると、釣具店のイシグロも伝えています。",
+      reason: "西浦漁港では、長い波止の途中から先へ入れないようにするフェンスの工事が始まったと、2026年8月に釣り人のブログが伝えています。蒲郡市や漁協の公式の公表は確認できていません。",
       basis: "unofficial",
-      sourceUrls: ["https://plaza.rakuten.co.jp/uchounotawagoto/diary/202608120000/", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=128"],
-      sourceNote: "釣り人のブログ1件（2026年8月12日）と釣具店のイシグロ。蒲郡市・漁協の公式の告知は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://plaza.rakuten.co.jp/uchounotawagoto/diary/202608120000/"],
+      sourceNote: "釣り人のブログ1件（2026年8月12日）。蒲郡市・漁協の公式の告知は確認できていない",
+      confirmedAt: "2027-01-01",
     },
-    description: "※長い波止は途中のフェンスから先が、乗船場の周りとともに立入禁止との情報があります（2026年8月）。釣りの前に、現地の看板とフェンスの位置を確かめてください。蒲郡市の温泉街に近い小港。工事や行事で入れる範囲が変わることもあります。",
+    description: "※長い波止は途中のフェンスから先が立入禁止との情報があります（2026年8月）。乗船場の周りも、立入禁止の看板があれば入らないでください。釣りの前に、現地の看板とフェンスの位置を確かめてください。蒲郡市の温泉街に近い小港。工事や行事で入れる範囲が変わることもあります。",
   },
   // 田原港
   "tahara-kou": {
@@ -343,13 +343,13 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
   "nishio-isshiki-gyokou-add5": {
     fishingBan: {
       scope: "partial",
-      reason: "一色漁港では、西側の一色さかな広場のまわりに立入禁止・釣り禁止の区域が多いと、釣具店のイシグロが伝えています。漁協の建物側の岸壁と、佐久島行きの船乗り場の近くにも禁止の場所があるとされています。",
+      reason: "一色漁港では、漁協の建物側の岸壁が立入禁止で、佐久島行きの船乗り場の近くの岸壁にも釣り禁止の場所があると、釣りサイトが伝えています。高速船の乗り場と漁港の倉庫の近くは立入禁止とするサイトや、港の中に立入禁止・釣り禁止の場所が多いと注意するサイトもあります。",
       basis: "unofficial",
-      sourceUrls: ["https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=118", "https://aichi-turi.com/nishioshi-issikigyokou-point/"],
-      sourceNote: "釣具店のイシグロと釣りサイトの2件（日付なし、イシグロの地図は2024年11月ごろ）。愛知県の公式の告知は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://aichi-turi.com/nishioshi-issikigyokou-point/", "https://tsurigood.com/nishio/", "https://turihiroba.com/turiba/nisioiltusiki.html"],
+      sourceNote: "釣りサイト3件（日付なし）。愛知県の公式の告知は確認できていない",
+      confirmedAt: "2027-01-01",
     },
-    description: "※一色さかな広場のまわり、漁協の建物側、佐久島行きの船乗り場の近くには、立入禁止・釣り禁止の場所があるとの情報があります。看板のない場所だけで釣ってください。西尾市にある一色漁港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
+    description: "※漁協の建物側、佐久島行きの船乗り場、漁港の倉庫の近くには、立入禁止・釣り禁止の場所があるとの情報があります。一色さかな広場のまわりも看板を確かめ、看板のない場所だけで釣ってください。西尾市にある一色漁港。出かける前に、管理者の最新の案内も確かめておくと安心です。",
     limitedAccess: true,
   },
   // 田原 赤羽根漁港
@@ -380,13 +380,13 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
   "nishio-isshiki-sakana-e8": {
     fishingBan: {
       scope: "partial",
-      reason: "一色漁港では、西側の一色さかな広場のまわりに立入禁止・釣り禁止の区域が多いと、釣具店のイシグロが伝えています。漁協の建物側の岸壁と、佐久島行きの船乗り場の近くにも禁止の場所があるとされています。",
+      reason: "一色漁港では、漁協の建物側の岸壁が立入禁止で、佐久島行きの船乗り場の近くの岸壁にも釣り禁止の場所があると、釣りサイトが伝えています。高速船の乗り場と漁港の倉庫の近くは立入禁止とするサイトや、港の中に立入禁止・釣り禁止の場所が多いと注意するサイトもあります。",
       basis: "unofficial",
-      sourceUrls: ["https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=118", "https://aichi-turi.com/nishioshi-issikigyokou-point/"],
-      sourceNote: "釣具店のイシグロと釣りサイトの2件（日付なし、イシグロの地図は2024年11月ごろ）。愛知県の公式の告知は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://aichi-turi.com/nishioshi-issikigyokou-point/", "https://tsurigood.com/nishio/", "https://turihiroba.com/turiba/nisioiltusiki.html"],
+      sourceNote: "釣りサイト3件（日付なし）。愛知県の公式の告知は確認できていない",
+      confirmedAt: "2027-01-01",
     },
-    description: "※一色さかな広場のまわり、漁協の建物側、佐久島行きの船乗り場の近くには、立入禁止・釣り禁止の場所があるとの情報があります。看板のない場所だけで釣ってください。一色漁港に隣接する釣りスポットで、三河湾の穏やかな海が広がる。",
+    description: "※漁協の建物側、佐久島行きの船乗り場、漁港の倉庫の近くには、立入禁止・釣り禁止の場所があるとの情報があります。一色さかな広場のまわりも看板を確かめ、看板のない場所だけで釣ってください。一色漁港に隣接する釣りスポットで、三河湾の穏やかな海が広がる。",
     limitedAccess: true,
   },
   // 師崎港・外側堤防
@@ -406,9 +406,9 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
   "kinuura-tunnel-gogan-a9": {
     fishingBan: {
       scope: "partial",
-      reason: "愛知県は、衣浦トンネルの半田側に近い中央西ふ頭の岸壁（半田市11号地）を制限区域とし、関係者以外は立ち入れないとしています。近くのボードウォークでは投げ釣りとひっかけ釣りが禁止だと、釣具店のイシグロが伝えています。",
-      sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=117"],
-      confirmedAt: CONFIRMED,
+      reason: "愛知県は、衣浦トンネルの半田側に近い中央西ふ頭の岸壁（半田市11号地）を制限区域とし、関係者以外は立ち入れないとしています。近くのボードウォークでは投げ釣りとひっかけ釣りが禁止だと、釣り場を紹介するサイトが伝えています。",
+      sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html", "https://tokyo360photo.com/kinuura-tunnel-fishing"],
+      confirmedAt: "2027-01-01",
     },
     description: "※中央西ふ頭の岸壁は関係者以外立入禁止です。ボードウォークでは投げ釣りとひっかけ釣りが禁止とされています。釣りは開放された護岸に限り、看板を確かめてください。半田市亀崎北浦町の衣浦港に面した護岸。料金は無料で周辺に駐車スペースがあり、コンビニも近い。トイレは無いので事前に済ませておきたい。知多半島道路半田ICから車で約10分。",
     limitedAccess: true,
@@ -430,9 +430,9 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
   "kinuura-tunnel-mae-a10": {
     fishingBan: {
       scope: "partial",
-      reason: "愛知県は、衣浦トンネルの半田側に近い中央西ふ頭の岸壁（半田市11号地）を制限区域とし、関係者以外は立ち入れないとしています。近くのボードウォークでは投げ釣りとひっかけ釣りが禁止だと、釣具店のイシグロが伝えています。",
-      sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=117"],
-      confirmedAt: CONFIRMED,
+      reason: "愛知県は、衣浦トンネルの半田側に近い中央西ふ頭の岸壁（半田市11号地）を制限区域とし、関係者以外は立ち入れないとしています。近くのボードウォークでは投げ釣りとひっかけ釣りが禁止だと、釣り場を紹介するサイトが伝えています。",
+      sourceUrls: ["https://www.pref.aichi.jp/soshiki/kowan/hoantaisaku.html", "https://www.pref.aichi.jp/soshiki/kinuura-komu/0000017710.html", "https://tokyo360photo.com/kinuura-tunnel-fishing"],
+      confirmedAt: "2027-01-01",
     },
     description: "※中央西ふ頭の岸壁は関係者以外立入禁止です。ボードウォークでは投げ釣りとひっかけ釣りが禁止とされています。釣りは開放された護岸に限り、看板を確かめてください。愛知県半田市亀崎町にある場所です。禁止の範囲は変わることがあるので、最新の掲示に従ってください。",
     limitedAccess: true,
@@ -451,13 +451,13 @@ export const AICHI_ENTRIES: Record<string, PrefBanEntry> = {
   "nishiura-gyokou-gamagori-a11": {
     fishingBan: {
       scope: "partial",
-      reason: "西浦漁港では、長い波止の途中から先へ入れないようにするフェンスの工事が始まったと、2026年8月に釣り人のブログが伝えています。乗船場の周りには立入禁止の看板があると、釣具店のイシグロも伝えています。",
+      reason: "西浦漁港では、長い波止の途中から先へ入れないようにするフェンスの工事が始まったと、2026年8月に釣り人のブログが伝えています。蒲郡市や漁協の公式の公表は確認できていません。",
       basis: "unofficial",
-      sourceUrls: ["https://plaza.rakuten.co.jp/uchounotawagoto/diary/202608120000/", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=128"],
-      sourceNote: "釣り人のブログ1件（2026年8月12日）と釣具店のイシグロ。蒲郡市・漁協の公式の告知は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://plaza.rakuten.co.jp/uchounotawagoto/diary/202608120000/"],
+      sourceNote: "釣り人のブログ1件（2026年8月12日）。蒲郡市・漁協の公式の告知は確認できていない",
+      confirmedAt: "2027-01-01",
     },
-    description: "※長い波止は途中のフェンスから先が、乗船場の周りとともに立入禁止との情報があります（2026年8月）。釣りの前に、現地の看板とフェンスの位置を確かめてください。蒲郡市西浦温泉の近くにある漁港。三河湾の穏やかな海でメバルやカサゴの根魚が狙え、温泉帰りに立ち寄れる。",
+    description: "※長い波止は途中のフェンスから先が立入禁止との情報があります（2026年8月）。乗船場の周りも、立入禁止の看板があれば入らないでください。釣りの前に、現地の看板とフェンスの位置を確かめてください。蒲郡市西浦温泉の近くにある漁港。三河湾の穏やかな海でメバルやカサゴの根魚が狙え、温泉帰りに立ち寄れる。",
   },
   // 武豊緑地
   "taketoyo-ryokuchi-a11": {
