@@ -8,7 +8,7 @@ import { isFishListedAtSpot } from "../src/lib/data/fish-aptitude";
 import { catchMatchesMethod, getMethodBySlug, getMonthBySlug, isMonthInRange } from "../src/lib/data/fishing-methods";
 import { getMethodPageCheck, getPrefFishCheck, isMonthPageChecked } from "../src/lib/data/pref-page-checks";
 import { getPrefectureBySlug } from "../src/lib/data/prefectures";
-import { compareRecommend } from "../src/lib/data/recommend-order";
+import { compareMonthRecommend, compareRecommend } from "../src/lib/data/recommend-order";
 import { REGION_GROUPS } from "../src/lib/data/regions-group";
 import { fishingSpots } from "../src/lib/data/spots";
 import type { CatchableFish } from "../src/types";
@@ -38,7 +38,7 @@ for (const page of process.argv.slice(2)) {
       catches: spot.catchableFish.filter((cf) => matches(cf) && isFishListedAtSpot(spot, cf.fish.slug)),
     }))
     .filter((r) => r.catches.length > 0)
-    .sort((a, b) => compareRecommend(a, b, checked));
+    .sort((a, b) => (month ? compareMonthRecommend : compareRecommend)(a, b, checked));
 
   console.log(`\n## ${page} ${rows.length}か所 よく釣れる月=${check?.peakMonths.join(",") ?? "-"} 確かめた日=${check?.checkedAt ?? "-"}`);
   rows.slice(0, 10).forEach(({ spot, catches }, i) => {
