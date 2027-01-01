@@ -526,7 +526,7 @@ function applyRuleSources(spots: FishingSpot[]): FishingSpot[] {
  * 本文は「釣れる魚」の釣り方から組み立てるので、必ず釣り方を直した後に通す。
  */
 function enrichWithRuleFixes(spots: FishingSpot[]): FishingSpot[] {
-  return enrichDescriptions(applyFishingTickets(applyNightBan(applyPrefectureChumBan(spots))));
+  return enrichDescriptions(applyFishingTickets(applyNightBan(applyPrefectureChumBan(applyRuleSources(spots)))));
 }
 
 /**
@@ -536,7 +536,7 @@ function enrichWithRuleFixes(spots: FishingSpot[]): FishingSpot[] {
 export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
   enrichWithRuleFixes(
     // 週報の記録・実際の釣果で足した釣り方にも、投げ釣り禁止の直しが当たるように外側で当てる
-    applyRuleSources(applyRuleSourceFixes(applyCastingBanFixes(
+    applyRuleSourceFixes(applyCastingBanFixes(
       applyGuideVerification(applyWeeklyEvidenceFixes(
         applyWeeklyEvidenceFixes(
           applyPondVerifications(applyPlaceTextFixes(applyAddressFixes(applyFacilityOverrides(
@@ -545,7 +545,7 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
         ),
         spotCatchVerificationFixes,
       ))
-    )))
+    ))
   )
 );
 
