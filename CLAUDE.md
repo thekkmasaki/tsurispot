@@ -25,7 +25,7 @@ npx vitest run src/lib/data/__tests__/spots.test.ts  # 単一テスト
 
 ビルド・開発サーバーはローカル実行禁止（禁止事項参照）。本番反映はユーザーが PR を GitHub UI で merge → GitHub Actions（AWS App Runner）のみ。
 
-**検証ハーネス**: feature/* への push で CI（`.github/workflows/ci.yml`）が tsc/eslint/vitest を自動実行する。ローカルには Claude Code hooks（`scripts/hooks/`）があり、ターン終了時の型チェックゲートと編集直後の eslint --fix が自動で走る（キルスイッチ: 環境変数 `TSURISPOT_HOOKS_OFF=1`）。このPCの node_modules は package.json に未追随のため、環境起因の型エラーはベースライン除外されている — **完全な正は CI green**。
+**検証ハーネス**: feature/* への push で CI（`.github/workflows/ci.yml`）が tsc/eslint/vitest を自動実行する（`ci-start.yml` がボットとして起動する。結果は PR のチェック欄の「CI / verify」と、コミットの check-runs の `verify` に出る。push 直後の「CIを始める」の成功は合格ではない）。ローカルには Claude Code hooks（`scripts/hooks/`）があり、ターン終了時の型チェックゲートと編集直後の eslint --fix が自動で走る（キルスイッチ: 環境変数 `TSURISPOT_HOOKS_OFF=1`）。このPCの node_modules は package.json に未追随のため、環境起因の型エラーはベースライン除外されている — **完全な正は CI green**。
 
 ## Git ルール
 
@@ -61,6 +61,7 @@ npx vitest run src/lib/data/__tests__/spots.test.ts  # 単一テスト
 - **5ファイル修正ごと、または大きな修正1件ごとに WIP コミットする**（レート切れ対策）
 - WIPコミット: `git commit -m "WIP: [内容]"`、最終コミットで `WIP:` を外す
 - push は最後にまとめて行う
+- **一時的なワークフローを push する前に、中身が入っていて YAML として正しいことを確かめる**。空のファイルや書式の誤りは、それだけで「Run failed」のメールがユーザーに届く
 
 ## アーキテクチャ
 

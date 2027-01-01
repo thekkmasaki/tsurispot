@@ -1,0 +1,56 @@
+# 作業ブランチへの push を受けて、CI（ci.yml）を GitHub Actions のボットから起動する。
+#
+# GitHub の失敗メールは「その実行を起こした人」に届き、ブランチやワークフロー単位では止められない。
+# push から直接 CI を動かすと、作業途中の失敗がすべてリポジトリの持ち主に届いていた
+# （2026-12-18〜2027-01-01 の27通のうち19通）。起動役をボットにすると、作業途中の失敗ではメールが届かない。
+# 検証の中身は変えない。結果は PR のチェック欄に「CI / verify」として出る。
+#
+# workflow_dispatch の実行は PR のチェック欄に自動では出ないので、コミットステータスで結果を出す。
+# ここで先に「実行中」を付け、ci.yml の最後が成功・失敗に書き換える。途中で止まれば実行中のまま残り、合格には見えない。
+name: CIを始める
+
+on:
+  push:
+    branches-ignore:
+      - master
+      - refactor/split-large-files
+      # dependabot の push は元からボットが起こすのでメールは届かない。ci.yml が直接受ける
+      - 'dependabot/**'
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - '.company/**'
+      - 'memory/**'
+
+# 連続 push では最新だけ起動すれば十分
+concurrency:
+  group: ci-start-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  actions: write # ci.yml の起動
+  statuses: write # 「CI / verify」を実行中にする
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: 「CI / verify」を実行中にする
+        run: |
+          gh api --silent -X POST "repos/$GH_REPO/statuses/$GITHUB_SHA" \
+            -f state=pending -f context='CI / verify' -f description='検証の開始を待っています' \
+            -f target_url="$GITHUB_SERVER_URL/$GH_REPO/actions/workflows/ci.yml"
+
+      - name: CI を起動する
+        # GitHub 側の一時的な失敗だけでメールにならないよう、3回まで試す
+        run: |
+          for i in 1 2 3; do
+            gh workflow run ci.yml --ref "$GITHUB_REF_NAME" && exit 0
+            sleep 10
+          done
+          echo "::error::CI を起動できなかった"
+          exit 1
