@@ -4,6 +4,7 @@ import { useEffect, useMemo } from "react";
 import Link from "next/link";
 import { Heart, Map, List } from "lucide-react";
 import { SpotCard } from "@/components/spots/spot-card";
+import { MAX_USUAL, usualLineUrl } from "@/lib/line/usual-spots";
 import { Button } from "@/components/ui/button";
 import type { ListSpot } from "@/types";
 import { useFavorites, getFavorites } from "@/hooks/use-favorites";
@@ -46,6 +47,21 @@ export function FavoritesClient({ spotMap }: { spotMap: Record<string, ListSpot>
               <SpotCard key={spot.id} spot={spot} />
             ))}
           </div>
+          <aside aria-label="LINEでお気に入りの様子を見る" className="my-6 rounded-xl border border-[#06c755]/40 bg-[#06c755]/5 p-4">
+            <p className="text-sm font-bold">釣果・風・禁止を、LINEでまとめて見る</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              お気に入りの釣り場（上から{MAX_USUAL}か所まで）をツリスポのLINEに登録できます。「いつもの」と送ると、最近の釣果・風・禁止が返ってきます。
+            </p>
+            <a
+              href={usualLineUrl(favoriteSpots)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold text-white"
+              style={{ backgroundColor: "#06c755" }}
+            >
+              LINEに登録する（無料）
+            </a>
+          </aside>
           <DisplayAd />
         </>
       ) : (

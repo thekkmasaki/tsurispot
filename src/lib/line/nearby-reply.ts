@@ -8,6 +8,7 @@ import { haversineKm } from "@/lib/geo/distance";
 import { SPOT_TYPE_LABELS, type FishingSpot } from "@/types";
 import type { LineFlexReply } from "@/lib/line/chouka-reply";
 import { lineUrl } from "@/lib/line/line-url";
+import { usualAddData } from "@/lib/line/usual-postback";
 
 type FlexComponent = Record<string, unknown>;
 
@@ -76,7 +77,11 @@ export function buildNearbyFlex(list: NearbySpot[], areaNote?: string, kind: Nea
     contents: [
       txt(String(i + 1), { flex: 0, size: "md", weight: "bold", color: C.accent, gravity: "center" }),
       { type: "box", layout: "vertical", flex: 1, contents: [txt(n.spot.n, { size: "sm", weight: "bold", color: C.text, maxLines: 2 }), txt(detailOf(n), { size: "xxs", color: C.muted })] },
-      txt("›", { flex: 0, size: "xl", color: C.muted, gravity: "center" }),
+      {
+        type: "box", layout: "vertical", flex: 0, width: "72px", paddingAll: "6px", cornerRadius: "6px", borderWidth: "1px", borderColor: C.brand, justifyContent: "center",
+        action: { type: "postback", label: "いつもに追加", data: usualAddData(n.spot.s), displayText: `「${n.spot.n}」をいつもの釣り場に追加` },
+        contents: [txt("いつもに追加", { size: "xxs", color: C.brand, align: "center" })],
+      },
     ],
   }));
   const body: FlexComponent[] = [];
