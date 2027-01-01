@@ -67,6 +67,7 @@ describe("buildSpotCatchSummary", () => {
       fishNames: ["アナゴ", "アジ", "タチウオ"],
       ugcCount: 1,
       weeklyCount: 3,
+      publicCount: 0,
     });
   });
 });

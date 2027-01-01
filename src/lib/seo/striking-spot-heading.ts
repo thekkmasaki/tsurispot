@@ -67,6 +67,22 @@ export function buildStrikingSpotTitle(
   return full.length <= TITLE_MAX ? full : head;
 }
 
+/**
+ * 公開情報で確かめた釣果があり、一部禁止でもある釣り場の題名。日付・魚と並べて禁止も必ず見せる
+ * （「最新釣果」だけだと、立入禁止の場所でも釣ってよいように読めるため）。対象外は null。
+ */
+export function buildPublicCatchTitle(
+  spot: HeadingSpot,
+  latestCatch: { latestDate: string; count: number; fishNames: string[]; publicCount: number } | null,
+): string | null {
+  if (!latestCatch?.publicCount || spot.fishingBan?.scope !== "partial") return null;
+  const [, m, d] = latestCatch.latestDate.split("-").map(Number);
+  const head = `${getStrikingSpotLabel(spot) ?? spot.name}の最新釣果【${m}/${d}・${latestCatch.count}件】`;
+  const ban = banShortLabel(spot.fishingBan);
+  const candidates = [2, 1, 0].map((n) => `${head}${latestCatch.fishNames.slice(0, n).join("・")}｜${ban}`);
+  return candidates.find((t) => t.length <= TITLE_MAX) ?? null;
+}
+
 /** H1 の主部と補足。補足は空白で区切らず1つの文字列にする（検索結果で途切れて見えないように） */
 export function buildStrikingSpotHeading(
   spot: HeadingSpot & Pick<FishingSpot, "region">,

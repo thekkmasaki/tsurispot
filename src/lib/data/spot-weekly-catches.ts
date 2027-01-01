@@ -15,6 +15,7 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { getAllBlogPosts, getBlogPostBySlugAsync } from "./blog";
 import { getCatchReportsBySpotAsync } from "./catch-reports";
+import { getSpotPublicCatches } from "./spot-public-catches";
 import {
   listWeeklyPostsForArea,
   parseWeeklyCatchRows,
@@ -140,8 +141,12 @@ export const getWeeklyCatchesBySpot = cache(async (): Promise<Record<string, Spo
 /** generateMetadata とページ本体で DynamoDB 取得を 1 回に揃えるためのリクエスト内メモ化 */
 export const getCatchReportsBySpotCached = cache(getCatchReportsBySpotAsync);
 
-/** スポットの最新釣果サマリー（UGC＋週報）。実データが無ければ null */
+/** スポットの最新釣果サマリー（UGC＋週報＋公開情報で確かめた釣果）。実データが無ければ null */
 export const getSpotCatchSummary = cache(async (slug: string): Promise<SpotCatchSummary | null> => {
-  const [ugc, bySpot] = await Promise.all([getCatchReportsBySpotCached(slug), getWeeklyCatchesBySpot()]);
-  return buildSpotCatchSummary({ ugc, weekly: bySpot[slug] ?? [] });
+  const [ugc, bySpot, pub] = await Promise.all([
+    getCatchReportsBySpotCached(slug),
+    getWeeklyCatchesBySpot(),
+    getSpotPublicCatches(slug),
+  ]);
+  return buildSpotCatchSummary({ ugc, weekly: bySpot[slug] ?? [], publicRows: pub?.rows });
 });
