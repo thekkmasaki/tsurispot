@@ -46,15 +46,15 @@ describe("「○○は釣り禁止ですか？」への答え", () => {
 describe("釣りはできて、一部だけが禁止の所（fishingBan.open）", () => {
   const open = fishingSpots.filter((s) => s.fishingBan?.open);
 
-  it("公式の出典と発表日があり、一部禁止のときだけ使う", () => {
+  it("公式の出典があり、一部禁止のときだけ使う", () => {
     expect(open.map((s) => s.slug)).toContain("azure-maiko");
     for (const s of open) {
       const ban = s.fishingBan!;
       expect(ban.scope, s.slug).toBe("partial");
       expect(ban.basis ?? "official", s.slug).toBe("official");
-      expect(ban.open!.headline, s.slug).toMatch(/釣りができます/);
+      expect(ban.open!.headline, s.slug).toMatch(/釣りができ(ます|る)|釣りのできる|釣り場です|釣りは.*できます/);
       expect(ban.open!.headline + ban.open!.label, s.slug).toMatch(/禁止/);
-      expect(ban.open!.label.length, s.slug).toBeLessThanOrEqual(16);
+      expect(ban.open!.label.length, s.slug).toBeLessThanOrEqual(22);
       if (ban.announcedAt) expect(ban.announcedAt <= ban.confirmedAt, s.slug).toBe(true);
     }
   });

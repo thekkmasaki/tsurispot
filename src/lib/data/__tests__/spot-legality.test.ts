@@ -104,7 +104,8 @@ describe("fishingBan の整合性", () => {
     const live = new Set(fishingSpots.map((s) => s.slug));
     for (const slug of Object.keys(spotBanOverrides)) {
       expect(live.has(slug), `${slug}: 公開中のスポットに無い（統合後の slug を指定する）`).toBe(true);
-      expect(fishingSpots.find((s) => s.slug === slug)!.fishingBan).toEqual(spotBanOverrides[slug].fishingBan);
+      // 見出し（ban-headlines.ts）はあとから付くので、元の登録がそのまま残っているかだけを見る
+      expect(fishingSpots.find((s) => s.slug === slug)!.fishingBan).toMatchObject(spotBanOverrides[slug].fishingBan);
     }
   });
 
