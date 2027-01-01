@@ -1,0 +1,35 @@
+# 画面の見本を撮るための一時的なワークフロー（このブランチだけ）
+name: tmp-screens
+on:
+  push:
+    branches: [tmp/spot-public-catches-screens]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - run: sudo apt-get install -y fonts-noto-cjk
+      - name: 撮影
+        run: |
+          (npx next dev --turbopack --port 3000 > dev.log 2>&1 &)
+          for i in $(seq 60); do curl -s -o /dev/null http://localhost:3000/privacy && break; sleep 3; done
+          node tmp-shots/shots.mjs
+      - if: always()
+        run: tail -60 dev.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: tmp-shots/out/
+          retention-days: 3
