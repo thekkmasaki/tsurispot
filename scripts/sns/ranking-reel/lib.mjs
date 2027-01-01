@@ -1,5 +1,8 @@
 /** SNSランキング投稿の共通ユーティリティ（Redis台帳・トークン・Discord・S3） */
 import fs from "fs";
+import path from "path";
+import { spawnSync } from "child_process";
+import { fileURLToPath } from "url";
 
 export const LEDGER_KEY = "sns:ranking:ledger";
 // 週次の事前チェック（PRECHECK.md）で承認したお題。ハッシュ: フィールド "YYYY-MM-DD-am|pm" → JSON
@@ -48,6 +51,38 @@ export function pendingApprovals(approved, ledger, today, from) {
   return approved
     .filter((e) => e?.date >= today && e.date < from && !posted.has(`${e.date}-${e.slot}`))
     .sort((a, b) => `${a.date}-${a.slot}`.localeCompare(`${b.date}-${b.slot}`));
+}
+
+const SELECT_TOPIC = path.join(path.dirname(fileURLToPath(import.meta.url)), "select-topic.ts");
+/**
+ * 承認のとおりにお題を作る（投稿はしない）。投稿（run.mjs）・承認の保存・作れるかの確認（plan-week.mjs）が同じものを使う。
+ * 承認のあとに釣り禁止や休業が登録されると、確かめた釣り場が落ちることがある。予備（spare）があればその分だけ入れ替わる。
+ * 返り値: topic（作れないときは null）/ reason（作れない理由）/ dropped（落ちた釣り場の slug）/ crashed（条件ではなくエラーで止まった）
+ */
+export function selectApproved(approval, extraArgs = [], runner = ["npx", "--yes", "tsx@4.23.15"]) {
+  const args = ["--date", approval.date, ...extraArgs, "--pref", approval.pref, "--fish", approval.fish];
+  if (approval.excludeSpots?.length) args.push("--exclude-spots", approval.excludeSpots.join(","));
+  if (approval.spots?.length) args.push("--only-spots", approval.spots.join(","));
+  if (approval.spare?.length) args.push("--spare-spots", approval.spare.join(","));
+  const r = spawnSync(runner[0], [...runner.slice(1), SELECT_TOPIC, ...args], { encoding: "utf8", maxBuffer: 1e8 });
+  if (r.stderr) process.stderr.write(r.stderr);
+  // 終了コード2 = 条件に合わず作れない。それ以外の失敗は仕組みの故障として分ける
+  if (r.status !== 0) {
+    return { topic: null, dropped: [], crashed: r.status !== 2, reason: (r.stderr || String(r.error ?? "")).trim().split("\n").pop() || "原因不明" };
+  }
+  const topic = JSON.parse(r.stdout);
+  // excludeSpots だけの承認は select-topic 側に下限が無いので、ここで同じ下限（3件）を掛ける
+  if (topic.spots.length < 3) return { topic: null, dropped: [], crashed: false, reason: `載せられる釣り場が${topic.spots.length}件しかない` };
+  const used = new Set(topic.spots.map((s) => s.slug));
+  const dropped = (approval.spots ?? []).filter((x) => !used.has(x));
+  // ひとこと（営業日など）の「○か所」は、実際に載る数に合わせる
+  if (approval.lead) topic.lead = approval.lead.replace(/\d+か所/, `${topic.spots.length}か所`);
+  return { topic, dropped, crashed: false, reason: null };
+}
+
+/** まだ投稿の時刻が来ていない承認だけを残す（朝は7:30、夜は19:55に出る。hour は日本時間の時） */
+export function upcomingApprovals(pending, today, hour) {
+  return pending.filter((e) => !e.skip && (e.date > today || (e.slot === "am" ? hour < 7 : hour < 20)));
 }
 
 /** トークン: Redis（自動更新済みの最新値）→ 環境変数（初期値）の順に採用 */
