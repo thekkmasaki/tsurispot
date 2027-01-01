@@ -7,7 +7,7 @@ const mk = (w, m) => browser.newContext({ viewport: { width: w, height: 844 }, d
 const M = await mk(390, true), D = await mk(1280, false);
 for (const c of [M, D]) await c.route("**/*", (r) => (new URL(r.request().url()).hostname === "localhost" ? r.continue() : r.abort()));
 const log = [];
-const P = ["aichi/fishing/anazuri","wakayama/fishing/jigging","miyagi/fish/haze","hiroshima/fish/aoriika","chiba/fishing/anazuri","mie/fishing/jigging","kanagawa/fishing/anazuri","kagoshima/fish/aoriika","miyagi","ibaraki/fishing/anazuri","miyagi/december","fukui/fishing/jigging","kochi/fishing/jigging","osaka/fishing/anazuri","chiba/december","aichi/fish/aji","miyagi/january","chiba/january"].map((x) => "/prefecture/" + x).concat(["/fishing/anazuri/area/kanto", "/fishing/jigging/area/kanto", "/prefecture/hyogo/fishing/jigging", "/prefecture/hyogo/fish/aji", "/spots/natorigawa-kakou6"]);
+const P = ["/prefecture/chiba/january","/prefecture/chiba/december","/prefecture/miyagi/january","/prefecture/miyagi/december","/prefecture/miyagi"];
 for (const path of P) {
   const name = path.replace(/^\//, "").replace(/\//g, "_");
   for (const [k, ctx] of [["m", M], ["d", D]]) {
