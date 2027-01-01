@@ -165,7 +165,7 @@ export const FACTS = [
       ["list", "海上釣り堀なら、田尻。きしゅう。じゃのひれ。", "海上釣り堀なら、田尻。/紀州。/じゃのひれ。"],
       ["end", "食わない魚は、見切っているのかもしれません。", "食わない魚は、/見切っているのかもしれません。"],
     ],
-    list: { title: "マダイの海上釣り堀", spots: [["海上釣堀・田尻", "大阪府田尻町　火曜休み"], ["釣堀紀州", "和歌山県広川町　1/19・25・26休み"], ["淡路じゃのひれ", "兵庫県南あわじ市　第1・3金曜休み"]] },
+    list: { title: "マダイの海上釣り堀", spots: [["海上釣堀・田尻", "大阪府田尻町　火曜休み"], ["釣堀紀州", "和歌山県広川町　火曜と1/25は休み"], ["淡路じゃのひれ", "兵庫県南あわじ市　第1・3金曜休み"]] },
     take: ["2か月たっても、", "半分は覚えている"], credit: "bioRxivの論文 2020年",
     sources: ["https://www.biorxiv.org/content/10.1101/2020.01.30.925875v1.full.pdf"],
     spotSources: ["https://www.osaka-tajiri.com/guide/", "https://www.tsuribori-kishu.com/", "https://janohire.co.jp/play/fishing-park/"],
@@ -263,5 +263,5 @@ export const FACTS = [
     short: "約70m離れた所に放したメバル8匹。すべてが元の場所へ帰りました。かかった時間は平均110分です（2012年の論文）。",
     tags: ["#メバル", "#メバリング", "#根魚", "#広島釣り", "#ツリスポ"],
   },
-].map((f) => ({ speed: 1.2, checked: "2026-12-31", ...f, caption: `${f.caption}\n${f.caption.includes("立入禁止") ? "" : `${NOTE}`}`, lines: f.lines.map(([show, say, sub]) => ({ show, say, sub })) }));
+].map((f) => ({ speed: 1.2, checked: "2027-01-01", ...f, caption: `${f.caption}\n${f.caption.includes("立入禁止") ? "" : `${NOTE}`}`, lines: f.lines.map(([show, say, sub]) => ({ show, say, sub })) }));
 export const findFact = (slug) => FACTS.find((f) => f.slug === slug) ?? null;
