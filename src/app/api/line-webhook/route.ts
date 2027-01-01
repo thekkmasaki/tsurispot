@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { dbGet, dbPut } from "@/lib/dynamodb";
+import { dbDelete, dbGet, dbPut } from "@/lib/dynamodb";
 import {
   MAX_PLACES,
   PLACES_COMMAND,
@@ -41,6 +41,24 @@ import {
   buildWelcomeText,
 } from "@/lib/line/menu-reply";
 import { SITE, lineUrl } from "@/lib/line/line-url";
+import { parseUsualPostback } from "@/lib/line/usual-postback";
+import {
+  addUsual,
+  buildUsualEditFlex,
+  buildUsualEditText,
+  buildUsualFlex,
+  buildUsualPickFlex,
+  buildUsualPickText,
+  buildUsualText,
+  isSpotName,
+  normalizeUsual,
+  parseUsualCommand,
+  searchSpotsByName,
+  usualAddedNote,
+  usualNotFoundText,
+  type UsualCommand,
+} from "@/lib/line/usual-spots";
+import type { SpotBrief } from "@/lib/spot-brief";
 
 const CHANNEL_SECRET = process.env.LINE_CHANNEL_SECRET ?? "";
 const CHANNEL_ACCESS_TOKEN = process.env.LINE_CHANNEL_ACCESS_TOKEN ?? "";
@@ -245,6 +263,95 @@ async function setUserPlaces(userId: string, list: SavedPlace[]): Promise<void> 
   }
 }
 
+// ─── いつもの釣り場 ─────────────────────────────────────────
+async function getUsualSlugs(userId: string): Promise<string[]> {
+  return normalizeUsual(await dbGet<unknown>(`LINE#${userId}`, "USUAL"));
+}
+
+/** 釣り場の最近の釣果・風・禁止。読めないときは null（登録を消さないために、空の一覧と区別する） */
+async function loadBriefs(slugs: readonly string[]): Promise<SpotBrief[] | null> {
+  if (!slugs.length) return [];
+  try {
+    const res = await fetch(`${SITE}/api/spots/brief?slugs=${slugs.map(encodeURIComponent).join(",")}`, {
+      signal: AbortSignal.timeout(10_000),
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return ((await res.json()) as { spots: SpotBrief[] }).spots;
+  } catch (e) {
+    console.error("[line-webhook] 釣り場の様子の取得に失敗", e);
+    return null;
+  }
+}
+
+const USUAL_RETRY_TEXT = "ただいま情報を読み込めませんでした。少し待って、もう一度「いつもの」と送ってください。";
+
+/** 保存先や釣り場の情報が読めないときも、無返事にしない */
+async function replyUsual(replyToken: string, run: () => Promise<void>) {
+  try {
+    await run();
+  } catch (e) {
+    console.error("[line-webhook] いつもの釣り場の返信に失敗", e);
+    await replyMessage(replyToken, USUAL_RETRY_TEXT, [{ label: "いつもの", text: "いつもの" }]);
+  }
+}
+
+async function addUsualSpots(replyToken: string, userId: string, slugs: string[]) {
+  const saved = await getUsualSlugs(userId);
+  // 実在する釣り場だけを登録する。今の登録と合わせて1回で読む（上限を超える分は下で断る）
+  const briefs = await loadBriefs([...new Set([...slugs, ...saved])].slice(0, 5));
+  if (!briefs) {
+    await replyMessage(replyToken, "ただいま登録できませんでした。少し待って、もう一度お試しください。", [{ label: "いつもの", text: "いつもの" }]);
+    return;
+  }
+  const names = new Map(briefs.map((b) => [b.slug, b.name]));
+  const found = slugs.filter((s) => names.has(s));
+  const r = addUsual(saved, found);
+  if (r.added.length) await dbPut(`LINE#${userId}`, "USUAL", r.list);
+  const note = usualAddedNote(names, r, slugs.length - found.length);
+  const list = r.list.every((s) => names.has(s)) ? briefs : ((await loadBriefs(r.list)) ?? briefs);
+  const shown = r.list.flatMap((s) => list.filter((b) => b.slug === s));
+  await replyFlex(replyToken, buildUsualFlex(shown, note), buildUsualText(shown, note));
+}
+
+async function handleUsualCommand(replyToken: string, userId: string, cmd: UsualCommand) {
+  if (cmd.type === "add") {
+    await addUsualSpots(replyToken, userId, cmd.slugs);
+    return;
+  }
+  if (cmd.type === "search") {
+    const found = cmd.name ? searchSpotsByName(await loadCoordSpots(), cmd.name) : [];
+    if (found.length === 1) await addUsualSpots(replyToken, userId, [found[0].s]);
+    else if (found.length) await replyFlex(replyToken, buildUsualPickFlex(found, cmd.name), buildUsualPickText(found, cmd.name));
+    else await replyMessage(replyToken, usualNotFoundText(cmd.name), [{ label: "いつもの", text: "いつもの" }], LOCATION_LABEL);
+    return;
+  }
+  const slugs = await getUsualSlugs(userId);
+  const briefs = await loadBriefs(slugs);
+  if (!briefs) {
+    await replyMessage(replyToken, USUAL_RETRY_TEXT, [{ label: "いつもの", text: "いつもの" }]);
+    return;
+  }
+  if (cmd.type === "edit") {
+    const items = slugs.map((slug) => ({ slug, name: briefs.find((b) => b.slug === slug)?.name ?? "掲載が終わった釣り場" }));
+    await replyFlex(replyToken, buildUsualEditFlex(items), buildUsualEditText(items));
+    return;
+  }
+  const gone = slugs.length - briefs.length;
+  const note = gone ? `${gone}か所は掲載が終わりました。「いつもの編集」で消せます` : undefined;
+  await replyFlex(replyToken, buildUsualFlex(briefs, note), buildUsualText(briefs, note));
+}
+
+async function removeUsualSpot(replyToken: string, userId: string, slug: string) {
+  const saved = await getUsualSlugs(userId);
+  const next = saved.filter((s) => s !== slug);
+  if (next.length !== saved.length) await dbPut(`LINE#${userId}`, "USUAL", next);
+  const briefs = (await loadBriefs(next)) ?? [];
+  const items = next.map((s) => ({ slug: s, name: briefs.find((b) => b.slug === s)?.name ?? s }));
+  const note = "いつもの釣り場から消しました";
+  await replyFlex(replyToken, buildUsualEditFlex(items, note), buildUsualEditText(items, note));
+}
+
 /** テキストから都道府県を検索（「東京」「東京都」「tokyo」など） */
 function matchPrefecture(text: string): { slug: string; name: string } | null {
   const normalized = text.trim();
@@ -318,6 +425,13 @@ async function loadWeeklyRows(): Promise<LatestWeeklyCatch[]> {
 
 // ─── 一般ユーザー向けメッセージハンドラ ─────────────────────────
 async function handleGeneralUserMessage(replyToken: string, text: string, userId: string) {
+  // いつもの釣り場（「釣り場」を含むので、下の「スポット・釣り場」より先に見る）
+  const usual = parseUsualCommand(text);
+  if (usual) {
+    await replyUsual(replyToken, () => handleUsualCommand(replyToken, userId, usual));
+    return;
+  }
+
   // 都道府県名 → 場所として登録（県庁所在地。京都の人が「大阪」「兵庫」も足せる）。マイエリアは最初の1県
   const prefMatch = matchPrefecture(text);
   if (prefMatch) {
@@ -389,6 +503,13 @@ async function handleGeneralUserMessage(replyToken: string, text: string, userId
   // 魚の名前（「アジ」「タチウオ釣れてる？」）→ その魚が今釣れている場所
   const fish = findFishInText(text, fishSpecies);
   if (fish) {
+    // 「アジュール舞子」のように、釣り場の名前に魚の名前が入っているとき
+    const sameName = text !== fish.name && isSpotName(await loadCoordSpots(), text);
+    if (sameName) {
+      const found = searchSpotsByName(await loadCoordSpots(), text);
+      await replyFlex(replyToken, buildUsualPickFlex(found, text), buildUsualPickText(found, text));
+      return;
+    }
     const rows = await loadWeeklyRows();
     await replyFlex(replyToken, buildFishFlex(fish, rows, myWeeklyArea, origin), buildFishReplyText(fish, rows, myWeeklyArea, origin));
     return;
@@ -540,6 +661,13 @@ async function handleGeneralUserMessage(replyToken: string, text: string, userId
     return;
   }
 
+  // 釣り場の名前だけを送ってきた → 候補を見せて、いつもの釣り場に登録できるようにする
+  const named = searchSpotsByName(await loadCoordSpots(), text);
+  if (named.length) {
+    await replyFlex(replyToken, buildUsualPickFlex(named, text), buildUsualPickText(named, text));
+    return;
+  }
+
   // 分からない言葉 → 短く返してボタンで誘導（以前は長いヘルプ全文を毎回返していた）
   await replyMessage(
     replyToken,
@@ -580,12 +708,39 @@ export async function POST(request: NextRequest) {
       continue;
     }
 
+    // ブロック・友だち削除。返信はできない。本人が登録した場所の情報を消す（釣具店の紐づけは残す）
+    if (event.type === "unfollow") {
+      const userId = event.source?.userId;
+      if (userId) {
+        await Promise.all(
+          ["AREA", "PLACES", "USUAL"].map((sk) =>
+            dbDelete(`LINE#${userId}`, sk).catch((e) => console.error("[line-webhook] 登録の削除に失敗", sk, e)),
+          ),
+        );
+      }
+      continue;
+    }
+
     // 位置情報 → 近くの釣り場（店舗オーナーも同じ）
     if (event.type === "message" && event.message?.type === "location") {
       const userId = event.source?.userId;
       const { latitude, longitude, address } = event.message;
       if (userId && event.replyToken && Number.isFinite(latitude) && Number.isFinite(longitude)) {
         await handleLocationMessage(event.replyToken, userId, latitude, longitude, address);
+      }
+      continue;
+    }
+
+    // ボタン（いつもの釣り場の追加・削除）
+    if (event.type === "postback") {
+      const userId = event.source?.userId;
+      const action = parseUsualPostback(event.postback?.data);
+      if (userId && event.replyToken && action) {
+        await replyUsual(event.replyToken, () =>
+          action.type === "add"
+            ? addUsualSpots(event.replyToken, userId, [action.slug])
+            : removeUsualSpot(event.replyToken, userId, action.slug),
+        );
       }
       continue;
     }

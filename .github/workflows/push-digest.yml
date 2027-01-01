@@ -63,6 +63,14 @@ jobs:
             echo "::error::push/send 失敗 (HTTP $CODE)"
             exit 1
           fi
+          # 登録者がいるのに1通も届いていなければ失敗にする（2026年は「成功・0通」が続いても気づけなかった）
+          TOTAL=$(echo "$BODY" | jq -r '.total // 0')
+          SENT=$(echo "$BODY" | jq -r '.sent // 0')
+          echo "登録者 ${TOTAL} 人 / 送れた数 ${SENT}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TOTAL" -gt 0 ] && [ "$SENT" -eq 0 ]; then
+            echo "::error::登録者 ${TOTAL} 人に1通も送れていません"
+            exit 1
+          fi
 
       - name: LINE ブロードキャスト（任意・repo variable LINE_BROADCAST_ENABLED=true で有効化）
         if: vars.LINE_BROADCAST_ENABLED == 'true'

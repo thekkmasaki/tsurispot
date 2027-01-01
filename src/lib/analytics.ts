@@ -116,13 +116,14 @@ export function trackPostResultView(params: {
   });
 }
 
-export type PushSubscriptionAction = "subscribe" | "unsubscribe" | "permission_denied";
+export type PushSubscriptionAction = "subscribe" | "unsubscribe" | "permission_denied" | "error";
 
-/** Web Push 購読状態の変化をカスタムイベント `push_subscription` として送信 */
-export function trackPush(params: { action: PushSubscriptionAction }) {
+/** Web Push 購読状態の変化をカスタムイベント `push_subscription` として送信（list: どの通知か） */
+export function trackPush(params: { action: PushSubscriptionAction; list: "weekly" | "morning" }) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") return;
   window.gtag("event", "push_subscription", {
     subscription_action: params.action,
+    push_list: params.list,
   });
 }
 

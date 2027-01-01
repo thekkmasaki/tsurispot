@@ -97,7 +97,7 @@ export function NotificationSubscribeButton() {
       const reg = await navigator.serviceWorker.ready;
       const sub = await reg.pushManager.getSubscription();
       if (sub) {
-        await sub.unsubscribe();
+        // ブラウザの宛先は消さない。毎週の釣果や朝の釣行指数も同じ宛先を使っている
         await fetch("/api/notification/subscribe", {
           method: "DELETE",
           headers: { "Content-Type": "application/json" },
