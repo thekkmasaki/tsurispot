@@ -266,7 +266,7 @@ export default function FishingRulesPage() {
                             {fish.note}
                           </p>
                         </div>
-                        <span className="shrink-0 rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700 dark:bg-red-900 dark:text-red-200">
+                        <span className="max-w-[55%] shrink-0 rounded-2xl bg-red-100 px-3 py-1 text-xs font-medium text-red-700 dark:bg-red-900 dark:text-red-200">
                           {fish.period}
                         </span>
                       </div>

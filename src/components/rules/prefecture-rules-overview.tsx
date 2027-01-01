@@ -147,7 +147,7 @@ export function PrefectureRulesOverview({
                         </span>
                       </th>
                       <td className="px-3 py-2">
-                        <span className={restriction.level.startsWith("ban") ? "font-bold text-destructive" : "font-medium"}>
+                        <span className={restriction.level.startsWith("ban") && !restriction.open ? "font-bold text-destructive" : "font-medium"}>
                           {restriction.label}
                         </span>
                         {restriction.detail && (
