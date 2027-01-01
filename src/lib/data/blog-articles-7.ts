@@ -412,12 +412,6 @@ export const blogArticles7: BlogPost[] = [
 <span style="font-size:0.82em;color:#475569">8時間持続で1日釣行でも安心。冬の海釣りの必須アイテム。</span>
 </div>
 
-<div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
-<span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4s2zhmT" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">Ankerモバイルバッテリー →</a>
-<span style="font-size:0.82em;color:#475569">電熱ベストの給電に。大容量で長時間の釣行もカバーできる。</span>
-</div>
-
 <p>仕掛けは前回と同じジェット天秤+投げカレイ仕掛け。エサは青イソメ。竿を3本出して広範囲を探る作戦。</p>
 
 <h2>10時、まずキスが来た</h2>

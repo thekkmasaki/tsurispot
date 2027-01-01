@@ -78,7 +78,7 @@ export const affiliateProducts: AffiliateProduct[] = [
     name: "シマノ ホリデーパック 10-180T",
     url: "https://amzn.to/4s4i64m",
     description: "たたんで持ち運べる1.8mの振り出し竿。堤防のサビキ釣りやちょい投げ、船の小物釣りに使える1本です。",
-    methodKeywords: ["サビキ", "ウキ釣り", "ちょい投げ", "投げ釣り", "カゴ釣り", "探り釣り"],
+    methodKeywords: ["サビキ", "ウキ釣り", "ちょい投げ", "探り釣り"],
     seasons: ["all"],
     category: "tackle",
     priceRange: "¥6,000〜8,000",
@@ -89,7 +89,7 @@ export const affiliateProducts: AffiliateProduct[] = [
     name: "シマノ 19 FX 2500（糸付き）",
     url: "https://amzn.to/4atW7Om",
     description: "2.5号のナイロン糸が150m巻いてある、シマノの入門用リール。サビキやウキ釣り、軽いルアー釣りに使えます。",
-    methodKeywords: ["サビキ", "ウキ釣り", "ちょい投げ", "投げ釣り", "カゴ釣り", "ルアー", "エギング", "ショアジギ"],
+    methodKeywords: ["サビキ", "ウキ釣り", "ちょい投げ", "投げ釣り", "ルアー", "エギング"],
     seasons: ["all"],
     category: "tackle",
     priceRange: "¥2,300〜4,700",
@@ -238,16 +238,6 @@ export const affiliateProducts: AffiliateProduct[] = [
     isRecommended: true,
   },
   {
-    id: "af-mobile-battery",
-    name: "モバイルバッテリー",
-    url: "https://amzn.to/4s3kDvE",
-    description: "釣り場でのスマホ充電やライト・電熱ベストの給電に。大容量タイプで1日安心の備えです。",
-    methodKeywords: [],
-    seasons: ["all"],
-    category: "accessory",
-    priceRange: "¥2,000〜4,000",
-  },
-  {
     id: "af-amihime",
     name: "マルキュー アミ姫 ナチュラル（コマセ）",
     url: "https://amzn.to/4c6gaUn",
@@ -277,16 +267,6 @@ export const affiliateProducts: AffiliateProduct[] = [
     seasons: ["all"],
     category: "tackle",
     priceRange: "¥500〜1,500",
-  },
-  {
-    id: "af-anker-charger",
-    name: "Anker モバイルバッテリー",
-    url: "https://amzn.to/4s2zhmT",
-    description: "信頼のAnker製モバイルバッテリー。電熱ベストの給電やスマホ充電に。釣り場での長時間使用も安心です。",
-    methodKeywords: [],
-    seasons: ["all"],
-    category: "accessory",
-    priceRange: "¥3,000〜5,000",
   },
   {
     id: "af-balaclava",
@@ -344,7 +324,7 @@ export const affiliateProducts: AffiliateProduct[] = [
     name: "第一精工 パックオモリ 六角型 15号",
     url: "https://amzn.to/4cFGDbl",
     description: "ちょい投げや投げ釣り、ぶっこみ釣りに使う15号のおもり。根がかりで減りやすいので、予備があると安心です。",
-    methodKeywords: ["ちょい投げ", "チョイ投げ", "投げ釣り", "ウキ釣り", "カゴ釣り", "胴突き", "探り釣り", "ぶっこみ", "ぶっ込み", "ブッコミ", "穴釣り", "ブラクリ", "ミャク釣り", "エサ釣り", "餌釣り"],
+    methodKeywords: ["ちょい投げ", "チョイ投げ", "投げ釣り", "カゴ釣り", "胴突き", "探り釣り", "ぶっこみ", "ぶっ込み", "ブッコミ", "エサ釣り", "餌釣り"],
     seasons: ["all"],
     category: "tackle",
     priceRange: "¥400〜600",
@@ -484,7 +464,7 @@ export const affiliateProducts: AffiliateProduct[] = [
  * - 編集部おすすめにボーナス（+20点）
  * - 釣り方マッチ（+10点/マッチ、上限30点）→ 安い消耗品の過剰優先を防止
  * - 都道府県限定書籍（+15点）
- * - 夜釣りスポットでのバッテリー（+15点）
+ * - 夜釣りスポットでの夜釣り向け商品（+15点。いまは該当なし）
  */
 export function getRelevantAffiliateProducts(
   methods: string[],
@@ -496,7 +476,8 @@ export function getRelevantAffiliateProducts(
 ): AffiliateProduct[] {
   const currentSeason = getSeasonFromMonth(currentMonth);
 
-  const nightFishingProductIds = ["af-mobile-battery", "af-anker-charger"];
+  // 夜釣り向けの商品。以前のモバイルバッテリーは回収対象を含む型番のため外した（withdrawn-products.ts）
+  const nightFishingProductIds: string[] = [];
 
   const scored = affiliateProducts
     .filter((product) => {

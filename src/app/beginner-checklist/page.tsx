@@ -69,18 +69,18 @@ const categories: ChecklistCategory[] = [
         affiliate: {
           badge: "コスパ最強",
           badgeColor: "bg-blue-100 text-blue-700",
-          name: "シマノ スピニングリール",
-          desc: "滑らかな巻き心地で初心者にも扱いやすい。2000〜3000番がサビキ・ちょい投げに万能。",
+          name: "シマノ 19 FX 2500（糸付き）",
+          desc: "ナイロン2.5号の糸が150m巻いてある入門用リール。サビキ・ちょい投げにそのまま使える。",
           url: "https://amzn.to/4atW7Om",
         },
       },
       {
         id: "tackle", label: "仕掛け（針・オモリ・ウキ）", note: "対象魚に合わせた仕掛けを用意",
         affiliate: {
-          badge: "まとめ買い",
+          badge: "予備に",
           badgeColor: "bg-purple-100 text-purple-700",
-          name: "おもりセット（各サイズ入り）",
-          desc: "号数別に揃ったセット。釣り方に合わせてすぐに選べて便利。忘れがちなアイテムNo.1。",
+          name: "第一精工 パックオモリ 六角型 15号",
+          desc: "ちょい投げや投げ釣りに使う15号のおもり。根がかりで減りやすいので、予備があると安心。",
           url: "https://amzn.to/4cFGDbl",
         },
       },
@@ -119,7 +119,7 @@ const categories: ChecklistCategory[] = [
         affiliate: {
           badge: "座れる収納",
           badgeColor: "bg-sky-100 text-sky-700",
-          name: "釣りボックス（座れるタイプ）",
+          name: "メイホウ バケットマウス BM-5000",
           desc: "大容量収納で椅子にもなる。ロッドスタンド設置可能で、ぶっこみ釣りや泳がせ釣りがとても楽に。",
           url: "https://amzn.to/4rvRhGx",
         },
@@ -129,8 +129,8 @@ const categories: ChecklistCategory[] = [
         affiliate: {
           badge: "仕掛け交換に",
           badgeColor: "bg-violet-100 text-violet-700",
-          name: "スナップ（まとめ買い）",
-          desc: "仕掛け交換がワンタッチで楽に。ちょっとずつ買うよりまとめ買いの方がお得。ハサミと一緒に揃えておこう。",
+          name: "ベアリング入りスナップ付きサルカン",
+          desc: "仕掛け交換がワンタッチで楽に。糸のよれも逃がせる。ハサミと一緒に揃えておこう。",
           url: "https://amzn.to/4c9oMcU",
         },
       },
@@ -171,13 +171,6 @@ const categories: ChecklistCategory[] = [
       { id: "firstaid", label: "絆創膏・消毒液", note: "針で刺したときや魚のヒレでケガした時に" },
       {
         id: "headlight", label: "ヘッドライト", note: "朝マヅメ・夕マヅメの薄暗い時間帯に",
-        affiliate: {
-          badge: "充電切れ対策",
-          badgeColor: "bg-indigo-100 text-indigo-700",
-          name: "Anker モバイルバッテリー",
-          desc: "ヘッドライトやスマホの充電切れ防止に。大容量で1日安心。釣り場での長時間使用にも対応。",
-          url: "https://amzn.to/4s2zhmT",
-        },
       },
     ],
   },
@@ -193,7 +186,7 @@ const categories: ChecklistCategory[] = [
         affiliate: {
           badge: "収納＋椅子",
           badgeColor: "bg-emerald-100 text-emerald-700",
-          name: "釣りボックス（座れるタイプ）",
+          name: "メイホウ バケットマウス BM-5000",
           desc: "大容量で座れる一石二鳥のタックルボックス。ロッドスタンドも設置可能で、ぶっこみ釣りにも最適。",
           url: "https://amzn.to/4rvRhGx",
         },
@@ -252,13 +245,6 @@ const categories: ChecklistCategory[] = [
       { id: "bugspray", label: "虫除けスプレー", note: "夏場は特に必須" },
       {
         id: "charger", label: "モバイルバッテリー", note: "スマホの充電切れ防止に",
-        affiliate: {
-          badge: "安心のAnker",
-          badgeColor: "bg-sky-100 text-sky-700",
-          name: "Anker モバイルバッテリー",
-          desc: "大容量で1日安心。電熱ベストの給電やスマホ充電に。釣り場での長時間使用も安心。",
-          url: "https://amzn.to/4s2zhmT",
-        },
       },
     ],
   },

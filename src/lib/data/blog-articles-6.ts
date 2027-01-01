@@ -373,12 +373,6 @@ export const blogArticles6: BlogPost[] = [
 <span style="font-size:0.82em;color:#475569">潮の速い明石海峡ではジェット天秤が定番。根掛かりも軽減できて仕掛けロスが減ります。</span>
 </div>
 
-<div style="margin:1em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
-<span style="font-size:0.75em;font-weight:600;color:#0369a1">投げ釣りのおもりセット</span>
-<a href="https://amzn.to/4cFGDbl" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">おもりセット（各号数入り）→</a>
-<span style="font-size:0.82em;color:#475569">号数違いのセットで潮の状況に応じて使い分けられます。投げ釣りの必需品。</span>
-</div>
-
 <hr style="margin:2.5em 0;border:none;border-top:2px solid #e2e8f0"/>
 
 <h2>④ <a href="/spots/higashi-futami-jinkoto">東二見人工島</a> — ハネ・チヌの報告あり</h2>
@@ -410,12 +404,6 @@ export const blogArticles6: BlogPost[] = [
 
 <h3>今週ここで狙うなら</h3>
 <p>エビ撒きでハネを狙うなら、しっかりしたロッドが必要です。テトラ際でのやり取りになるので、パワーのある磯竿がおすすめ。</p>
-
-<div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
-<span style="font-size:0.75em;font-weight:600;color:#0369a1">エビ撒き・フカセに</span>
-<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">磯竿（シマノ）→</a>
-<span style="font-size:0.82em;color:#475569">1.5〜2号の磯竿がベスト。チヌ・ハネの引きを楽しみつつ、テトラ際の取り込みもこなせるパワー。</span>
-</div>
 
 <hr style="margin:2.5em 0;border:none;border-top:2px solid #e2e8f0"/>
 

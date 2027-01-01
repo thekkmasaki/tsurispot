@@ -69,7 +69,7 @@ function getSeasonalProducts(month: number, maxItems: number = 4): AffiliateProd
   // 季節別に推したい通年商品を追加選定
   const seasonalEssentialIds: Record<string, string[]> = {
     spring: ["af-polarized-glasses", "af-lifejacket", "af-beginner-set", "af-amihime"],
-    summer: ["af-water", "af-polarized-glasses", "af-lifejacket", "af-mobile-battery"],
+    summer: ["af-water", "af-polarized-glasses", "af-lifejacket"],
     autumn: ["af-rod-shimano", "af-reel-shimano", "af-pe-line", "af-amihime"],
     winter: [], // 冬は季節限定商品が多いので通年は少なめ
   };
