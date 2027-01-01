@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import { it } from "vitest";
 import { buildNearbyFlex, nearestSpots } from "@/lib/line/nearby-reply";
-import { buildUsualEditFlex, buildUsualEmptyFlex, buildUsualFlex, buildUsualPickFlex, searchSpotsByName } from "@/lib/line/usual-spots";
+import { buildUsualEditFlex, buildUsualFlex, buildUsualPickFlex, searchSpotsByName } from "@/lib/line/usual-spots";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const SZ: any = { xxs: 11, xs: 13, sm: 14, md: 16, lg: 19, xl: 22 }, SP: any = { none: 0, xs: 2, sm: 4, md: 8, lg: 12, xl: 16, xxl: 20 };
@@ -48,5 +48,5 @@ it("LINE の見本", async () => {
   page("line-2-nearby", "（位置情報を送信）", buildNearbyFlex(nearestSpots(coords, 34.64, 134.99)));
   page("line-3-pick", "由良漁港", buildUsualPickFlex(searchSpotsByName(coords, "由良漁港"), "由良漁港"));
   page("line-4-edit", "いつもの編集", buildUsualEditFlex(spots));
-  page("line-5-empty", "いつもの", buildUsualEmptyFlex());
+  page("line-5-empty", "いつもの", buildUsualFlex([]));
 }, 240_000);

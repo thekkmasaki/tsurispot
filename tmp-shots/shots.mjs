@@ -17,7 +17,7 @@ const fakePush = () => {
   const sub = { endpoint: "https://example.invalid/x", options: {}, toJSON: () => ({ endpoint: "https://example.invalid/x", keys: { p256dh: "a", auth: "b" } }), unsubscribe: async () => true };
   let cur = null; const pm = { getSubscription: async () => cur, subscribe: async () => (cur = sub) };
   Object.defineProperty(navigator.serviceWorker, "ready", { get: () => Promise.resolve({ pushManager: pm }) });
-  Notification.requestPermission = async () => "granted";
+  let perm = "default"; Object.defineProperty(Notification, "permission", { get: () => perm }); Notification.requestPermission = async () => (perm = "granted");
 };
 const fav = () => localStorage.setItem("tsurispot-favorites", JSON.stringify(["tsuruga-shinko-fukui", "kemigawahama-tottei", "azure-maiko"]));
 async function open(c, name, path) {
