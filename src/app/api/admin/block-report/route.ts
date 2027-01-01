@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { dbPut } from "@/lib/dynamodb";
 import { deleteFromS3 } from "@/lib/s3";
+import { getPostMeta } from "@/lib/social-store";
+import { refreshSpotPage } from "@/lib/spot-tweets-store";
 import { isBearerMatch } from "@/lib/safe-compare";
 
 const ADMIN_SECRET = process.env.ADMIN_SECRET;
@@ -25,6 +27,14 @@ export async function POST(request: Request) {
 
     // 非表示フラグをセット
     await dbPut(`REPORT#${reportId}`, "FLAGGED", "1");
+
+    // 釣り場ページに載せたつぶやきは、ページの控えからもすぐ消す
+    if (reportId.startsWith("tw-")) {
+      const post = await getPostMeta(reportId).catch(() => null);
+      if (post?.showOnSpot && post.spotSlug) {
+        await refreshSpotPage(post.spotSlug).catch((err) => console.error("[admin/block-report] 控えの更新エラー:", err));
+      }
+    }
 
     // 写真削除（オプション）
     if (deletePhoto) {
