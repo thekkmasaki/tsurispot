@@ -45,8 +45,10 @@ describe("確かめた釣り場だけで作るリール", () => {
   }, TIMEOUT);
 
   it("承認の spots と lead が、保存と投稿の両方で使われる", () => {
-    expect(read("plan-week.mjs")).toContain("--only-spots");
-    expect(read("run.mjs")).toContain("--only-spots");
-    expect(read("run.mjs")).toContain("topic.lead = approval.lead");
+    // 保存・投稿・点検は同じ selectApproved を通る（中身の動きは sns-approved-recheck.test.ts で確かめる）
+    expect(read("plan-week.mjs")).toContain("selectApproved(");
+    expect(read("run.mjs")).toContain("selectApproved(");
+    expect(read("lib.mjs")).toContain("--only-spots");
+    expect(read("lib.mjs")).toContain("topic.lead = approval.lead");
   });
 });

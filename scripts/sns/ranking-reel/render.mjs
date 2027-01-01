@@ -110,7 +110,7 @@ const hashtags = (fc
   : [tag(t.fish.name), tag(t.fish.name + "釣り"), ...areaTags, "#釣り", "#釣り場", "#釣り初心者",
     ...(isSea ? ["#海釣り", "#堤防釣り"] : ["#湖釣り", "#冬の釣り"]), "#ツリスポ"]).join(" ");
 const intro = isPicked
-  ? `${fc ? `${t.pref.short}の${t.fish.name}を${n}か所紹介します。` : `${t.month.name}${t.fish.isPeakMonth ? "は" : "も"}${t.fish.name}が狙えます。${t.pref.short}の釣り場を${n}か所紹介します。`}${subText}。`
+  ? `${fc ? "" : `${t.month.name}${t.fish.isPeakMonth ? "は" : "も"}${t.fish.name}が狙えます。`}${t.lead ? `${t.pref.short}で、` : `${t.pref.short}の${fc ? t.fish.name : "釣り場"}を${n}か所紹介します。`}${subText}。`
   : fc
   ? `ツリスポに掲載している${t.pref.short}の${t.fish.name}を、料金・営業時間の情報がそろっている施設から順に紹介します。`
   : `${t.fish.isPeakMonth ? `${t.month.name}は${t.fish.name}のシーズン中！` : `${t.month.name}も${t.fish.name}が狙えます。`}ツリスポに掲載している${t.pref.short}の釣り場から、釣れる度の高い順に選びました。`;

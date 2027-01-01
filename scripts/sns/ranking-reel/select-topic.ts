@@ -45,6 +45,8 @@ const exclude = list(arg("exclude"));
 const excludeSpots = list(arg("exclude-spots"));
 // 事前チェックで1件ずつ確かめた釣り場。指定があれば、この中からだけ載せる
 const onlySpots = list(arg("only-spots"));
+// 確かめた予備の釣り場。--only-spots の釣り場が掲載条件で落ちたときだけ、その数だけ前から順に入れる
+const spareSpots = [...list(arg("spare-spots"))].filter((x) => !onlySpots.has(x));
 const recentFish = list(arg("recent-fish"));
 const recentPref = list(arg("recent-pref"));
 // 出世魚は同じ魚として扱う（ブリの直後にイナダ、のような実質同じお題の連続を避ける）
@@ -440,7 +442,17 @@ function buildRanking(c: Candidate): Ranked[] {
     ordered = matchingSpots(c.area, c.key);
   }
   // 確かめた釣り場だけに絞る。禁止・休業の除外（snsSafe）と魚・月の条件は、ここまでに同じ強さで掛かっている
-  if (onlySpots.size > 0) ordered = ordered.filter((x) => onlySpots.has(x.spot.slug));
+  if (onlySpots.size > 0) {
+    const rankOf = new Map(ordered.map((x, i) => [x.spot.slug, i]));
+    const key = (x: Ranked) => placeKey(x.spot.name, x.spot.region.prefecture);
+    const main = ordered.filter((x) => onlySpots.has(x.spot.slug));
+    for (const slug of spareSpots) {
+      if (main.length >= onlySpots.size) break;
+      const x = ordered.find((o) => o.spot.slug === slug);
+      if (x && !main.some((m) => samePlace(key(m), key(x)))) main.push(x);
+    }
+    ordered = main.sort((a, b) => rankOf.get(a.spot.slug)! - rankOf.get(b.spot.slug)!);
+  }
   // スコア上位20件の中から写真ありを優先して10件選び、最終的な並びはスコア順を保つ
   const seenPlace: string[] = [];
   const pool = ordered
