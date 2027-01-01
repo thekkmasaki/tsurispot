@@ -39,5 +39,5 @@ const J = [
 ["02-okura","/spots/akashi-okura-coast",["釣り禁止区域があります"]],
 ["03-hyogo","/fishing-rules/hyogo",["アジュール舞子"]],
 ];
-for (let i = 0; i < J.length; i += 2) await Promise.all(J.slice(i, i + 2).map((j) => run(...j, ["出典未記載", "現地掲示で要確認"])));
+for (let i = 0; i < J.length; i += 1) await Promise.all(J.slice(i, i + 1).map((j) => run(...j, ["出典未記載", "現地掲示で要確認"])));
 await browser.close(); fs.writeFileSync("tmp-shots/out/log.txt", log.join("\n"));
