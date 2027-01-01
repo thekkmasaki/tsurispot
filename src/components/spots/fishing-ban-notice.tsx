@@ -67,9 +67,15 @@ export function FishingBanNotice({
               isFull ? "text-red-700/80" : "text-amber-700/80"
             )}
           >
-            {ban.announcedAt
-              ? `最新の発表 ${formatConfirmedAt(ban.announcedAt)}・ツリスポが確かめた日 ${formatConfirmedAt(ban.confirmedAt)}`
-              : `${formatConfirmedAt(ban.confirmedAt)}時点の情報`}
+            {ban.announcedAt ? (
+              <>
+                <span className="inline-block">最新の発表 {formatConfirmedAt(ban.announcedAt)}</span>
+                {"・"}
+                <span className="inline-block">ツリスポが確かめた日 {formatConfirmedAt(ban.confirmedAt)}</span>
+              </>
+            ) : (
+              `${formatConfirmedAt(ban.confirmedAt)}時点の情報`
+            )}
           </span>
         </div>
 
