@@ -15,6 +15,7 @@ import {
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { LineChoukaCta } from "@/components/line/line-chouka-cta";
+import { PushSubscribe } from "@/components/notifications/push-subscribe";
 
 export const revalidate = 3600;
 export const dynamic = "force-static";
@@ -142,6 +143,7 @@ export default async function WeeklyAreaIndexPage() {
       )}
 
       <LineChoukaCta className="mt-8" />
+      <PushSubscribe className="mt-4" />
 
       <InArticleAd className="my-8" />
     </div>
