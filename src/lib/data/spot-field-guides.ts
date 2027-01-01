@@ -298,42 +298,34 @@ export const spotFieldGuides: Record<string, SpotFieldGuide> = {
   // 敦賀新港
   "tsuruga-shinko-fukui": {
     confirmedAt: "2027-01-01",
-    summary: "竿を出せるのは、鞠山海遊パークの北側にある「鞠山北魚釣り護岸」です。親水護岸フェリオスは釣り禁止、防波堤は立入禁止です。2026年は春にカサゴとアオリイカ、秋にキジハタとサヨリ、11〜12月にアジの釣果があります。",
+    summary: "竿を出せるのは、鞠山海遊パークの北側にある「鞠山北魚釣り護岸」です。親水護岸フェリオスは釣り禁止、防波堤は立入禁止です。観光協会は、小アジ、サヨリ、アオリイカ、カサゴなどが釣れると案内しています。2026年は11月にツバス、12月にサワラとサゴシの釣果があります。",
     points: [
-      { name: "鞠山北魚釣り護岸", status: "ok", official: true, note: "釣り用の護岸です。高さ約1.2mの柵があります。サビキのアジ、ウキ釣りのサヨリ、落とし込みのキジハタの記録があります。改修工事は終わり、入場規制は2025年4月1日に解除されました。強風や波浪の注意報が出た日の釣りは、県が危険だと呼びかけています。" },
+      { name: "鞠山北魚釣り護岸", status: "ok", official: true, note: "釣り用の護岸です。高さ約1.2mの柵があります。小アジ、イワシ、サヨリ、アオリイカ、メバル、カサゴなどが釣れると、観光協会が案内しています。改修工事は終わり、入場規制は2025年4月1日に解除されました。強風や波浪の注意報が出た日の釣りは、県が危険だと呼びかけています。" },
       { name: "親水護岸フェリオス", status: "banned", official: true, note: "鞠山海遊パークの中にある、散歩や眺めのための護岸です。釣りは禁止です。" },
       { name: "鞠山の防波堤（柵の外）", status: "banned", official: true, note: "立入禁止です。高波と転落の危険があります。釣り護岸の先端の柵より先にも入れません。" },
-      { name: "敦賀港の岸壁", status: "banned", official: true, note: "釣具店の案内では、魚釣り護岸のほかは釣り禁止です。県の敦賀港湾事務所も、立入禁止の看板がある防波堤や岸壁に入らないよう求めています。" },
+      { name: "敦賀港の岸壁", status: "banned", official: true, note: "県の敦賀港湾事務所は、防波堤や岸壁での釣りをやめるよう求めています。柵がなく、海への転落や津波のときの避難に危険があるためです。" },
     ],
     facilities: [
-      { label: "駐車場", text: "つり公園の入口に専用の駐車場があります（無料）。約65台と、奥に約20台という案内があります（台数は釣りブログと釣具店による）。路上駐車は禁止です。" },
+      { label: "駐車場", text: "つり公園の入口に専用の駐車場があります（無料）。約65台と、奥に約20台という案内があります（台数は釣りブログによる）。路上駐車は禁止です。" },
       { label: "トイレ", text: "公園にトイレと自動販売機があります。トイレの手洗い場で魚をさばいたり洗ったりしないよう、県が求めています。" },
       { label: "料金", text: "入場は無料です。" },
     ],
     catches: [
-      { month: "2026-12", text: "12月19日、サビキでアジ5匹。20cm級も交じりました。12月3日はサビキでアジ39匹です。" },
-      { month: "2026-10", text: "10月8日、ウキ釣りでサヨリ10匹。" },
-      { month: "2026-09", text: "9月30日の未明、落とし込みでキジハタ3匹。大きさは15〜26.5cm。" },
-      { month: "2026-05", text: "5月13日の朝、エギングでアオリイカ1杯。42cm、2.4kg。5月27日は3〜6cmの豆アジがサビキで続けて釣れました。" },
-      { month: "2026-03", text: "3月9日、胴突き仕掛けでカサゴ3匹。最大20cm。" },
+      { month: "2026-12", text: "12月31日、ルアーで50cmのサゴシ1匹。12月10日、ショアジギングで75cmのサワラ1匹。" },
+      { month: "2026-11", text: "11月24日、ショアジギングでツバス1匹。" },
     ],
     faqs: [
       { question: "敦賀新港で釣りができる場所はどこですか？", answer: "鞠山海遊パークの北側にある、鞠山北魚釣り護岸です。親水護岸フェリオスは釣り禁止、防波堤は立入禁止です。" },
       { question: "護岸の工事は終わりましたか？", answer: "はい。国の敦賀港湾事務所が、入場規制を2025年4月1日に解除したと知らせています。" },
       { question: "敦賀新港に駐車場とトイレはありますか？", answer: "どちらもあります。駐車場は無料で、つり公園の入口にあります。路上駐車は禁止です。" },
-      { question: "冬も釣れますか？", answer: "2026年12月はサビキでアジの釣果があります。12月3日に39匹、19日に5匹です。" },
+      { question: "冬も釣れますか？", answer: "2026年12月は、ショアジギングのサワラ（10日、75cm）とルアーのサゴシ（31日、50cm）の釣果があります。" },
     ],
     sourceUrls: [
       "https://tsuruga-kanko.jp/spot/nature/mariyama-sea-park/",
       "https://www.tsuruga.pa.hrr.mlit.go.jp/file/topic/2024/88ee89f9.pdf",
       "https://www.pref.fukui.lg.jp/doc/tu-kouwan/index.html",
       "https://akkeysblog.com/turugasinnkou-point/",
-      "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=164",
-      "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=42696",
-      "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=49853",
-      "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=48005",
-      "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=48290",
-      "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=46858",
+      "https://www.johshuya.co.jp/",
     ],
   },
   // 留萌港
@@ -374,7 +366,7 @@ export const spotFieldGuides: Record<string, SpotFieldGuide> = {
   // 本荘人工島（播磨新島）
   "honjo-jinkoutou": {
     confirmedAt: "2027-01-01",
-    summary: "兵庫県播磨町新島の人工島です。釣り場として案内されているのは、西端から伸びる赤灯波止と、南側のテトラの護岸です。西側の岸壁などには立入禁止の場所があると釣りサイトや釣具店が伝えています。2026年の秋はアジ、アオリイカ、ブリなどの釣果があります。釣りの可否についての県や町の公式の案内は見つかりませんでした。",
+    summary: "兵庫県播磨町新島の人工島です。釣り場として案内されているのは、西端から伸びる赤灯波止と、南側のテトラの護岸です。西側の岸壁などには立入禁止の場所があると釣りサイトや釣具店が伝えています。2026年は6月と12月に、赤灯波止の投げ釣りでキスの釣果があります。釣りの可否についての県や町の公式の案内は見つかりませんでした。",
     points: [
       { name: "赤灯波止（西端の防波堤）", status: "unknown", official: false, note: "釣り雑誌や釣具店が釣り場として紹介しています。長さ約300m、幅が広く平らで、テトラはありません。手すりはなく、潮が速い場所です。波に弱いので、荒れてきたら早めに引き上げます。県の公式の可否は確かめられていません。" },
       { name: "南側の護岸（テトラ帯）", status: "unknown", official: false, note: "赤灯波止の付け根から東へ約1.2km続きます。足場は悪く、滑りにくい靴が要ります。メバル、カサゴ、チヌなどの釣り場として紹介されています。県の公式の可否は確かめられていません。" },
@@ -387,11 +379,9 @@ export const spotFieldGuides: Record<string, SpotFieldGuide> = {
       { label: "トイレ", text: "新島南緑地の駐車場の近くに公衆トイレがあります。赤灯波止からは約900m離れています。" },
     ],
     catches: [
-      { month: "2026-12", text: "12月21日。探り釣りで15cm前後のカサゴ。" },
-      { month: "2026-11", text: "11月21日。フロートを使ったアジングで15〜23cmのアジ。" },
-      { month: "2026-10", text: "10月22日。エギングで400〜600gのアオリイカ。" },
-      { month: "2026-10", text: "10月16日。赤灯でショアジギングの80cmほどのブリ。" },
-      { month: "2026-09", text: "9月8日。泳がせ釣りで77cmのメジロ。" },
+      { month: "2026-12", text: "12月1日。波止の先端の投げ釣りで、13〜19cmのキス5匹と16cmのハゼ。" },
+      { month: "2026-06", text: "6月19日。波止の先端の投げ釣りで、8〜18cmのキス11匹。" },
+      { month: "2026-06", text: "6月11日。赤灯の西側の投げ釣りで、10〜22cmのキス24匹。" },
     ],
     faqs: [
       { question: "本荘人工島は釣り禁止ですか？", answer: "島の全部が禁止という公式の発表は見つかっていません。ただし、西側の岸壁などに立入禁止の場所があるとされています。フェンスと現地の表示に従ってください。" },
@@ -404,8 +394,9 @@ export const spotFieldGuides: Record<string, SpotFieldGuide> = {
       "https://www.taikobo.net/place/map/pdf/shinmei_06.pdf",
       "https://rental-boatfishing.com/archives/6703",
       "https://tokyo360photo.com/honjo-artificial-island",
-      "https://www.point-i.jp/fishing_spots/14629",
-      "https://www.point-i.jp/fishing_spots/1006",
+      "https://oidonkisu.livedoor.blog/archives/30968462.html",
+      "https://oidonkisu.livedoor.blog/archives/30177402.html",
+      "https://oidonkisu.livedoor.blog/archives/30131748.html",
     ],
   },
   // 八戸港館鼻漁港
@@ -529,7 +520,7 @@ export const spotFieldGuides: Record<string, SpotFieldGuide> = {
   // 奈多漁港
   "nata-port-breakwater": {
     confirmedAt: "2027-01-01",
-    summary: "主な釣り場は、長さ約160mの西側の堤防です。東側はフェンスの先が立入禁止と、複数のサイトが伝えています。初夏から夏はキス、秋はサゴシ、春と初夏はアオリイカの釣果があります。トイレはありません。",
+    summary: "主な釣り場は、長さ約160mの西側の堤防です。東側はフェンスの先が立入禁止と、複数のサイトが伝えています。投げ釣りのキス、ルアーのサゴシ、カゴ釣りのアジの釣果があります。トイレはありません。",
     points: [
       { name: "西側の堤防（西波止）", status: "unknown", official: false, note: "長さ約160mです。港の内側と外側の両方に竿を出せます。内側はサビキのアジ、外側はキスやカレイが対象とされます。先端は漁船がよく通ります。釣りの可否の公式な案内は見つかっていないので、現地の表示に従ってください。" },
       { name: "東側の堤防（フェンスの手前）", status: "limited", official: false, note: "足場は広いとされます。フェンスが途中にあり、手前まで立入禁止とするサイトもあります。現地の看板を必ず確かめてください。" },
@@ -543,17 +534,16 @@ export const spotFieldGuides: Record<string, SpotFieldGuide> = {
       { label: "トイレ", text: "港の中に常設のトイレはありません。先にすませてください。" },
     ],
     catches: [
-      { month: "2026-09", text: "9月19日、ルアーでネリゴ（カンパチの若魚）。31cmまで。" },
-      { month: "2026-08", text: "8月24日、投げ釣りでキス。18cmまで。" },
-      { month: "2026-06", text: "6月22日の釣具店の記事。キス狙いで、フグ10匹に対してキス1匹の割合。" },
-      { month: "2026-02", text: "2月10日、ライトゲームでメバル。15cmまで。" },
-      { month: "2025-11", text: "11月4日、ルアーでサゴシ。50cmまで。" },
+      { month: "2026-08", text: "8月2日の釣具店の投稿。奈多漁港と新宮漁港の堤防で、早朝の投げ釣りでキス。小型が中心です。" },
+      { month: "2023-11", text: "11月21日、漁港の中の投げ釣りで、18〜20cmのキス20匹。" },
+      { month: "2023-10", text: "10月4日の釣具店の投稿。奈多漁港など近くの漁港で、ルアーで40〜50cmのサゴシが1〜3匹。" },
+      { month: "2021-07", text: "7月28日、早朝のカゴ釣りで、18cm前後のアジ20匹前後。" },
     ],
     faqs: [
       { question: "奈多漁港に立入禁止の場所はありますか？", answer: "東側のフェンスの先と高い堤防は、立入禁止と複数のサイトが伝えています。市の公式な発表は見つかっていません。" },
       { question: "奈多漁港の駐車場は無料ですか？", answer: "夏は有料です。遊漁船の案内では1台500円で、漁港の出入口で現金で払います。" },
       { question: "トイレはありますか？", answer: "ありません。釣り場に入る前にすませてください。" },
-      { question: "奈多漁港のキスはいつ釣れますか？", answer: "釣具店の記録では、2025年は5月末から9月末、2026年は8月に投げ釣りの釣果があります。15〜20cmが中心です。" },
+      { question: "奈多漁港のキスはいつ釣れますか？", answer: "釣具店の投稿では、2026年8月2日と2023年11月21日に投げ釣りの釣果があります。8月は小型が中心で、11月は18〜20cmでした。" },
     ],
     sourceUrls: [
       "https://fukuoka-leapup.jp/city/202502.47825",
@@ -563,8 +553,7 @@ export const spotFieldGuides: Record<string, SpotFieldGuide> = {
       "https://uosoku.com/home/kyuu/fukuoka/nata/",
       "https://yuuga-fishing.com/chuushajyou/",
       "https://ameblo.jp/hiramasalove/entry-12754213499.html",
-      "https://www.point-i.jp/fishing_spots/11775",
-      "https://www.point-i.jp/shop_topics/3222630",
+      "https://www.e-angle.co.jp/chokaarea/fukuokaarea/",
     ],
   },
 };
