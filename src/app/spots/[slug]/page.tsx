@@ -248,7 +248,8 @@ export async function generateMetadata({
     : fieldGuide && !latestCatch && !fullBan
       ? trimDescription(fieldGuide.summary)
       : buildSpotMetaDescription(spot, { weeklyAreaLabel: weekly?.areaLabel, latestCatch });
-  const ogDescription = fullBan ? description : `${spot.name}（${spot.region.prefecture}${spot.region.areaName}）で${fishNames}が狙えます。${spot.description}`;
+  // 釣れる魚を確かめられていない釣り場では「◯◯が狙えます」の文が作れないので、検索用の説明と同じ文にする
+  const ogDescription = fullBan || spot.catchableFish.length === 0 ? description : `${spot.name}（${spot.region.prefecture}${spot.region.areaName}）で${fishNames}が狙えます。${spot.description}`;
 
   // 本当に薄いページのみnoindex（判定基準は src/lib/seo-quality.ts に一元化）
   const isLowQuality = isLowQualitySpot(spot);
@@ -695,7 +696,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
     </section>
   );
 
-  const satelliteSection = !fullBan && spot.structureTypes && spot.structureTypes.length > 0 ? (
+  const satelliteSection = !fullBan && spot.catchableFish.length > 0 && spot.structureTypes && spot.structureTypes.length > 0 ? (
     <div className="mt-6">
       <SatelliteAnalysisSection
         structureTypes={spot.structureTypes}
@@ -977,14 +978,14 @@ export default async function SpotDetailPage({ params }: PageProps) {
             <li><span className="text-muted-foreground">トイレ </span><span className={spot.hasToilet ? "font-bold text-primary" : "text-muted-foreground"}>{spot.hasToilet ? "○" : "−"}</span></li>
             {!fullBan && (<>
               <li><span className="text-muted-foreground">難易度 </span><span className="font-medium">{DIFFICULTY_LABELS[spot.difficulty]}</span></li>
-              <li><span className="text-muted-foreground">釣れる魚 </span><span className="font-medium">{spot.catchableFish.length}種</span></li>
+              <li><span className="text-muted-foreground">釣れる魚 </span><span className="font-medium">{spot.catchableFish.length > 0 ? `${spot.catchableFish.length}種` : "未確認"}</span></li>
             </>)}
           </ul>
         ) : fullBan ? null : (
           /* データ信頼性指標（枠を外して1行に） */
           <p className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">
             <Fish className="size-3.5 text-primary" aria-hidden="true" />
-            釣れる魚 {spot.catchableFish.length}種類
+            釣れる魚 {spot.catchableFish.length > 0 ? `${spot.catchableFish.length}種類` : "未確認"}
           </p>
         )}
 
@@ -2369,7 +2370,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
       />}
 
       {/* まとめ（GEO最適化：AI引用しやすい要約 — スポット固有サマリー） */}
-      {!fullBan && (() => {
+      {!fullBan && spot.catchableFish.length > 0 && (() => {
         const summary = generateSpotSummary(spot);
         return (
           <section className="mt-8 sm:mt-12 spot-description">
@@ -2480,7 +2481,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           <li>・釣り場情報: ツリスポ編集部調べ（{new Date().getFullYear()}年{new Date().getMonth() + 1}月時点）</li>
           <li>・座標情報: 地図上の位置（緯度{spot.latitude.toFixed(4)}、経度{spot.longitude.toFixed(4)}）</li>
           {spot.googleRating && <li>・レビュー評価: Google マップのクチコミ（{spot.googleReviewCount}件）に基づく</li>}
-          {!fullBan && <li>・釣れる魚情報: 公開情報および編集部調べに基づく（{spot.catchableFish.length}件を掲載）</li>}
+          {!fullBan && spot.catchableFish.length > 0 && <li>・釣れる魚情報: 公開情報および編集部調べに基づく（{spot.catchableFish.length}件を掲載）</li>}
         </ul>
       </section>
       </div>{/* メインコンテンツ閉じ */}
