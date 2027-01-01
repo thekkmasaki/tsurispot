@@ -166,7 +166,7 @@ export function buildSpotMetaDescription(spot: {
   hasParking?: boolean;
   hasToilet?: boolean;
   catchableFish: { fish: { name: string }; method?: string }[];
-  fishingBan?: Pick<FishingBan, "scope" | "basis" | "reason">;
+  fishingBan?: Pick<FishingBan, "scope" | "basis" | "reason" | "open">;
 }, opts: {
   /** 最新の釣果週報が実在するエリアのラベル（例「明石・神戸」）。無ければ週報文は出さない */
   weeklyAreaLabel?: string;
@@ -223,7 +223,9 @@ export function buildSpotMetaDescription(spot: {
   }
 
   const partialBanSentence = spot.fishingBan
-    ? isUnofficialBan(spot.fishingBan)
+    ? spot.fishingBan.open
+      ? `${spot.fishingBan.open.headline}。`
+      : isUnofficialBan(spot.fishingBan)
       ? "一部に立入禁止・釣り禁止との情報があります（公式の公表は未確認）。"
       : "釣りが禁止されている区域や条件があります。"
     : false;

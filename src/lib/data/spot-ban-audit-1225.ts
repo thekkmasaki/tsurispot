@@ -124,11 +124,16 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "azure-maiko": {
     fishingBan: {
       scope: "partial",
-      reason: "国の姫路河川国道事務所は、護岸の下に空洞が見つかったため、岸壁の陸側にあるコンクリート床版部への立入を制限しています。海側のケーソン部は2025年5月までに解除されました。神戸市は、海水浴場の遊泳区域での釣りも禁止しています。",
-      sourceUrls: ["https://www.kkr.mlit.go.jp/himeji/kisya/2025/rirsjh00000069ov-att/20250423kisyahappyou.pdf", "https://www.kkr.mlit.go.jp/himeji/kisya/2025/rirsjh000000bdb1-att/251205_kisyahappyou.pdf", "https://www.city.kobe.lg.jp/a53249/252231381419.html"],
-      confirmedAt: CONFIRMED,
+      reason: "公園の案内図では、ホテルセトレの前の護岸と、東側の親水広場の護岸が釣り場です。入れないのは、護岸の陸側で、柵やオレンジ色のネットに囲まれた所です。下に空洞が見つかり、国の姫路河川国道事務所が立入を制限しています。海側のケーソン部の制限は、2025年5月までに解除されました。海水浴の期間中（2026年は7月9日〜8月23日）は、砂浜と遊泳区域で釣りができません。",
+      open: {
+        headline: "海側の護岸は釣りができます。立入禁止は陸側の柵の中です",
+        label: "釣り可・柵の中は立入禁止",
+      },
+      sourceUrls: ["https://www.kobe-park.or.jp/azur/fishing/", "https://www.kkr.mlit.go.jp/himeji/kisya/2025/rirsjh000000bdb1-att/251205_kisyahappyou.pdf", "https://www.city.kobe.lg.jp/a53249/252231381419.html"],
+      confirmedAt: "2027-01-01",
+      announcedAt: "2025-12-05",
     },
-    notice: "※アジュール舞子の岸壁は、陸側のコンクリート床版部がフェンスで囲われ、立入制限中です。海側のケーソン部は解除されているので、柵の中には入らず、仮設通路を通ってください。海水浴期間中は遊泳区域での釣りも禁止です。",
+    notice: "※海側の護岸は釣りができます。護岸の陸側で、柵やネットに囲まれた所は立入禁止です。海水浴の期間中は、砂浜と遊泳区域での釣りも禁止です。",
   },
   // 明石大蔵海岸
   "akashi-okura-coast": {
