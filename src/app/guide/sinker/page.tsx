@@ -816,7 +816,7 @@ export default function SinkerGuidePage() {
         <ProductList
           products={getProductsByMethod("sinker")}
           title="おすすめのオモリ・天秤"
-          description="号数違いのオモリセットと投げ釣りの定番ジェット天秤。状況に合わせて重さを変えられると釣果が安定します。"
+          description="ちょい投げや投げ釣りに使うオモリとジェット天秤です。ほかの釣り方では、上の表に合わせて重さを選んでください。"
           pageType="guide"
         />
       </section>

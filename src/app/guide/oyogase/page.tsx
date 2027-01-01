@@ -628,7 +628,7 @@ export default function OyogasePage() {
         <ProductList
           products={getProductsByMethod("oyogase")}
           title="泳がせ釣りにおすすめの道具"
-          description="大物とのやり取りに耐える竿・リールと丈夫なライン。泳がせ釣りはタックルの強さが釣果を分けます。"
+          description="泳がせ釣りに使う道糸とおもり。竿とリールは、大物とのやり取りに耐える強いものを選んでください。"
           pageType="guide"
         />
       </section>
