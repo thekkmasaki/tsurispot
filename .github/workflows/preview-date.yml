@@ -1,0 +1,22 @@
+name: 見本の画面・日付（一時）
+on:
+  push:
+    branches: [preview/weather-date]
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: write }
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - run: mkdir -p shots && npx playwright test e2e/pages/date-shots.spec.ts --project=chromium --reporter=line
+      - if: always()
+        run: |
+          git config user.name tsurispot && git config user.email dev@tsurispot.jp
+          git checkout -q --orphan preview/date-shots && git rm -rfq --cached . && git add -f shots && git commit -qm "一時: 見本の画面" && git push -qf origin preview/date-shots
