@@ -124,11 +124,16 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "azure-maiko": {
     fishingBan: {
       scope: "partial",
-      reason: "国の姫路河川国道事務所は、護岸の下に空洞が見つかったため、岸壁の陸側にあるコンクリート床版部への立入を制限しています。海側のケーソン部は2025年5月までに解除されました。神戸市は、海水浴場の遊泳区域での釣りも禁止しています。",
-      sourceUrls: ["https://www.kkr.mlit.go.jp/himeji/kisya/2025/rirsjh00000069ov-att/20250423kisyahappyou.pdf", "https://www.kkr.mlit.go.jp/himeji/kisya/2025/rirsjh000000bdb1-att/251205_kisyahappyou.pdf", "https://www.city.kobe.lg.jp/a53249/252231381419.html"],
-      confirmedAt: CONFIRMED,
+      reason: "公園の案内図では、ホテルセトレの前の護岸と、東側の親水広場の護岸が釣り場です。入れないのは、護岸の陸側で、柵やオレンジ色のネットに囲まれた所です。下に空洞が見つかり、国の姫路河川国道事務所が立入を制限しています。海側のケーソン部の制限は、2025年5月までに解除されました。海水浴の期間中（2026年は7月9日〜8月23日）は、砂浜と遊泳区域で釣りができません。",
+      open: {
+        headline: "海側の護岸は釣りができます。立入禁止は陸側の柵の中です",
+        label: "釣り可・柵の中は立入禁止",
+      },
+      sourceUrls: ["https://www.kobe-park.or.jp/azur/fishing/", "https://www.kkr.mlit.go.jp/himeji/kisya/2025/rirsjh000000bdb1-att/251205_kisyahappyou.pdf", "https://www.city.kobe.lg.jp/a53249/252231381419.html"],
+      confirmedAt: "2027-01-01",
+      announcedAt: "2025-12-05",
     },
-    notice: "※アジュール舞子の岸壁は、陸側のコンクリート床版部がフェンスで囲われ、立入制限中です。海側のケーソン部は解除されているので、柵の中には入らず、仮設通路を通ってください。海水浴期間中は遊泳区域での釣りも禁止です。",
+    notice: "※海側の護岸は釣りができます。護岸の陸側で、柵やネットに囲まれた所は立入禁止です。海水浴の期間中は、砂浜と遊泳区域での釣りも禁止です。",
   },
   // 明石大蔵海岸
   "akashi-okura-coast": {
@@ -636,11 +641,11 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "atsumi-irago-port": {
     fishingBan: {
       scope: "partial",
-      reason: "伊良湖港では、赤灯の堤防が立入禁止で、船をつなぐ桟橋での釣りも禁止だと、釣具店のイシグロが伝えています（2025年5月に再確認）。フェリー乗り場の付近も釣り禁止だとする釣りサイトがあります。白灯台の堤防は釣り場として紹介されています。",
+      reason: "伊良湖港では、赤灯の堤防が立入禁止で、船をつなぐ桟橋での釣りも禁止だと、釣り場を紹介する複数のサイトが伝えています。フェリー乗り場の付近も釣り禁止だとする釣りサイトがあります。白灯台の堤防は釣り場として紹介されています。",
       basis: "unofficial",
-      sourceUrls: ["https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=43", "https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port"],
-      sourceNote: "釣具店のイシグロと釣りサイトの情報です。愛知県など管理者の公式の公表は未確認です",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://tokyo360photo.com/irago-port-fishing", "https://turi-camp.net/2023/04/11/irago-port-fishing/", "https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port"],
+      sourceNote: "釣り場を紹介するサイトの情報です（2021年8月更新、2023年4月など）。愛知県など管理者の公式の公表は未確認です",
+      confirmedAt: "2027-01-01",
     },
     notice: "※伊良湖港の赤灯の堤防は立入禁止、船をつなぐ桟橋とフェリー乗り場の付近は釣り禁止との情報があります。白灯台側の堤防でも、現地の看板を確かめてください。",
   },
@@ -648,11 +653,11 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "irago-ko-add3": {
     fishingBan: {
       scope: "partial",
-      reason: "伊良湖港では、赤灯の堤防が立入禁止で、船をつなぐ桟橋での釣りも禁止だと、釣具店のイシグロが伝えています（2025年5月に再確認）。フェリー乗り場の付近も釣り禁止だとする釣りサイトがあります。白灯台の堤防は釣り場として紹介されています。",
+      reason: "伊良湖港では、赤灯の堤防が立入禁止で、船をつなぐ桟橋での釣りも禁止だと、釣り場を紹介する複数のサイトが伝えています。フェリー乗り場の付近も釣り禁止だとする釣りサイトがあります。白灯台の堤防は釣り場として紹介されています。",
       basis: "unofficial",
-      sourceUrls: ["https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=43", "https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port"],
-      sourceNote: "釣具店のイシグロと釣りサイトの情報です。愛知県など管理者の公式の公表は未確認です",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://tokyo360photo.com/irago-port-fishing", "https://turi-camp.net/2023/04/11/irago-port-fishing/", "https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port"],
+      sourceNote: "釣り場を紹介するサイトの情報です（2021年8月更新、2023年4月など）。愛知県など管理者の公式の公表は未確認です",
+      confirmedAt: "2027-01-01",
     },
     notice: "※伊良湖港の赤灯の堤防は立入禁止、船をつなぐ桟橋とフェリー乗り場の付近は釣り禁止との情報があります。白灯台側の堤防でも、現地の看板を確かめてください。",
   },
@@ -660,11 +665,11 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "irago-ko-teibo": {
     fishingBan: {
       scope: "partial",
-      reason: "伊良湖港では、赤灯の堤防が立入禁止で、船をつなぐ桟橋での釣りも禁止だと、釣具店のイシグロが伝えています（2025年5月に再確認）。フェリー乗り場の付近も釣り禁止だとする釣りサイトがあります。白灯台の堤防は釣り場として紹介されています。",
+      reason: "伊良湖港では、赤灯の堤防が立入禁止で、船をつなぐ桟橋での釣りも禁止だと、釣り場を紹介する複数のサイトが伝えています。フェリー乗り場の付近も釣り禁止だとする釣りサイトがあります。白灯台の堤防は釣り場として紹介されています。",
       basis: "unofficial",
-      sourceUrls: ["https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=43", "https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port"],
-      sourceNote: "釣具店のイシグロと釣りサイトの情報です。愛知県など管理者の公式の公表は未確認です",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://tokyo360photo.com/irago-port-fishing", "https://turi-camp.net/2023/04/11/irago-port-fishing/", "https://jpcmap.com/fishing/map/aichi/mikawawan/irago-port"],
+      sourceNote: "釣り場を紹介するサイトの情報です（2021年8月更新、2023年4月など）。愛知県など管理者の公式の公表は未確認です",
+      confirmedAt: "2027-01-01",
     },
     notice: "※伊良湖港の赤灯の堤防は立入禁止、船をつなぐ桟橋とフェリー乗り場の付近は釣り禁止との情報があります。白灯台側の堤防でも、現地の看板を確かめてください。",
   },
@@ -1540,11 +1545,11 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "heda-gyokou": {
     fishingBan: {
       scope: "partial",
-      reason: "戸田港では、漁協前から製氷所前までの堤防が釣り禁止になっていると、釣りサイトのTSURI HACKが伝えています。釣具店のイシグロも、漁協の周辺は釣り禁止と案内しています。公式の公表は確認できていません。",
+      reason: "戸田港では、漁協前から製氷所前までの堤防が釣り禁止になっていると、釣りサイトのTSURI HACKが伝えています。別の釣りサイトは、漁協の周辺の岸壁は関係者以外立入禁止で、標識とバリケードがあると案内しています。公式の公表は確認できていません。",
       basis: "unofficial",
-      sourceUrls: ["https://tsurihack.com/2741", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=62"],
-      sourceNote: "釣りサイトと釣具店の情報。沼津市や静岡県、漁協による公式の公表は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://tsurihack.com/2741", "https://fish-beginner.com/heda"],
+      sourceNote: "釣りサイト2件の情報（2022年10月更新、2023年7月）。沼津市や静岡県、漁協による公式の公表は確認できていない",
+      confirmedAt: "2027-01-01",
     },
     notice: "※戸田港の漁協前から製氷所前までの堤防は釣り禁止との情報があります。港内の工事で入れない場所が出ることもあるため、現地の看板に従ってください。",
   },
@@ -1574,11 +1579,11 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   "heda-ko-teibo": {
     fishingBan: {
       scope: "partial",
-      reason: "戸田港では、漁協前から製氷所前までの堤防が釣り禁止になっていると、釣りサイトのTSURI HACKが伝えています。釣具店のイシグロも、漁協の周辺は釣り禁止と案内しています。公式の公表は確認できていません。",
+      reason: "戸田港では、漁協前から製氷所前までの堤防が釣り禁止になっていると、釣りサイトのTSURI HACKが伝えています。別の釣りサイトは、漁協の周辺の岸壁は関係者以外立入禁止で、標識とバリケードがあると案内しています。公式の公表は確認できていません。",
       basis: "unofficial",
-      sourceUrls: ["https://tsurihack.com/2741", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=62"],
-      sourceNote: "釣りサイトと釣具店の情報。沼津市や静岡県、漁協による公式の公表は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://tsurihack.com/2741", "https://fish-beginner.com/heda"],
+      sourceNote: "釣りサイト2件の情報（2022年10月更新、2023年7月）。沼津市や静岡県、漁協による公式の公表は確認できていない",
+      confirmedAt: "2027-01-01",
     },
     notice: "※戸田港の漁協前から製氷所前までの堤防は釣り禁止との情報があります。港内の工事で入れない場所が出ることもあるため、現地の看板に従ってください。",
   },

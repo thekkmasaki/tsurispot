@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getSpotRestrictionSummary } from "@/lib/spot-restrictions";
 import { fishingSpots, getSpotBySlug } from "@/lib/data/spots";
 import { countRestrictedByMunicipality, getPrefectureRestrictedSpots } from "@/lib/data/prefecture-restricted-spots";
 import { findSameNameBans, SAME_NAME_MAX_KM } from "@/lib/same-name-bans";
@@ -34,9 +35,34 @@ describe("「○○は釣り禁止ですか？」への答え", () => {
     for (const s of partial) {
       const [first] = generateImprovedFAQs(s);
       expect(first.question, s.slug).toBe(`${s.name}は釣り禁止ですか？`);
-      expect(first.answer, s.slug).toMatch(/^場所によります。/);
+      // 釣りができると公式の案内で確かめた所は、「場所によります」ではなく釣りができることを先に答える
+      if (s.fishingBan!.open) expect(first.answer.startsWith(s.fishingBan!.open.headline), s.slug).toBe(true);
+      else expect(first.answer, s.slug).toMatch(/^場所によります。/);
       expect(first.answer, s.slug).toContain(s.fishingBan!.reason);
     }
+  });
+});
+
+describe("釣りはできて、一部だけが禁止の所（fishingBan.open）", () => {
+  const open = fishingSpots.filter((s) => s.fishingBan?.open);
+
+  it("公式の出典と発表日があり、一部禁止のときだけ使う", () => {
+    expect(open.map((s) => s.slug)).toContain("azure-maiko");
+    for (const s of open) {
+      const ban = s.fishingBan!;
+      expect(ban.scope, s.slug).toBe("partial");
+      expect(ban.basis ?? "official", s.slug).toBe("official");
+      expect(ban.open!.headline, s.slug).toMatch(/釣りができます/);
+      expect(ban.open!.headline + ban.open!.label, s.slug).toMatch(/禁止/);
+      expect(ban.open!.label.length, s.slug).toBeLessThanOrEqual(16);
+      if (ban.announcedAt) expect(ban.announcedAt <= ban.confirmedAt, s.slug).toBe(true);
+    }
+  });
+
+  it("要約のラベルでも、釣りができることと禁止の両方が分かる", () => {
+    const s = open.find((x) => x.slug === "azure-maiko")!;
+    expect(getSpotRestrictionSummary(s)?.label).toBe("釣り可・柵の中は立入禁止");
+    expect(getSpotRestrictionSummary(s)?.level).toBe("ban-partial");
   });
 });
 
