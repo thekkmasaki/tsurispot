@@ -10,7 +10,7 @@ const pages = [
   ["fish-aji-sabiki", "/fish/aji/method/sabiki"],
   ["fish-madai-kago", "/fish/madai/method/entou-kago"],
   ["untouched", "/fish/aji"],
-  ["spot", "/spots/futtsu-port"],
+  ["spot", "/spots/azure-maiko"],
 ];
 const b = await chromium.launch();
 const log = [];
