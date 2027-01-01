@@ -8,6 +8,7 @@
  * データ源は実在データのみ:
  *  - UGC 釣果投稿（承認済み・サンプル cr-* 除外）
  *  - 釣果週報（microCMS）の「釣果速報（一覧）」表で、そのスポットへリンクされた行
+ *  - 釣具店やブログの公開情報を編集部が確かめた釣果（spot-public-catches.ts。対象の釣り場だけ）
  * どちらも無い／古い（freshDays 超）スポットは null を返し、呼び出し側は文言を変えない（虚偽表示防止）。
  */
 
@@ -38,6 +39,8 @@ export interface SpotCatchSummary {
   fishNames: string[];
   ugcCount: number;
   weeklyCount: number;
+  /** 釣具店やブログの公開情報を編集部が確かめた釣果の件数 */
+  publicCount: number;
 }
 
 function ymdToMs(ymd: string): number {
@@ -60,6 +63,7 @@ export function buildSpotCatchSummary(
   input: {
     ugc: { id: string; date: string; fishName: string; approved: boolean }[];
     weekly: SpotWeeklyCatchRow[];
+    publicRows?: readonly { date: string; fish: string }[];
   },
   now: Date = new Date(),
   freshDays: number = SPOT_CATCH_FRESH_DAYS,
@@ -75,6 +79,7 @@ export function buildSpotCatchSummary(
   const entries: { date: string; fish: string }[] = [];
   let ugcCount = 0;
   let weeklyCount = 0;
+  let publicCount = 0;
   for (const r of input.ugc) {
     if (!r.approved || r.id.startsWith("cr-") || !isFresh(r.date)) continue;
     ugcCount++;
@@ -84,6 +89,11 @@ export function buildSpotCatchSummary(
     if (!isFresh(r.publishedAt)) continue;
     weeklyCount++;
     entries.push({ date: r.publishedAt, fish: r.fish });
+  }
+  for (const r of input.publicRows ?? []) {
+    if (!isFresh(r.date)) continue;
+    publicCount++;
+    entries.push({ date: r.date, fish: r.fish });
   }
   if (entries.length === 0) return null;
 
@@ -102,6 +112,7 @@ export function buildSpotCatchSummary(
     fishNames,
     ugcCount,
     weeklyCount,
+    publicCount,
   };
 }
 
