@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { dbGet, dbPut } from "@/lib/dynamodb";
+import { dbDelete, dbGet, dbPut } from "@/lib/dynamodb";
 import {
   MAX_PLACES,
   PLACES_COMMAND,
@@ -704,6 +704,19 @@ export async function POST(request: NextRequest) {
           // あいさつ＋エリア登録ボタン（位置情報・主な都道府県）。打たなくても登録できる
           await replyFlex(event.replyToken, buildWelcomeFlex(), buildWelcomeText());
         }
+      }
+      continue;
+    }
+
+    // ブロック・友だち削除。返信はできない。本人が登録した場所の情報を消す（釣具店の紐づけは残す）
+    if (event.type === "unfollow") {
+      const userId = event.source?.userId;
+      if (userId) {
+        await Promise.all(
+          ["AREA", "PLACES", "USUAL"].map((sk) =>
+            dbDelete(`LINE#${userId}`, sk).catch((e) => console.error("[line-webhook] 登録の削除に失敗", sk, e)),
+          ),
+        );
       }
       continue;
     }
