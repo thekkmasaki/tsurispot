@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { safeJsonLd } from "@/lib/safe-json-ld";
-import { facilityLabel } from "@/lib/managed-pond";
+import { facilityLabel, officialCheck } from "@/lib/managed-pond";
 import {
   getManagedSpots,
   getManagedByPrefecture,
@@ -33,6 +33,7 @@ export default function ManagedPondsPage() {
   const kinds = new Map<string, number>();
   for (const s of spots) kinds.set(facilityLabel(s), (kinds.get(facilityLabel(s)) ?? 0) + 1);
   const fish = topFishOf(spots, 10);
+  const checked = spots.filter((s) => officialCheck(s)).length;
 
   const jsonLd = [
     {
@@ -67,7 +68,7 @@ export default function ManagedPondsPage() {
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
         ツリスポには、全国{groups.length}都道府県の管理釣り場・釣り堀を{spots.length}件掲載しています（
         {[...kinds.entries()].map(([k, n]) => `${k}${n}件`).join("、")}
-        ）。料金・営業時間・定休日は各施設の公式情報で確認した内容で、ページごとに確認日を載せています。料金は改定されることがあるため、釣行前に公式サイトもご確認ください。
+        ）。このうち{checked}件は、料金・営業時間・定休日のどれかを公式の案内で確かめ、県別の一覧と施設のページに確かめた日を載せています。公式の案内で確かめられていない施設は、一覧に「未確認」と書いています。料金は改定されることがあるため、釣行前に公式サイトもご確認ください。
       </p>
 
       <section className="mt-8">

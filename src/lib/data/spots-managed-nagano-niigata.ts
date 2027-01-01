@@ -1901,7 +1901,6 @@ export const managedNaganoNiigataSpots: FishingSpot[] = [
     images: [],
     rating: 3.5,
     reviewCount: 0,
-    officialUrl: "https://herabunatengoku.com/spot/spot_13424/",
     catchableFish: [
       { fish: fish("herabuna"), monthStart: 1, monthEnd: 12, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝", method: "へら釣り", source: "https://herabunatengoku.com/spot/spot_13424/ (へら鮒天国)" },
     ],

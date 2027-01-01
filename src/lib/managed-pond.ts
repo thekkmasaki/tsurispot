@@ -127,6 +127,18 @@ export function verifiedText(mi: FishingSpot["managementInfo"]): string | undefi
   return `${date}（${items ? `${items}を` : ""}${by}で確認）`;
 }
 
+/**
+ * 一覧の「公式で確かめた日」。公式で確かめた記録（verifiedAt と項目）がある施設だけ返す。
+ * notes の「確認日」は公式以外の情報も含むので、ここでは使わない（確かめたように見せないため）。
+ */
+export function officialCheck(
+  spot: Pick<FishingSpot, "managementInfo">,
+): { iso: string; date: string; items: string; by: string } | undefined {
+  const mi = spot.managementInfo;
+  if (!mi?.verifiedAt || !mi.verifiedItems?.length) return undefined;
+  return { iso: mi.verifiedAt, ...verifiedParts(mi) };
+}
+
 /** 「確認日 YYYY-MM-DD(出典)」の出典が公式・自治体・漁協・観光協会か。「公式なし」「公式サイトなし」は公式ではない */
 export function isOfficialCheckNote(note: string): boolean {
   const src = note.replace(/^確認日\s*\d{4}-\d{2}-\d{2}/, "").replace(/公式(?:サイト|ページ|情報)?(?:は)?(?:なし|無し|がない|でない|ではない|未確認)/g, "");

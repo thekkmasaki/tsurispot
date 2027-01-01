@@ -642,7 +642,6 @@ export const managedKansaiKyotoShigaSpots: FishingSpot[] = [
     images: [],
     rating: 3.5,
     reviewCount: 0,
-    officialUrl: "https://herabunatengoku.com/spot/spot_548/",
     catchableFish: [
       { fish: fish("herabuna"), monthStart: 1, monthEnd: 12, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝", method: "ヘラブナ釣り(ウキ釣り)", source: "https://herabunatengoku.com/spot/spot_548/ (へら鮒天国・釣り場情報)" },
     ],

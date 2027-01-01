@@ -4455,6 +4455,218 @@ export const pondVerifications: Readonly<Record<string, PondVerification>> = {
     description: "東京都あきる野市にある日本でも珍しい毛鉤（フライ・テンカラ）専用の釣り場。豊かな自然の中でヤマメとニジマスを狙え、決まった数まで持ち帰れる。フライフィッシャー憧れの地。放流された魚を狙える。フライ・テンカラやフライが人気の釣り方。ベストシーズンは3月・4月・5月頃。アクセスはJR五日市線武蔵五日市駅からバスで約20分。圏央道あきる野ICから約30分。駐車場・トイレ・釣具店近く・レンタル竿など設備が整い、釣行前後の利便性も良好。管理釣り場には明確なルールあり。釣行前に公式サイトでレギュレーションを確認すること。",
     notes: ["持ち帰りは1日券8匹・午後券4匹まで。ヤマメは10月からリリース", "11/4〜12/4の冬季営業はリリースだけ", "料金は2026年の額。2027年分は未発表"],
   },
+  // 互いの森PARK 釣り堀
+  "aichi-toyota-tagainomori-park-tsuribori": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://tagainomori.com/pricelist/",
+    items: ["fee", "hours", "closedDays"],
+    openingHours: "平日 10:00〜15:30(受付15:00まで)、土日祝 10:00〜17:00(受付16:30まで)",
+    closedDays: "水曜(祝日や大型連休などは営業する場合あり)",
+    description: "豊田市足助地区の大多賀町に2025年に開業した互いの森PARKの釣り堀。「ゆずマス」として育てたニジマスを、エサ付きの貸し竿で釣る。釣った魚はリリースできず1尾ずつ買い取りで、調理や内臓処理も頼める。予約制のつかみ取りもある。平日は午後3時半まで、土日祝は夕方5時まで開いていて、水曜が休み。",
+  },
+  // 篠崎川魚店 釣り堀
+  "fukuoka-soeda-shinozaki-kawauoten-tsuribori": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://www.crossroadfukuoka.jp/spot/17049",
+    verifiedBy: "municipal",
+    items: ["fee", "hours", "closedDays"],
+    parkingDetail: "駐車場あり",
+    notes: ["トイレの有無は未確認", "7月中旬〜9月中旬は水温のためつかみ取りのみ(釣り不可)", "持ち込み竿禁止", "釣った魚は全数買い取り。持ち帰り可(氷無料)", "予約不可。炭火焼き・焼肉セットは前日15時まで予約"],
+  },
+  // 朝日池
+  "gifu-kaizu-asahiike": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://asahi-ike.jimdofree.com/%E6%96%99%E9%87%91-%E3%83%AB%E3%83%BC%E3%83%AB",
+    items: ["fee", "hours", "closedDays"],
+    feeDetail: "1日1,800円、半日(正午から)1,100円、女性・中学生以下は無料",
+    fishingFee: "1日 1,800円",
+    openingHours: "4〜10月 6:00〜16:30、11〜3月 6:30〜16:00",
+    closedDays: "年中無休(大会の貸切や悪天候で休む場合あり)",
+    parkingDetail: "駐車場あり(3か所)",
+    description: "海津市海津町本阿弥新田にある、257席の木桟橋を持つヘラブナの管理池。竿は8〜21尺で、オカメは禁止、フラシは例会のときだけ使える。貸し竿は無いので道具は持参する。朝は4〜10月が6時、11〜3月が6時30分から。基本は年中無休だが、大会の貸切や悪天候で休むことがあるので、出かける前に確かめたい。",
+    notes: ["男女別のトイレあり", "公式ページに更新日の記載が無く、内容が古い可能性あり", "竿8〜21尺、オカメ禁止、フラシは例会のみ"],
+  },
+  // 川場キングダムフィッシング
+  "gunma-kawaba-kingdom-fishing": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://kanko.vill.kawaba.gunma.jp/enjoy/000539.html",
+    verifiedBy: "municipal",
+    items: ["hours", "closedDays"],
+    openingHours: "6:00〜17:00(冬期は7:00〜17:00)",
+    closedDays: "年中無休",
+    contactPhone: "0278-52-2002",
+    notes: ["ルールの詳細は未確認", "料金は施設に確認(料金表ページの値は未取得)", "住所の番地は一覧サイト・地図の表記", "ルアー・ライン等の販売あり"],
+  },
+  // アカイガワTOMOフィッシングポンド
+  "hokkaido-akaigawa-tomo-fishing-pond": {
+    verifiedAt: "2026-11-17",
+    sourceUrl: "https://akaigawatomofishingpond.hp.peraichi.com/",
+    items: ["fee", "hours", "closedDays"],
+    closedDays: "平日(団体貸切日あり)、12〜3月は休業(2026年は11/3で一般営業を終了)",
+  },
+  // ひがしもこと芝桜公園 釣堀
+  "hokkaido-ozora-higashimokoto-shibazakura-tsuribori": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://shibazakura.net/wp/wp-content/uploads/2026/04/japanese-20260410.pdf",
+    items: ["fee"],
+    feeDetail: "中学生以上 1,800円/1時間、小学生以下 1,200円/1時間",
+    fishingFee: "中学生以上 1時間 1,800円",
+    parkingDetail: "無料、1,000台(公園全体)",
+    notes: ["釣り方・レンタル・トイレは未確認", "料金は公園の2026年の案内による", "2026年の釣堀は8/16で終了", "釣った魚は基本は持ち帰り(大空町公式X)"],
+  },
+  // 山の神釣堀センター
+  "kumamoto-yamaga-yamanokami-tsuribori-center": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://yamaga-tanbou.jp/spot/4455/",
+    verifiedBy: "municipal",
+    items: ["hours", "closedDays"],
+    closedDays: "不定休(悪天候は休業)、9/16〜4/19は休業",
+    parkingDetail: "駐車場あり",
+    notes: ["竿・エサセット100円は市の観光サイトで確認。魚100gあたり400円は地図サイトの値で、公式では未確認", "トイレの有無は未確認", "現金のみ・予約不可", "2026年の営業は終了(9/15まで)"],
+  },
+  // 釣り堀 正徳丸
+  "mie-kihoku-higashinagashima-syoutokumaru": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://syoutokumaru.com/syoukai/syoukai.html",
+    items: ["fee", "hours", "closedDays"],
+  },
+  // 朝明渓魚苑キャンプ場 イワナ釣り堀
+  "mie-komono-asake-keigyoen-iwana": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://k-gyoen-camp.com/facilities/activity",
+    items: ["fee", "hours", "closedDays"],
+  },
+  // 作並渓流つり場
+  "miyagi-sendai-sakunami-keiryu-tsuriba": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://sakunamikeiryuturiba.com/menu",
+    items: ["fee", "hours", "closedDays"],
+    feeDetail: "ニジマス エサ釣り 2時間 大人2,800円・子供1,900円、4時間 大人5,200円。ニジマス ルアー・フライ 2時間 大人2,900円・子供1,900円、4時間 大人4,200円・子供2,800円。イワナ釣り 2時間3,200円、6時間5,900円。イワナ・ニジマス兼用 ルアー・フライ 2時間3,700円、4時間5,200円。貸し竿300円(エサ釣り用だけ)",
+    fishingFee: "エサ釣り 大人 2時間 2,800円",
+    openingHours: "8:00〜17:00(時期により変更あり)",
+    closedDays: "期間中は無休(増水時は臨時休業)、12〜2月は休業(2027年は3月に再開予定)",
+    notes: ["2026年は11/29で営業を終了。2027年は3月に再開予定(公式)", "持ち帰りの可否は未確認", "10名以上とBBQは要予約、10名以下の釣りは当日受付のみ", "釣った魚は炭火焼きにできる", "トイレ・駐車場の有無は未確認"],
+  },
+  // 岩魚の里
+  "nagano-hiraya-iwana-no-sato": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://iwananosato.hp.peraichi.com/",
+    items: ["fee", "hours", "closedDays"],
+    openingHours: "9:00〜16:00",
+    closedDays: "水・金曜、12/1〜4/24は休業",
+    description: "平谷村の川沿いにあるイワナの釣り堀で、エサ込みの竿を借り、釣ったイワナを重さで払う。串焼きにしてもらえ、予約制のバーベキューコースもある。道具一式を借りられるので手ぶらで行け、7月からはつかみ取りもできる。営業は4月下旬から11月末までで、水・金曜が休み。",
+  },
+  // トラポン開田高原
+  "nagano-kiso-trapon-kaida-kogen": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://troutcampthoreau.com/TROPONDKAIDAKOGEN",
+    items: ["fee", "hours"],
+    feeDetail: "ルアー・フライ 1日券 一般4,500円・女性とシニア4,000円・高校生3,500円・中学生以下2,500円、午後券 一般3,500円・女性とシニア3,000円、午後2時間券 一般2,500円・女性とシニア2,000円。見学300円、持ち帰りは1kgまで1,000円(現金のみ)",
+    fishingFee: "1日券 一般 4,500円",
+    openingHours: "5〜9月 8:00〜18:00、10〜4月 8:00〜17:00(午後券は12:00から、10〜4月は11:30から)",
+    parkingDetail: "駐車場あり(7:00から)",
+    description: "木曽町の開田高原にある約40メートル四方の釣り池で、ルアーとフライで釣る。テンカラは使えない。ドナルドソントラウトを中心に、アメマス、アマゴ、イワナ、大きなイトウもいる。1日8人ほどまでの少人数制で、予約してから出かけたい。冬は休業する。",
+    notes: ["定休日・冬の休みの期間は公式サイトに記載なし", "フライはドライフライだけ。バーブレスのシングルフックに限る", "トイレの有無は未確認", "料金表に更新日の記載が無く、古い可能性あり", "冬期休業あり", "番地は管理釣り場ポータル・事業者情報の値"],
+  },
+  // 黒姫ガーデン 釣り堀
+  "nagano-shinano-kurohime-garden-tsuribori": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://kurohimegarden.jimdoweb.com/%E9%87%A3%E3%82%8A%E5%A0%80/",
+    items: ["fee", "hours", "closedDays"],
+    feeDetail: "エサ釣り 竿1本(エサ付き)300円+釣った魚 1尾320円(腹出し350円、塩焼き600円、刺身800円)。ルアー・フライ 1時間1,000円(魚1尾込み)、2時間1,800円(2尾込み)、3時間2,600円(3尾込み)。いずれも税別",
+    fishingFee: "竿1本 300円+魚1尾 320円(税別)",
+    openingHours: "エサ釣り 9:00〜17:00(受付16:00まで)、ルアー・フライ 9:00〜16:00(受付15:00まで)",
+    closedDays: "水曜",
+    description: "信濃町野尻の養魚場に併設された釣り堀で、自家養殖のニジマスとイワナを釣る。2024年8月に釣り堀を再開し、魚の大きさにかかわらず同じ料金としている。釣った魚は持ち帰れ、下処理や塩焼きも頼める。予約は公式LINE・Instagram・電話で受け付ける。エサ釣りのほか、時間制でルアーとフライの釣りもできる。水曜が休み。",
+    notes: ["釣った魚は全て買い取り。リリース不可", "ルアー・フライは定員5名ほど。レンタルタックル500円", "料金表に更新日の記載が無い。冬の営業は未確認", "駐車場・トイレの有無は未確認"],
+  },
+  // TocoTocoの森
+  "nara-kawakami-tocotoco-no-mori": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://tocotoconomori.studio.site/fishing",
+    items: ["fee", "hours", "closedDays"],
+    feeDetail: "魚(アマゴ・ニジマス)1kg 5,000円(1kgごとに2名まで釣りができ、その人数は入場料が不要)。入場料 大人(高校生以上)1,000円・子ども(4歳以上)500円。レンタル竿 1,200円、エサ 700〜1,000円。つかみ取りは魚1kg 5,000円と区画料2,500円",
+    fishingFee: "魚1kg 5,000円(2名まで)",
+    closedDays: "年末年始(12/28〜1/6)、12〜2月は水曜(天候不良時は臨時休業)",
+    notes: ["2027年1月に料金を改定(公式)", "冬はニジマスだけ", "予約は不要。電話予約(電話のみ)で区画を優先確保できる", "トイレの有無は未確認"],
+  },
+  // 湯原ニジマス自然釣場(湯原漁協 特別区)
+  "okayama-maniwa-yubara-nijimasu-shizen-tsuriba": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://www.okayama-kanko.jp/spot/detail_11284.html",
+    verifiedBy: "municipal",
+    items: ["hours", "closedDays"],
+    openingHours: "9:30〜16:00(平日は15:00で閉める場合あり)",
+    closedDays: "火曜、12〜2月は休業(3月中旬まで冬季休業)",
+  },
+  // 小松沢レジャー農園 マス釣り
+  "saitama-yokoze-komatsuzawa-leisure-noen": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://komatsuzawa.co.jp/exp_menu/exp_menu.html",
+    items: ["fee", "hours"],
+    feeDetail: "1匹900円(税込・焼き代込み。エサと貸し竿は無料)",
+    openingHours: "9:45〜16:00(農園の開園時間)",
+    closedDays: "農園の休園日(公式の営業カレンダーで案内)。マス釣りは通年",
+    description: "横瀬町の小松沢レジャー農園で楽しめるマス釣り。対象はニジマスで、エサと貸し竿が用意されており、料金は1匹900円で、エサと竿、焼き代も含まれる。釣った魚は自分で塩焼きにして食べられる。農園では季節ごとにいちご狩りやニジマスのつかみ取りなどの体験も行っている。マス釣りは通年楽しめるが、農園の休園日や臨時休業があるので、営業カレンダーを確かめてから出かけたい。",
+    notes: ["マス釣りは通年(臨時休業あり)", "セルフで塩焼き可", "池の型・持ち帰りの扱い・トイレ・駐車場は未確認"],
+  },
+  // 寄居フィッシング
+  "saitama-yorii-yorii-fishing": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://ameblo.jp/minmin0507/entry-12989066587.html",
+    verifiedBy: "sns",
+    items: ["fee"],
+    feeDetail: "ルアー 2時間 2,000円(午後のみ)、3時間 2,500円、5時間 3,500円、1日 4,500円。フライ(平日のみ)も同じ額。女性・小学生以下 500円引き",
+    fishingFee: "ルアー 1日 4,500円",
+    openingHours: "7:00〜16:00(2027年1/1〜1/3は16:30まで)",
+    notes: ["営業期間は未確認(トラウトは秋〜冬、夏はライギョ・ナマズ池と案内)", "2027年は1/11まで休まず営業の予定(1/8は休みになる可能性あり)", "番地・電話は公式ブログに記載なし(問い合わせは LINE)", "定休日は未確認", "トラウトの持ち帰り条件は未確認。ライギョ・ナマズは持ち帰り不可", "予約不要", "トイレ・駐車場は未確認"],
+  },
+  // 魚魚の里
+  "shizuoka-shizuoka-umegashima-totonosato": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://call.city.shizuoka.jp/20620",
+    verifiedBy: "municipal",
+    items: ["fee", "hours", "closedDays"],
+    openingHours: "7〜9月 10:00〜17:00、10〜6月 10:00〜16:00",
+    closedDays: "月曜(祝日の場合は翌日)",
+    parkingDetail: "駐車場あり(約50台)",
+    description: "静岡市葵区の梅ヶ島にある、アマゴを釣る3つの池を持つ施設。1竿で3尾まで釣れて1尾は保証され、4尾目からは1尾ごとの追加料金になる。持ち帰り用の氷も買える。営業は10時からで、7〜9月は17時、ほかの月は16時まで。月曜が定休。安倍川の最上流の山あいにあり、お知らせは公式Instagramで案内される。",
+    notes: ["公式ホームページは2026年7月に閉じ、お知らせは公式Instagramに移った。施設の営業は続いている", "料金・時間・休みは静岡市の案内(2025年5月)による", "トイレの有無は未確認", "釣り方(ルアーの可否)・貸竿は未確認"],
+  },
+  // 神流川 冬季ハコスチ釣り場
+  "uenomura-kannagawa-winter-hakosuchi": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://www.ueno-fc.com/winter",
+    items: ["fee", "hours", "closedDays"],
+    feeDetail: "1日 男性3,000円・女性2,000円・中学生500円・小学生無料(年券を持つ人は男性2,000円・女性1,500円)",
+    fishingFee: "1日 男性 3,000円",
+    openingHours: "10月 9:00〜17:00、11月 9:00〜16:30、12〜2月 9:00〜16:00",
+    closedDays: "火曜(祝日は営業)、2/24〜10/10は休業",
+    parkingDetail: "川の駅や河川駐車場に駐車可(Pマークの場所だけ)",
+    description: "上野村漁業協同組合が神流川の村内区間で開く冬季限定の釣り場で、群馬県のブランドニジマス「ハコスチ」を狙う。2026年度は10月11日から2027年2月23日まで、火曜は休み(祝日は営業)。受付をしてから川に入る仕組みで、全区間キャッチ&リリース。エサ釣りはワームも含めて禁止で、ルアー・フライ・テンカラで釣る。バーブレスで、トリプルフックや引っ掛け、ドロッパーは使えない。釣りは9時からで、12月から2月は16時に終わる。",
+    notes: ["2026年度は2026/10/11〜2027/2/23", "区間は黒川堰堤・坂下堰堤の下から、中正寺のしだれ桜の近くの漁協の指定地点まで", "トイレの有無は未確認"],
+  },
+  // 白州トラウトフィッシングエリア シルフ
+  "yamanashi-hokuto-hakushu-trout-sylph": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "http://ameblo.jp/shylph114/",
+    verifiedBy: "sns",
+    items: ["fee", "hours", "closedDays"],
+    feeDetail: "ルアー 土日祝 1日5,800円・半日4,100円(2026年12月1日から)。平日は別料金で、金額は要確認",
+    fishingFee: "土日祝 1日 5,800円",
+    openingHours: "8:00〜17:00",
+    closedDays: "木曜(年末年始は営業)",
+    description: "北杜市白州町の篠沢大滝キャンプ場のすぐそばにある池のトラウト釣り場。山梨県漁連の一覧ではニジマスなどのトラウトが対象で、エサ釣りとルアーで釣れる。フライは使えない。夏はつかみ取りもあり、食堂を兼ねた休憩所と駐車場がある。木曜が休みで、土日祝の料金は2026年12月に改定された。平日の料金は公式ブログに金額が載っていないため、電話で確かめてから出かけたい。",
+    notes: ["平日の料金は据え置きとの案内だけで、金額は公式ブログに載っていない", "持ち帰りは未確認", "食堂兼休憩所あり", "トイレの有無は未確認", "住所・電話は山梨県漁連一覧の値"],
+  },
+  // 清川釣堀(清川釣り堀)
+  "yamanashi-kai-kiyokawa-tsuribori": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://www.japan47go.travel/ja/detail/bff21251-1e4e-4775-8d01-a3e20b9c0b64",
+    verifiedBy: "municipal",
+    items: ["fee"],
+    notes: ["日本観光振興協会の案内(2026年3月)では、1時間1,300円にエサが付くとある", "施設自身の公式サイト・SNSなし", "営業期間は未確認", "貸切可(詳細は未確認)", "子ども料金の区分は記載なし"],
+  },
 };
 
 const OLD_CHECK_NOTE = /^確認日\s*\d{4}-\d{2}-\d{2}/;
