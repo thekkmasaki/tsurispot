@@ -35,18 +35,18 @@ async function run(name, path, marks = [], grep = []) {
   log.push(name + " エラー=" + (errs.join(" | ") || "なし")); await p.close();
 }
 const J = [
-["01-michikawa","/spots/michikawa-gyokou",["出典:"]],
-["02-minami-as","/spots/minami-ashiyahama",["出典:"]],
-["03-oiso-fish","/spots/oiso-fishing-port",["出典:"]],
-["04-umikaze-p","/spots/umikaze-park",["出典:"]],
-["05-tomakomai","/spots/tomakomai-nishi-port",["出典:"]],
-["06-otaru-por","/spots/otaru-port",["出典:"]],
-["07-mikawawan","/spots/mikawawan-kira-sunrise-a10",["出典:"]],
-["08-noto-ushi","/spots/noto-ushitsu-kou",["出典:"]],
-["09-samegawa-","/spots/samegawa-kakou6",["出典:"]],
-["10-odawara-p","/spots/odawara-port",["出典:"]],
-["11-ashikita-","/spots/ashikita-otachimisaki-s8",["出典:"]],
-["12-uozu-ko-t","/spots/uozu-ko-toyama",["出典:"]],
+["01-michikawa","/spots/michikawa-gyokou",["時点の情報"]],
+["02-minami-as","/spots/minami-ashiyahama",["時点の情報"]],
+["03-oiso-fish","/spots/oiso-fishing-port",["時点の情報"]],
+["04-umikaze-p","/spots/umikaze-park",["時点の情報"]],
+["05-tomakomai","/spots/tomakomai-nishi-port",["時点の情報"]],
+["06-otaru-por","/spots/otaru-port",["時点の情報"]],
+["07-mikawawan","/spots/mikawawan-kira-sunrise-a10",["時点の情報"]],
+["08-noto-ushi","/spots/noto-ushitsu-kou",["時点の情報"]],
+["09-samegawa-","/spots/samegawa-kakou6",["時点の情報"]],
+["10-miyazaki","/spots/miyazaki-kou-w6",["時点の情報"]],
+["11-ashikita-","/spots/ashikita-otachimisaki-s8",["時点の情報"]],
+["12-uozu-ko-t","/spots/uozu-ko-toyama",["時点の情報"]],
 ["20-kanagawa","/fishing-rules/kanagawa",["大磯港"]],
 ];
 for (let i = 0; i < J.length; i += 1) await Promise.all(J.slice(i, i + 1).map((j) => run(...j, ["出典未記載", "現地掲示で要確認"])));
