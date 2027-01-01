@@ -8,6 +8,7 @@ import { savePostMeta, addToGlobalFeed, type PostMeta } from "@/lib/social-store
 import { rejectInactiveUser } from "@/lib/user-status";
 import { isOwnImageUrl, readJsonBody, resolveSpot, todayJst } from "@/lib/ugc-validation";
 import { isReservedName } from "@/lib/reserved-names";
+import { addSpotTweet } from "@/lib/spot-tweets-store";
 import { isUploadOwnedBy, UPLOAD_OWNER_ERROR } from "@/lib/upload-owner";
 
 const GAS_WEBHOOK_URL = process.env.GAS_CATCH_REPORT_URL;
@@ -16,7 +17,8 @@ const MAX_TEXT_LENGTH = 200;
 // POST: つぶやき投稿（Twitter型・本文のみ必須）。
 // 釣果UGC(catch-report-ugc)と違い【ログイン必須】。自由文はスパム面が広いため匿名不可。
 // 保存先は投稿正本(POST#)＋タイムラインの月別フィード＋本人のuser_reports（プロフィール表示用）のみ。
-// スポット別ビュー・トップ「みんなの最近の釣果」・釣果数カウントには載せない
+// 本人が「釣り場のページにも載せる」を選んだときだけ、釣り場ページの「つぶやき」の欄にも出す（lib/spot-tweets.ts）。
+// スポット別の釣果一覧・トップ「みんなの最近の釣果」・釣果数カウントには載せない
 // （魚種の裏取りがない自由文で釣果系の面を汚さない。fishName無しは既存の図鑑/記録集計で自然に除外される）
 export async function POST(request: Request) {
   try {
@@ -61,11 +63,13 @@ export async function POST(request: Request) {
       spotSlug?: string;
       fishName?: string;
       sizeCm?: number;
+      showOnSpot?: boolean;
     }>(request);
     if (!body) {
       return NextResponse.json({ error: "リクエスト形式が不正です" }, { status: 400 });
     }
     const { text, photoUrl, spotSlug, fishName, sizeCm } = body;
+    const wantsSpotPage = body.showOnSpot === true;
 
     // バリデーション（本文のみ必須。場所・写真・釣果情報は任意添付）
     const trimmed = typeof text === "string" ? text.trim() : "";
@@ -103,6 +107,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: modResult.reason }, { status: 400 });
     }
 
+    // 全面釣り禁止の釣り場のページには載せない（釣果・1タップ報告と同じ扱い）。タイムラインには出る
+    const showOnSpot = wantsSpotPage && spot !== null && spot.fishingBan?.scope !== "full";
+
     // 投稿日は JST の今日（つぶやきは日付指定なし）
     const postId = `tw-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     const post: PostMeta = {
@@ -118,6 +125,7 @@ export async function POST(request: Request) {
       photoUrl: photoUrl || undefined,
       sizeCm: sizeCm || undefined,
       submittedAt: new Date().toISOString(),
+      ...(showOnSpot ? { showOnSpot: true } : {}),
     };
 
     // 投稿の正本（POST#{id}/META）。パーマリンク・いいね・コメント・リポストの参照元
@@ -128,6 +136,16 @@ export async function POST(request: Request) {
       await addToGlobalFeed(post);
     } catch (err) {
       console.error("[つぶやき投稿] タイムライン書込エラー:", err);
+    }
+
+    let shownOnSpot = false;
+    if (showOnSpot) {
+      try {
+        await addSpotTweet(post.spotSlug, postId);
+        shownOnSpot = true;
+      } catch (err) {
+        console.error("[つぶやき投稿] 釣り場ページへの書込エラー:", err);
+      }
     }
 
     // プロフィールの投稿一覧ソース（fishName無しは図鑑・自己記録・県マップ集計で自然に除外される）
@@ -154,7 +172,14 @@ export async function POST(request: Request) {
       });
     }
 
-    return NextResponse.json({ ok: true, id: postId, message: "投稿しました！" });
+    return NextResponse.json({
+      ok: true,
+      id: postId,
+      message:
+        wantsSpotPage && !shownOnSpot
+          ? "投稿しました。この釣り場のページには載せられないため、タイムラインだけに出ます"
+          : "投稿しました！",
+    });
   } catch (e) {
     console.error("[つぶやき投稿] 処理エラー:", e);
     return NextResponse.json(
