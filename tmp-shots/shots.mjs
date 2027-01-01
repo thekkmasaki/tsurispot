@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import fs from "fs";
 fs.mkdirSync("tmp-shots/out", { recursive: true });
-const TARGET = ["4s4i64m", "4atW7Om", "4cFGDbl", "4c9oMcU", "4rvRhGx", "40sdGZ6"];
+const TARGET = ["B0FKTHY9RR", "4s4i64m", "4atW7Om", "4cFGDbl", "4c9oMcU", "4rvRhGx", "40sdGZ6"];
 const BAD = ["4s3kDvE", "4s2zhmT", "B0CQX67KTW"];
 const pages = JSON.parse(fs.readFileSync("tmp-shots/pages.json", "utf8"));
 const b = await chromium.launch();
@@ -15,6 +15,8 @@ async function shoot([name, path, text]) {
     await p.waitForTimeout(4000);
     await p.getByRole("button", { name: "拒否" }).click({ timeout: 3000 }).catch(() => {});
     await p.addStyleTag({ content: "nextjs-portal{display:none!important}" });
+    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+    await p.waitForTimeout(1500);
     const info = await p.evaluate(({ TARGET, BAD }) => {
       const as = [...document.querySelectorAll("a[href]")];
       return {
