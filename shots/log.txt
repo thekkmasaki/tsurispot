@@ -1,0 +1,10 @@
+html daikoku-fishing-facility true 満潮=false 月齢=false 観測地点=true :: 今日のコンディション 観測地点: 京浜港 （約 2.9 km） 潮見表を見る 混雑予想 地図上の位置へ案内します。入口は現地でご確認ください マダコ 、 アジ 、 クロダイ 、 イシモチ 、 メバル 、 カサゴ <th scope="row" class="w-32 bg-muted/40 px-3 py-2 text
+html naha-shinko true 満潮=false 月齢=false 観測地点=true :: 今日のコンディション 観測地点: 那覇 （約 1.7 km） 潮見表を見る 那覇新港 の釣果・最近の様子 1 月に 那覇新港 で狙える魚 ◎ アジ （ サビキ釣り ） ◎ アオリイカ （ エギング ） ◎ タマン （ ウキフカセ ） ○ カマス （ ルアー ） ◎よく釣れる／○釣れる／△まずまず（このスポットの季節デー
+html kawaguchiko-tsuri true 満潮=false 月齢=false 観測地点=false :: 今日のコンディション 河口湖 の釣果・最近の様子 1 月に 河口湖 で狙える魚 △ ワカサギ （ ワカサギ釣り ） ◎よく釣れる／○釣れる／△まずまず（このスポットの季節データにもとづく目安） 全国エリア別の最新釣果を見る 河口湖の最初の釣果を投稿しませんか？最初の投稿者は「開拓者」としてこのページに表示されます。 釣
+html mera-gyokou-shizuoka true 満潮=false 月齢=false 観測地点=true :: 今日のコンディション 観測地点: 石廊崎 （約 7.3 km） 潮見表を見る 妻良漁港 の釣果・最近の様子 1 月に 妻良漁港 で狙える魚 ◎ アオリイカ （ エギング ） ◎ メジナ （ ウキフカセ ） ◎ カサゴ （ 穴釣り ） ◎ メバル （ ウキ釣り ） ◎よく釣れる／○釣れる／△まずまず（このスポットの季節デ
+今 daikoku-fishing-facility 先頭=今日 1 期待=今日 1 ボタン=14 overflow=0
+今 naha-shinko 先頭=今日 1 期待=今日 1 ボタン=14 overflow=0
+今 kawaguchiko-tsuri 先頭=今日 1 期待=今日 1 ボタン=14 overflow=0
+今 mera-gyokou-shizuoka 先頭=今日 1 期待=今日 1 ボタン=14 overflow=0
+翌日の早朝5時 daikoku-fishing-facility 先頭=今日 2 期待=今日 2 ボタン=14 overflow=0
+ロサンゼルスの端末 daikoku-fishing-facility 先頭=今日 1 期待=今日 1 ボタン=14 overflow=0
