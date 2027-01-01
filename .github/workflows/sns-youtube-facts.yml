@@ -1,0 +1,77 @@
+name: YouTubeショート（魚の意外な事実）を予約
+
+# 声と字幕つきのショートを YouTube に非公開で上げ、公開日時を付ける。公開は YouTube が行う。
+# 手動だけ。釣り場の禁止と休みを確かめ直してから動かす（scripts/sns/fact-reel/README.md）。
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '上げずに動画だけ作る'
+        type: boolean
+        default: true
+      from:
+        description: '何本目から（1〜14）'
+        default: '1'
+      to:
+        description: '何本目まで（1〜14）'
+        default: '7'
+      start:
+        description: '1本目の公開日（JST、例: 2027-01-02）。空なら予定表のまま'
+        required: false
+
+concurrency:
+  group: sns-youtube-facts
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  schedule:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+      UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      IN_DRY: ${{ inputs.dry_run }}
+      IN_FROM: ${{ inputs.from }}
+      IN_TO: ${{ inputs.to }}
+      IN_START: ${{ inputs.start }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 描画環境（ffmpeg・日本語フォント）
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-mplus
+
+      - name: 作って予約
+        run: |
+          ARGS=(--from "$IN_FROM" --to "$IN_TO")
+          [ -n "$IN_START" ] && ARGS+=(--start "$IN_START")
+          [ "$IN_DRY" = "true" ] && ARGS+=(--dry-run)
+          node scripts/sns/fact-reel/youtube-run.mjs "${ARGS[@]}"
+
+      - name: 動画を保存（確認用・7日）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fact-shorts-${{ github.run_id }}
+          path: out/fact-shorts/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Discord通知（異常終了）
+        if: failure() && env.DISCORD_WEBHOOK_URL != ''
+        run: |
+          curl -s -H "Content-Type: application/json" \
+            -d "{\"content\":\"❌ **YouTubeショートの予約** ワークフロー失敗\\nhttps://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
+            "$DISCORD_WEBHOOK_URL"

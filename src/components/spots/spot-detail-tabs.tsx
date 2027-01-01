@@ -42,12 +42,15 @@ export function SpotDetailTabs({
 
   // マウント後: URL の tab パラメータを復元 (share/back/reload で復元)
   useEffect(() => {
-    const urlTab = new URLSearchParams(window.location.search).get("tab") ?? "";
+    // #fish-aji のように魚の欄を直接指すリンクは、「釣れる魚」タブを開いてからその欄へ動かす
+    const fishAnchor = !fullBan && window.location.hash.startsWith("#fish-") ? window.location.hash.slice(1) : null;
+    const urlTab = fishAnchor ? "fish" : (new URLSearchParams(window.location.search).get("tab") ?? "");
     const hidden = fullBan && (urlTab === "fish" || urlTab === "gear");
     if (!hidden && VALID_TAB_VALUES.has(urlTab as typeof TAB_ITEMS[number]["value"])) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- URL からの一度きりの復元
       setActiveTab(urlTab);
     }
+    if (fishAnchor) requestAnimationFrame(() => document.getElementById(fishAnchor)?.scrollIntoView());
   }, [fullBan]);
 
   // tab 変更 → URL 更新（初回実行はスキップ: 復元前に ?tab= を消さないため）。
@@ -65,7 +68,7 @@ export function SpotDetailTabs({
       params.set("tab", activeTab);
     }
     const query = params.toString();
-    window.history.replaceState(null, "", query ? `${window.location.pathname}?${query}` : window.location.pathname);
+    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
   }, [activeTab]);
 
   return (

@@ -1950,13 +1950,13 @@ export const centralAdd5Spots: FishingSpot[] = [
   // =========================================
   {
     id: "sc5099", name: "敦賀新港", slug: "tsuruga-shinko-fukui",
-    description: "敦賀新港はアジ・サワラ・アオリイカが狙える福井の釣果スポット。広い護岸から車横付けで釣りができ、初心者にも人気の釣り場です。6〜11月はサビキ釣りで夕マヅメのアジ、秋から初冬はショアジギングでサワラ（サゴシ）の回遊が特に有名。エギングでアオリイカ、春はサヨリやメバルも狙え、駐車場・トイレ・釣具店も近く釣行計画を立てやすい港です。",
+    description: "敦賀新港はアジ・サワラ・アオリイカが狙える福井の釣果スポット。6〜11月はサビキ釣りで夕マヅメのアジ、秋から初冬はショアジギングでサワラ（サゴシ）の回遊が特に有名。エギングでアオリイカ、春はサヨリやメバルも狙え、駐車場・トイレ・釣具店も近く釣行計画を立てやすい港です。",
     latitude: 35.6600, longitude: 136.0570,
     address: "〒914-0078 福井県敦賀市桜町",
     accessInfo: "北陸自動車道敦賀ICから約10分。JR敦賀駅から車で約10分。",
     region: localRegion("rc5080"), spotType: "pier", difficulty: "beginner",
     isFree: true,
-    hasParking: true, parkingDetail: "護岸に車横付け可能",
+    hasParking: true, parkingDetail: "つり公園の入口に専用駐車場（路上駐車は禁止）",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: true, hasRentalRod: false,
     mainImageUrl: "/images/spots/placeholder.svg", images: [], rating: 3.9, reviewCount: 0,
     catchableFish: [

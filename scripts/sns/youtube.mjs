@@ -34,12 +34,13 @@ async function accessToken() {
 }
 
 /**
- * @param {{ file: string, title: string, description: string, tags?: string[], privacy?: string }} v
+ * publishAt（ISO 8601）を渡すと、非公開で上げて、その時刻に YouTube が公開する。
+ * @param {{ file: string, title: string, description: string, tags?: string[], privacy?: string, publishAt?: string }} v
  * @returns {Promise<{ id: string, url: string, privacy: string }>}
  */
 export async function uploadYouTubeVideo(v) {
   const token = await accessToken();
-  const privacy = v.privacy ?? process.env.YOUTUBE_PRIVACY ?? "private";
+  const privacy = v.publishAt ? "private" : (v.privacy ?? process.env.YOUTUBE_PRIVACY ?? "private");
   const size = fs.statSync(v.file).size;
   const meta = {
     snippet: {
@@ -50,7 +51,7 @@ export async function uploadYouTubeVideo(v) {
       defaultLanguage: "ja",
       defaultAudioLanguage: "ja",
     },
-    status: { privacyStatus: privacy, selfDeclaredMadeForKids: false },
+    status: { privacyStatus: privacy, selfDeclaredMadeForKids: false, ...(v.publishAt ? { publishAt: v.publishAt } : {}) },
   };
   // 1) 再開可能アップロードのセッションを作る
   const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
@@ -73,5 +74,5 @@ export async function uploadYouTubeVideo(v) {
   });
   const j = await up.json().catch(() => ({}));
   if (!up.ok || !j.id) throw new Error(`YouTube アップロードに失敗: ${up.status} ${JSON.stringify(j.error ?? j).slice(0, 300)}`);
-  return { id: j.id, url: `https://youtube.com/shorts/${j.id}`, privacy: j.status?.privacyStatus ?? privacy };
+  return { id: j.id, url: `https://youtube.com/shorts/${j.id}`, privacy: j.status?.privacyStatus ?? privacy, publishAt: j.status?.publishAt ?? null };
 }

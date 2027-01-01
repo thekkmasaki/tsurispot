@@ -68,7 +68,8 @@ describe("全面釣り禁止の釣り場から勧める情報が外れている"
     expect(partial.length).toBeGreaterThan(0);
     for (const s of partial) {
       expect(s.difficulty, s.slug).not.toBe("banned");
-      expect(s.catchableFish.length, s.slug).toBeGreaterThan(0);
+      // 真名瀬漁港は、入れる場所の釣果が確かめられないので、もとから魚を載せていない
+      if (s.slug !== "manase-gyoko") expect(s.catchableFish.length, s.slug).toBeGreaterThan(0);
     }
     expect(fishingSpots.filter((s) => s.difficulty === "banned").length).toBe(banned.length);
   });

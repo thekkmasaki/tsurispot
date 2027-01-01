@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { fishingSpots, getSpotBySlug, getNearbySpots } from "../spots";
 
+/** 入れる場所の釣果が確かめられず、わざと魚と時間帯を載せていない釣り場（理由は現地ガイドと元データに書く） */
+const WITHOUT_FISH = new Set(["manase-gyoko"]);
+
 describe("spots data", () => {
   it("should have more than 100 spots", () => {
     expect(fishingSpots.length).toBeGreaterThan(100);
@@ -45,7 +48,7 @@ describe("spots data", () => {
   it("all spots should have at least one catchable fish（全面釣り禁止を除く）", () => {
     fishingSpots.forEach((s) => {
       // 全面釣り禁止は釣れる魚を載せない（lib/full-ban.ts。full-ban.test.ts で検証）
-      if (s.fishingBan?.scope === "full") return;
+      if (s.fishingBan?.scope === "full" || WITHOUT_FISH.has(s.slug)) return;
       expect(s.catchableFish.length).toBeGreaterThan(0);
     });
   });
@@ -78,7 +81,7 @@ describe("spots data", () => {
       expect(s.spotType).toMatch(/^(port|beach|rocky|river|pier|breakwater|surf|lake|pond)$/);
       expect(s.difficulty).toMatch(/^(beginner|intermediate|advanced|all|banned)$/);
       // 全面釣り禁止は時間帯のおすすめを載せない（lib/full-ban.ts）
-      if (s.difficulty !== "banned") expect(s.bestTimes.length).toBeGreaterThan(0);
+      if (s.difficulty !== "banned" && !WITHOUT_FISH.has(s.slug)) expect(s.bestTimes.length).toBeGreaterThan(0);
     });
   });
 

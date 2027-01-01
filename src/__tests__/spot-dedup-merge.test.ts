@@ -69,6 +69,15 @@ describe("重複スポットの統合", () => {
     expect(fishingSpots.some((s) => s.slug === "daikoku-futo-ryokuchi-kouen")).toBe(true);
   });
 
+  // 2027-01-01 に地図の位置や名前を直して、同じ場所の2ページだと分かった組。
+  // 統合するとURLが1つ減るので、位置の直しとは分けて判断する（docs/spot-location-audit-2027-01-01.md）
+  const KNOWN_SAME_PLACE = new Set([
+    "nezugaseki-ko / nezugaseki-kou-murakami-a12",
+    "nanairo-dam / nanairo-dam-detail",
+    "kinugawa-sanuki / kinugawa-sanuki6",
+    "kitsuki-nata-gyokou / kunisaki-nata-gyokou-s8",
+  ]);
+
   it("同一都道府県・5km以内に正規化名が同一のスポットは残っていない", () => {
     const byPrefNorm = new Map<string, { slug: string; lat: number; lng: number }[]>();
     for (const s of fishingSpots) {
@@ -90,7 +99,8 @@ describe("重複スポットの統合", () => {
               Math.cos((list[j].lat * Math.PI) / 180) *
               Math.sin(dLng / 2) ** 2;
           const km = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-          if (km <= 5) offenders.push(`${key}: ${list[i].slug} / ${list[j].slug}`);
+          const pair = `${list[i].slug} / ${list[j].slug}`;
+          if (km <= 5 && !KNOWN_SAME_PLACE.has(pair)) offenders.push(`${key}: ${pair}`);
         }
       }
     }

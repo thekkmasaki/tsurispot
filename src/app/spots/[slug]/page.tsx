@@ -108,7 +108,13 @@ import { FacilityOwnerNote } from "@/components/spots/facility-owner-note";
 import { SpotEeatFooter } from "@/components/spots/spot-eeat-footer";
 import { LastConfirmedLabel, LastConfirmedNote } from "@/components/spots/last-confirmed-label";
 import { getLastConfirmedMonths } from "@/lib/data/last-confirmed-catch";
+import { SpotFishSections } from "@/components/spots/spot-fish-sections";
+import { splitFishByRecord } from "@/lib/spot-fish-records";
+import { ParentSpotLink, SubSpotsSection } from "@/components/spots/sub-spots-section";
+import { findParentSpot, findSubSpots } from "@/lib/sub-spots";
 import { showsLastConfirmed } from "@/lib/last-confirmed-ab";
+import { SpotFieldGuideSection } from "@/components/spots/spot-field-guide-section";
+import { buildGuideTitle, getSpotFieldGuide, mergeGuideFaqs } from "@/lib/spot-field-guide";
 import { SpotBasicDataTable } from "@/components/spots/spot-basic-data-table";
 import { SpotContributionForm } from "@/components/spots/spot-contribution-form";
 import { NearbyAccommodation, RakutenTravelCta } from "@/components/spots/nearby-accommodation";
@@ -223,8 +229,10 @@ export async function generateMetadata({
   // 管理釣り場・釣り堀は「料金・営業時間」が主な検索意図。実釣果がある場合だけ従来の釣果型 title を使う。
   const fullBan = isFullyBanned(spot);
   // 「あと一歩」の釣り場は、検索される名前から始まる短い title で試す（対象外は null）
+  const fieldGuide = getSpotFieldGuide(slug);
   const title =
     buildStrikingSpotTitle(spot, latestCatch) ??
+    (latestCatch || fullBan ? null : buildGuideTitle(spot)) ??
     (spot.isManagedPond && !latestCatch && !fullBan ? buildManagedTitle(spot) : buildSpotTitle(spot, latestCatch));
   // description: 実データ（釣れる魚上位・魚種数・定番釣法・設備・固有の導入文）を織り込み 120-158 字化。
   // 従来の属性列挙（93字）だと Bing「description 短すぎ」に該当したため実データ駆動へ組み立て直す。
@@ -237,7 +245,9 @@ export async function generateMetadata({
           ? `${spot.name}の最新釣果は${latestCatch.latestDate.replace(/^\d+-0?(\d+)-0?(\d+)$/, "$1月$2日")}（直近${latestCatch.count}件）。`
           : false,
       })
-    : buildSpotMetaDescription(spot, { weeklyAreaLabel: weekly?.areaLabel, latestCatch });
+    : fieldGuide && !latestCatch && !fullBan
+      ? trimDescription(fieldGuide.summary)
+      : buildSpotMetaDescription(spot, { weeklyAreaLabel: weekly?.areaLabel, latestCatch });
   const ogDescription = fullBan ? description : `${spot.name}（${spot.region.prefecture}${spot.region.areaName}）で${fishNames}が狙えます。${spot.description}`;
 
   // 本当に薄いページのみnoindex（判定基準は src/lib/seo-quality.ts に一元化）
@@ -388,6 +398,8 @@ export default async function SpotDetailPage({ params }: PageProps) {
     showsLastConfirmed(slug) && !spot.isManagedPond && !fullBan
       ? getLastConfirmedMonths(slug, spot.catchableFish, weeklyCatchesBySpot[slug])
       : null;
+  // 日付つきの釣果で確かめられた魚と、そうでない魚に分ける（管理釣り場と全面釣り禁止は前者が空になる）
+  const { entries: fishEntries, rest: unrecordedFish } = splitFishByRecord(spot, weeklyCatchesBySpot[slug]);
   const nearbyRecentCatches = latestCatch
     ? []
     : pickNearbyRecentCatches(spot, weeklyCatchesBySpot, (s) => {
@@ -532,7 +544,8 @@ export default async function SpotDetailPage({ params }: PageProps) {
 
   // 改善版FAQ（スポット固有の実用的アドバイス付き）
   const sameNameBans = findSameNameBans(spot, fishingSpots);
-  const improvedFaqs = generateImprovedFAQs(spot);
+  const fieldGuide = getSpotFieldGuide(spot.slug);
+  const improvedFaqs = mergeGuideFaqs(spot, generateImprovedFAQs(spot));
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -566,6 +579,10 @@ export default async function SpotDetailPage({ params }: PageProps) {
   const shakurhythmCtx = getShakurhythmSpotContext(spot);
   // ルール上禁止されている釣法（おすすめ・ガイドリンクから除外する）
   const forbiddenMethods = getForbiddenMethods(spot);
+
+  // 「○○港」の中の堤防・岸壁の一覧と、その逆向きの案内
+  const subSpots = findSubSpots(spot, fishingSpots);
+  const parentSpot = findParentSpot(spot, fishingSpots);
 
   // Single getNearbySpots call for both internal links and GPS search
   const allNearby: NearbySpot[] = getNearbySpots(spot.latitude, spot.longitude, 21)
@@ -1038,6 +1055,8 @@ export default async function SpotDetailPage({ params }: PageProps) {
           本文カラムの先頭に置く（下の overviewEarly=false 側） */}
       {layoutB && overviewEarly && overviewBlock}
 
+      {fieldGuide && <SpotFieldGuideSection spotName={spot.name} guide={fieldGuide} />}
+
       {/* スポット写真ギャラリー（航空写真マップ or ユーザー投稿写真） */}
       <section className="mb-6 sm:mb-8">
         <SpotPhotoGallery photos={spot.spotPhotos} spotType={spot.spotType} spotName={spot.name} spotSlug={spot.slug} latitude={spot.latitude} longitude={spot.longitude} initialCommunityPhotos={initialCommunityPhotos} />
@@ -1186,6 +1205,13 @@ export default async function SpotDetailPage({ params }: PageProps) {
         month={jstMonth}
         allowPosting
       />}
+
+      <SubSpotsSection
+        spotName={spot.name}
+        subSpots={subSpots}
+        recordedFish={new Map(subSpots.map((s) => [s.slug, splitFishByRecord(s, weeklyCatchesBySpot[s.slug]).entries.map((e) => e.name)]))}
+      />
+      {parentSpot && <ParentSpotLink parent={parentSpot} />}
 
       {/* タブレイアウト */}
       <SpotDetailTabs
@@ -1390,7 +1416,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
             </svg>
           </a>
           {/* ボウズ確率: フィッシングパークひらの は確実に釣れるため非表示 (施設様要望) */}
-          {spot.slug !== "fishing-park-hirano" && !fullBan && (
+          {spot.slug !== "fishing-park-hirano" && !fullBan && spot.catchableFish.length > 0 && (
           <section>
             <h3 className="mb-3 text-lg font-bold">ボウズ確率</h3>
             <SpotBouzuCard spotType={spot.spotType} difficulty={spot.difficulty} rating={spot.rating} reviewCount={spot.reviewCount} prefecture={spot.region.prefecture} areaName={spot.region.areaName} isFree={spot.isFree} hasRentalRod={spot.hasRentalRod} catchableFishCount={spot.catchableFish.length} catchableFishDetails={spot.catchableFish.map((cf) => ({ fishSlug: cf.fish.slug, fishName: cf.fish.name, method: cf.method, catchDifficulty: cf.catchDifficulty, monthStart: cf.monthStart, monthEnd: cf.monthEnd, peakSeason: cf.peakSeason }))} />
@@ -1428,10 +1454,20 @@ export default async function SpotDetailPage({ params }: PageProps) {
           {layoutB && satelliteSection}
           {spot.catchableFish.length > 0 && (
             <section>
-              <h3 className="mb-3 text-lg font-bold">魚種別の釣り方</h3>
+              {/* 日付つきの釣果がこの釣り場で確かめられた魚だけ、「沼津港のアジ」の欄にする。
+                  それ以外の魚は時期や釣り方がどの釣り場でもほぼ同じになるので、これまでどおりの短い行のままにする */}
+              {fishEntries.length > 0 && (
+                <div className="mb-6">
+                  <h3 className="mb-3 text-lg font-bold">{spot.name}で釣果の記録がある魚</h3>
+                  <SpotFishSections spotSlug={slug} spotName={spot.name} entries={fishEntries} />
+                </div>
+              )}
+              {unrecordedFish.length > 0 && (
+                <>
+              <h3 className="mb-3 text-lg font-bold">{fishEntries.length > 0 ? "そのほかの魚（目安）" : "魚種別の釣り方"}</h3>
               {lastConfirmed && <LastConfirmedNote confirmedCount={lastConfirmed.size} />}
               <div className="space-y-2">
-                {spot.catchableFish.map((cf, idx) => {
+                {unrecordedFish.map((cf, idx) => {
                   const methodExplanation = explainMethod(cf.method);
                   return (
                     <div key={`${cf.fish.id}-${cf.method}-${idx}`} className="rounded-lg border p-3 text-sm">
@@ -1450,6 +1486,8 @@ export default async function SpotDetailPage({ params }: PageProps) {
                   );
                 })}
               </div>
+                </>
+              )}
               {shakurhythmCtx && (
                 <ShakurhythmSpotNote ctx={shakurhythmCtx} source="spot_fish" className="mt-4" />
               )}
@@ -1689,7 +1727,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
       {/* この釣り場のポイント（固有コンテンツ） */}
       {(() => {
         const spotTips = generateSpotTips(spot);
-        if (spotTips.length === 0) return null;
+        if (spotTips.length === 0 || (!fullBan && spot.catchableFish.length === 0)) return null;
         return (
           <section className="mt-8 sm:mt-12">
             <h2 className="mb-4 flex items-center gap-2 text-lg font-bold sm:text-xl">
