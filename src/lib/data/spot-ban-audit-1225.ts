@@ -85,12 +85,12 @@ export const AUDIT_1225_OVERRIDES: Record<string, SpotBanOverride> = {
   // 天橋立阿蘇海
   "amanohashidate-asokai": {
     fishingBan: {
-      scope: "full",
-      reason: "阿蘇海は釣り禁止と、シマノの釣行記事が伝えています。京都府も、阿蘇海ではアジやクロダイ、キスなど多くの魚が漁業権の対象で、遊漁者が獲ると密漁にあたると案内しています。",
+      scope: "partial",
+      reason: "阿蘇海は釣り禁止と、シマノの釣行記事が伝えています。京都府も、阿蘇海ではアジやクロダイ、キスなど多くの魚が漁業権の対象で、遊漁者が獲ると密漁にあたると案内しています。一方、京都府の公園のページには、阿蘇海側は魚釣りなどにも利用されているとあります。",
       basis: "unofficial",
-      sourceUrls: ["https://fish.shimano.com/ja-JP/content/fishingstyle/article/nagetsuri_world/2026/260507/index.html", "https://www.pref.kyoto.jp/suiji/documents/mitsuryou.pdf", "https://www.jfa.maff.go.jp/j/enoki/attach/pdf/gyogyouken_jouhou3-414.pdf"],
+      sourceUrls: ["https://www.pref.kyoto.jp/koen-annai/ama.html", "https://fish.shimano.com/ja-JP/content/fishingstyle/article/nagetsuri_world/2026/260507/index.html", "https://www.pref.kyoto.jp/suiji/documents/mitsuryou.pdf", "https://www.jfa.maff.go.jp/j/enoki/attach/pdf/gyogyouken_jouhou3-414.pdf"],
       sourceNote: "阿蘇海側が釣り禁止という記述はシマノの釣行記事（2026年5月）の情報で、釣り禁止と明記した公式の公表は確認できていません。公式に確認できるのは、阿蘇海では多くの魚も漁業権の対象で、遊漁者が獲ると密漁にあたるという京都府のチラシです",
-      confirmedAt: CONFIRMED,
+      confirmedAt: "2027-01-01",
     },
     description: "天橋立の砂州で宮津湾と仕切られた内海です。阿蘇海は釣り禁止との情報があります。京都府も、阿蘇海ではアジやクロダイ、キスなど多くの魚が漁業権の対象で、遊漁者が獲ると密漁にあたると案内しています。阿蘇海での釣りは控えてください。",
   },

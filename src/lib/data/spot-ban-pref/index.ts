@@ -84,6 +84,10 @@ import { KAGOSHIMA_ENTRIES } from "./kagoshima";
 import { OKINAWA_ENTRIES } from "./okinawa";
 // 川・湖・河口の残り
 import { INLAND_ENTRIES } from "./inland";
+// 湖・ダム・池
+import { LAKE_ENTRIES } from "./lakes";
+// 新しい採点で見つかった海の釣り場
+import { BENCHMARK_0101_ENTRIES } from "./benchmark-0101";
 
 export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   // 北海道
@@ -167,6 +171,10 @@ export const PREF_BAN_ENTRIES: Record<string, PrefBanEntry> = {
   ...OKINAWA_ENTRIES,
   // 川・湖・河口の残り
   ...INLAND_ENTRIES,
+  // 湖・ダム・池（一部は川・湖・河口の残りより新しい）
+  ...LAKE_ENTRIES,
+  // 新しい採点で見つかった海の釣り場
+  ...BENCHMARK_0101_ENTRIES,
 };
 
 /** 釣り禁止（全面・一部）の分。spot-ban-overrides.ts の一覧に合流する */

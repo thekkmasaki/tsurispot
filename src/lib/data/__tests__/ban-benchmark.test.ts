@@ -1,6 +1,6 @@
 import { appendFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { banQuestions, predictLive, resolveBenchmarkSpot } from "@/lib/ban-benchmark/live";
+import { banQuestions, banQuestions2701, predictLive, resolveBenchmarkSpot } from "@/lib/ban-benchmark/live";
 import { formatBanScore, scoreBanBenchmark, type BanQuestion } from "@/lib/ban-benchmark/score";
 import knownMisses from "@/lib/ban-benchmark/known-misses.json";
 import { checkFishingRules } from "@/lib/mcp/tools/rules";
@@ -57,6 +57,30 @@ describe("釣り禁止の採点表", () => {
       }
       if (!("spot" in r)) throw new Error("spot mode expected");
       expect(r.restriction?.summary, label(q)).not.toMatch(/登録された禁止・制限情報はありません/);
+    }
+  });
+});
+
+describe("釣り禁止の採点表（2027年1月の99問）", () => {
+  const s = scoreBanBenchmark(banQuestions2701, predictLive);
+
+  it("禁止情報が消えていない・釣れる場所を全面禁止にしていない", () => {
+    const report = formatBanScore("釣り禁止の採点表（2027年1月の99問）", banQuestions2701, s);
+    console.log(report);
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${report}\n`);
+    expect(s.missed.map(label), "解除されたのなら、出典を確かめて questions-2027-01.json の答えを直す").toEqual([]);
+    expect(s.falseBan.map(label), "本当に禁止に変わったのなら、出典を確かめて答えを直す").toEqual([]);
+    expect(s.unresolved.length, s.unresolved.join(", ")).toBeLessThanOrEqual(5);
+  });
+
+  it("前の200問と重ならず、出典・原文・確認日がそろっている", () => {
+    const old = new Set(banQuestions.map((q) => q.slug));
+    expect(new Set(banQuestions2701.map((q) => q.slug)).size).toBe(banQuestions2701.length);
+    for (const q of banQuestions2701) {
+      expect(old.has(q.slug), q.slug).toBe(false);
+      expect(q.sourceUrl, q.slug).toMatch(/^https?:\/\//);
+      expect(q.quote.length, q.slug).toBeGreaterThan(3);
+      expect(q.checkedAt, q.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
 });
