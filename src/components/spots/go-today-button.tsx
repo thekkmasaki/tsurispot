@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { Navigation } from "lucide-react";
+import { readTripPlans, saveTripPlans, withoutPlan, withPlan } from "@/lib/trip-plans";
 import { cn } from "@/lib/utils";
 
 const COUNTS_KEY = "go-today-counts";
@@ -115,19 +116,21 @@ export function GoTodayButton({
       localStorage.removeItem(userKey);
       counts[slug][dateStr] = Math.max(0, currentCount - 1);
       saveCounts(counts);
+      saveTripPlans(withoutPlan(readTripPlans(), slug, dateStr));
       setIsGoing(false);
       setCount(counts[slug][dateStr]);
     } else {
       localStorage.setItem(userKey, "1");
       counts[slug][dateStr] = currentCount + 1;
       saveCounts(counts);
+      saveTripPlans(withPlan(readTripPlans(), { slug, name: spotName, date: dateStr }));
       setIsGoing(true);
       setCount(counts[slug][dateStr]);
     }
 
     setIsAnimating(true);
     setTimeout(() => setIsAnimating(false), 300);
-  }, [slug, isGoing, selectedDate]);
+  }, [slug, spotName, isGoing, selectedDate]);
 
   // Determine button text based on selected date
   const buttonText = useMemo(() => {
@@ -227,6 +230,11 @@ export function GoTodayButton({
           <span className="text-xs text-muted-foreground whitespace-nowrap">{countText}</span>
         )}
       </div>
+      {isGoing && (
+        <p className="w-full text-center text-[11px] text-muted-foreground">
+          行った日の翌日から、次にツリスポを開いたときに、釣れたかどうかを1回だけ聞きます（通知は送りません）
+        </p>
+      )}
     </div>
   );
 }
