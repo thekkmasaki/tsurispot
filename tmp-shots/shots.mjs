@@ -15,7 +15,7 @@ async function shoot([name, path, text]) {
     await p.waitForTimeout(4000);
     await p.getByRole("button", { name: "拒否" }).click({ timeout: 3000 }).catch(() => {});
     await p.addStyleTag({ content: "nextjs-portal{display:none!important}" });
-    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+    await p.evaluate(async () => { document.querySelectorAll("details").forEach((d) => (d.open = true)); for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
     await p.waitForTimeout(1500);
     const info = await p.evaluate(({ TARGET, BAD }) => {
       const as = [...document.querySelectorAll("a[href]")];
@@ -26,9 +26,9 @@ async function shoot([name, path, text]) {
       };
     }, { TARGET, BAD });
     await p.evaluate(({ TARGET, text }) => {
-      const as = [...document.querySelectorAll("a[href],p,span,h3")];
+      const as = [...document.querySelectorAll("h2,h3")];
       const el = text ? as.find((e) => e.textContent.trim().startsWith(text) && e.getBoundingClientRect().height > 0) : as.find((a) => a.href && TARGET.some((t) => a.href.includes(t)) && a.getBoundingClientRect().height > 0);
-      if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 350);
+      if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 120);
     }, { TARGET, text });
     await p.waitForTimeout(1500);
     await p.screenshot({ path: `tmp-shots/out/${name}.png` });
