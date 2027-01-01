@@ -3,10 +3,11 @@ import { revalidatePath } from "next/cache";
 import { purgeCloudflareUrls } from "@/lib/cloudflare";
 import { dbConditionalPut, dbDelete, dbUpdateList } from "@/lib/dynamodb";
 import {
-  allowedFieldReportKinds,
+  acceptedFieldReportKinds,
   FIELD_REPORT_LABELS,
   FIELD_REPORT_SK,
   isFieldReportKind,
+  isTripKind,
   type FieldReport,
 } from "@/lib/field-report";
 import { reporterKey } from "@/lib/field-report-store";
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
   if (!spot) {
     return NextResponse.json({ error: "スポット情報が不正です" }, { status: 400 });
   }
-  if (!allowedFieldReportKinds(spot).includes(kind)) {
+  if (!acceptedFieldReportKinds(spot).includes(kind)) {
     return NextResponse.json({ error: "この釣り場では受け付けていない報告です" }, { status: 403 });
   }
 
@@ -46,9 +47,9 @@ export async function POST(request: Request) {
   }
 
   const date = todayJst();
-  // 同じ人の同じ報告は、「できた」は1日1回、「禁止の看板」は30日に1回だけ数える
+  // 同じ人の同じ報告は1日1回、「禁止の看板」は30日に1回だけ数える。「釣れた」と「釣れなかった」は合わせて1日1回
   const oncePk = reporterKey(ip);
-  const onceSk = kind === "ban_sign" ? `${spot.slug}#${kind}` : `${spot.slug}#${kind}#${date}`;
+  const onceSk = kind === "ban_sign" ? `${spot.slug}#${kind}` : `${spot.slug}#${isTripKind(kind) ? "trip" : kind}#${date}`;
   try {
     const first = await dbConditionalPut(oncePk, onceSk, "1", kind === "ban_sign" ? 30 * DAY : 2 * DAY);
     if (!first) return NextResponse.json({ ok: true, duplicate: true });
