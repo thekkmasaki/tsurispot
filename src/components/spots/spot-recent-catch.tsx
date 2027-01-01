@@ -173,7 +173,7 @@ export function SpotRecentCatch({
           {/* (a3) 釣具店などの公開情報で確かめた釣果 */}
           {publicCatches && (
             <div className={hasCatches || hasWeeklyRows ? "border-t pt-4" : undefined}>
-              <SpotPublicCatchList spotName={spotName} data={publicCatches} hasBan={hasBan} hasOlderInGuide={hasOlderInGuide} />
+              <SpotPublicCatchList data={publicCatches} hasBan={hasBan} hasOlderInGuide={hasOlderInGuide} />
             </div>
           )}
 
