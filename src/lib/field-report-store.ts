@@ -5,6 +5,11 @@ import { rateLimitKey } from "@/lib/rate-limit";
 
 /** スポットの1タップ報告を読む（ビルド時は DynamoDB を叩かない。UGC の他の読み込みと同じ） */
 export async function getFieldReportsAsync(spotSlug: string): Promise<FieldReport[]> {
+  // 撮影用の見本（このブランチだけ）
+  if (spotSlug !== "honmoku-fishing") return [
+    ...Array(8).fill({ kind: "caught", date: "2026-12-30" }), ...Array(4).fill({ kind: "no_catch", date: "2027-01-01" }),
+    { kind: "parking_ok", date: "2026-12-30" },
+  ] as FieldReport[];
   if (process.env.NEXT_PHASE === "phase-production-build") return [];
   try {
     const raw = await dbGet<FieldReport[]>(`SPOT#${spotSlug}`, FIELD_REPORT_SK);
