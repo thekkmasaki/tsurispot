@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Cloud, Droplets, Moon, ThermometerSun, Waves } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { todayJST } from "@/lib/activity";
 import { cn } from "@/lib/utils";
-import { calcBestFishingTime, generate14Days } from "@/lib/weather/calculations";
+import { calcBestFishingTime } from "@/lib/weather/calculations";
+import { next14Days, nowHourJST, weekdayOf } from "@/lib/weather/jst-days";
 import { windLevelOf, type AreaWeather } from "@/lib/weather/area-weather";
 import { hourlyConditions } from "@/lib/weather/day-digest";
 import { getSunTimes } from "@/lib/weather/sun";
@@ -34,18 +36,63 @@ interface SpotWeatherTideProps {
 // 曜日ラベル
 const DAY_LABELS = ["日", "月", "火", "水", "木", "金", "土"];
 
-// ローカル日付 → "YYYY-MM-DD"（クライアント実行なので日本のユーザーは実質JST）
-function fmtDateKey(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-
 /** "2026-12-31T11:00:00+09:00" → "12月31日11時" */
 function formatReportedAt(iso: string): string {
   const m = /^\d{4}-(\d{2})-(\d{2})T(\d{2})/.exec(iso);
   return m ? `${Number(m[1])}月${Number(m[2])}日${Number(m[3])}時` : "";
 }
 
-export function SpotWeatherTide({ lat, lng, forecastArea, hideBestTimes, tideMode, tideStation, closedDays }: SpotWeatherTideProps) {
+const noSubscribe = () => () => {};
+
+/**
+ * 釣り場ページは最長7日の作り置きなので、サーバー側で日付を描くと古い「今日」が一瞬見える
+ * （サーバーは UTC なので、日本の0〜9時は作りたてでも前の日になる）。
+ * 日付はブラウザで開いたときに日本時間で決め、それまでは日付の要らない部分だけを出す。
+ */
+export function SpotWeatherTide(props: SpotWeatherTideProps) {
+  const today = useSyncExternalStore(noSubscribe, todayJST, () => null);
+  return today ? <ConditionCard {...props} today={today} /> : <ConditionPlaceholder {...props} />;
+}
+
+function ConditionPlaceholder({ tideMode, tideStation }: SpotWeatherTideProps) {
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex items-center gap-2 bg-sky-50 px-4 py-3">
+        <ThermometerSun className="h-5 w-5 text-sky-600" />
+        <h3 className="text-sm font-bold">今日のコンディション</h3>
+      </div>
+      <CardContent className="space-y-3 p-4">
+        <div className="h-40 w-full animate-pulse rounded bg-gray-100" />
+        {tideMode === "full" && tideStation && <TideStationLine station={tideStation} />}
+      </CardContent>
+    </Card>
+  );
+}
+
+function TideStationLine({ station }: { station: ResolvedTideStation }) {
+  const slug = getStationSlug(station.code);
+  return (
+    <p className="text-[10px] leading-relaxed">
+      観測地点: {station.name}（約{station.distanceKm}km）
+      {slug && (
+        <a href={`/tides/${slug}`} className="ml-1 text-sky-600 underline hover:text-sky-800">
+          潮見表を見る
+        </a>
+      )}
+    </p>
+  );
+}
+
+function ConditionCard({
+  lat,
+  lng,
+  forecastArea,
+  hideBestTimes,
+  tideMode,
+  tideStation,
+  closedDays,
+  today,
+}: SpotWeatherTideProps & { today: string }) {
   const [weather, setWeather] = useState<AreaWeather | null>(null);
   const [loading, setLoading] = useState(forecastArea !== null);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -54,8 +101,8 @@ export function SpotWeatherTide({ lat, lng, forecastArea, hideBestTimes, tideMod
   const [tideFailed, setTideFailed] = useState(false);
 
   // 14日間の日付
-  const dates = generate14Days();
-  const selectedDate = dates[selectedIndex];
+  const dates = next14Days(today);
+  const dateKey = dates[selectedIndex];
 
   // 気象庁 潮位表データ（最寄り観測地点ぶん）を1回だけ取得
   const stationCode = tideMode === "full" && tideStation ? tideStation.code : null;
@@ -79,7 +126,6 @@ export function SpotWeatherTide({ lat, lng, forecastArea, hideBestTimes, tideMod
   }, [stationCode]);
 
   // 選択日の潮回り（朔テーブル由来の月齢から判定）と満干実データ
-  const dateKey = fmtDateKey(selectedDate);
   const tidePhase = getTideTypeFromMoonAge(getMoonAgeJST(dateKey));
   const tideDay = tideMode === "full" ? (tideDays?.[dateKey] ?? null) : null;
   // 満干時刻が無いときの表示。以前は取得前も失敗時も同じ「—」で、欠損に見えていた（2026-11 監査）
@@ -92,7 +138,7 @@ export function SpotWeatherTide({ lat, lng, forecastArea, hideBestTimes, tideMod
   const isToday = selectedIndex === 0;
   const headerText = isToday
     ? "今日のコンディション"
-    : `${selectedDate.getMonth() + 1}/${selectedDate.getDate()}(${DAY_LABELS[selectedDate.getDay()]})のコンディション`;
+    : `${Number(dateKey.slice(5, 7))}/${Number(dateKey.slice(8))}(${DAY_LABELS[weekdayOf(dateKey)]})のコンディション`;
 
   // 気象庁の予報（地域ごと）を1回だけ取得
   useEffect(() => {
@@ -117,7 +163,7 @@ export function SpotWeatherTide({ lat, lng, forecastArea, hideBestTimes, tideMod
   const day = weather?.days.find((d) => d.date === dateKey) ?? null;
   const sun = getSunTimes(dateKey, lat, lng);
   // 今日は、もう過ぎた時間をすすめない
-  const firstHour = isToday ? new Date().getHours() : 0;
+  const firstHour = isToday ? nowHourJST() : 0;
   // 風が強い予報の日は、時間帯をすすめず、潮がよいとも言わない
   const wind = day ? windLevelOf(day, tideMode === "full")?.level : undefined;
   const tooWindy = wind === "strong" || wind === "fresh";
@@ -169,11 +215,11 @@ export function SpotWeatherTide({ lat, lng, forecastArea, hideBestTimes, tideMod
         style={{ WebkitOverflowScrolling: "touch" }}
       >
         {dates.map((date, i) => {
-          const dayOfWeek = date.getDay();
+          const dayOfWeek = weekdayOf(date);
           const isSat = dayOfWeek === 6;
           const isSun = dayOfWeek === 0;
           const isSelected = i === selectedIndex;
-          const dayNum = date.getDate();
+          const dayNum = Number(date.slice(8));
           const dowLabel = DAY_LABELS[dayOfWeek];
 
           return (
@@ -293,19 +339,7 @@ export function SpotWeatherTide({ lat, lng, forecastArea, hideBestTimes, tideMod
                         : tideMissingLabel}
                     </span>
                   </div>
-                  {tideStation && (
-                    <p className="text-[10px] leading-relaxed">
-                      観測地点: {tideStation.name}（約{tideStation.distanceKm}km）
-                      {getStationSlug(tideStation.code) && (
-                        <a
-                          href={`/tides/${getStationSlug(tideStation.code)}`}
-                          className="ml-1 text-sky-600 underline hover:text-sky-800"
-                        >
-                          潮見表を見る
-                        </a>
-                      )}
-                    </p>
-                  )}
+                  {tideStation && <TideStationLine station={tideStation} />}
                 </div>
               ) : (
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
