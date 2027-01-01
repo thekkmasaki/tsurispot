@@ -166,7 +166,7 @@ export function buildSpotMetaDescription(spot: {
   hasParking?: boolean;
   hasToilet?: boolean;
   catchableFish: { fish: { name: string }; method?: string }[];
-  fishingBan?: Pick<FishingBan, "scope" | "basis" | "reason">;
+  fishingBan?: Pick<FishingBan, "scope" | "basis" | "reason" | "open">;
 }, opts: {
   /** 最新の釣果週報が実在するエリアのラベル（例「明石・神戸」）。無ければ週報文は出さない */
   weeklyAreaLabel?: string;
