@@ -1,0 +1,24 @@
+{
+  "kemigawahama-tottei": {
+    "checkedAt": "2027-01-01",
+    "rows": [
+      { "date": "2026-12-19", "place": "検見川浜東突堤", "fish": "ヒイカ・シリヤケイカ", "count": "ヒイカ2匹（10cm）、シリヤケイカ1匹（20cm）", "method": "エギ", "sourceName": "上州屋 東船橋店の釣り情報", "sourceUrl": "https://www.johshuya.co.jp/" },
+      { "date": "2026-11-21", "place": "検見川堤防", "fish": "サッパ", "count": "6匹", "size": "12〜18cm", "method": "サビキ釣り", "sourceName": "上州屋 新千葉美浜店の釣り情報", "sourceUrl": "https://www.johshuya.co.jp/" }
+    ]
+  },
+  "tsuruga-shinko-fukui": {
+    "checkedAt": "2027-01-01",
+    "rows": [
+      { "date": "2026-12-31", "place": "敦賀新港", "fish": "サゴシ", "count": "1匹", "size": "50cm", "method": "ルアー", "sourceName": "上州屋 新敦賀店の釣り情報", "sourceUrl": "https://www.johshuya.co.jp/" },
+      { "date": "2026-12-10", "place": "敦賀新港", "fish": "サワラ・サゴシ", "count": "サワラ1匹（75cm）、サゴシは数不明", "method": "ショアジギング", "sourceName": "上州屋 新敦賀店の釣り情報", "sourceUrl": "https://www.johshuya.co.jp/" },
+      { "date": "2026-11-24", "place": "鞠山海遊パーク", "fish": "ツバス", "method": "ショアジギング", "sourceName": "上州屋 新敦賀店の釣り情報", "sourceUrl": "https://www.johshuya.co.jp/" }
+    ]
+  },
+  "kozu-kaigan6": {
+    "checkedAt": "2027-01-01",
+    "rows": [
+      { "date": "2026-08-16", "place": "国府津海岸", "fish": "カマス・マルソウダ", "count": "カマス23匹（約22cm）、マルソウダは数不明", "method": "ジグサビキ", "sourceName": "上州屋 横浜南部市場店の釣り情報", "sourceUrl": "https://www.johshuya.co.jp/" }
+    ]
+  },
+  "nata-port-breakwater": { "checkedAt": "2027-01-01", "rows": [] }
+}
