@@ -230,4 +230,14 @@ export const NIIGATA_ENTRIES: Record<string, PrefBanEntry> = {
       confirmedAt: CONFIRMED,
     },
   },
+  // 直江津港第3東防波堤（2027-01-01 追加）
+  "naoetsu-daisan-higashi-teibo": {
+    fishingLimit: {
+      label: "3〜10月の日中だけ開放",
+      forbidden: ["night"],
+      reason: "釣り場を運営するハッピーフィッシングは、開放を3月1日から10月31日までの日の出から日の入りまでとし、それ以外の時期と時間は立入禁止と案内しています。直江津港のほかの防波堤は、釣り目的では入れません。",
+      sourceUrls: ["https://happyfishing-n.jp/rule/", "https://www.pref.niigata.lg.jp/site/kowanseibi/"],
+      confirmedAt: "2027-01-01",
+    },
+  },
 };

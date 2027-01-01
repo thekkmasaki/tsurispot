@@ -522,14 +522,12 @@ export const BENCHMARK_1226_OVERRIDES: Record<string, SpotBanOverride> = {
   // 新居浜マリーナ
   "niihama-marina": {
     fishingBan: {
-      scope: "partial",
-      reason: "新居浜マリーナは、ご利用案内でマリーナ内での魚釣りを禁止しています。一方、新居浜市は、マリーナと同じマリンパーク新居浜にある親水護岸を、釣りや散策を楽しめる場所として案内しています。",
+      scope: "full",
+      reason: "新居浜マリーナは、ご利用案内の禁止事項で、マリーナ内での魚釣りを禁止しています。新居浜市が釣りや散策のできる場所として案内しているのは、となりのマリンパーク新居浜の親水護岸です。",
       sourceUrls: ["https://www.niihama-marina.com/info/riyou", "https://www.city.niihama.lg.jp/soshiki/kouwan/4536.html"],
-      confirmedAt: CONFIRMED,
+      confirmedAt: "2027-01-01",
     },
-    description: "※新居浜マリーナの中では魚釣りが禁止されています。マリーナの桟橋や防波堤では釣りをしないでください。新居浜市が釣りや散策のできる場所として案内しているのは、マリンパーク新居浜の親水護岸です。現地の表示に従ってください。新居浜市の燧灘に面したマリーナで、マリンパーク新居浜の中にあります。アジ、キス、クロダイなどが狙える海域です。JR予讃線の新居浜駅から車で約15分です。",
-    limitedAccess: true,
-    safetyNotes: ["マリーナ利用のルールを守る"],
+    description: "新居浜市の燧灘に面したマリーナです。マリーナの中では魚釣りが禁止されているので、桟橋や防波堤で釣りはできません。釣りをするなら、新居浜市が釣りや散策のできる場所として案内している、マリンパーク新居浜の親水護岸を利用してください。範囲は現地の表示で確かめてください。",
   },
   // 今治港
   "imabari-port": {

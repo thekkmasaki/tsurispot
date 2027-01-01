@@ -29,6 +29,7 @@ import { IWATE_COOPS, IWATE_SPOT_LINKS } from "./iwate";
 import { AKITA_COOPS, AKITA_SPOT_LINKS } from "./akita";
 import { TOYAMA_COOPS, TOYAMA_SPOT_LINKS } from "./toyama";
 import { ISHIKAWA_COOPS, ISHIKAWA_SPOT_LINKS } from "./ishikawa";
+import { REST_COOPS, REST_SPOT_LINKS } from "./rest";
 import { FUKUI_COOPS, FUKUI_SPOT_LINKS } from "./fukui";
 
 export type { InlandFisheryCoop, InlandFisherySpotLink } from "./types";
@@ -66,6 +67,7 @@ const PREFECTURES: { coops: InlandFisheryCoop[]; links: Record<string, InlandFis
   { coops: TOYAMA_COOPS, links: TOYAMA_SPOT_LINKS },
   { coops: ISHIKAWA_COOPS, links: ISHIKAWA_SPOT_LINKS },
   { coops: FUKUI_COOPS, links: FUKUI_SPOT_LINKS },
+  { coops: REST_COOPS, links: REST_SPOT_LINKS },
 ];
 
 export const inlandFisheryCoops: InlandFisheryCoop[] = PREFECTURES.flatMap((p) => p.coops);
