@@ -11,6 +11,11 @@ const TTL_SECONDS = 365 * 24 * 60 * 60;
 
 /** 釣り場ページに出すつぶやきを読む（ビルド時は DynamoDB を叩かない。UGC の他の読み込みと同じ） */
 export async function getSpotTweetsAsync(spotSlug: string): Promise<PostMeta[]> {
+  // 撮影用の見本（このブランチだけ）
+  if (spotSlug === "numazu-port") return [
+    { id: "tw-1", type: "tweet", spotSlug, spotName: "沼津港", fishName: "アジ", sizeCm: 18, userName: "見本の太郎", tsuriId: "u1", comment: "朝6時から2時間。風が弱くて釣りやすかったです。\n駐車場は7時すぎに半分くらい埋まっていました。", date: "2027-01-01", showOnSpot: true },
+    { id: "tw-2", type: "tweet", spotSlug, spotName: "沼津港", fishName: "", userName: "非公開の釣り人", comment: "昼から行ったけど何も釣れず。", date: "2026-12-30", showOnSpot: true },
+  ];
   if (process.env.NEXT_PHASE === "phase-production-build") return [];
   try {
     const refs = await dbGet<SpotTweetRef[]>(`SPOT#${spotSlug}`, SPOT_TWEETS_SK);
