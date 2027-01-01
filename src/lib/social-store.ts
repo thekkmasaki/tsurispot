@@ -35,6 +35,8 @@ export interface PostMeta {
   weather?: string;
   submittedAt?: string;
   tags?: string[];
+  /** つぶやきだけ: 投稿した人が「釣り場のページにも載せる」を選んだ */
+  showOnSpot?: boolean;
 }
 
 const postPk = (reportId: string) => `POST#${reportId}`;

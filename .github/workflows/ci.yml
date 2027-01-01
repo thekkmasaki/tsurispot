@@ -1,15 +1,18 @@
 # feature/* ブランチ用の軽量CI。
 # master 到達前の自動検証が存在しなかった穴を塞ぐ（deploy.yml は master と
 # refactor/split-large-files のみ発火のため、それ以外の全ブランチを担当）。
-# トリガーは push のみ: solo開発では pull_request 併用は同一SHAの二重実行に
-# なるだけで、push のチェック結果はそのまま PR 画面と required check に使える。
+# 起動は ci-start.yml（push を受けて、ボットがこのワークフローを workflow_dispatch で起こす）。
+# 作業途中の失敗メールが持ち主に届かないようにするため（理由は ci-start.yml の冒頭）。
+# workflow_dispatch の実行は PR のチェック欄に自動では出ないので、コミットステータス「CI / verify」で
+# 実行中・成功・失敗を出す。失敗は失敗のまま出る。
 name: CI
 
 on:
+  workflow_dispatch:
+  # dependabot の push だけは直接受ける（起こすのが元からボットなので、失敗してもメールは届かない）
   push:
-    branches-ignore:
-      - master
-      - refactor/split-large-files
+    branches:
+      - 'dependabot/**'
     paths-ignore:
       - '**/*.md'
       - 'docs/**'
@@ -21,12 +24,26 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  statuses: write # PR のチェック欄に「CI / verify」を出す
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
     steps:
+      - name: PR のチェック欄に「実行中」を出す
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --silent -X POST "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state=pending -f context='CI / verify' -f description='検証中' -f target_url="$RUN_URL"
+
       - name: Checkout
         uses: actions/checkout@v5
 
@@ -50,3 +67,18 @@ jobs:
 
       - name: 単体テスト
         run: npm run test:run
+
+      # 型チェック・Lint・単体テストのどれかが落ちれば failure、打ち切りなら error。成功のときだけ success。
+      - name: PR のチェック欄に結果を出す
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+        run: |
+          case "$RESULT" in
+            success) state=success; text='型チェック・Lint・単体テストに合格' ;;
+            failure) state=failure; text='型チェック・Lint・単体テストのどれかで失敗' ;;
+            *) state=error; text='検証が途中で止まった' ;;
+          esac
+          gh api --silent -X POST "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state="$state" -f context='CI / verify' -f description="$text" -f target_url="$RUN_URL"

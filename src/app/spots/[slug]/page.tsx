@@ -41,7 +41,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { trimDescription, buildSpotTitle } from "@/lib/utils/seo";
-import { buildStrikingSpotHeading, buildStrikingSpotTitle } from "@/lib/seo/striking-spot-heading";
+import { buildPublicCatchTitle, buildStrikingSpotHeading, buildStrikingSpotTitle } from "@/lib/seo/striking-spot-heading";
 import { buildSpotMetaDescription } from "@/lib/seo/meta-description";
 import { isLowQualitySpot, isSitemapEligible } from "@/lib/seo-quality";
 import { getSpotAliasNames, getVisibleSpotAliases } from "@/lib/data/spot-aliases";
@@ -96,6 +96,7 @@ import { getSpotPioneerAsync } from "@/lib/data/catch-reports";
 import { SpotRecentCatch } from "@/components/spots/spot-recent-catch";
 import { getLatestWeeklyReportForSpot } from "@/lib/data/weekly-report-latest";
 import { getCatchReportsBySpotCached, getSpotCatchSummary, getWeeklyCatchesBySpot } from "@/lib/data/spot-weekly-catches";
+import { getSpotPublicCatches } from "@/lib/data/spot-public-catches";
 import { pickNearbyRecentCatches, formatCatchMonthDay } from "@/lib/spot-catch-summary";
 import { haversineKm } from "@/lib/geo/distance";
 import { getCurrentMonthTargets, pickRecentUgcCatches, getJstMonth } from "@/lib/spot-recent-catch";
@@ -103,6 +104,8 @@ import { CatchReportList } from "@/components/spots/catch-report-list";
 import { CatchReportForm } from "@/components/spots/catch-report-form";
 import { CatchlogFormPromo } from "@/components/promo/catchlog-promo";
 import { getSpotContributionsAsync } from "@/lib/data/spot-contributions";
+import { SpotTweets } from "@/components/spots/spot-tweets";
+import { getSpotTweetsAsync } from "@/lib/spot-tweets-store";
 import { SpotContributionList } from "@/components/spots/spot-contribution-list";
 import { FacilityOwnerNote } from "@/components/spots/facility-owner-note";
 import { SpotEeatFooter } from "@/components/spots/spot-eeat-footer";
@@ -231,6 +234,7 @@ export async function generateMetadata({
   // 「あと一歩」の釣り場は、検索される名前から始まる短い title で試す（対象外は null）
   const fieldGuide = getSpotFieldGuide(slug);
   const title =
+    buildPublicCatchTitle(spot, latestCatch) ??
     buildStrikingSpotTitle(spot, latestCatch) ??
     (latestCatch || fullBan ? null : buildGuideTitle(spot)) ??
     (spot.isManagedPond && !latestCatch && !fullBan ? buildManagedTitle(spot) : buildSpotTitle(spot, latestCatch));
@@ -394,6 +398,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
   // 全面釣り禁止のスポットでは、過去の釣果を「最新釣果」として出さない
   const latestCatch = fullBan ? null : spotLatestCatch;
   const spotWeeklyCatches = (weeklyCatchesBySpot[slug] ?? []).slice(0, 6);
+  const publicCatches = await getSpotPublicCatches(slug);
   // 釣れる魚ごとの「最後に釣果が確認された月」。管理釣り場は放流魚が施設の案内で決まるため出さない
   const lastConfirmed =
     showsLastConfirmed(slug) && !spot.isManagedPond && !fullBan
@@ -971,7 +976,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           /* B: 行くか決めるための要点（料金・駐車場・トイレ・難易度・釣り禁止）を1行で */
           <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs" aria-label={`${spot.name}の要点`}>
             {spot.fishingBan && (
-              <li className="font-bold text-destructive">{banShortLabel(spot.fishingBan)}</li>
+              <li className={spot.fishingBan.open ? "font-bold text-amber-700" : "font-bold text-destructive"}>{banShortLabel(spot.fishingBan)}</li>
             )}
             <li><span className="text-muted-foreground">料金 </span><span className="font-medium">{spot.isFree || spot.fishingTicket ? feeShortLabel(spot) : spot.feeDetail ? "有料" : "要確認"}</span></li>
             <li><span className="text-muted-foreground">駐車場 </span><span className={spot.hasParking ? "font-bold text-primary" : "text-muted-foreground"}>{spot.hasParking ? "○" : "−"}</span></li>
@@ -1201,6 +1206,9 @@ export default async function SpotDetailPage({ params }: PageProps) {
         weekly={latestWeekly}
         latestCatch={latestCatch}
         spotWeeklyCatches={spotWeeklyCatches}
+        publicCatches={publicCatches}
+        hasBan={!!spot.fishingBan}
+        hasOlderInGuide={!!fieldGuide?.catches.length}
         nearbyRecentCatches={nearbyRecentCatches}
         monthTargets={monthTargets}
         month={jstMonth}
@@ -1326,6 +1334,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
               <SpotContributionForm spotSlug={slug} spotName={spot.name} />
             </div>
           </section>}
+          {!fullBan && <SpotTweets spotName={spot.name} tweets={await getSpotTweetsAsync(slug)} />}
           <section id="catch-report">
             <h3 className="mb-3 flex items-center gap-2 text-lg font-bold"><MessageSquare className="size-5" />みんなの釣果報告</h3>
             <CatchReportList

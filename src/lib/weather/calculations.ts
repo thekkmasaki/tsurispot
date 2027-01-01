@@ -142,15 +142,3 @@ export function calcBestFishingTime(
     detail: detailParts.join("、"),
   };
 }
-
-// 14日間の日付リストを生成
-export function generate14Days(): Date[] {
-  const days: Date[] = [];
-  const today = new Date();
-  for (let i = 0; i < 14; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() + i);
-    days.push(d);
-  }
-  return days;
-}

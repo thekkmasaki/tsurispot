@@ -4,6 +4,7 @@ import { dbConditionalPut, dbGet, dbIncr, dbPut, dbQuery } from "@/lib/dynamodb"
 import { notifyModeration } from "@/lib/moderation-notify";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { getPostMeta, type PostComment } from "@/lib/social-store";
+import { refreshSpotPage } from "@/lib/spot-tweets-store";
 import { rejectInactiveUser } from "@/lib/user-status";
 import { getUserById } from "@/lib/user-store";
 import { readJsonBody, resolveSpot } from "@/lib/ugc-validation";
@@ -149,6 +150,13 @@ export async function POST(request: Request) {
     const autoHidden = Boolean(count && count >= FLAG_THRESHOLD);
     if (autoHidden) {
       await dbPut(`REPORT#${reportId}`, "FLAGGED", "1");
+      // 釣り場ページに載せたつぶやきは、ページの控えからもすぐ消す
+      if (reportId.startsWith("tw-")) {
+        const post = await getPostMeta(reportId);
+        if (post?.showOnSpot && post.spotSlug) {
+          await refreshSpotPage(post.spotSlug).catch((err) => console.error("[通報] 控えの更新エラー:", err));
+        }
+      }
     }
 
     // 早期対応のための運営通知（初回通報＝要確認 / 閾値超え＝自動非表示）

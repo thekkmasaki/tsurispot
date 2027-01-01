@@ -1481,7 +1481,6 @@ export const managedGifuSpots: FishingSpot[] = [
     images: [],
     rating: 3.5,
     reviewCount: 0,
-    officialUrl: "https://herabunatengoku.com/spot/spot_528/",
     catchableFish: [
       { fish: fish("herabuna"), monthStart: 1, monthEnd: 12, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝", method: "へら釣り", source: "https://herabunatengoku.com/spot/spot_528/ (へら鮒天国・釣果 2026-11-15)" },
     ],
@@ -1531,7 +1530,7 @@ export const managedGifuSpots: FishingSpot[] = [
     images: [],
     rating: 3.5,
     reviewCount: 0,
-    officialUrl: "https://herabunatengoku.com/spot/spot_526/",
+    officialUrl: "https://asahi-ike.jimdofree.com/",
     catchableFish: [
       { fish: fish("herabuna"), monthStart: 1, monthEnd: 12, peakSeason: true, catchDifficulty: "medium", recommendedTime: "朝", method: "へら釣り(竿8〜21尺)", source: "https://herabunatengoku.com/spot/spot_526/ (へら鮒天国・釣果 2026-11-14)" },
     ],
