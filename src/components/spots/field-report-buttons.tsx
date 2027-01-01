@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Ban, Camera, Car, Check, Fish } from "lucide-react";
+import { Ban, Camera, Car, Check, Fish, FishOff, PenLine } from "lucide-react";
 import { trackFieldReport } from "@/lib/analytics";
-import { FIELD_REPORT_LABELS, type FieldReportKind } from "@/lib/field-report";
+import { FIELD_REPORT_LABELS, isTripKind, type FieldReportKind } from "@/lib/field-report";
 import { cn } from "@/lib/utils";
 
-const ICONS = { fishable: Fish, ban_sign: Ban, parking_ok: Car } as const;
+const ICONS = { caught: Fish, no_catch: FishOff, fishable: Fish, ban_sign: Ban, parking_ok: Car } as const;
 
 function doneKey(slug: string, kind: FieldReportKind): string {
   const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
@@ -28,8 +28,12 @@ export function FieldReportButtons({ spotSlug, kinds }: { spotSlug: string; kind
     }
   }, [spotSlug, kinds]);
 
+  // 「釣れた」と「釣れなかった」は、その日どちらか1つだけ
+  const tripDone = done.some(isTripKind);
+  const isLocked = (kind: FieldReportKind) => done.includes(kind) || (tripDone && isTripKind(kind));
+
   const send = async (kind: FieldReportKind) => {
-    if (sending || done.includes(kind)) return;
+    if (sending || isLocked(kind)) return;
     setSending(kind);
     setError(null);
     try {
@@ -66,7 +70,7 @@ export function FieldReportButtons({ spotSlug, kinds }: { spotSlug: string; kind
               key={kind}
               type="button"
               onClick={() => send(kind)}
-              disabled={sending !== null || done.includes(kind)}
+              disabled={sending !== null || isLocked(kind)}
               className={cn(
                 "inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-sm font-medium transition-colors",
                 done.includes(kind)
@@ -83,6 +87,15 @@ export function FieldReportButtons({ spotSlug, kinds }: { spotSlug: string; kind
       <p role="status" className="mt-2 text-xs text-emerald-700 empty:hidden">
         {done.length > 0 ? "報告を受け取りました。ありがとうございます。" : ""}
       </p>
+      {done.includes("caught") && (
+        <a
+          href="#catch-report"
+          className="mt-1 flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline"
+        >
+          <PenLine className="size-4 shrink-0" aria-hidden="true" />
+          釣れた魚の名前も残す（ログインはいりません）
+        </a>
+      )}
       {done.length > 0 && (
         <a
           href="#spot-photo-upload"
