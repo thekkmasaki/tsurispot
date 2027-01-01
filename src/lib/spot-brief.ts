@@ -13,7 +13,7 @@ export interface SpotBriefDay {
   /** YYYY-MM-DD */
   date: string;
   weather: string;
-  /** 一番強い時間帯の風（例: 「15〜18時 北西の風 6〜9m/s」） */
+  /** 一番強い時間帯の風（例: 「15〜18時 北西 6〜9m/s」） */
   wind: string;
 }
 
@@ -44,7 +44,7 @@ export function toSpotBrief(
       {
         date: d.date,
         weather: d.weather ?? d.blocks[0].weather,
-        wind: `${top.hour}〜${top.hour + 3}時 ${top.windDirection}の風 ${windRangeLabel(top)}`,
+        wind: `${top.hour}〜${top.hour + 3}時 ${top.windDirection} ${windRangeLabel(top)}`,
       },
     ];
   });

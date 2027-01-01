@@ -16,8 +16,8 @@ describe("toSpotBrief", () => {
     expect(b.forecast).toEqual({
       areaName: "兵庫県南部",
       days: [
-        { date: "2027-01-01", weather: "晴れ 時々 くもり", wind: "21〜24時 北西の風 6〜9m/s" },
-        { date: "2027-01-02", weather: "晴れ 時々 くもり", wind: "0〜3時 北西の風 0〜3m/s" },
+        { date: "2027-01-01", weather: "晴れ 時々 くもり", wind: "21〜24時 北西 6〜9m/s" },
+        { date: "2027-01-02", weather: "晴れ 時々 くもり", wind: "0〜3時 北西 0〜3m/s" },
       ],
     });
   });
