@@ -305,9 +305,9 @@ export const hyogoDetailSpots: FishingSpot[] = [
     description: "アジュール舞子は明石海峡大橋直下の好漁場で、ショアジギングの青物が狙える。東側波止と西側護岸が釣りポイントで潮通し抜群。秋から冬はのませ釣りや遠投カゴ釣りでハマチ・メジロ・ブリの青物、遠投カゴ釣りのマダイが好調で、エギングのアオリイカ、タチウオやアジ・メバルも楽しめる。明石海峡大橋を望む絶景の釣り場。",
     latitude: 34.6315, longitude: 135.0310,
     address: "〒655-0036 兵庫県神戸市垂水区海岸通11",
-    accessInfo: "JR「舞子」駅・山陽電鉄「舞子公園」駅から徒歩約5分。第二神明道路名谷ICから約15分。",
+    accessInfo: "JR「舞子」駅・山陽電鉄「舞子公園」駅から徒歩約7分。第二神明道路名谷ICから約15分。",
     region: lr("r401"), spotType: "breakwater", difficulty: "intermediate",
-    isFree: true, hasParking: true, parkingDetail: "舞子公園駐車場（1時間200円）",
+    isFree: true, hasParking: true, parkingDetail: "アジュール舞子の西駐車場296台・東駐車場100台（1時間200円、上限なし）",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "/images/spots/wikimedia/azure-maiko.webp", imageAttribution: "Photo: そらみみ (Soramimi) / Wikimedia Commons (CC BY-SA 4.0)", images: [], rating: 4.3, reviewCount: 567, googleRating: 4.1, googleReviewCount: 1038,
     catchableFish: [
