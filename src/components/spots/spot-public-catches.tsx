@@ -7,12 +7,10 @@ import { formatPublicCatchDate, type SpotPublicCatches } from "@/lib/spot-public
  * 直近に無いときは「見つからなかった」とだけ書き、古い釣果を最新のように見せない。
  */
 export function SpotPublicCatchList({
-  spotName,
   data,
   hasBan,
   hasOlderInGuide,
 }: {
-  spotName: string;
   data: SpotPublicCatches;
   /** 一部禁止・立入禁止の情報がある釣り場 */
   hasBan: boolean;
@@ -25,9 +23,9 @@ export function SpotPublicCatchList({
   );
   return (
     <div data-public-catches-checked={data.checkedAt}>
-      <h3 className="mb-1 flex flex-wrap items-center gap-x-1.5 text-sm font-bold">
+      <h3 className="mb-1 flex items-center gap-1.5 text-sm font-bold">
         <Store className="size-4 text-primary" aria-hidden="true" />
-        釣具店などの公開情報で確かめた{spotName}の釣果
+        釣具店などの公開情報で確かめた釣果
       </h3>
       <p className="mb-2 text-xs text-muted-foreground">
         <time dateTime={data.checkedAt}>{month}月{day}日</time>に編集部が確認。利用者の投稿ではありません。
