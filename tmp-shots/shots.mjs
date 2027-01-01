@@ -33,16 +33,9 @@ async function at(p, text, file) {
   log.push(`${file} [${text}] ${ok ? "あり" : "なし"}`); await p.waitForTimeout(700); await p.screenshot({ type: "jpeg", quality: 80, path: O + file + ".jpg" });
 }
 const safe = (n, f) => f().catch((e) => log.push(n + " 失敗 " + String(e).slice(0, 400)));
-await safe("chouka", async () => {
-  const p = await open(await ctx({}, fakePush), "chouka", "/chouka"); await at(p, "毎週の釣果をスマホに通知", "web-1-before");
-  await p.getByRole("button", { name: /通知を(受け取る|オン)|受け取る/ }).first().click({ timeout: 5000 }); await p.waitForTimeout(2500); await p.screenshot({ type: "jpeg", quality: 80, path: O + "web-2-after.jpg" });
-});
-await safe("ios", async () => {
-  const p = await open(await ctx({ userAgent: IOS }, () => { delete window.PushManager; delete window.Notification; }), "ios", "/chouka"); await at(p, "毎週の釣果をスマホに通知", "web-3-ios");
-});
 await safe("fav", async () => {
   const c = await ctx(); await c.addInitScript(fakePush); await c.addInitScript(fav);
-  const p = await open(c, "favorites", "/favorites"); await p.screenshot({ type: "jpeg", quality: 80, path: O + "web-4-fav.jpg" }); await at(p, "LINEでまとめて見る", "web-5-fav-line");
+  const p = await open(c, "favorites", "/favorites"); await p.screenshot({ type: "jpeg", quality: 80, path: O + "web-4-fav.jpg" }); await p.getByRole("button", { name: "動きがあった日だけ通知する" }).click({ timeout: 5000 }); await p.waitForTimeout(2500); await p.screenshot({ type: "jpeg", quality: 80, path: O + "web-6-fav-news.jpg" }); await at(p, "LINEでまとめて見る", "web-5-fav-line");
   fs.writeFileSync(O + "fav.txt", await p.evaluate(() => document.querySelector("main").innerText));
 });
 for (const f of fs.readdirSync(O).filter((f) => f.endsWith(".html"))) await safe(f, async () => {

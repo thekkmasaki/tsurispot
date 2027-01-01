@@ -27,8 +27,6 @@ jobs:
           (npx next dev --turbopack --port 3000 > dev.log 2>&1 &)
           for i in $(seq 60); do curl -s -o /dev/null http://localhost:3000/privacy && break; sleep 3; done
           mkdir -p tmp-shots/out
-          cp tmp-shots/line.test.ts src/tmp-line.test.ts
-          npx vitest run src/tmp-line.test.ts || true
           node tmp-shots/shots.mjs
       - if: always()
         run: tail -60 dev.log
