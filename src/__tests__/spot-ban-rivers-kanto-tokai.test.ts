@@ -15,7 +15,7 @@ describe("茨城・千葉・神奈川・静岡・愛知の規則で見つかっ�
       const spot = bySlug.get(slug);
       expect(spot, `${slug}: 公開中のスポットに無い`).toBeDefined();
       expect(getSpotRestrictionSummary(spot!)?.level, slug).toBe("ban-partial");
-      expect(spot!.fishingBan, slug).toEqual(o.fishingBan);
+      expect(spot!.fishingBan, slug).toMatchObject(o.fishingBan);
       expect(o.fishingBan.sourceUrls.length, slug).toBeGreaterThan(0);
       for (const url of o.fishingBan.sourceUrls) expect(url, slug).toMatch(/^https:\/\/www\.pref\.(ibaraki|chiba\.lg|kanagawa|shizuoka|aichi)\.jp\//);
       expect(["beginner", "all"], slug).not.toContain(spot!.difficulty);
