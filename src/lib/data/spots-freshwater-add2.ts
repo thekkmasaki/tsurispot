@@ -298,7 +298,7 @@ export const freshwaterSpotsAdd2: FishingSpot[] = [
       otherRules: ["ルアー・フライはシングルバーブレスフック", "ワーム禁止", "持ち帰り10匹まで(超過1匹360円)"],
     },
     safetyLevel: "safe", safetyNotes: ["川の中に入る場合は滑りにくい靴を"],
-    managementInfo: { organizationName: "奥多摩漁業協同組合(奥多摩フィッシングセンター)", openingHours: "7:00〜16:30", closedDays: "なし（3〜11月営業）", fishingFee: "エサ1日3,600円・ルアー/フライ/テンカラ1日4,000円", notes: ["確認日 2026-11-17(公式サイト http://www.okutama-fc.co.jp/okutama_fc_esa.html 。証明書切れのためブラウザで閲覧)。営業時間・期間は旧データのままで未確認", "ポンドエリアあり"] },
+    managementInfo: { organizationName: "奥多摩漁業協同組合(奥多摩フィッシングセンター)", openingHours: "7:00〜16:30", closedDays: "年末年始(12/29〜1/2)", fishingFee: "エサ1日3,600円・ルアー/フライ/テンカラ1日4,000円", notes: ["確認日 2026-11-17(公式サイト http://www.okutama-fc.co.jp/okutama_fc_esa.html 。証明書切れのためブラウザで閲覧)。営業時間は旧データのままで未確認", "冬も営業(国土交通省の観光案内、公式サイトの2024年ごろのページ)。年末年始の休みは2024年ごろの内容のため、出かける前に確認を", "ポンドエリアあり"] },
   },
   {
     id: "fw-508", name: "赤久縄（あかぐな）", slug: "gunma-akaguna-fa",
