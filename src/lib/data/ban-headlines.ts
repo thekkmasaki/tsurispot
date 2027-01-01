@@ -1,4 +1,5 @@
 import type { FishingSpot } from "@/types";
+import { banHeadlinesClosed } from "./ban-headlines-closed";
 import { banHeadlinesOpen } from "./ban-headlines-open";
 
 /**
@@ -26,7 +27,7 @@ export function banReasonKey(reason: string): string {
   return h.toString(16).padStart(8, "0");
 }
 
-export const banHeadlines: BanHeadline[] = [...banHeadlinesOpen];
+export const banHeadlines: BanHeadline[] = [...banHeadlinesOpen, ...banHeadlinesClosed];
 
 const bySlug = new Map(banHeadlines.flatMap((h) => h.slugs.map((slug) => [slug, h] as const)));
 
