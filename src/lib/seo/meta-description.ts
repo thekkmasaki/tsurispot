@@ -223,7 +223,9 @@ export function buildSpotMetaDescription(spot: {
   }
 
   const partialBanSentence = spot.fishingBan
-    ? isUnofficialBan(spot.fishingBan)
+    ? spot.fishingBan.open
+      ? `${spot.fishingBan.open.headline}。`
+      : isUnofficialBan(spot.fishingBan)
       ? "一部に立入禁止・釣り禁止との情報があります（公式の公表は未確認）。"
       : "釣りが禁止されている区域や条件があります。"
     : false;
