@@ -1231,7 +1231,7 @@ export const eastAdd6Spots: FishingSpot[] = [
   },
   {
     id: "se6057", name: "八戸港館鼻漁港", slug: "hachinohe-tatehana-gyokou6",
-    description: "日曜朝市の賑わいで知られる八戸市内の大型漁港。広い岸壁が続いて足場がよく、家族連れでも竿を出しやすい。所在地の湊町地先は青森県海区漁業調整委員会指示により遊漁のまき餌釣りが全区域で禁止されているため、サビキ釣りやカゴ釣りは行えない点にだけ注意したい。アジは夕マヅメのアジング、サバやイワシは日中の小型ルアー、日中のちょい投げでハゼ、投げ釣りでカレイ、夜はワームでクロソイが狙える。",
+    description: "日曜朝市の賑わいで知られる八戸市内の大型漁港。広い岸壁が続く。釣りの可否を書いた公式の案内は見つかっていないので、現地の掲示と漁港の人の案内に従ってほしい。所在地の湊町地先は青森県海区漁業調整委員会指示により遊漁のまき餌釣りが全区域で禁止されているため、サビキ釣りやカゴ釣りは行えない点にだけ注意したい。アジは夕マヅメのアジング、サバやイワシは日中の小型ルアー、日中のちょい投げでハゼ、投げ釣りでカレイ、夜はワームでクロソイが狙える。",
     latitude: 40.533, longitude: 141.532,
     address: "〒031-0842 青森県八戸市湊町",
     accessInfo: "JR陸奥湊駅から徒歩約10分。八戸ICから車で約20分。",
@@ -3460,7 +3460,7 @@ export const eastAdd6Spots: FishingSpot[] = [
   // =========================================
   {
     id: "se6171", name: "小名浜港アクアマリンパーク", slug: "onahama-aquamarine-park6",
-    description: "小名浜港アクアマリンパークは整備された釣りデッキの家族向けスポット。夏〜秋はサビキでアジ・サバ・イワシが手軽に釣れ、ハゼのちょい投げやカレイの投げ釣りも。駐車場・トイレ・釣具店・レンタル竿が揃い初心者に最適。",
+    description: "小名浜港アクアマリンパークは整備された釣りデッキの家族向けスポット。夏〜秋はサビキでアジ・サバ・イワシが手軽に釣れ、ハゼのちょい投げも。駐車場・トイレ・釣具店・レンタル竿が揃い初心者に最適。",
     latitude: 36.938, longitude: 140.888,
     address: "〒971-8101 福島県いわき市小名浜辰巳町",
     accessInfo: "JRいわき駅から車で約20分。常磐道いわき湯本ICから約20分。",
@@ -7474,7 +7474,7 @@ export const eastAdd6Spots: FishingSpot[] = [
     accessInfo: "京急三崎口駅からバス30分",
     region: localRegion("re6037"),
     spotType: "rocky", difficulty: "advanced",
-    isFree: true, hasParking: true, parkingDetail: "城ヶ島公園駐車場あり（有料）",
+    isFree: true, hasParking: true, parkingDetail: "城ヶ島の指定駐車場（普通車1日券500円）",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: [], rating: 4.2, reviewCount: 0,
     catchableFish: [

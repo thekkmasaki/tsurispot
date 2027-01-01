@@ -3,12 +3,14 @@ import { revalidatePath } from "next/cache";
 import { purgeCloudflareUrls } from "@/lib/cloudflare";
 import { dbConditionalPut, dbDelete, dbUpdateList } from "@/lib/dynamodb";
 import {
-  allowedFieldReportKinds,
+  acceptedFieldReportKinds,
   FIELD_REPORT_LABELS,
   FIELD_REPORT_SK,
   isFieldReportKind,
+  isTripKind,
   type FieldReport,
 } from "@/lib/field-report";
+import { isReportableTripDate, TRIP_ASK_DAYS } from "@/lib/trip-plans";
 import { reporterKey } from "@/lib/field-report-store";
 import { notifyModeration } from "@/lib/moderation-notify";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -23,7 +25,7 @@ const MAX_PER_SPOT = 200;
  * 保存するのは「種類」と「日付」だけ。IP は重複を防ぐキー（ハッシュ・最長30日）にだけ使い、報告には残さない。
  */
 export async function POST(request: Request) {
-  const body = await readJsonBody<{ spotSlug?: string; kind?: string }>(request, 1024);
+  const body = await readJsonBody<{ spotSlug?: string; kind?: string; date?: unknown }>(request, 1024);
   if (!body || !isFieldReportKind(body.kind)) {
     return NextResponse.json({ error: "リクエスト形式が不正です" }, { status: 400 });
   }
@@ -32,8 +34,15 @@ export async function POST(request: Request) {
   if (!spot) {
     return NextResponse.json({ error: "スポット情報が不正です" }, { status: 400 });
   }
-  if (!allowedFieldReportKinds(spot).includes(kind)) {
+  if (!acceptedFieldReportKinds(spot).includes(kind)) {
     return NextResponse.json({ error: "この釣り場では受け付けていない報告です" }, { status: 403 });
+  }
+
+  // 釣行の結果だけは、あとから答えられるように、行った日（今日から7日前まで）を受け取る
+  const today = todayJst();
+  const date = body.date === undefined ? today : body.date;
+  if (typeof date !== "string" || !isReportableTripDate(date, today) || (date !== today && !isTripKind(kind))) {
+    return NextResponse.json({ error: "日付が不正です" }, { status: 400 });
   }
 
   // 匿名の書き込みなので、DB障害で数えられないときは受け付けない（failClosed）
@@ -45,12 +54,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const date = todayJst();
-  // 同じ人の同じ報告は、「できた」は1日1回、「禁止の看板」は30日に1回だけ数える
+  // 同じ人の同じ報告は1日1回、「禁止の看板」は30日に1回だけ数える。「釣れた」と「釣れなかった」は合わせて1日1回
   const oncePk = reporterKey(ip);
-  const onceSk = kind === "ban_sign" ? `${spot.slug}#${kind}` : `${spot.slug}#${kind}#${date}`;
+  const onceSk = kind === "ban_sign" ? `${spot.slug}#${kind}` : `${spot.slug}#${isTripKind(kind) ? "trip" : kind}#${date}`;
   try {
-    const first = await dbConditionalPut(oncePk, onceSk, "1", kind === "ban_sign" ? 30 * DAY : 2 * DAY);
+    const first = await dbConditionalPut(oncePk, onceSk, "1", kind === "ban_sign" ? 30 * DAY : isTripKind(kind) ? (TRIP_ASK_DAYS + 2) * DAY : 2 * DAY);
     if (!first) return NextResponse.json({ ok: true, duplicate: true });
 
     try {

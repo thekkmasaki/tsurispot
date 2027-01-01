@@ -191,16 +191,15 @@ export const NIIGATA_ENTRIES: Record<string, PrefBanEntry> = {
     description: "※椎谷の漁港（高浜漁港）では、防波堤・消波ブロック・漁船の出入口が立入禁止です（柏崎市）。そのほかの場所の扱いは公表されていないので、現地の看板を確かめ、漁の作業のじゃまにならないようにしてください。柏崎市の椎谷にある、日本海に面した漁港です。出かける前に別の釣り場も考えておいてください。",
     limitedAccess: true,
   },
-  // 鼠ヶ関港（村上）
+  // 鼠ヶ関港（住所が県境の新潟県村上市になっていたページ。2027-01-01 に山形県鶴岡市の港として直した）
   "nezugaseki-kou-murakami-a12": {
     fishingBan: {
-      scope: "partial",
-      reason: "鼠ヶ関港を管理する山形県は、港内での釣りを禁止しています（2026年7月10日更新の案内）。このページの名前は鼠ヶ関港ですが、住所は県境の新潟県村上市側で、港内を指すかは確かめられていません。",
+      scope: "full",
+      reason: "港湾を管理する山形県は、鼠ヶ関港について、船や貨物を扱う場所での事故を防ぎ利用者の安全を守るため、港内での釣りを禁止しています（2026年7月10日更新の案内）。堤防や岸壁も港の中にあります。",
       sourceUrls: ["https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/index.html", "https://www.pref.yamagata.jp/180042/kurashi/kendo/kouwan/yamagataport/nezugaiyou.html"],
       confirmedAt: CONFIRMED,
     },
-    description: "※鼠ヶ関港の港内は、山形県が釣りを禁止しています。ページの住所は新潟県村上市側なので、港の外かどうかを現地で確かめてください。山形県と新潟県の県境の近くです。",
-    limitedAccess: true,
+    description: "山形県鶴岡市の、新潟県との県境に近い鼠ヶ関港です。港湾を管理する山形県が港内での釣りを禁止しているため、堤防でも岸壁でも釣りはできません。柵や看板の先へは入らないでください。釣りをするときは、立入禁止や釣り禁止になっていない別の場所を選んでください。",
   },
   // 柏崎・荒浜漁港
   "kashiwazaki-arahama-gyokou-a13": {

@@ -159,7 +159,7 @@ export const INLAND_ENTRIES: Record<string, PrefBanEntry> = {
   "yamatokoriyama-tanago": {
     fishingLimit: {
       label: "ニッポンバラタナゴは捕獲禁止",
-      reason: "ニッポンバラタナゴは、奈良県の条例の「特定希少野生動植物」です。生きているものをとることは禁止で、違反すると1年以下の懲役または50万円以下の罰金です。掲載の本文は、この魚を釣りの対象のように紹介しています。",
+      reason: "ニッポンバラタナゴは、奈良県の条例の「特定希少野生動植物」です。生きているものをとったり傷つけたりすることは禁止で、罰則もあります。ほかのタナゴやフナの釣りを禁じる内容ではありません。",
       sourceUrls: ["https://www.pref.nara.lg.jp/n094/18070.html", "https://www.pref.nara.lg.jp/n094/14051.html"],
       confirmedAt: CONFIRMED,
     },
@@ -209,9 +209,10 @@ export const INLAND_ENTRIES: Record<string, PrefBanEntry> = {
   // 奥多摩湖（東京都）
   "okutama-ko6": {
     fishingLimit: {
-      label: "ボートは使えない",
-      reason: "奥多摩観光協会は、奥多摩湖では、湖面を使ったボート遊びなどはできないと案内しています。掲載の本文が「小型ボートからのワカサギ釣りが人気」としているのは、この案内と合いません。",
-      sourceUrls: ["https://www.okutama.gr.jp/site/sightseeing/"],
+      label: "夜釣りとボートは禁止",
+      forbidden: ["night"],
+      reason: "小河内漁協の遊漁規則で、日没から日の出までは釣りができません。奥多摩観光協会は、湖面を使ったボート遊びなどもできないと案内しています。釣りをするなら、岸からになります。",
+      sourceUrls: ["https://www.sangyo-rodo.metro.tokyo.lg.jp/documents/d/sangyo-rodo/9-yugyo_2", "https://www.okutama.gr.jp/site/sightseeing/"],
       confirmedAt: CONFIRMED,
     },
     description: "東京都の西の端、奥多摩町にあるダムの湖です。奥多摩観光協会は、湖面を使ったボート遊びなどはできないと案内しています。釣りは岸からになり、ブラックバスやニジマス、コイなどが対象です。流れこむ川には漁協の区域があり、遊漁券がいります。水位が大きく変わるので、足元に気をつけてください。",

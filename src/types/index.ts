@@ -279,6 +279,8 @@ export interface SpotRules {
   otherRules?: string[];
   /** 公式情報でルールを確認した日（YYYY-MM-DD）。無いものは表示で断定しない */
   verifiedAt?: string;
+  /** 釣り方の禁止の公式の出典。データは lib/data/spot-rule-sources.ts */
+  restriction?: { label: string; detail?: string; sourceUrls: string[]; confirmedAt: string };
 }
 
 export interface ParkingPeakInfo {

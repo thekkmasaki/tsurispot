@@ -230,6 +230,8 @@ export const SAITAMA_COOPS: InlandFisheryCoop[] = [
     name: "埼玉南部漁業協同組合",
     shortName: "埼玉南部漁協",
     prefecture: "埼玉県",
+    // 柳瀬川は東京都の東村山市・清瀬市の区間も管轄（埼玉県共第2号 2-9）
+    alsoPrefectures: ["東京都"],
     officialUrl: TICKET_SHOPS,
     jurisdiction: {
       text: "太郎右衛門橋（桶川市）から笹目橋までの荒川（荒川第一調節池を除く）、びん沼川、新河岸川（白子川の合流点まで）、柳瀬川、笹目川など。",

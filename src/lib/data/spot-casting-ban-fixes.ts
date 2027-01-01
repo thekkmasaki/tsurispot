@@ -42,6 +42,11 @@ export const spotCastingBanFixes: Record<string, CastingBanFix> = {
   "wakasu-seaside-park": {
     methods: {
       haze: "ミャク釣り（足元）",
+      // まき餌も禁止なので、サビキ釣りの代わりに足元のエサ釣りにする
+      aji: "足元のエサ釣り",
+      iwashi: "足元のエサ釣り",
+      saba: "足元のエサ釣り",
+      konoshiro: "足元のエサ釣り",
       fugu: null,
       karei: null,
       suzuki: null,
@@ -51,6 +56,7 @@ export const spotCastingBanFixes: Record<string, CastingBanFix> = {
     },
     rules: {
       lureAllowed: false,
+      chumAllowed: false,
       otherRules: [
         `${TPTC_CASTING_RULE}。防波堤・人工磯・護岸のすべてが対象`,
         TPTC_LURE_RULE,
@@ -66,6 +72,9 @@ export const spotCastingBanFixes: Record<string, CastingBanFix> = {
   "akatsuki-futo-park": {
     methods: {
       haze: "ミャク釣り（足元）",
+      aji: "足元のエサ釣り",
+      saba: "足元のエサ釣り",
+      sayori: "足元のエサ釣り",
       kisu: null,
       karei: null,
       suzuki: null,
@@ -73,6 +82,7 @@ export const spotCastingBanFixes: Record<string, CastingBanFix> = {
     },
     rules: {
       lureAllowed: false,
+      chumAllowed: false,
       otherRules: [TPTC_CASTING_RULE, TPTC_LURE_RULE, "指定された場所以外での釣りは禁止", "公園の開園時間内のみ"],
     },
     sourceUrls: [

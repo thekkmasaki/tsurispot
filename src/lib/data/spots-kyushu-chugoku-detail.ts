@@ -173,12 +173,12 @@ export const kyushuChugokuDetailSpots: FishingSpot[] = [
   },
   {
     id: "s753", name: "奈多漁港堤防", slug: "nata-port-breakwater",
-    description: "奈多漁港はアジ・イワシ・キスが狙える福岡・博多湾の釣り場。博多湾の最奥部に近く静穏なため、家族連れに人気が高い漁港です。5〜11月はサビキ釣りで夕マヅメのアジ、初夏から秋はイワシやキスのちょい投げが安定して楽しめます。夏から晩秋はハゼも狙え、無料の駐車スペースを備えた初心者向けの好ポイントです。",
+    description: "奈多漁港はアジ・イワシ・キスが狙える福岡市東区の釣り場。玄界灘に面した漁港です。5〜11月はサビキ釣りで夕マヅメのアジ、初夏から秋はイワシやキスのちょい投げが安定して楽しめます。夏から晩秋はハゼも狙え、港の中に車を停められます（夏は有料）。",
     latitude: 33.651200, longitude: 130.45890,
     address: "〒811-0204 福岡県福岡市東区奈多1218",
     accessInfo: "JR香椎線海ノ中道駅から車で約10分。都市高速香椎線香椎東出口から約15分。",
     region: region("r15"), spotType: "port", difficulty: "beginner",
-    isFree: true, hasParking: true, parkingDetail: "漁港内に無料駐車スペースあり",
+    isFree: true, hasParking: true, parkingDetail: "漁港内に停められる（夏は有料。1台500円との案内あり）",
     hasToilet: false, hasConvenienceStore: false, hasFishingShop: false, hasRentalRod: false,
     mainImageUrl: "", images: [], rating: 3.6, reviewCount: 72, googleRating: 3.9, googleReviewCount: 246,
     catchableFish: [
@@ -190,7 +190,7 @@ export const kyushuChugokuDetailSpots: FishingSpot[] = [
     bestTimes: btMorning, tackleRecommendations: [],
     tideAdvice: tideStandard, mazumeInfo: mazumeKyushu,
     gearGuides: [gearSabiki, gearNage],
-    safetyLevel: "safe", safetyNotes: ["波が穏やかで安全", "漁業作業中は迷惑にならないよう注意"],
+    safetyLevel: "safe", safetyNotes: ["風が強く波が高い日が多い", "漁業作業中は迷惑にならないよう注意"],
     youtubeLinks: [{ label: "奈多漁港 サビキ", searchQuery: "奈多漁港 サビキ釣り アジ", description: "奈多漁港でのサビキ釣り動画" }],
   },
   {

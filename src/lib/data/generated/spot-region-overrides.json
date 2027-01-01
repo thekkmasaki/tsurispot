@@ -42,7 +42,8 @@
    "areaName": "普代・田野畑",
    "slug": "iwate-fudai-tanohata-s12"
   },
-  "note": "安家川河口: 洋野・種市(中央値から56km) → 普代・田野畑(7km)"
+  "note": "安家川河口: 洋野・種市(中央値から56km) → 普代・田野畑(7km) / 2027-01-01 住所: 岩手県下閉伊郡野田村 → 岩手県九戸郡野田村大字玉川（国土地理院の地図と大字の位置で確認）",
+  "address": "岩手県九戸郡野田村大字玉川"
  },
  "anamizu-boramachi-kou-a13": {
   "address": "〒927-0027 石川県穴水町大町"
@@ -278,12 +279,12 @@
  },
  "kanna-river-ueno-a10": {
   "region": {
-   "id": "r2421",
+   "id": "r685",
    "prefecture": "群馬県",
-   "areaName": "神流川流域",
-   "slug": "gunma-kanna-area"
+   "areaName": "神流川",
+   "slug": "gunma-kannagawa"
   },
-  "note": "神流川（上野村地区）: 利根川上流・沼田(中央値から78km) → 神流川流域(14km)"
+  "note": "神流川（上野村地区）: 利根川上流・沼田(中央値から78km) → 神流川流域(14km) / 2027-01-01 群馬県 神流川流域 → 群馬県 神流川（国土地理院の地図と大字の位置で確認）"
  },
  "kannagawa-keiryu6": {
   "region": {
@@ -381,12 +382,12 @@
  },
  "kitakami-oppa-wan6": {
   "region": {
-   "id": "re5072",
+   "id": "re6011",
    "prefecture": "宮城県",
-   "areaName": "気仙沼・南三陸",
-   "slug": "miyagi-kesennuma-minamisanriku"
+   "areaName": "石巻・女川",
+   "slug": "miyagi-ishinomaki-onagawa"
   },
-  "note": "北上川追波湾: 岩手県 大船渡・陸前高田 → 宮城県 気仙沼・南三陸(10km・座標と住所が一致)"
+  "note": "北上川追波湾: 岩手県 大船渡・陸前高田 → 宮城県 気仙沼・南三陸(10km・座標と住所が一致) / 2027-01-01 宮城県 気仙沼・南三陸 → 宮城県 石巻・女川（国土地理院の地図と大字の位置で確認）"
  },
  "kuji-port": {
   "region": {
@@ -997,7 +998,8 @@
    "areaName": "宮崎市・青島",
    "slug": "miyazaki-city-aoshima-w6"
   },
-  "note": "内海港: 日南・串間(中央値から81km) → 宮崎市・青島(4km)"
+  "note": "内海港: 日南・串間(中央値から81km) → 宮崎市・青島(4km) / 2027-01-01 住所: 宮崎県日南市内海 → 宮崎県宮崎市大字内海（国土地理院の地図と大字の位置で確認）",
+  "address": "宮崎県宮崎市大字内海"
  },
  "ukedo-gyokou": {
   "region": {
@@ -1039,16 +1041,17 @@
    "areaName": "霞ヶ浦・北浦",
    "slug": "ibaraki-kasumi-kitaura"
   },
-  "note": "牛久沼: 大洗・ひたちなか(中央値から65km) → 霞ヶ浦・北浦(19km)"
+  "note": "牛久沼: 大洗・ひたちなか(中央値から65km) → 霞ヶ浦・北浦(19km) / 2027-01-01 住所: 茨城県牛久市上太田町 → 茨城県龍ケ崎市佐貫町（国土地理院の地図と大字の位置で確認）",
+  "address": "茨城県龍ケ崎市佐貫町"
  },
  "wadaura-gyoko6": {
   "region": {
-   "id": "rs13109",
+   "id": "r1052",
    "prefecture": "千葉県",
-   "areaName": "館山・白浜",
-   "slug": "chiba-tateyama-shirahama-s13"
+   "areaName": "南房総",
+   "slug": "chiba-minamiboso-detail"
   },
-  "note": "和田浦漁港: 東京都 湾奥・江東 → 千葉県 館山・白浜(9km・人手確認)"
+  "note": "和田浦漁港: 東京都 湾奥・江東 → 千葉県 館山・白浜(9km・人手確認) / 2027-01-01 千葉県 館山・白浜 → 千葉県 南房総（国土地理院の地図と大字の位置で確認）"
  },
  "watarasegawa-ashikaga-a9": {
   "region": {
@@ -1277,5 +1280,2419 @@
    "slug": "gunma-watarase-kiryu"
   },
   "note": "近藤沼: 榛名湖・赤城大沼 → 渡良瀬川・桐生（住所 群馬県太田市西本町。同じ市町村のスポットの大半と同じエリアに合わせる。scripts/audit-area-labels.ts、2026-12-21）"
+ },
+ "abukumagawa-kakou-miyagi6": {
+  "address": "宮城県岩沼市寺島",
+  "note": "2027-01-01 住所: 宮城県岩沼市早股 → 宮城県岩沼市寺島（国土地理院の地図と大字の位置で確認）"
+ },
+ "adogawa-upper-kutsuki": {
+  "address": "滋賀県高島市朽木栃生",
+  "note": "2027-01-01 住所: 滋賀県高島市朽木小川230番地 → 滋賀県高島市朽木栃生（国土地理院の地図と大字の位置で確認）"
+ },
+ "aganogawa-kakou-niigata": {
+  "address": "新潟県新潟市北区松浜町",
+  "note": "2027-01-01 住所: 新潟県新潟市北区太郎代 → 新潟県新潟市北区松浜町（国土地理院の地図と大字の位置で確認）"
+ },
+ "agatsumagawa-higashiagatsuma-haramachi-a12": {
+  "region": {
+   "id": "r5229",
+   "prefecture": "群馬県",
+   "areaName": "吾妻川",
+   "slug": "gunma-agatsumagawa"
+  },
+  "note": "2027-01-01 群馬県 前橋・広瀬川 → 群馬県 吾妻川（国土地理院の地図と大字の位置で確認）"
+ },
+ "agatsumagawa-keiryu6": {
+  "region": {
+   "id": "rs11106",
+   "prefecture": "群馬県",
+   "areaName": "吾妻川・中之条",
+   "slug": "gunma-agatsuma-nakanojo-s11"
+  },
+  "note": "2027-01-01 群馬県 利根川・みなかみ → 群馬県 吾妻川・中之条（国土地理院の地図と大字の位置で確認）"
+ },
+ "agigawa-dam-gifu": {
+  "region": {
+   "id": "rmp-gifu-tono",
+   "prefecture": "岐阜県",
+   "areaName": "東濃（瑞浪・土岐・恵那）",
+   "slug": "gifu-tono-mp"
+  },
+  "note": "2027-01-01 岐阜県 長良川流域 → 岐阜県 東濃（瑞浪・土岐・恵那）（国土地理院の地図と大字の位置で確認）"
+ },
+ "akaishigawa-shirakami": {
+  "address": "青森県西津軽郡鰺ヶ沢町大字一ツ森町",
+  "note": "2027-01-01 住所: 青森県西津軽郡深浦町松神 → 青森県西津軽郡鰺ヶ沢町大字一ツ森町（国土地理院の地図と大字の位置で確認）"
+ },
+ "akigamigawa-asahi-a11": {
+  "region": {
+   "id": "rc6017",
+   "prefecture": "岐阜県",
+   "areaName": "飛騨・高山",
+   "slug": "gifu-hida-takayama"
+  },
+  "note": "2027-01-01 岐阜県 庄川・白川 → 岐阜県 飛騨・高山（国土地理院の地図と大字の位置で確認）"
+ },
+ "akigawa-keikoku-akiruno": {
+  "region": {
+   "id": "r610",
+   "prefecture": "東京都",
+   "areaName": "秋川",
+   "slug": "tokyo-akigawa"
+  },
+  "note": "2027-01-01 東京都 奥多摩・日原 → 東京都 秋川（国土地理院の地図と大字の位置で確認）"
+ },
+ "akigawa-tokura-keikoku-a13": {
+  "region": {
+   "id": "r610",
+   "prefecture": "東京都",
+   "areaName": "秋川",
+   "slug": "tokyo-akigawa"
+  },
+  "note": "2027-01-01 東京都 大田・羽田 → 東京都 秋川（国土地理院の地図と大字の位置で確認）"
+ },
+ "akita-marina-a11": {
+  "region": {
+   "id": "rs10025",
+   "prefecture": "秋田県",
+   "areaName": "秋田港・土崎",
+   "slug": "akita-akitakou-tsuchizaki-s10"
+  },
+  "address": "秋田県秋田市飯島",
+  "note": "2027-01-01 秋田県 潟上・天王 → 秋田県 秋田港・土崎、住所: 秋田県秋田市新屋町 → 秋田県秋田市飯島（国土地理院の地図と大字の位置で確認）"
+ },
+ "akita-omono-right-a13": {
+  "region": {
+   "id": "rs12023",
+   "prefecture": "秋田県",
+   "areaName": "秋田中央",
+   "slug": "akita-chuo-s12"
+  },
+  "note": "2027-01-01 秋田県 秋田南部 → 秋田県 秋田中央（国土地理院の地図と大字の位置で確認）"
+ },
+ "akita-omonogawa-left-a12": {
+  "region": {
+   "id": "rs13021",
+   "prefecture": "秋田県",
+   "areaName": "秋田南部",
+   "slug": "akita-south-s13"
+  },
+  "note": "2027-01-01 秋田県 秋田中央 → 秋田県 秋田南部（国土地理院の地図と大字の位置で確認）"
+ },
+ "amakusa-tomioka-kou-s8": {
+  "address": "熊本県天草郡苓北町富岡",
+  "note": "2027-01-01 住所: 熊本県天草市苓北町富岡 → 熊本県天草郡苓北町富岡（国土地理院の地図と大字の位置で確認）"
+ },
+ "amatsura-gyokou": {
+  "region": {
+   "id": "rs12109",
+   "prefecture": "千葉県",
+   "areaName": "鴨川・天津小湊",
+   "slug": "chiba-kamogawa-amatsu-s12"
+  },
+  "address": "千葉県鴨川市天面",
+  "note": "2027-01-01 千葉県 南房総・館山 → 千葉県 鴨川・天津小湊、住所: 千葉県南房総市千倉町北朝夷 → 千葉県鴨川市天面（国土地理院の地図と大字の位置で確認）"
+ },
+ "amehata-ko6": {
+  "region": {
+   "id": "rmp-yamanashi-kyonan",
+   "prefecture": "山梨県",
+   "areaName": "峡南（早川・富士川・南部）",
+   "slug": "yamanashi-kyonan-mp"
+  },
+  "note": "2027-01-01 山梨県 富士五湖・本栖湖 → 山梨県 峡南（早川・富士川・南部）（国土地理院の地図と大字の位置で確認）"
+ },
+ "annaka-usui-ko-a13": {
+  "region": {
+   "id": "r4314",
+   "prefecture": "群馬県",
+   "areaName": "碓氷川・安中",
+   "slug": "gunma-usui-annaka"
+  },
+  "note": "2027-01-01 群馬県 みなかみ・水上 → 群馬県 碓氷川・安中（国土地理院の地図と大字の位置で確認）"
+ },
+ "arakawa-dam-nosen6": {
+  "region": {
+   "id": "r2452",
+   "prefecture": "山梨県",
+   "areaName": "笛吹・甲府",
+   "slug": "yamanashi-fuefuki-kofu"
+  },
+  "note": "2027-01-01 山梨県 桂川・笛吹川 → 山梨県 笛吹・甲府（国土地理院の地図と大字の位置で確認）"
+ },
+ "arakawa-hirai-tenaga": {
+  "address": "東京都葛飾区西新小岩",
+  "note": "2027-01-01 住所: 東京都葛飾区1丁目 → 東京都葛飾区西新小岩（国土地理院の地図と大字の位置で確認）"
+ },
+ "araya-beach-a11": {
+  "region": {
+   "id": "rs13021",
+   "prefecture": "秋田県",
+   "areaName": "秋田南部",
+   "slug": "akita-south-s13"
+  },
+  "note": "2027-01-01 秋田県 潟上・天王 → 秋田県 秋田南部（国土地理院の地図と大字の位置で確認）"
+ },
+ "asahi-miyazaki-kaigan-toyama": {
+  "region": {
+   "id": "rs12118",
+   "prefecture": "富山県",
+   "areaName": "入善・朝日",
+   "slug": "toyama-nyuzen-asahi-s12"
+  },
+  "note": "2027-01-01 富山県 魚津・黒部 → 富山県 入善・朝日（国土地理院の地図と大字の位置で確認）"
+ },
+ "asahigawa-kakou-okayama-w6": {
+  "region": {
+   "id": "r2807",
+   "prefecture": "岡山県",
+   "areaName": "岡山市・玉野",
+   "slug": "okayama-city-tamano"
+  },
+  "address": "岡山県岡山市南区",
+  "note": "2027-01-01 岡山県 瀬戸内・牛窓 → 岡山県 岡山市・玉野、住所: 岡山県岡山市東区 → 岡山県岡山市南区（国土地理院の地図と大字の位置で確認）"
+ },
+ "awaji-gunge-kou-k8": {
+  "address": "兵庫県淡路市郡家",
+  "note": "2027-01-01 住所: 兵庫県洲本市五色町鳥飼浦 → 兵庫県淡路市郡家（国土地理院の地図と大字の位置で確認）"
+ },
+ "azusagawa-kamikochi": {
+  "address": "長野県松本市波田",
+  "note": "2027-01-01 住所: 長野県松本市安曇上高地 → 長野県松本市波田（国土地理院の地図と大字の位置で確認）"
+ },
+ "azusagawa-kamikochi-e8": {
+  "region": {
+   "id": "rs13125",
+   "prefecture": "長野県",
+   "areaName": "松本・梓川",
+   "slug": "nagano-matsumoto-azusagawa-s13"
+  },
+  "note": "2027-01-01 長野県 安曇野・大町 → 長野県 松本・梓川（国土地理院の地図と大字の位置で確認）"
+ },
+ "azusagawa-kamikochi-nagano": {
+  "region": {
+   "id": "rs13125",
+   "prefecture": "長野県",
+   "areaName": "松本・梓川",
+   "slug": "nagano-matsumoto-azusagawa-s13"
+  },
+  "note": "2027-01-01 長野県 安曇野・大町 → 長野県 松本・梓川（国土地理院の地図と大字の位置で確認）"
+ },
+ "azusagawa-sawando-a10": {
+  "region": {
+   "id": "rs13125",
+   "prefecture": "長野県",
+   "areaName": "松本・梓川",
+   "slug": "nagano-matsumoto-azusagawa-s13"
+  },
+  "note": "2027-01-01 長野県 犀川・安曇野 → 長野県 松本・梓川（国土地理院の地図と大字の位置で確認）"
+ },
+ "biwako-kaizu-osaki": {
+  "region": {
+   "id": "r3007",
+   "prefecture": "滋賀県",
+   "areaName": "琵琶湖・マキノ・今津",
+   "slug": "shiga-biwako-makino"
+  },
+  "note": "2027-01-01 滋賀県 琵琶湖北湖 → 滋賀県 琵琶湖・マキノ・今津（国土地理院の地図と大字の位置で確認）"
+ },
+ "bonotsu-gyokou-w6": {
+  "region": {
+   "id": "rs13333",
+   "prefecture": "鹿児島県",
+   "areaName": "枕崎・坊津",
+   "slug": "kagoshima-makurazaki-bonotsu-s13"
+  },
+  "note": "2027-01-01 鹿児島県 鹿児島市・桜島 → 鹿児島県 枕崎・坊津（国土地理院の地図と大字の位置で確認）"
+ },
+ "chikugogawa-kakou-w6": {
+  "region": {
+   "id": "r800",
+   "prefecture": "福岡県",
+   "areaName": "筑後川",
+   "slug": "fukuoka-chikugogawa"
+  },
+  "note": "2027-01-01 福岡県 福岡市・博多湾 → 福岡県 筑後川（国土地理院の地図と大字の位置で確認）"
+ },
+ "daibosatsu-hikawa-a11": {
+  "region": {
+   "id": "rmp-yamanashi-kyoto",
+   "prefecture": "山梨県",
+   "areaName": "峡東（山梨市・甲州）",
+   "slug": "yamanashi-kyoto-mp"
+  },
+  "note": "2027-01-01 山梨県 釜無川・韮崎 → 山梨県 峡東（山梨市・甲州）（国土地理院の地図と大字の位置で確認）"
+ },
+ "echizen-kaburagikaigan-a13": {
+  "address": "福井県南条郡南越前町甲楽城",
+  "note": "2027-01-01 住所: 福井県丹生郡越前町甲楽城 → 福井県南条郡南越前町甲楽城（国土地理院の地図と大字の位置で確認）"
+ },
+ "echizen-omi-gyokou-a10": {
+  "region": {
+   "id": "rc6010",
+   "prefecture": "福井県",
+   "areaName": "越前海岸",
+   "slug": "fukui-echizen-kaigan"
+  },
+  "note": "2027-01-01 福井県 敦賀 → 福井県 越前海岸（国土地理院の地図と大字の位置で確認）"
+ },
+ "echizen-takasu-gyokou-a12": {
+  "region": {
+   "id": "rc6010",
+   "prefecture": "福井県",
+   "areaName": "越前海岸",
+   "slug": "fukui-echizen-kaigan"
+  },
+  "address": "福井県福井市蓑町",
+  "note": "2027-01-01 福井県 三国・坂井 → 福井県 越前海岸、住所: 福井県福井市浜北山町 → 福井県福井市蓑町（国土地理院の地図と大字の位置で確認）"
+ },
+ "gokasho-gyoko": {
+  "address": "三重県度会郡南伊勢町五ヶ所浦",
+  "note": "2027-01-01 住所: 三重県南伊勢町相賀浦 大池 → 三重県度会郡南伊勢町五ヶ所浦（国土地理院の地図と大字の位置で確認）"
+ },
+ "hachijojima-sokodo6": {
+  "region": {
+   "id": "rs12112",
+   "prefecture": "東京都",
+   "areaName": "八丈島",
+   "slug": "tokyo-hachijojima-s12"
+  },
+  "note": "2027-01-01 東京都 伊豆諸島 → 東京都 八丈島（国土地理院の地図と大字の位置で確認）"
+ },
+ "hakone-kaigan-shimane-w6": {
+  "region": {
+   "id": "rs77213",
+   "prefecture": "島根県",
+   "areaName": "大田・久手",
+   "slug": "shimane-ota-kute-area-bulk"
+  },
+  "note": "2027-01-01 島根県 出雲・大社 → 島根県 大田・久手（国土地理院の地図と大字の位置で確認）"
+ },
+ "hamada-tonoura-kou": {
+  "address": "島根県浜田市外ノ浦町",
+  "note": "2027-01-01 住所: 島根県浜田市殿町 → 島根県浜田市外ノ浦町（国土地理院の地図と大字の位置で確認）"
+ },
+ "hamaogi-gyokou": {
+  "region": {
+   "id": "rs12109",
+   "prefecture": "千葉県",
+   "areaName": "鴨川・天津小湊",
+   "slug": "chiba-kamogawa-amatsu-s12"
+  },
+  "address": "千葉県鴨川市浜荻",
+  "note": "2027-01-01 千葉県 内房・富津 → 千葉県 鴨川・天津小湊、住所: 千葉県南房総市富浦町豊岡 → 千葉県鴨川市浜荻（国土地理院の地図と大字の位置で確認）"
+ },
+ "happo-takinoma-beach-a13": {
+  "region": {
+   "id": "rs11019",
+   "prefecture": "秋田県",
+   "areaName": "八峰・白神",
+   "slug": "akita-happo-shirakami-s11"
+  },
+  "note": "2027-01-01 秋田県 能代南部 → 秋田県 八峰・白神（国土地理院の地図と大字の位置で確認）"
+ },
+ "hase-dam-mahoroba": {
+  "region": {
+   "id": "rs11234",
+   "prefecture": "奈良県",
+   "areaName": "初瀬川・桜井",
+   "slug": "nara-hatsusegawa-sakurai-s11"
+  },
+  "note": "2027-01-01 奈良県 奈良盆地 → 奈良県 初瀬川・桜井（国土地理院の地図と大字の位置で確認）"
+ },
+ "hashikami-kaigan6": {
+  "region": {
+   "id": "re5130",
+   "prefecture": "青森県",
+   "areaName": "八戸・階上",
+   "slug": "aomori-hachinohe-hashikami"
+  },
+  "note": "2027-01-01 青森県 三沢・太平洋側 → 青森県 八戸・階上（国土地理院の地図と大字の位置で確認）"
+ },
+ "hashiko-kaigan-c8": {
+  "region": {
+   "id": "r2805",
+   "prefecture": "島根県",
+   "areaName": "浜田・江津",
+   "slug": "shimane-hamada-gotsu-add"
+  },
+  "note": "2027-01-01 島根県 浜田・益田 → 島根県 浜田・江津（国土地理院の地図と大字の位置で確認）"
+ },
+ "hatchohama-kaigan-a13": {
+  "address": "京都府京丹後市網野町浅茂川",
+  "note": "2027-01-01 住所: 京都府京丹後市丹後町間人 → 京都府京丹後市網野町浅茂川（国土地理院の地図と大字の位置で確認）"
+ },
+ "hayakawa-minamialps-e8": {
+  "region": {
+   "id": "rmp-yamanashi-kyonan",
+   "prefecture": "山梨県",
+   "areaName": "峡南（早川・富士川・南部）",
+   "slug": "yamanashi-kyonan-mp"
+  },
+  "note": "2027-01-01 山梨県 甲府・笛吹 → 山梨県 峡南（早川・富士川・南部）（国土地理院の地図と大字の位置で確認）"
+ },
+ "hayakawa-narada": {
+  "region": {
+   "id": "rmp-yamanashi-kyonan",
+   "prefecture": "山梨県",
+   "areaName": "峡南（早川・富士川・南部）",
+   "slug": "yamanashi-kyonan-mp"
+  },
+  "note": "2027-01-01 山梨県 桂川・道志川 → 山梨県 峡南（早川・富士川・南部）（国土地理院の地図と大字の位置で確認）"
+ },
+ "hedo-misaki-s8": {
+  "region": {
+   "id": "rks4072",
+   "prefecture": "沖縄県",
+   "areaName": "沖縄本島北部",
+   "slug": "okinawa-hokubu"
+  },
+  "note": "2027-01-01 沖縄県 北部・名護 → 沖縄県 沖縄本島北部（国土地理院の地図と大字の位置で確認）"
+ },
+ "heigawa-ayu": {
+  "address": "岩手県宮古市茂市",
+  "note": "2027-01-01 住所: 岩手県宮古市平津戸 → 岩手県宮古市茂市（国土地理院の地図と大字の位置で確認）"
+ },
+ "higashi-harima-ko": {
+  "address": "兵庫県加古川市別府町",
+  "note": "2027-01-01 住所: 兵庫県高砂市高砂町東播磨港 → 兵庫県加古川市別府町（国土地理院の地図と大字の位置で確認）"
+ },
+ "higashi-ogishima-nishi-park": {
+  "region": {
+   "id": "rk4013",
+   "prefecture": "神奈川県",
+   "areaName": "横浜・川崎",
+   "slug": "kanagawa-yokohama-kawasaki"
+  },
+  "note": "2027-01-01 神奈川県 横浜 → 神奈川県 横浜・川崎（国土地理院の地図と大字の位置で確認）"
+ },
+ "higashidori-shiriroh-port-a13": {
+  "region": {
+   "id": "rs11012",
+   "prefecture": "青森県",
+   "areaName": "六ヶ所・東通",
+   "slug": "aomori-rokkasho-higashidori-s11"
+  },
+  "note": "2027-01-01 青森県 上北・三沢 → 青森県 六ヶ所・東通（国土地理院の地図と大字の位置で確認）"
+ },
+ "higashihiroshima-akitsu-teibo": {
+  "region": {
+   "id": "r843",
+   "prefecture": "広島県",
+   "areaName": "安芸・竹原",
+   "slug": "hiroshima-aki-takehara"
+  },
+  "note": "2027-01-01 広島県 尾道・福山 → 広島県 安芸・竹原（国土地理院の地図と大字の位置で確認）"
+ },
+ "hijiriko-nagano": {
+  "address": "長野県東筑摩郡麻績村麻",
+  "note": "2027-01-01 住所: 長野県東筑摩郡麻績村 → 長野県東筑摩郡麻績村麻（国土地理院の地図と大字の位置で確認）"
+ },
+ "hijirilake-omi-a11": {
+  "region": {
+   "id": "rc6013",
+   "prefecture": "長野県",
+   "areaName": "犀川・千曲川",
+   "slug": "nagano-saigawa-chikumagawa"
+  },
+  "note": "2027-01-01 長野県 青木湖・大町 → 長野県 犀川・千曲川（国土地理院の地図と大字の位置で確認）"
+ },
+ "hikigawa-kakou": {
+  "address": "和歌山県西牟婁郡白浜町日置",
+  "note": "2027-01-01 住所: 和歌山県白浜町安居13 → 和歌山県西牟婁郡白浜町日置（国土地理院の地図と大字の位置で確認）"
+ },
+ "himekawa-otari-a11": {
+  "region": {
+   "id": "r761",
+   "prefecture": "長野県",
+   "areaName": "姫川",
+   "slug": "nagano-himekawa"
+  },
+  "note": "2027-01-01 長野県 青木湖・大町 → 長野県 姫川（国土地理院の地図と大字の位置で確認）"
+ },
+ "hinogawa-kakou-a12": {
+  "region": {
+   "id": "r3009",
+   "prefecture": "滋賀県",
+   "areaName": "琵琶湖・近江八幡",
+   "slug": "shiga-biwako-omihachiman"
+  },
+  "address": "滋賀県近江八幡市佐波江町",
+  "note": "2027-01-01 滋賀県 日野川・蒲生 → 滋賀県 琵琶湖・近江八幡、住所: 滋賀県東近江市蒲生堂 → 滋賀県近江八幡市佐波江町（国土地理院の地図と大字の位置で確認）"
+ },
+ "hinumagawa-onuki-a11": {
+  "address": "茨城県東茨城郡大洗町大貫町",
+  "note": "2027-01-01 住所: 茨城県東茨城郡茨城町大貫 → 茨城県東茨城郡大洗町大貫町（国土地理院の地図と大字の位置で確認）"
+ },
+ "hirono-kadonohama-outer-a12": {
+  "region": {
+   "id": "rs11014",
+   "prefecture": "岩手県",
+   "areaName": "洋野・種市",
+   "slug": "iwate-hirono-taneichi-s11"
+  },
+  "note": "2027-01-01 岩手県 野田・久慈 → 岩手県 洋野・種市（国土地理院の地図と大字の位置で確認）"
+ },
+ "hirono-yagi-port-a12": {
+  "region": {
+   "id": "rs11014",
+   "prefecture": "岩手県",
+   "areaName": "洋野・種市",
+   "slug": "iwate-hirono-taneichi-s11"
+  },
+  "note": "2027-01-01 岩手県 野田・久慈 → 岩手県 洋野・種市（国土地理院の地図と大字の位置で確認）"
+ },
+ "hirotogawa-kitago-w6": {
+  "region": {
+   "id": "rs77114",
+   "prefecture": "宮崎県",
+   "areaName": "日南・南郷",
+   "slug": "miyazaki-nichinan-nango-bulk"
+  },
+  "note": "2027-01-01 宮崎県 延岡・日向 → 宮崎県 日南・南郷（国土地理院の地図と大字の位置で確認）"
+ },
+ "hokigawa-yaita-shiobara": {
+  "region": {
+   "id": "r2413",
+   "prefecture": "栃木県",
+   "areaName": "那須・塩原",
+   "slug": "tochigi-nasu-shiobara"
+  },
+  "note": "2027-01-01 栃木県 那珂川・那須烏山 → 栃木県 那須・塩原（国土地理院の地図と大字の位置で確認）"
+ },
+ "hokuto-obukawa-a13": {
+  "region": {
+   "id": "rmp-yamanashi-kyohoku",
+   "prefecture": "山梨県",
+   "areaName": "峡北（北杜・韮崎）",
+   "slug": "yamanashi-kyohoku-mp"
+  },
+  "address": "山梨県北杜市武川町柳澤",
+  "note": "2027-01-01 山梨県 甲府・荒川 → 山梨県 峡北（北杜・韮崎）、住所: 山梨県北杜市小淵沢町 → 山梨県北杜市武川町柳澤（国土地理院の地図と大字の位置で確認）"
+ },
+ "hoshika-gyokou": {
+  "address": "佐賀県唐津市肥前町星賀",
+  "note": "2027-01-01 住所: 佐賀県唐津市呼子町加部島 → 佐賀県唐津市肥前町星賀（国土地理院の地図と大字の位置で確認）"
+ },
+ "houkigawa": {
+  "region": {
+   "id": "r2413",
+   "prefecture": "栃木県",
+   "areaName": "那須・塩原",
+   "slug": "tochigi-nasu-shiobara"
+  },
+  "note": "2027-01-01 栃木県 鬼怒川・那珂川 → 栃木県 那須・塩原（国土地理院の地図と大字の位置で確認）"
+ },
+ "igumi-kou-w7": {
+  "region": {
+   "id": "rnk06",
+   "prefecture": "兵庫県",
+   "areaName": "但馬・浜坂・新温泉",
+   "slug": "hyogo-tajima-hamasaka"
+  },
+  "address": "兵庫県美方郡新温泉町居組",
+  "note": "2027-01-01 鳥取県 東浜・居組 → 兵庫県 但馬・浜坂・新温泉、住所: 鳥取県岩美郡岩美町陸上 → 兵庫県美方郡新温泉町居組（国土地理院の地図と大字の位置で確認）"
+ },
+ "iioka-port": {
+  "region": {
+   "id": "rk4004",
+   "prefecture": "千葉県",
+   "areaName": "銚子・旭",
+   "slug": "chiba-choshi-asahi"
+  },
+  "note": "2027-01-01 千葉県 銚子・九十九里 → 千葉県 銚子・旭（国土地理院の地図と大字の位置で確認）"
+ },
+ "ijirako-fishing-a11": {
+  "region": {
+   "id": "rc6016",
+   "prefecture": "岐阜県",
+   "areaName": "長良川流域",
+   "slug": "gifu-nagaragawa"
+  },
+  "note": "2027-01-01 岐阜県 付知川・中津川 → 岐阜県 長良川流域（国土地理院の地図と大字の位置で確認）"
+ },
+ "ina-mibugawa-takato-dam-a13": {
+  "region": {
+   "id": "r2442",
+   "prefecture": "長野県",
+   "areaName": "天竜川・伊那",
+   "slug": "nagano-tenryu-ina"
+  },
+  "address": "長野県伊那市高遠町西高遠",
+  "note": "2027-01-01 長野県 飯田・天竜 → 長野県 天竜川・伊那、住所: 長野県伊那市高遠町長藤 → 長野県伊那市高遠町西高遠（国土地理院の地図と大字の位置で確認）"
+ },
+ "inawashiroko-shidahama-a13": {
+  "region": {
+   "id": "r4373",
+   "prefecture": "福島県",
+   "areaName": "猪苗代湖・猪苗代",
+   "slug": "fukushima-inawashiroko-inawashiro"
+  },
+  "note": "2027-01-01 福島県 福島湖沼 → 福島県 猪苗代湖・猪苗代（国土地理院の地図と大字の位置で確認）"
+ },
+ "inujima-okayama-w6": {
+  "region": {
+   "id": "r2807",
+   "prefecture": "岡山県",
+   "areaName": "岡山市・玉野",
+   "slug": "okayama-city-tamano"
+  },
+  "note": "2027-01-01 岡山県 瀬戸内・牛窓 → 岡山県 岡山市・玉野（国土地理院の地図と大字の位置で確認）"
+ },
+ "iruma-river-hosui-bridge": {
+  "address": "埼玉県狭山市",
+  "note": "2027-01-01 住所: 埼玉県川越市中老袋 → 埼玉県狭山市（国土地理院の地図と大字の位置で確認）"
+ },
+ "ishida-fisherina-toyama": {
+  "address": "富山県黒部市石田",
+  "note": "2027-01-01 住所: 富山県富山市石田 → 富山県黒部市石田（国土地理院の地図と大字の位置で確認）"
+ },
+ "itadorigawa-gifu": {
+  "region": {
+   "id": "r4351",
+   "prefecture": "岐阜県",
+   "areaName": "板取川・関",
+   "slug": "gifu-itadorigawa-seki"
+  },
+  "note": "2027-01-01 岐阜県 長良川流域 → 岐阜県 板取川・関（国土地理院の地図と大字の位置で確認）"
+ },
+ "itadorigawa-horado-a9": {
+  "address": "岐阜県関市洞戸飛瀬",
+  "note": "2027-01-01 住所: 岐阜県関市板取 → 岐阜県関市洞戸飛瀬（国土地理院の地図と大字の位置で確認）"
+ },
+ "itadorigawa-itadori-a10": {
+  "region": {
+   "id": "r4351",
+   "prefecture": "岐阜県",
+   "areaName": "板取川・関",
+   "slug": "gifu-itadorigawa-seki"
+  },
+  "note": "2027-01-01 岐阜県 長良川・郡上 → 岐阜県 板取川・関（国土地理院の地図と大字の位置で確認）"
+ },
+ "iwaibukuro-gyokou": {
+  "region": {
+   "id": "r872",
+   "prefecture": "千葉県",
+   "areaName": "内房",
+   "slug": "chiba-uchibou"
+  },
+  "address": "千葉県安房郡鋸南町岩井袋",
+  "note": "2027-01-01 千葉県 南房総・館山 → 千葉県 内房、住所: 千葉県南房総市富浦町多田良 → 千葉県安房郡鋸南町岩井袋（国土地理院の地図と大字の位置で確認）"
+ },
+ "iwaki-kou-akita6": {
+  "region": {
+   "id": "rs12024",
+   "prefecture": "秋田県",
+   "areaName": "由利本荘・岩城",
+   "slug": "akita-yurihonjo-iwaki-s12"
+  },
+  "note": "2027-01-01 秋田県 にかほ・象潟 → 秋田県 由利本荘・岩城（国土地理院の地図と大字の位置で確認）"
+ },
+ "iwaki-nagasaki-kaigan-e8": {
+  "address": "福島県いわき市永崎",
+  "note": "2027-01-01 住所: 福島県いわき市小名浜下神白 → 福島県いわき市永崎（国土地理院の地図と大字の位置で確認）"
+ },
+ "iwaki-numanouchi-port-a10": {
+  "address": "福島県いわき市平沼ノ内",
+  "note": "2027-01-01 住所: 福島県いわき市久之浜町田之網 → 福島県いわき市平沼ノ内（国土地理院の地図と大字の位置で確認）"
+ },
+ "iwaki-samegawa-surf-a12": {
+  "address": "福島県いわき市錦町",
+  "note": "2027-01-01 住所: 福島県いわき市勿来町 → 福島県いわき市錦町（国土地理院の地図と大字の位置で確認）"
+ },
+ "iwaki-shinmaiko6": {
+  "address": "福島県いわき市四倉町下仁井田",
+  "note": "2027-01-01 住所: 福島県いわき市平薄磯 → 福島県いわき市四倉町下仁井田（国土地理院の地図と大字の位置で確認）"
+ },
+ "iwakigawa-ayu": {
+  "address": "青森県弘前市大字船水",
+  "note": "2027-01-01 住所: 青森県弘前市中別所 → 青森県弘前市大字船水（国土地理院の地図と大字の位置で確認）"
+ },
+ "iwakigawa-river-a11": {
+  "region": {
+   "id": "rs12013",
+   "prefecture": "青森県",
+   "areaName": "中泊・小泊",
+   "slug": "aomori-nakadomari-kodomari-s12"
+  },
+  "note": "2027-01-01 青森県 蟹田・外ヶ浜 → 青森県 中泊・小泊（国土地理院の地図と大字の位置で確認）"
+ },
+ "iyo-futami-seaside": {
+  "region": {
+   "id": "rw6022",
+   "prefecture": "愛媛県",
+   "areaName": "松山・伊予",
+   "slug": "ehime-matsuyama-iyo-w6"
+  },
+  "note": "2027-01-01 愛媛県 松山 → 愛媛県 松山・伊予（国土地理院の地図と大字の位置で確認）"
+ },
+ "izumo-taisha-port": {
+  "address": "島根県出雲市大社町",
+  "note": "2027-01-01 住所: 島根県出雲市 → 島根県出雲市大社町（国土地理院の地図と大字の位置で確認）"
+ },
+ "jigozen-kou-w6": {
+  "region": {
+   "id": "r2810",
+   "prefecture": "広島県",
+   "areaName": "広島市・廿日市",
+   "slug": "hiroshima-city-hatsukaichi"
+  },
+  "note": "2027-01-01 広島県 広島市・宇品 → 広島県 広島市・廿日市（国土地理院の地図と大字の位置で確認）"
+ },
+ "jitokata-gyokou-a11": {
+  "region": {
+   "id": "rc4013",
+   "prefecture": "静岡県",
+   "areaName": "御前崎・牧之原",
+   "slug": "shizuoka-omaezaki-makinohara"
+  },
+  "address": "静岡県牧之原市地頭方",
+  "note": "2027-01-01 静岡県 相良・御前崎 → 静岡県 御前崎・牧之原、住所: 静岡県御前崎市御前崎 → 静岡県牧之原市地頭方（国土地理院の地図と大字の位置で確認）"
+ },
+ "jogehama-kaigan-a11": {
+  "region": {
+   "id": "rc6001",
+   "prefecture": "新潟県",
+   "areaName": "上越・直江津",
+   "slug": "niigata-joetsu-naoetsu"
+  },
+  "address": "新潟県上越市柿崎区上下浜",
+  "note": "2027-01-01 新潟県 佐渡・小木 → 新潟県 上越・直江津、住所: 新潟県上越市大潟区上小船津浜 → 新潟県上越市柿崎区上下浜（国土地理院の地図と大字の位置で確認）"
+ },
+ "jouganji-kakou-toyama": {
+  "address": "富山県富山市水橋辻ヶ堂",
+  "note": "2027-01-01 住所: 富山県中新川郡立山町浅生 → 富山県富山市水橋辻ヶ堂（国土地理院の地図と大字の位置で確認）"
+ },
+ "kabashima-nagasaki-w6": {
+  "address": "長崎県長崎市野母崎樺島町",
+  "note": "2027-01-01 住所: 長崎県長崎市樺島町 → 長崎県長崎市野母崎樺島町（国土地理院の地図と大字の位置で確認）"
+ },
+ "kaga-hashitate-port": {
+  "region": {
+   "id": "rc5021",
+   "prefecture": "石川県",
+   "areaName": "加賀・小松",
+   "slug": "ishikawa-kaga-komatsu"
+  },
+  "note": "2027-01-01 石川県 能登島 → 石川県 加賀・小松（国土地理院の地図と大字の位置で確認）"
+ },
+ "kai-mitake-shosenkyo-arakawa-a12": {
+  "region": {
+   "id": "r2452",
+   "prefecture": "山梨県",
+   "areaName": "笛吹・甲府",
+   "slug": "yamanashi-fuefuki-kofu"
+  },
+  "note": "2027-01-01 山梨県 笛吹川・山梨市 → 山梨県 笛吹・甲府（国土地理院の地図と大字の位置で確認）"
+ },
+ "kaizu-nagarakawa-kakouzeki-a13": {
+  "region": {
+   "id": "rc4004",
+   "prefecture": "三重県",
+   "areaName": "四日市・桑名",
+   "slug": "mie-yokkaichi-kuwana"
+  },
+  "address": "三重県桑名市長島町",
+  "name": "桑名・長良川河口堰付近",
+  "note": "2027-01-01 岐阜県 各務原・木曽川 → 三重県 四日市・桑名、住所: 岐阜県海津市海津町福江 → 三重県桑名市長島町、名前: 海津・長良川河口堰付近 → 桑名・長良川河口堰付近（国土地理院の地図と大字の位置で確認）"
+ },
+ "kakegawa-kikugawa-kakou-e8": {
+  "region": {
+   "id": "rs12130",
+   "prefecture": "静岡県",
+   "areaName": "掛川・菊川",
+   "slug": "shizuoka-kakegawa-kikugawa-s12"
+  },
+  "address": "静岡県掛川市国安",
+  "note": "2027-01-01 静岡県 焼津・御前崎 → 静岡県 掛川・菊川、住所: 静岡県掛川市大坂 → 静岡県掛川市国安（国土地理院の地図と大字の位置で確認）"
+ },
+ "kakegawa-ootagawa-kakou-a13": {
+  "address": "静岡県磐田市豊浜",
+  "name": "磐田・太田川河口",
+  "note": "2027-01-01 住所: 静岡県掛川市大坂 → 静岡県磐田市豊浜、名前: 掛川・太田川河口 → 磐田・太田川河口（国土地理院の地図と大字の位置で確認）"
+ },
+ "kakogawa-upper-nishiwaki": {
+  "address": "兵庫県西脇市",
+  "note": "2027-01-01 住所: 兵庫県加東市窪田172-9 → 兵庫県西脇市（国土地理院の地図と大字の位置で確認）"
+ },
+ "kamairi-gyokou": {
+  "region": {
+   "id": "rnk04",
+   "prefecture": "京都府",
+   "areaName": "伊根",
+   "slug": "kyoto-ine"
+  },
+  "note": "2027-01-01 京都府 京丹後 → 京都府 伊根（国土地理院の地図と大字の位置で確認）"
+ },
+ "kamaishi-koshirahama-surf-a13": {
+  "region": {
+   "id": "rs12019",
+   "prefecture": "岩手県",
+   "areaName": "釜石・鵜住居",
+   "slug": "iwate-kamaishi-unosumai-s12"
+  },
+  "address": "岩手県釜石市唐丹町",
+  "note": "2027-01-01 岩手県 釜石北部 → 岩手県 釜石・鵜住居、住所: 岩手県釜石市小白浜 → 岩手県釜石市唐丹町（国土地理院の地図と大字の位置で確認）"
+ },
+ "kaminoseki-kou-yamaguchi": {
+  "address": "山口県熊毛郡上関町大字長島",
+  "note": "2027-01-01 住所: 山口県熊毛郡上関町室津 → 山口県熊毛郡上関町大字長島（国土地理院の地図と大字の位置で確認）"
+ },
+ "kaminoseki-murotsu-w6": {
+  "region": {
+   "id": "rw5043",
+   "prefecture": "山口県",
+   "areaName": "柳井・上関",
+   "slug": "yamaguchi-yanai-kaminoseki"
+  },
+  "note": "2027-01-01 山口県 周南・光・柳井 → 山口県 柳井・上関（国土地理院の地図と大字の位置で確認）"
+ },
+ "kanagawa-kiyokawa-tanzawa-home-fudakake": {
+  "address": "神奈川県秦野市丹沢寺山",
+  "note": "2027-01-01 住所: 神奈川県秦野局区内丹沢札掛(国民宿舎丹沢ホーム) → 神奈川県秦野市丹沢寺山（国土地理院の地図と大字の位置で確認）"
+ },
+ "kanaya-ko": {
+  "region": {
+   "id": "rs11111",
+   "prefecture": "千葉県",
+   "areaName": "内房・金谷",
+   "slug": "chiba-uchibosu-kanaya-s11"
+  },
+  "note": "2027-01-01 千葉県 外房南部 → 千葉県 内房・金谷（国土地理院の地図と大字の位置で確認）"
+ },
+ "kannagawa-fujioka-onishi-a12": {
+  "address": "群馬県藤岡市鬼石",
+  "note": "2027-01-01 住所: 群馬県多野郡神流町 → 群馬県藤岡市鬼石（国土地理院の地図と大字の位置で確認）"
+ },
+ "kanoya-furue-port": {
+  "region": {
+   "id": "rs13332",
+   "prefecture": "鹿児島県",
+   "areaName": "錦江湾・鹿屋",
+   "slug": "kagoshima-kinkowan-kanoya-s13"
+  },
+  "note": "2027-01-01 鹿児島県 垂水 → 鹿児島県 錦江湾・鹿屋（国土地理院の地図と大字の位置で確認）"
+ },
+ "kanuma-kurokawa6": {
+  "region": {
+   "id": "rs13103",
+   "prefecture": "栃木県",
+   "areaName": "宇都宮・鹿沼",
+   "slug": "tochigi-utsunomiya-kanuma-s13"
+  },
+  "address": "栃木県鹿沼市板荷",
+  "note": "2027-01-01 栃木県 那珂川・鬼怒川 → 栃木県 宇都宮・鹿沼、住所: 栃木県鹿沼市加園 → 栃木県鹿沼市板荷（国土地理院の地図と大字の位置で確認）"
+ },
+ "kashimanada-otake-surf-a10": {
+  "region": {
+   "id": "rk4020",
+   "prefecture": "茨城県",
+   "areaName": "鹿島灘・神栖",
+   "slug": "ibaraki-kashimanada-kamisu"
+  },
+  "note": "2027-01-01 茨城県 ひたちなか・那珂湊 → 茨城県 鹿島灘・神栖（国土地理院の地図と大字の位置で確認）"
+ },
+ "katanosawa-rocky-a11": {
+  "region": {
+   "id": "rs12026",
+   "prefecture": "山形県",
+   "areaName": "鶴岡南部",
+   "slug": "yamagata-tsuruoka-south-s12"
+  },
+  "note": "2027-01-01 山形県 鶴岡北部 → 山形県 鶴岡南部（国土地理院の地図と大字の位置で確認）"
+ },
+ "kawauchi-gyokou6": {
+  "region": {
+   "id": "rs13011",
+   "prefecture": "青森県",
+   "areaName": "むつ・川内",
+   "slug": "aomori-mutsu-kawauchi-s13"
+  },
+  "note": "2027-01-01 青森県 陸奥湾・下北 → 青森県 むつ・川内（国土地理院の地図と大字の位置で確認）"
+ },
+ "kiinagashima-ko-teibo": {
+  "region": {
+   "id": "rs10201",
+   "prefecture": "三重県",
+   "areaName": "紀北・長島",
+   "slug": "mie-kihoku-nagashima-s10"
+  },
+  "note": "2027-01-01 三重県 尾鷲 → 三重県 紀北・長島（国土地理院の地図と大字の位置で確認）"
+ },
+ "kinkazan-tsuri6": {
+  "name": "金華山",
+  "note": "2027-01-01 名前: 大崎上島金華山 → 金華山（国土地理院の地図と大字の位置で確認）"
+ },
+ "kinugawa-kamimiyori-a12": {
+  "name": "男鹿川（上三依地区）",
+  "note": "2027-01-01 名前: 鬼怒川（上三依地区） → 男鹿川（上三依地区）（国土地理院の地図と大字の位置で確認）"
+ },
+ "kinugawa-sanuki": {
+  "region": {
+   "id": "r4321",
+   "prefecture": "栃木県",
+   "areaName": "鬼怒川・塩谷",
+   "slug": "tochigi-kinugawa-shioya"
+  },
+  "note": "2027-01-01 栃木県 那珂川・烏山 → 栃木県 鬼怒川・塩谷（国土地理院の地図と大字の位置で確認）"
+ },
+ "kira-sunrise-park": {
+  "region": {
+   "id": "rs13132",
+   "prefecture": "愛知県",
+   "areaName": "西尾・幡豆",
+   "slug": "aichi-nishio-hazu-s13"
+  },
+  "note": "2027-01-01 愛知県 三河・蒲郡 → 愛知県 西尾・幡豆（国土地理院の地図と大字の位置で確認）"
+ },
+ "kitadomari-gyokou-tokushima": {
+  "region": {
+   "id": "r29",
+   "prefecture": "徳島県",
+   "areaName": "鳴門",
+   "slug": "tokushima-naruto"
+  },
+  "address": "徳島県鳴門市瀬戸町北泊",
+  "note": "2027-01-01 徳島県 鳴門・北灘 → 徳島県 鳴門、住所: 徳島県鳴門市北灘町折野 → 徳島県鳴門市瀬戸町北泊（国土地理院の地図と大字の位置で確認）"
+ },
+ "kofunato-gyokou": {
+  "address": "青森県三戸郡階上町大字道仏",
+  "note": "2027-01-01 住所: 青森県八戸市大字鮫町 → 青森県三戸郡階上町大字道仏（国土地理院の地図と大字の位置で確認）"
+ },
+ "kogushi-gyokou-w6": {
+  "address": "山口県下関市豊浦町大字小串",
+  "note": "2027-01-01 住所: 山口県下関市豊浦町 → 山口県下関市豊浦町大字小串（国土地理院の地図と大字の位置で確認）"
+ },
+ "kojima-kotoura-port": {
+  "address": "岡山県倉敷市児島田の口",
+  "note": "2027-01-01 住所: 岡山県倉敷市児島駅前3丁目 → 岡山県倉敷市児島田の口（国土地理院の地図と大字の位置で確認）"
+ },
+ "kojima-tanokuchi": {
+  "region": {
+   "id": "r2808",
+   "prefecture": "岡山県",
+   "areaName": "倉敷・笠岡",
+   "slug": "okayama-kurashiki-kasaoka"
+  },
+  "note": "2027-01-01 岡山県 岡山市・児島湾 → 岡山県 倉敷・笠岡（国土地理院の地図と大字の位置で確認）"
+ },
+ "kojohama-surf": {
+  "region": {
+   "id": "rn8003",
+   "prefecture": "北海道",
+   "areaName": "苫小牧・白老",
+   "slug": "hokkaido-tomakomai-shiraoi-e8"
+  },
+  "note": "2027-01-01 北海道 道央・室蘭・苫小牧 → 北海道 苫小牧・白老（国土地理院の地図と大字の位置で確認）"
+ },
+ "kokaigawa-tsuri6": {
+  "address": "栃木県真岡市反町",
+  "note": "2027-01-01 住所: 栃木県真岡市田町 → 栃木県真岡市反町（国土地理院の地図と大字の位置で確認）"
+ },
+ "komenogi-gyokou": {
+  "address": "神奈川県小田原市米神",
+  "note": "2027-01-01 住所: 神奈川県小田原市根府川 → 神奈川県小田原市米神（国土地理院の地図と大字の位置で確認）"
+ },
+ "kominato-port-chiba": {
+  "region": {
+   "id": "rs12109",
+   "prefecture": "千葉県",
+   "areaName": "鴨川・天津小湊",
+   "slug": "chiba-kamogawa-amatsu-s12"
+  },
+  "address": "千葉県鴨川市小湊",
+  "note": "2027-01-01 千葉県 外房 → 千葉県 鴨川・天津小湊、住所: 千葉県鴨川市 天津1390 → 千葉県鴨川市小湊（国土地理院の地図と大字の位置で確認）"
+ },
+ "kotoura-outtsuka-port": {
+  "address": "鳥取県東伯郡琴浦町逢束",
+  "note": "2027-01-01 住所: 鳥取県琴浦町赤碕1735 → 鳥取県東伯郡琴浦町逢束（国土地理院の地図と大字の位置で確認）"
+ },
+ "kuki-port-a11": {
+  "region": {
+   "id": "re6007",
+   "prefecture": "岩手県",
+   "areaName": "久慈・野田",
+   "slug": "iwate-kuji-noda"
+  },
+  "address": "岩手県久慈市宇部町",
+  "note": "2027-01-01 岩手県 洋野・種市 → 岩手県 久慈・野田、住所: 岩手県九戸郡洋野町久喜 → 岩手県久慈市宇部町（国土地理院の地図と大字の位置で確認）"
+ },
+ "kunisaki-nata-gyokou-s8": {
+  "region": {
+   "id": "r4142",
+   "prefecture": "大分県",
+   "areaName": "国東・杵築",
+   "slug": "oita-kunisaki-kitsuki"
+  },
+  "name": "杵築・奈多漁港",
+  "note": "2027-01-01 大分県 国東・豊後高田 → 大分県 国東・杵築、名前: 国東・奈多漁港 → 杵築・奈多漁港（国土地理院の地図と大字の位置で確認）"
+ },
+ "kurobegawa-karyo-nagano": {
+  "region": {
+   "id": "rc5031",
+   "prefecture": "富山県",
+   "areaName": "魚津・黒部",
+   "slug": "toyama-uozu-kurobe"
+  },
+  "address": "富山県中新川郡立山町芦峅寺",
+  "note": "2027-01-01 長野県 安曇野・大町 → 富山県 魚津・黒部、住所: 長野県大町市平 → 富山県中新川郡立山町芦峅寺（国土地理院の地図と大字の位置で確認）"
+ },
+ "kurobegawa-upper": {
+  "address": "富山県黒部市宇奈月温泉",
+  "note": "2027-01-01 住所: 富山県入善町五郎八 → 富山県黒部市宇奈月温泉（国土地理院の地図と大字の位置で確認）"
+ },
+ "madoshima-saga-w6": {
+  "address": "佐賀県唐津市鎮西町馬渡島",
+  "note": "2027-01-01 住所: 佐賀県唐津市鎮西町馬渡 → 佐賀県唐津市鎮西町馬渡島（国土地理院の地図と大字の位置で確認）"
+ },
+ "maekaneoku-gyokou-onna-w6": {
+  "region": {
+   "id": "r181",
+   "prefecture": "沖縄県",
+   "areaName": "読谷・恩納",
+   "slug": "okinawa-yomitan-onna"
+  },
+  "note": "2027-01-01 沖縄県 中部・北谷 → 沖縄県 読谷・恩納（国土地理院の地図と大字の位置で確認）"
+ },
+ "maki-gyokou-e8": {
+  "address": "新潟県新潟市西蒲区越前浜",
+  "note": "2027-01-01 住所: 新潟県新潟市西蒲区角田浜 → 新潟県新潟市西蒲区越前浜（国土地理院の地図と大字の位置で確認）"
+ },
+ "manabeshima-okayama-w6": {
+  "region": {
+   "id": "r2808",
+   "prefecture": "岡山県",
+   "areaName": "倉敷・笠岡",
+   "slug": "okayama-kurashiki-kasaoka"
+  },
+  "note": "2027-01-01 岡山県 倉敷・玉島 → 岡山県 倉敷・笠岡（国土地理院の地図と大字の位置で確認）"
+ },
+ "manogawa-river-a11": {
+  "address": "福島県南相馬市鹿島区烏崎",
+  "note": "2027-01-01 住所: 福島県南相馬市原町区 → 福島県南相馬市鹿島区烏崎（国土地理院の地図と大字の位置で確認）"
+ },
+ "marunuma-tsuri6": {
+  "region": {
+   "id": "r671",
+   "prefecture": "群馬県",
+   "areaName": "丸沼",
+   "slug": "gunma-marunuma"
+  },
+  "note": "2027-01-01 群馬県 利根川・みなかみ → 群馬県 丸沼（国土地理院の地図と大字の位置で確認）"
+ },
+ "maruyama-kou-awaji": {
+  "address": "兵庫県南あわじ市阿那賀",
+  "note": "2027-01-01 住所: 兵庫県南あわじ市阿万塩屋町 → 兵庫県南あわじ市阿那賀（国土地理院の地図と大字の位置で確認）"
+ },
+ "maruyamagawa-river": {
+  "address": "兵庫県養父市養父市場",
+  "note": "2027-01-01 住所: 兵庫県朝来市和田山町宮田 → 兵庫県養父市養父市場（国土地理院の地図と大字の位置で確認）"
+ },
+ "masuda-takatsugawa-kakou-w7": {
+  "region": {
+   "id": "r195",
+   "prefecture": "島根県",
+   "areaName": "益田",
+   "slug": "shimane-masuda"
+  },
+  "note": "2027-01-01 島根県 江津・川本 → 島根県 益田（国土地理院の地図と大字の位置で確認）"
+ },
+ "matama-kaigan-w6": {
+  "region": {
+   "id": "rs10319",
+   "prefecture": "大分県",
+   "areaName": "豊後高田・香々地",
+   "slug": "oita-bungotakada-kakaji-s10"
+  },
+  "note": "2027-01-01 大分県 国東・杵築 → 大分県 豊後高田・香々地（国土地理院の地図と大字の位置で確認）"
+ },
+ "matarajima-port": {
+  "address": "佐賀県唐津市鎮西町馬渡島",
+  "note": "2027-01-01 住所: 佐賀県唐津市鎮西町加唐島 → 佐賀県唐津市鎮西町馬渡島（国土地理院の地図と大字の位置で確認）"
+ },
+ "matsubarako-nagano": {
+  "region": {
+   "id": "r3171",
+   "prefecture": "長野県",
+   "areaName": "千曲川・佐久",
+   "slug": "nagano-chikumagawa-saku-3"
+  },
+  "note": "2027-01-01 長野県 犀川・千曲川 → 長野県 千曲川・佐久（国土地理院の地図と大字の位置で確認）"
+ },
+ "matsukawako-okuno-dam": {
+  "address": "静岡県伊東市鎌田",
+  "note": "2027-01-01 住所: 静岡県伊東市 → 静岡県伊東市鎌田（国土地理院の地図と大字の位置で確認）"
+ },
+ "matsushima-katsurashima": {
+  "address": "宮城県塩竈市浦戸桂島",
+  "note": "2027-01-01 住所: 宮城県東松島市宮戸桂島 → 宮城県塩竈市浦戸桂島（国土地理院の地図と大字の位置で確認）"
+ },
+ "mazegawa-gifu": {
+  "region": {
+   "id": "r3322",
+   "prefecture": "岐阜県",
+   "areaName": "下呂",
+   "slug": "gifu-gero-add3"
+  },
+  "note": "2027-01-01 岐阜県 飛騨・高山 → 岐阜県 下呂（国土地理院の地図と大字の位置で確認）"
+ },
+ "midori-kusaki-dam-shimoryuu-a13": {
+  "region": {
+   "id": "r4311",
+   "prefecture": "群馬県",
+   "areaName": "渡良瀬川・桐生",
+   "slug": "gunma-watarase-kiryu"
+  },
+  "note": "2027-01-01 群馬県 みなかみ・水上 → 群馬県 渡良瀬川・桐生（国土地理院の地図と大字の位置で確認）"
+ },
+ "midorikawa-river": {
+  "address": "熊本県上益城郡甲佐町",
+  "note": "2027-01-01 住所: 熊本県山都町緑川 → 熊本県上益城郡甲佐町（国土地理院の地図と大字の位置で確認）"
+ },
+ "mie-gyokou-nagasaki": {
+  "address": "長崎県長崎市三重町",
+  "note": "2027-01-01 住所: 長崎県長崎市畝刈町 → 長崎県長崎市三重町（国土地理院の地図と大字の位置で確認）"
+ },
+ "mihama-gyoko-fukui": {
+  "region": {
+   "id": "re8031",
+   "prefecture": "福井県",
+   "areaName": "敦賀・美浜",
+   "slug": "fukui-tsuruga-mihama-e8"
+  },
+  "note": "2027-01-01 福井県 小浜 → 福井県 敦賀・美浜（国土地理院の地図と大字の位置で確認）"
+ },
+ "miike-miyakonojo-w6": {
+  "region": {
+   "id": "rmp-miyazaki-kirishima",
+   "prefecture": "宮崎県",
+   "areaName": "霧島・高原",
+   "slug": "miyazaki-kirishima-takaharu-mp"
+  },
+  "note": "2027-01-01 宮崎県 延岡・日向 → 宮崎県 霧島・高原（国土地理院の地図と大字の位置で確認）"
+ },
+ "minamisoma-kashima-breakwater-a12": {
+  "region": {
+   "id": "rs10038",
+   "prefecture": "福島県",
+   "areaName": "南相馬・鹿島",
+   "slug": "fukushima-minamisoma-kashima-s10"
+  },
+  "address": "福島県南相馬市鹿島区烏崎",
+  "note": "2027-01-01 福島県 相馬北部 → 福島県 南相馬・鹿島、住所: 福島県南相馬市鹿島区南海老 → 福島県南相馬市鹿島区烏崎（国土地理院の地図と大字の位置で確認）"
+ },
+ "minamisoma-kashima-e8": {
+  "address": "福島県南相馬市鹿島区烏崎",
+  "note": "2027-01-01 住所: 福島県南相馬市鹿島区南柚木 → 福島県南相馬市鹿島区烏崎（国土地理院の地図と大字の位置で確認）"
+ },
+ "mio-gyokou-k8": {
+  "address": "兵庫県美方郡新温泉町三尾",
+  "note": "2027-01-01 住所: 兵庫県美方郡香美町香住区三谷 → 兵庫県美方郡新温泉町三尾（国土地理院の地図と大字の位置で確認）"
+ },
+ "misaki-gyokou-sadamisaki": {
+  "region": {
+   "id": "rc8027",
+   "prefecture": "愛媛県",
+   "areaName": "佐田岬・伊方",
+   "slug": "ehime-sadamisaki-ikata-c8"
+  },
+  "note": "2027-01-01 愛媛県 松山・伊予 → 愛媛県 佐田岬・伊方（国土地理院の地図と大字の位置で確認）"
+ },
+ "misuzuko-nagano": {
+  "region": {
+   "id": "rs13125",
+   "prefecture": "長野県",
+   "areaName": "松本・梓川",
+   "slug": "nagano-matsumoto-azusagawa-s13"
+  },
+  "address": "長野県松本市三才山",
+  "note": "2027-01-01 長野県 安曇野・大町 → 長野県 松本・梓川、住所: 長野県松本市里山辺 → 長野県松本市三才山（国土地理院の地図と大字の位置で確認）"
+ },
+ "mitane-kamayahama-beach-a11": {
+  "region": {
+   "id": "rs12022",
+   "prefecture": "秋田県",
+   "areaName": "能代・三種",
+   "slug": "akita-noshiro-mitane-s12"
+  },
+  "note": "2027-01-01 秋田県 潟上・天王 → 秋田県 能代・三種（国土地理院の地図と大字の位置で確認）"
+ },
+ "miyagi-narusegawa-kami-stream": {
+  "address": "宮城県加美郡加美町字漆沢",
+  "note": "2027-01-01 住所: 宮城県加美郡加美町宮崎 → 宮城県加美郡加美町字漆沢（国土地理院の地図と大字の位置で確認）"
+ },
+ "miyakonojo-shibushi-bay": {
+  "region": {
+   "id": "r1011",
+   "prefecture": "宮崎県",
+   "areaName": "串間",
+   "slug": "miyazaki-kushima"
+  },
+  "name": "串間市・志布志湾（高松）",
+  "note": "2027-01-01 宮崎県 日南 → 宮崎県 串間、名前: 都城市志布志湾 → 串間市・志布志湾（高松）（国土地理院の地図と大字の位置で確認）"
+ },
+ "miyazaki-kushima-toi-port-bulk": {
+  "address": "宮崎県串間市大字都井",
+  "note": "2027-01-01 住所: 宮崎県串間市大字大納（都井） → 宮崎県串間市大字都井（国土地理院の地図と大字の位置で確認）"
+ },
+ "miyazaki-sunmarine-kaigan-s8": {
+  "address": "宮崎県宮崎市大字熊野",
+  "note": "2027-01-01 住所: 宮崎県宮崎市花ヶ島町 → 宮崎県宮崎市大字熊野（国土地理院の地図と大字の位置で確認）"
+ },
+ "mochimune-ko-teibo": {
+  "region": {
+   "id": "r1062",
+   "prefecture": "静岡県",
+   "areaName": "駿河湾中部",
+   "slug": "shizuoka-suruga-central"
+  },
+  "note": "2027-01-01 静岡県 焼津・吉田 → 静岡県 駿河湾中部（国土地理院の地図と大字の位置で確認）"
+ },
+ "moriyoshi-anigawa6": {
+  "region": {
+   "id": "r2109",
+   "prefecture": "秋田県",
+   "areaName": "阿仁川",
+   "slug": "akita-anigawa"
+  },
+  "note": "2027-01-01 秋田県 能代・白神 → 秋田県 阿仁川（国土地理院の地図と大字の位置で確認）"
+ },
+ "moshi-port-a11": {
+  "address": "岩手県下閉伊郡岩泉町小本",
+  "note": "2027-01-01 住所: 岩手県下閉伊郡田野畑村茂師 → 岩手県下閉伊郡岩泉町小本（国土地理院の地図と大字の位置で確認）"
+ },
+ "mukogawajiri-ichimonji-osaka": {
+  "region": {
+   "id": "r135",
+   "prefecture": "兵庫県",
+   "areaName": "阪神",
+   "slug": "hyogo-hanshin"
+  },
+  "address": "〒660-0000 兵庫県西宮市・尼崎市沖（武庫川河口）",
+  "note": "2027-01-01 大阪府 大阪北港 → 兵庫県 阪神、住所: 大阪湾・武庫川河口沖 → 兵庫県西宮市・尼崎市沖（武庫川河口）（国土地理院の地図と大字の位置で確認）"
+ },
+ "muroto-misaki-port": {
+  "region": {
+   "id": "rs77334",
+   "prefecture": "高知県",
+   "areaName": "室戸・東洋",
+   "slug": "kochi-muroto-bulk"
+  },
+  "note": "2027-01-01 高知県 土佐湾 → 高知県 室戸・東洋（国土地理院の地図と大字の位置で確認）"
+ },
+ "murotsu-kou-yamaguchi-c8": {
+  "address": "山口県下関市豊浦町大字室津下",
+  "note": "2027-01-01 住所: 山口県下関市豊北町室津 → 山口県下関市豊浦町大字室津下（国土地理院の地図と大字の位置で確認）"
+ },
+ "nachikatsura-temma": {
+  "address": "和歌山県東牟婁郡那智勝浦町天満",
+  "note": "2027-01-01 住所: 和歌山県那智勝浦町下里308 → 和歌山県東牟婁郡那智勝浦町天満（国土地理院の地図と大字の位置で確認）"
+ },
+ "nadachi-gyokou": {
+  "address": "新潟県上越市名立区名立小泊",
+  "note": "2027-01-01 住所: 新潟県上越市名立区名立大町 → 新潟県上越市名立区名立小泊（国土地理院の地図と大字の位置で確認）"
+ },
+ "nadachi-kou-niigata": {
+  "address": "新潟県上越市名立区名立小泊",
+  "note": "2027-01-01 住所: 新潟県上越市名立区名立大町 → 新潟県上越市名立区名立小泊（国土地理院の地図と大字の位置で確認）"
+ },
+ "nagasawa-kaigan": {
+  "address": "神奈川県横須賀市長沢",
+  "note": "2027-01-01 住所: 神奈川県横須賀市長井2丁目12 → 神奈川県横須賀市長沢（国土地理院の地図と大字の位置で確認）"
+ },
+ "naguri-ko": {
+  "region": {
+   "id": "r4332",
+   "prefecture": "埼玉県",
+   "areaName": "名栗湖・名栗",
+   "slug": "saitama-naguriko-naguri"
+  },
+  "note": "2027-01-01 埼玉県 荒川・入間川 → 埼玉県 名栗湖・名栗（国土地理院の地図と大字の位置で確認）"
+ },
+ "nakabayashi-gyokou-anan": {
+  "address": "徳島県阿南市中林町",
+  "note": "2027-01-01 住所: 徳島県阿南市椿町中林 → 徳島県阿南市中林町（国土地理院の地図と大字の位置で確認）"
+ },
+ "nakatosa-kure-port": {
+  "region": {
+   "id": "rcs4072",
+   "prefecture": "高知県",
+   "areaName": "須崎・中土佐",
+   "slug": "kochi-susaki-nakatosa"
+  },
+  "note": "2027-01-01 高知県 土佐湾 → 高知県 須崎・中土佐（国土地理院の地図と大字の位置で確認）"
+ },
+ "nakaumi-daikonshima-w7": {
+  "region": {
+   "id": "rw6004",
+   "prefecture": "島根県",
+   "areaName": "松江・美保関",
+   "slug": "shimane-matsue-mihonoseki-w6"
+  },
+  "note": "2027-01-01 島根県 大田・温泉津 → 島根県 松江・美保関（国土地理院の地図と大字の位置で確認）"
+ },
+ "nakoso-port-a11": {
+  "region": {
+   "id": "re6018",
+   "prefecture": "福島県",
+   "areaName": "いわき・勿来",
+   "slug": "fukushima-iwaki-nakoso"
+  },
+  "note": "2027-01-01 福島県 いわき北部 → 福島県 いわき・勿来（国土地理院の地図と大字の位置で確認）"
+ },
+ "nango-kou-nichinan-w6": {
+  "region": {
+   "id": "rs77114",
+   "prefecture": "宮崎県",
+   "areaName": "日南・南郷",
+   "slug": "miyazaki-nichinan-nango-bulk"
+  },
+  "note": "2027-01-01 宮崎県 宮崎市・青島 → 宮崎県 日南・南郷（国土地理院の地図と大字の位置で確認）"
+ },
+ "nanko-boat-area-k8": {
+  "region": {
+   "id": "r3005",
+   "prefecture": "滋賀県",
+   "areaName": "琵琶湖・大津",
+   "slug": "shiga-biwako-otsu"
+  },
+  "note": "2027-01-01 滋賀県 琵琶湖南部 → 滋賀県 琵琶湖・大津（国土地理院の地図と大字の位置で確認）"
+ },
+ "narada-lake-hayakawa-a11": {
+  "region": {
+   "id": "rmp-yamanashi-kyonan",
+   "prefecture": "山梨県",
+   "areaName": "峡南（早川・富士川・南部）",
+   "slug": "yamanashi-kyonan-mp"
+  },
+  "note": "2027-01-01 山梨県 本栖湖 → 山梨県 峡南（早川・富士川・南部）（国土地理院の地図と大字の位置で確認）"
+ },
+ "naraigawa-nagano": {
+  "region": {
+   "id": "rs11128",
+   "prefecture": "長野県",
+   "areaName": "奈良井川・塩尻",
+   "slug": "nagano-naraigawa-shiojiri-s11"
+  },
+  "note": "2027-01-01 長野県 木曽・伊那 → 長野県 奈良井川・塩尻（国土地理院の地図と大字の位置で確認）"
+ },
+ "narao-kou": {
+  "region": {
+   "id": "rs12307",
+   "prefecture": "長崎県",
+   "areaName": "五島・新上五島",
+   "slug": "nagasaki-goto-shinkamigoto-s12"
+  },
+  "note": "2027-01-01 長崎県 五島列島 → 長崎県 五島・新上五島（国土地理院の地図と大字の位置で確認）"
+ },
+ "narusegawa-kakou6": {
+  "region": {
+   "id": "rs11025",
+   "prefecture": "宮城県",
+   "areaName": "東松島・野蒜",
+   "slug": "miyagi-higashimatsushima-nobiru-s11"
+  },
+  "address": "宮城県東松島市野蒜",
+  "note": "2027-01-01 宮城県 仙台・塩釜 → 宮城県 東松島・野蒜、住所: 宮城県東松島市大曲 → 宮城県東松島市野蒜（国土地理院の地図と大字の位置で確認）"
+ },
+ "naruto-kitatomari-c8": {
+  "region": {
+   "id": "r29",
+   "prefecture": "徳島県",
+   "areaName": "鳴門",
+   "slug": "tokushima-naruto"
+  },
+  "address": "徳島県鳴門市瀬戸町北泊",
+  "note": "2027-01-01 徳島県 鳴門・北灘 → 徳島県 鳴門、住所: 徳島県鳴門市里浦町里浦 → 徳島県鳴門市瀬戸町北泊（国土地理院の地図と大字の位置で確認）"
+ },
+ "nata-port-fukuoka": {
+  "region": {
+   "id": "rw6028",
+   "prefecture": "福岡県",
+   "areaName": "福岡市・博多湾",
+   "slug": "fukuoka-city-hakatawan-w6"
+  },
+  "note": "2027-01-01 福岡県 博多湾・北九州 → 福岡県 福岡市・博多湾（国土地理院の地図と大字の位置で確認）"
+ },
+ "natorigawa-keiryu": {
+  "address": "宮城県仙台市太白区秋保町長袋",
+  "note": "2027-01-01 住所: 宮城県仙台市太白区山田本町21 → 宮城県仙台市太白区秋保町長袋（国土地理院の地図と大字の位置で確認）"
+ },
+ "natsudomari-tsubakiyama": {
+  "region": {
+   "id": "r138",
+   "prefecture": "青森県",
+   "areaName": "陸奥湾",
+   "slug": "aomori-mutsu"
+  },
+  "note": "2027-01-01 青森県 陸奥湾東 → 青森県 陸奥湾（国土地理院の地図と大字の位置で確認）"
+ },
+ "nezugaseki-kou-murakami-a12": {
+  "region": {
+   "id": "r142",
+   "prefecture": "山形県",
+   "areaName": "鼠ヶ関",
+   "slug": "yamagata-nezugaseki"
+  },
+  "address": "山形県鶴岡市鼠ケ関",
+  "name": "鼠ヶ関港",
+  "note": "2027-01-01 新潟県 粟島・岩船北部 → 山形県 鼠ヶ関、住所: 新潟県村上市府屋 → 山形県鶴岡市鼠ケ関、名前: 鼠ヶ関港（村上） → 鼠ヶ関港（国土地理院の地図と大字の位置で確認）"
+ },
+ "niigata-higashiko-dai2-bohatei": {
+  "region": {
+   "id": "re8023",
+   "prefecture": "新潟県",
+   "areaName": "新潟市・聖籠",
+   "slug": "niigata-city-seiro-e8"
+  },
+  "note": "2027-01-01 新潟県 新潟市 → 新潟県 新潟市・聖籠（国土地理院の地図と大字の位置で確認）"
+ },
+ "niigata-higashikou-daini-bohatei-a12": {
+  "region": {
+   "id": "re8023",
+   "prefecture": "新潟県",
+   "areaName": "新潟市・聖籠",
+   "slug": "niigata-city-seiro-e8"
+  },
+  "note": "2027-01-01 新潟県 新潟西港・関屋 → 新潟県 新潟市・聖籠（国土地理院の地図と大字の位置で確認）"
+ },
+ "niijima-maehama-a9": {
+  "address": "東京都新島村本村",
+  "note": "2027-01-01 住所: 東京都新島村前浜 → 東京都新島村本村（国土地理院の地図と大字の位置で確認）"
+ },
+ "nikaho-tobi-port-a13": {
+  "region": {
+   "id": "rs12025",
+   "prefecture": "秋田県",
+   "areaName": "にかほ・金浦",
+   "slug": "akita-nikaho-konoura-s12"
+  },
+  "note": "2027-01-01 秋田県 にかほ東部 → 秋田県 にかほ・金浦（国土地理院の地図と大字の位置で確認）"
+ },
+ "nipparagawa-okutama-nippara-a12": {
+  "region": {
+   "id": "r4341",
+   "prefecture": "東京都",
+   "areaName": "奥多摩・日原",
+   "slug": "tokyo-okutama-nippara"
+  },
+  "note": "2027-01-01 東京都 八丈島 → 東京都 奥多摩・日原（国土地理院の地図と大字の位置で確認）"
+ },
+ "nishiizu-toi-kou-a12": {
+  "region": {
+   "id": "r3201",
+   "prefecture": "静岡県",
+   "areaName": "沼津・西伊豆",
+   "slug": "shizuoka-numazu-nishiizu-3"
+  },
+  "note": "2027-01-01 静岡県 下田・南伊豆 → 静岡県 沼津・西伊豆（国土地理院の地図と大字の位置で確認）"
+ },
+ "nishime-gyokou6": {
+  "region": {
+   "id": "rs13022",
+   "prefecture": "秋田県",
+   "areaName": "由利本荘南部",
+   "slug": "akita-yurihonjo-south-s13"
+  },
+  "address": "秋田県由利本荘市西目町出戸",
+  "note": "2027-01-01 秋田県 にかほ・象潟 → 秋田県 由利本荘南部、住所: 秋田県由利本荘市西目町西目 → 秋田県由利本荘市西目町出戸（国土地理院の地図と大字の位置で確認）"
+ },
+ "niyodogawa-kakou-w6": {
+  "region": {
+   "id": "rs77332",
+   "prefecture": "高知県",
+   "areaName": "須崎・中土佐・土佐",
+   "slug": "kochi-susaki-bulk"
+  },
+  "address": "高知県土佐市新居",
+  "note": "2027-01-01 高知県 高知市・浦戸湾 → 高知県 須崎・中土佐・土佐、住所: 高知県吾川郡いの町 → 高知県土佐市新居（国土地理院の地図と大字の位置で確認）"
+ },
+ "nojiriko-nagano": {
+  "region": {
+   "id": "rmp-nagano-hokushin",
+   "prefecture": "長野県",
+   "areaName": "北信（信濃町・山ノ内）",
+   "slug": "nagano-hokushin-mp"
+  },
+  "note": "2027-01-01 長野県 犀川・千曲川 → 長野県 北信（信濃町・山ノ内）（国土地理院の地図と大字の位置で確認）"
+ },
+ "nonoichi-saigawa-kakou": {
+  "address": "石川県金沢市普正寺町",
+  "name": "金沢・犀川河口",
+  "note": "2027-01-01 住所: 石川県野々市市末松 → 石川県金沢市普正寺町、名前: 野々市・犀川河口 → 金沢・犀川河口（国土地理院の地図と大字の位置で確認）"
+ },
+ "notojima-nagasakibana-a12": {
+  "region": {
+   "id": "r148",
+   "prefecture": "石川県",
+   "areaName": "能登島",
+   "slug": "ishikawa-notojima"
+  },
+  "note": "2027-01-01 石川県 珠洲・能登東部 → 石川県 能登島（国土地理院の地図と大字の位置で確認）"
+ },
+ "notojima-tsuri": {
+  "region": {
+   "id": "r148",
+   "prefecture": "石川県",
+   "areaName": "能登島",
+   "slug": "ishikawa-notojima"
+  },
+  "note": "2027-01-01 石川県 能登内浦 → 石川県 能登島（国土地理院の地図と大字の位置で確認）"
+ },
+ "oashigawa-kanuma-upper-a10": {
+  "region": {
+   "id": "rs13103",
+   "prefecture": "栃木県",
+   "areaName": "宇都宮・鹿沼",
+   "slug": "tochigi-utsunomiya-kanuma-s13"
+  },
+  "note": "2027-01-01 栃木県 鬼怒川・宇都宮 → 栃木県 宇都宮・鹿沼（国土地理院の地図と大字の位置で確認）"
+ },
+ "oashigawa-keiryu6": {
+  "region": {
+   "id": "rs13103",
+   "prefecture": "栃木県",
+   "areaName": "宇都宮・鹿沼",
+   "slug": "tochigi-utsunomiya-kanuma-s13"
+  },
+  "note": "2027-01-01 栃木県 那珂川・鬼怒川 → 栃木県 宇都宮・鹿沼（国土地理院の地図と大字の位置で確認）"
+ },
+ "obama-fukushima-port-a10": {
+  "address": "福島県いわき市小浜町",
+  "note": "2027-01-01 住所: 福島県いわき市小名浜下神白 → 福島県いわき市小浜町（国土地理院の地図と大字の位置で確認）"
+ },
+ "obatake-gyokou-okayama-w6": {
+  "region": {
+   "id": "rs77225",
+   "prefecture": "岡山県",
+   "areaName": "倉敷・児島",
+   "slug": "okayama-kurashiki-kojima-bulk"
+  },
+  "address": "岡山県倉敷市大畠",
+  "note": "2027-01-01 岡山県 瀬戸内・牛窓 → 岡山県 倉敷・児島、住所: 岡山県瀬戸内市邑久町 → 岡山県倉敷市大畠（国土地理院の地図と大字の位置で確認）"
+ },
+ "odaigahara-kitayamagawa-k8": {
+  "region": {
+   "id": "r3003",
+   "prefecture": "奈良県",
+   "areaName": "大台ヶ原・上北山",
+   "slug": "nara-kamikitayama"
+  },
+  "address": "奈良県吉野郡上北山村西原",
+  "note": "2027-01-01 奈良県 吉野川流域 → 奈良県 大台ヶ原・上北山、住所: 奈良県吉野郡上北山村小橡 → 奈良県吉野郡上北山村西原（国土地理院の地図と大字の位置で確認）"
+ },
+ "odaigahara-osugi": {
+  "region": {
+   "id": "r2206",
+   "prefecture": "三重県",
+   "areaName": "宮川上流",
+   "slug": "mie-miyagawa-upper"
+  },
+  "address": "三重県多気郡大台町大杉",
+  "note": "2027-01-01 奈良県 大台ヶ原・上北山 → 三重県 宮川上流、住所: 奈良県吉野郡上北山村小橡 → 三重県多気郡大台町大杉（国土地理院の地図と大字の位置で確認）"
+ },
+ "oga-hokakeijima-rocky-a13": {
+  "address": "秋田県男鹿市船川港本山門前",
+  "note": "2027-01-01 住所: 秋田県男鹿市戸賀 → 秋田県男鹿市船川港本山門前（国土地理院の地図と大字の位置で確認）"
+ },
+ "oga-shiosezaki-rocky-a11": {
+  "region": {
+   "id": "rs12021",
+   "prefecture": "秋田県",
+   "areaName": "男鹿南部",
+   "slug": "akita-oga-south-s12"
+  },
+  "note": "2027-01-01 秋田県 男鹿北部 → 秋田県 男鹿南部（国土地理院の地図と大字の位置で確認）"
+ },
+ "oga-tsubaki-port-a10": {
+  "address": "秋田県男鹿市船川港椿",
+  "note": "2027-01-01 住所: 秋田県男鹿市北浦湯本 → 秋田県男鹿市船川港椿（国土地理院の地図と大字の位置で確認）"
+ },
+ "ogunigawa-ayu": {
+  "address": "山形県最上郡舟形町舟形",
+  "note": "2027-01-01 住所: 山形県舟形町堀内 → 山形県最上郡舟形町舟形（国土地理院の地図と大字の位置で確認）"
+ },
+ "ohno-port-fukui": {
+  "region": {
+   "id": "rc6012",
+   "prefecture": "福井県",
+   "areaName": "小浜・高浜",
+   "slug": "fukui-obama-takahama"
+  },
+  "note": "2027-01-01 福井県 敦賀 → 福井県 小浜・高浜（国土地理院の地図と大字の位置で確認）"
+ },
+ "oirasegawa-kakou": {
+  "address": "青森県上北郡おいらせ町東下川原",
+  "note": "2027-01-01 住所: 青森県十和田市奥瀬奥入瀬 奥入瀬川 → 青森県上北郡おいらせ町東下川原（国土地理院の地図と大字の位置で確認）"
+ },
+ "oita-onogawa-taketa-stream": {
+  "address": "大分県竹田市大字岩本",
+  "note": "2027-01-01 住所: 大分県竹田市直入町大字長湯 → 大分県竹田市大字岩本（国土地理院の地図と大字の位置で確認）"
+ },
+ "ojikagawa": {
+  "address": "栃木県日光市独鈷沢",
+  "note": "2027-01-01 住所: 栃木県日光市川俣 → 栃木県日光市独鈷沢（国土地理院の地図と大字の位置で確認）"
+ },
+ "okayama-asahigawa-kakou": {
+  "address": "岡山県岡山市南区",
+  "note": "2027-01-01 住所: 岡山県岡山市北区三野1丁目2 → 岡山県岡山市南区（国土地理院の地図と大字の位置で確認）"
+ },
+ "oma-okudo-port-a13": {
+  "region": {
+   "id": "r4231",
+   "prefecture": "青森県",
+   "areaName": "大間・下北",
+   "slug": "aomori-ooma-shimokita"
+  },
+  "note": "2027-01-01 青森県 むつ・川内 → 青森県 大間・下北（国土地理院の地図と大字の位置で確認）"
+ },
+ "omaezaki-surf": {
+  "region": {
+   "id": "rc4013",
+   "prefecture": "静岡県",
+   "areaName": "御前崎・牧之原",
+   "slug": "shizuoka-omaezaki-makinohara"
+  },
+  "note": "2027-01-01 静岡県 駿河湾西部 → 静岡県 御前崎・牧之原（国土地理院の地図と大字の位置で確認）"
+ },
+ "omimaiko-k8": {
+  "region": {
+   "id": "rs9042",
+   "prefecture": "滋賀県",
+   "areaName": "大津・近江舞子",
+   "slug": "shiga-otsu-omimaiko-a9"
+  },
+  "note": "2027-01-01 滋賀県 琵琶湖南部 → 滋賀県 大津・近江舞子（国土地理院の地図と大字の位置で確認）"
+ },
+ "omitama-kasumigaura-south-a13": {
+  "region": {
+   "id": "rs12101",
+   "prefecture": "茨城県",
+   "areaName": "土浦・霞ヶ浦",
+   "slug": "ibaraki-tsuchiura-kasumigaura-s12"
+  },
+  "note": "2027-01-01 茨城県 筑波・つくば → 茨城県 土浦・霞ヶ浦（国土地理院の地図と大字の位置で確認）"
+ },
+ "omura-morisono-kaigan-s8": {
+  "address": "長崎県大村市森園町",
+  "note": "2027-01-01 住所: 長崎県大村市松原本町 → 長崎県大村市森園町（国土地理院の地図と大字の位置で確認）"
+ },
+ "ongagawa-bass": {
+  "address": "福岡県直方市津田町",
+  "note": "2027-01-01 住所: 福岡県遠賀町遠賀川1丁目1 → 福岡県直方市津田町（国土地理院の地図と大字の位置で確認）"
+ },
+ "onna-moon-beach": {
+  "address": "沖縄県国頭郡恩納村字前兼久",
+  "note": "2027-01-01 住所: 沖縄県恩納村前兼久523-2 1F → 沖縄県国頭郡恩納村字前兼久（国土地理院の地図と大字の位置で確認）"
+ },
+ "orii-gyokou-a12": {
+  "address": "島根県浜田市折居町",
+  "note": "2027-01-01 住所: 島根県浜田市西村町折居 → 島根県浜田市折居町（国土地理院の地図と大字の位置で確認）"
+ },
+ "otomo-gyokou": {
+  "address": "佐賀県唐津市呼子町小友",
+  "note": "2027-01-01 住所: 佐賀県唐津市肥前町星賀 → 佐賀県唐津市呼子町小友（国土地理院の地図と大字の位置で確認）"
+ },
+ "ouka-gyokou-w6": {
+  "address": "佐賀県唐津市相賀",
+  "note": "2027-01-01 住所: 佐賀県唐津市相知町 → 佐賀県唐津市相賀（国土地理院の地図と大字の位置で確認）"
+ },
+ "rebun-kafuka-kou": {
+  "region": {
+   "id": "rs12001",
+   "prefecture": "北海道",
+   "areaName": "利尻・礼文",
+   "slug": "hokkaido-rishiri-rebun-s12"
+  },
+  "note": "2027-01-01 北海道 道北・稚内・宗谷 → 北海道 利尻・礼文（国土地理院の地図と大字の位置で確認）"
+ },
+ "rikuzentakata-hirotawan-a12": {
+  "region": {
+   "id": "rs11016",
+   "prefecture": "岩手県",
+   "areaName": "陸前高田・住田",
+   "slug": "iwate-rikuzentakata-sumita-s11"
+  },
+  "address": "岩手県陸前高田市米崎町",
+  "note": "2027-01-01 岩手県 大船渡・綾里 → 岩手県 陸前高田・住田、住所: 岩手県陸前高田市広田町 → 岩手県陸前高田市米崎町（国土地理院の地図と大字の位置で確認）"
+ },
+ "rikuzentakata-wakinosawa-port-a13": {
+  "region": {
+   "id": "rs11016",
+   "prefecture": "岩手県",
+   "areaName": "陸前高田・住田",
+   "slug": "iwate-rikuzentakata-sumita-s11"
+  },
+  "address": "岩手県陸前高田市米崎町",
+  "note": "2027-01-01 岩手県 大船渡北部 → 岩手県 陸前高田・住田、住所: 岩手県陸前高田市広田町 → 岩手県陸前高田市米崎町（国土地理院の地図と大字の位置で確認）"
+ },
+ "rishiri-oshidomari-kou": {
+  "region": {
+   "id": "rs12001",
+   "prefecture": "北海道",
+   "areaName": "利尻・礼文",
+   "slug": "hokkaido-rishiri-rebun-s12"
+  },
+  "note": "2027-01-01 北海道 道北・稚内・宗谷 → 北海道 利尻・礼文（国土地理院の地図と大字の位置で確認）"
+ },
+ "rokkasho-tomari-gyokou6": {
+  "region": {
+   "id": "rs11012",
+   "prefecture": "青森県",
+   "areaName": "六ヶ所・東通",
+   "slug": "aomori-rokkasho-higashidori-s11"
+  },
+  "note": "2027-01-01 青森県 三沢・太平洋側 → 青森県 六ヶ所・東通（国土地理院の地図と大字の位置で確認）"
+ },
+ "rokkasho-tomari-outer-breakwater-a12": {
+  "region": {
+   "id": "rs11012",
+   "prefecture": "青森県",
+   "areaName": "六ヶ所・東通",
+   "slug": "aomori-rokkasho-higashidori-s11"
+  },
+  "note": "2027-01-01 青森県 おいらせ・百石 → 青森県 六ヶ所・東通（国土地理院の地図と大字の位置で確認）"
+ },
+ "sadamisaki-ehime-w6": {
+  "region": {
+   "id": "rc8027",
+   "prefecture": "愛媛県",
+   "areaName": "佐田岬・伊方",
+   "slug": "ehime-sadamisaki-ikata-c8"
+  },
+  "note": "2027-01-01 愛媛県 宇和島・愛南 → 愛媛県 佐田岬・伊方（国土地理院の地図と大字の位置で確認）"
+ },
+ "saga-kasegawa-kakou-s8": {
+  "address": "佐賀県佐賀市嘉瀬町大字十五",
+  "note": "2027-01-01 住所: 佐賀県佐賀市大和町大字川上 → 佐賀県佐賀市嘉瀬町大字十五（国土地理院の地図と大字の位置で確認）"
+ },
+ "saikai-oseto-kou-w6": {
+  "region": {
+   "id": "rs9050",
+   "prefecture": "長崎県",
+   "areaName": "西海",
+   "slug": "nagasaki-saikai-a9"
+  },
+  "note": "2027-01-01 長崎県 佐世保・五島 → 長崎県 西海（国土地理院の地図と大字の位置で確認）"
+ },
+ "sakata-jurokurakangan-rocky-a13": {
+  "region": {
+   "id": "rn8030",
+   "prefecture": "山形県",
+   "areaName": "遊佐・吹浦",
+   "slug": "yamagata-yuza-fukura-e8"
+  },
+  "address": "山形県飽海郡遊佐町吹浦",
+  "name": "遊佐町十六羅漢岩磯",
+  "note": "2027-01-01 山形県 酒田北部 → 山形県 遊佐・吹浦、住所: 山形県酒田市吹浦 → 山形県飽海郡遊佐町吹浦、名前: 酒田市十六羅漢岩磯 → 遊佐町十六羅漢岩磯（国土地理院の地図と大字の位置で確認）"
+ },
+ "sakatsu-gyokou-tottori-w6": {
+  "region": {
+   "id": "r2800",
+   "prefecture": "鳥取県",
+   "areaName": "鳥取市",
+   "slug": "tottori-city-add"
+  },
+  "address": "鳥取県鳥取市気高町酒津",
+  "note": "2027-01-01 鳥取県 倉吉・琴浦 → 鳥取県 鳥取市、住所: 鳥取県東伯郡琴浦町酒津 → 鳥取県鳥取市気高町酒津（国土地理院の地図と大字の位置で確認）"
+ },
+ "sanuki-tsuda-matsubara": {
+  "region": {
+   "id": "rcs4063",
+   "prefecture": "香川県",
+   "areaName": "東かがわ・さぬき",
+   "slug": "kagawa-higashikagawa-sanuki"
+  },
+  "note": "2027-01-01 香川県 高松市 → 香川県 東かがわ・さぬき（国土地理院の地図と大字の位置で確認）"
+ },
+ "sashiki-gyokou-a12": {
+  "address": "熊本県葦北郡芦北町計石",
+  "note": "2027-01-01 住所: 熊本県葦北郡芦北町佐敷 → 熊本県葦北郡芦北町計石（国土地理院の地図と大字の位置で確認）"
+ },
+ "sato-kou-koshikishima-w6": {
+  "region": {
+   "id": "rs8027",
+   "prefecture": "鹿児島県",
+   "areaName": "甑島・離島",
+   "slug": "kagoshima-koshiki-ritou-s8"
+  },
+  "note": "2027-01-01 鹿児島県 垂水・鹿屋 → 鹿児島県 甑島・離島（国土地理院の地図と大字の位置で確認）"
+ },
+ "seiro-shibata-higashi-kou-a11": {
+  "region": {
+   "id": "re8023",
+   "prefecture": "新潟県",
+   "areaName": "新潟市・聖籠",
+   "slug": "niigata-city-seiro-e8"
+  },
+  "note": "2027-01-01 新潟県 佐渡・小木 → 新潟県 新潟市・聖籠（国土地理院の地図と大字の位置で確認）"
+ },
+ "sendai-idohama-beach-a12": {
+  "region": {
+   "id": "rs13029",
+   "prefecture": "宮城県",
+   "areaName": "仙台南部",
+   "slug": "miyagi-sendai-south-s13"
+  },
+  "note": "2027-01-01 宮城県 仙台湾 → 宮城県 仙台南部（国土地理院の地図と大字の位置で確認）"
+ },
+ "sendai-teizanunga-e8": {
+  "address": "宮城県仙台市若林区荒浜",
+  "note": "2027-01-01 住所: 宮城県名取市下増田 → 宮城県仙台市若林区荒浜（国土地理院の地図と大字の位置で確認）"
+ },
+ "sendaigawa-river-kagoshima": {
+  "address": "鹿児島県薩摩川内市",
+  "note": "2027-01-01 住所: 鹿児島県さつま町鶴田 → 鹿児島県薩摩川内市（国土地理院の地図と大字の位置で確認）"
+ },
+ "shakotan-bikuni-gyokou6": {
+  "region": {
+   "id": "r1078",
+   "prefecture": "北海道",
+   "areaName": "積丹",
+   "slug": "hokkaido-shakotan"
+  },
+  "note": "2027-01-01 北海道 稚内・宗谷 → 北海道 積丹（国土地理院の地図と大字の位置で確認）"
+ },
+ "shichiri-nagahama6": {
+  "region": {
+   "id": "rs12012",
+   "prefecture": "青森県",
+   "areaName": "つがる・木造",
+   "slug": "aomori-tsugaru-kizukuri-s12"
+  },
+  "address": "青森県つがる市木造大湯町",
+  "note": "2027-01-01 青森県 津軽・西海岸 → 青森県 つがる・木造、住所: 青森県北津軽郡鶴田町廻堰 → 青森県つがる市木造大湯町（国土地理院の地図と大字の位置で確認）"
+ },
+ "shika-fukuura-kou": {
+  "region": {
+   "id": "r2554",
+   "prefecture": "石川県",
+   "areaName": "羽咋・志賀",
+   "slug": "ishikawa-hakui-shika"
+  },
+  "note": "2027-01-01 石川県 能登外浦 → 石川県 羽咋・志賀（国土地理院の地図と大字の位置で確認）"
+ },
+ "shikimi-kaigan": {
+  "region": {
+   "id": "rs13122",
+   "prefecture": "福井県",
+   "areaName": "美浜・三方",
+   "slug": "fukui-mihama-mikata-s13"
+  },
+  "address": "福井県三方上中郡若狭町世久見",
+  "note": "2027-01-01 福井県 小浜 → 福井県 美浜・三方、住所: 福井県小浜市食見 → 福井県三方上中郡若狭町世久見（国土地理院の地図と大字の位置で確認）"
+ },
+ "shikokuchuo-mishima-c8": {
+  "region": {
+   "id": "r4033",
+   "prefecture": "愛媛県",
+   "areaName": "西条・新居浜",
+   "slug": "ehime-saijo-niihama"
+  },
+  "note": "2027-01-01 愛媛県 今治・しまなみ → 愛媛県 西条・新居浜（国土地理院の地図と大字の位置で確認）"
+ },
+ "shimamaki-enoshima-kaigan": {
+  "region": {
+   "id": "r2016",
+   "prefecture": "北海道",
+   "areaName": "島牧",
+   "slug": "hokkaido-shimamaki"
+  },
+  "note": "2027-01-01 北海道 岩内・寿都 → 北海道 島牧（国土地理院の地図と大字の位置で確認）"
+ },
+ "shimane-matsue-kumozu-bulk": {
+  "region": {
+   "id": "rw6004",
+   "prefecture": "島根県",
+   "areaName": "松江・美保関",
+   "slug": "shimane-matsue-mihonoseki-w6"
+  },
+  "address": "島根県松江市美保関町雲津",
+  "note": "2027-01-01 島根県 松江・島根町 → 島根県 松江・美保関、住所: 島根県松江市島根町雲津 → 島根県松江市美保関町雲津（国土地理院の地図と大字の位置で確認）"
+ },
+ "shimanoura-gyokou-a12": {
+  "address": "宮崎県延岡市島浦町",
+  "note": "2027-01-01 住所: 宮崎県延岡市島野浦町 → 宮崎県延岡市島浦町（国土地理院の地図と大字の位置で確認）"
+ },
+ "shimokitayama-sports-park": {
+  "region": {
+   "id": "rs13234",
+   "prefecture": "奈良県",
+   "areaName": "池原ダム・上池原",
+   "slug": "nara-ikehara-kamiikehara-s13"
+  },
+  "note": "2027-01-01 奈良県 大台ヶ原・上北山 → 奈良県 池原ダム・上池原（国土地理院の地図と大字の位置で確認）"
+ },
+ "shimotsui-tanoura-port": {
+  "address": "岡山県倉敷市下津井田之浦",
+  "note": "2027-01-01 住所: 岡山県倉敷市下津井1丁目 → 岡山県倉敷市下津井田之浦（国土地理院の地図と大字の位置で確認）"
+ },
+ "shinchi-tsurushihama-breakwater-a12": {
+  "region": {
+   "id": "rn8032",
+   "prefecture": "福島県",
+   "areaName": "相馬・新地",
+   "slug": "fukushima-soma-shinchi-e8"
+  },
+  "address": "福島県相馬郡新地町谷地小屋",
+  "note": "2027-01-01 福島県 相馬北部 → 福島県 相馬・新地、住所: 福島県相馬郡新地町釣師 → 福島県相馬郡新地町谷地小屋（国土地理院の地図と大字の位置で確認）"
+ },
+ "shinchi-tsurushihama-surf-a13": {
+  "region": {
+   "id": "rn8032",
+   "prefecture": "福島県",
+   "areaName": "相馬・新地",
+   "slug": "fukushima-soma-shinchi-e8"
+  },
+  "address": "福島県相馬郡新地町谷地小屋",
+  "note": "2027-01-01 福島県 相馬中部 → 福島県 相馬・新地、住所: 福島県相馬郡新地町 → 福島県相馬郡新地町谷地小屋（国土地理院の地図と大字の位置で確認）"
+ },
+ "shinjiko-matsue-w7": {
+  "region": {
+   "id": "r2803",
+   "prefecture": "島根県",
+   "areaName": "松江",
+   "slug": "shimane-matsue-add"
+  },
+  "note": "2027-01-01 島根県 大田・温泉津 → 島根県 松江（国土地理院の地図と大字の位置で確認）"
+ },
+ "shiogama-ko": {
+  "region": {
+   "id": "rn8021",
+   "prefecture": "宮城県",
+   "areaName": "塩釜・松島",
+   "slug": "miyagi-shiogama-matsushima-e8"
+  },
+  "address": "宮城県塩竈市港町",
+  "note": "2027-01-01 宮城県 石巻・松島 → 宮城県 塩釜・松島、住所: 宮城県塩竈市野田18-1 → 宮城県塩竈市港町（国土地理院の地図と大字の位置で確認）"
+ },
+ "shirahama-hiki": {
+  "region": {
+   "id": "r503",
+   "prefecture": "和歌山県",
+   "areaName": "田辺・白浜",
+   "slug": "wakayama-tanabe-shirahama"
+  },
+  "note": "2027-01-01 和歌山県 南紀 → 和歌山県 田辺・白浜（国土地理院の地図と大字の位置で確認）"
+ },
+ "shiraishijima-okayama-w6": {
+  "region": {
+   "id": "r2808",
+   "prefecture": "岡山県",
+   "areaName": "倉敷・笠岡",
+   "slug": "okayama-kurashiki-kasaoka"
+  },
+  "note": "2027-01-01 岡山県 倉敷・玉島 → 岡山県 倉敷・笠岡（国土地理院の地図と大字の位置で確認）"
+ },
+ "shiribetsu-river-surf-a11": {
+  "address": "北海道磯谷郡蘭越町港町",
+  "note": "2027-01-01 住所: 北海道磯谷郡蘭越町 → 北海道磯谷郡蘭越町港町（国土地理院の地図と大字の位置で確認）"
+ },
+ "shogawa-tsuri": {
+  "region": {
+   "id": "rs13118",
+   "prefecture": "富山県",
+   "areaName": "砺波・南砺",
+   "slug": "toyama-tonami-nanto-s13"
+  },
+  "note": "2027-01-01 富山県 富山湾西部 → 富山県 砺波・南砺（国土地理院の地図と大字の位置で確認）"
+ },
+ "shonai-nakaumi-beach-a11": {
+  "address": "山形県酒田市浜中",
+  "note": "2027-01-01 住所: 山形県鶴岡市大山 → 山形県酒田市浜中（国土地理院の地図と大字の位置で確認）"
+ },
+ "soma-tsurishihama-e8": {
+  "address": "福島県相馬郡新地町谷地小屋",
+  "name": "新地町釣師浜海岸",
+  "note": "2027-01-01 住所: 福島県相馬市尾浜釣師 → 福島県相馬郡新地町谷地小屋、名前: 相馬釣師浜海岸 → 新地町釣師浜海岸（国土地理院の地図と大字の位置で確認）"
+ },
+ "suganuma-lake-a11": {
+  "region": {
+   "id": "r4310",
+   "prefecture": "群馬県",
+   "areaName": "利根川上流・沼田",
+   "slug": "gunma-tone-numata"
+  },
+  "address": "群馬県利根郡片品村東小川",
+  "note": "2027-01-01 栃木県 塩原・那須 → 群馬県 利根川上流・沼田、住所: 栃木県日光市菅沼 → 群馬県利根郡片品村東小川（国土地理院の地図と大字の位置で確認）"
+ },
+ "suou-oshima-kuka-port": {
+  "region": {
+   "id": "rs9022",
+   "prefecture": "山口県",
+   "areaName": "周防大島",
+   "slug": "yamaguchi-suooshima-a9"
+  },
+  "note": "2027-01-01 山口県 光・柳井 → 山口県 周防大島（国土地理院の地図と大字の位置で確認）"
+ },
+ "susobana-togakushi-nagano": {
+  "address": "長野県長野市戸隠祖山",
+  "note": "2027-01-01 住所: 長野県長野市戸隠 → 長野県長野市戸隠祖山（国土地理院の地図と大字の位置で確認）"
+ },
+ "suzu-mitsukejima-kaigan-a13": {
+  "region": {
+   "id": "rs12120",
+   "prefecture": "石川県",
+   "areaName": "珠洲・能登東部",
+   "slug": "ishikawa-suzu-noto-east-s12"
+  },
+  "note": "2027-01-01 石川県 能登・穴水 → 石川県 珠洲・能登東部（国土地理院の地図と大字の位置で確認）"
+ },
+ "tachiyazawagawa6": {
+  "region": {
+   "id": "rs12029",
+   "prefecture": "山形県",
+   "areaName": "庄内内陸",
+   "slug": "yamagata-shonai-inland-s12"
+  },
+  "note": "2027-01-01 山形県 酒田・遊佐 → 山形県 庄内内陸（国土地理院の地図と大字の位置で確認）"
+ },
+ "tadamigawa-tsuri6": {
+  "region": {
+   "id": "r4374",
+   "prefecture": "福島県",
+   "areaName": "只見川・只見",
+   "slug": "fukushima-tadamigawa-tadami"
+  },
+  "note": "2027-01-01 福島県 桧原湖・猪苗代 → 福島県 只見川・只見（国土地理院の地図と大字の位置で確認）"
+ },
+ "taiza-gyokou-kyoto": {
+  "region": {
+   "id": "rnk03",
+   "prefecture": "京都府",
+   "areaName": "京丹後",
+   "slug": "kyoto-tango"
+  },
+  "note": "2027-01-01 京都府 伊根・経ヶ岬 → 京都府 京丹後（国土地理院の地図と大字の位置で確認）"
+ },
+ "takamijima-gogan-kagawa": {
+  "region": {
+   "id": "rs77303",
+   "prefecture": "香川県",
+   "areaName": "丸亀・多度津",
+   "slug": "kagawa-marugame-bulk"
+  },
+  "note": "2027-01-01 香川県 丸亀・坂出 → 香川県 丸亀・多度津（国土地理院の地図と大字の位置で確認）"
+ },
+ "takasu-gyoko-fukui": {
+  "region": {
+   "id": "rc6010",
+   "prefecture": "福井県",
+   "areaName": "越前海岸",
+   "slug": "fukui-echizen-kaigan"
+  },
+  "note": "2027-01-01 福井県 三国 → 福井県 越前海岸（国土地理院の地図と大字の位置で確認）"
+ },
+ "takasu-teibou": {
+  "region": {
+   "id": "rc6010",
+   "prefecture": "福井県",
+   "areaName": "越前海岸",
+   "slug": "fukui-echizen-kaigan"
+  },
+  "note": "2027-01-01 福井県 越前 → 福井県 越前海岸（国土地理院の地図と大字の位置で確認）"
+ },
+ "takonohana-shimane-w6": {
+  "address": "島根県松江市島根町多古",
+  "note": "2027-01-01 住所: 島根県松江市島根町 → 島根県松江市島根町多古（国土地理院の地図と大字の位置で確認）"
+ },
+ "tamagawa-maruko-bashi": {
+  "address": "東京都大田区田園調布本町",
+  "note": "2027-01-01 住所: 東京都大田区多摩川 → 東京都大田区田園調布本町（国土地理院の地図と大字の位置で確認）"
+ },
+ "tambarako-dam-a12": {
+  "region": {
+   "id": "re5010",
+   "prefecture": "群馬県",
+   "areaName": "利根川上流・沼田",
+   "slug": "gunma-tone-numata"
+  },
+  "note": "2027-01-01 群馬県 前橋・広瀬川 → 群馬県 利根川上流・沼田（国土地理院の地図と大字の位置で確認）"
+ },
+ "tara-takezaki-gyokou": {
+  "address": "佐賀県藤津郡太良町大浦甲",
+  "note": "2027-01-01 住所: 佐賀県藤津郡太良町多良 → 佐賀県藤津郡太良町大浦甲（国土地理院の地図と大字の位置で確認）"
+ },
+ "tateiwa-gawa-minamiaizu": {
+  "region": {
+   "id": "rmp-fukushima-minamiaizu",
+   "prefecture": "福島県",
+   "areaName": "南会津（田島・下郷）",
+   "slug": "fukushima-minamiaizu-mp"
+  },
+  "note": "2027-01-01 福島県 只見川・只見 → 福島県 南会津（田島・下郷）（国土地理院の地図と大字の位置で確認）"
+ },
+ "tenno-greenland-beach-a10": {
+  "region": {
+   "id": "rs11018",
+   "prefecture": "秋田県",
+   "areaName": "潟上・天王",
+   "slug": "akita-katagami-tenno-s11"
+  },
+  "note": "2027-01-01 秋田県 秋田港・土崎 → 秋田県 潟上・天王（国土地理院の地図と大字の位置で確認）"
+ },
+ "tenryugawa-ina-komagane": {
+  "address": "長野県伊那市狐島",
+  "note": "2027-01-01 住所: 長野県駒ヶ根市東伊那 → 長野県伊那市狐島（国土地理院の地図と大字の位置で確認）"
+ },
+ "tochigi-ojikagawa-stream": {
+  "address": "栃木県日光市独鈷沢",
+  "note": "2027-01-01 住所: 栃木県日光市西川 → 栃木県日光市独鈷沢（国土地理院の地図と大字の位置で確認）"
+ },
+ "toimisaki-kushima-w6": {
+  "region": {
+   "id": "rs77115",
+   "prefecture": "宮崎県",
+   "areaName": "串間・都井",
+   "slug": "miyazaki-kushima-toi-bulk"
+  },
+  "note": "2027-01-01 宮崎県 宮崎市・青島 → 宮崎県 串間・都井（国土地理院の地図と大字の位置で確認）"
+ },
+ "tomakomai-east-ferry": {
+  "region": {
+   "id": "r1071",
+   "prefecture": "北海道",
+   "areaName": "苫小牧",
+   "slug": "hokkaido-tomakomai"
+  },
+  "note": "2027-01-01 北海道 苫小牧西 → 北海道 苫小牧（国土地理院の地図と大字の位置で確認）"
+ },
+ "tomakomai-nishi-port": {
+  "region": {
+   "id": "r2000",
+   "prefecture": "北海道",
+   "areaName": "苫小牧西",
+   "slug": "hokkaido-tomakomai-nishi"
+  },
+  "note": "2027-01-01 北海道 小樽・石狩 → 北海道 苫小牧西（国土地理院の地図と大字の位置で確認）"
+ },
+ "tomari-kou-tottori-w6": {
+  "region": {
+   "id": "r2802",
+   "prefecture": "鳥取県",
+   "areaName": "東伯・中部",
+   "slug": "tottori-touhaku"
+  },
+  "note": "2027-01-01 鳥取県 倉吉・琴浦 → 鳥取県 東伯・中部（国土地理院の地図と大字の位置で確認）"
+ },
+ "tone-ozeki-gyoda-ora-a12": {
+  "region": {
+   "id": "rmp-saitama-tobu-kita",
+   "prefecture": "埼玉県",
+   "areaName": "埼玉北東部（羽生・加須）",
+   "slug": "saitama-tobu-kita-mp"
+  },
+  "note": "2027-01-01 群馬県 藤岡・神流川下流 → 埼玉県 埼玉北東部（羽生・加須）（国土地理院の地図と大字の位置で確認）"
+ },
+ "toni-gyokou6": {
+  "region": {
+   "id": "rs12019",
+   "prefecture": "岩手県",
+   "areaName": "釜石・鵜住居",
+   "slug": "iwate-kamaishi-unosumai-s12"
+  },
+  "note": "2027-01-01 岩手県 大船渡・陸前高田 → 岩手県 釜石・鵜住居（国土地理院の地図と大字の位置で確認）"
+ },
+ "torikai-gyoko": {
+  "address": "兵庫県洲本市五色町鳥飼浦",
+  "note": "2027-01-01 住所: 兵庫県南あわじ市津井鳥飼浦 → 兵庫県洲本市五色町鳥飼浦（国土地理院の地図と大字の位置で確認）"
+ },
+ "totsukawa-dorokyo-k8": {
+  "region": {
+   "id": "rc5002",
+   "prefecture": "奈良県",
+   "areaName": "十津川・天川",
+   "slug": "nara-totsukawa-tenkawa"
+  },
+  "note": "2027-01-01 奈良県 吉野川流域 → 奈良県 十津川・天川（国土地理院の地図と大字の位置で確認）"
+ },
+ "towadako-west-konokuchi": {
+  "region": {
+   "id": "r629",
+   "prefecture": "青森県",
+   "areaName": "十和田湖",
+   "slug": "aomori-towadako"
+  },
+  "name": "十和田湖（子ノ口）",
+  "note": "2027-01-01 青森県 十和田湖西湖畔 → 青森県 十和田湖、名前: 十和田湖（西湖畔・子ノ口） → 十和田湖（子ノ口）（国土地理院の地図と大字の位置で確認）"
+ },
+ "toyamagawa-minamishinshu": {
+  "region": {
+   "id": "rs13126",
+   "prefecture": "長野県",
+   "areaName": "飯田・天竜",
+   "slug": "nagano-iida-tenryu-s13"
+  },
+  "note": "2027-01-01 長野県 木曽・伊那 → 長野県 飯田・天竜（国土地理院の地図と大字の位置で確認）"
+ },
+ "toyohashi-maeshiba-gyokou-a13": {
+  "region": {
+   "id": "r900",
+   "prefecture": "愛知県",
+   "areaName": "豊橋・田原",
+   "slug": "aichi-toyohashi-tahara"
+  },
+  "note": "2027-01-01 愛知県 西尾・幡豆 → 愛知県 豊橋・田原（国土地理院の地図と大字の位置で確認）"
+ },
+ "tsubogawa-minokamo-gifu": {
+  "region": {
+   "id": "r4350",
+   "prefecture": "岐阜県",
+   "areaName": "長良川中流・関",
+   "slug": "gifu-nagaragawa-seki"
+  },
+  "note": "2027-01-01 岐阜県 長良川流域 → 岐阜県 長良川中流・関（国土地理院の地図と大字の位置で確認）"
+ },
+ "tsukechigawa-gifu": {
+  "region": {
+   "id": "rs11129",
+   "prefecture": "岐阜県",
+   "areaName": "付知川・中津川",
+   "slug": "gifu-tsukechi-nakatsugawa-s11"
+  },
+  "note": "2027-01-01 岐阜県 飛騨・高山 → 岐阜県 付知川・中津川（国土地理院の地図と大字の位置で確認）"
+ },
+ "tsukuba-sakuragawa6": {
+  "region": {
+   "id": "rmp-ibaraki-tsukuba",
+   "prefecture": "茨城県",
+   "areaName": "筑波山麓（石岡・かすみがうら・つくば・土浦）",
+   "slug": "ibaraki-tsukuba-mp"
+  },
+  "note": "2027-01-01 茨城県 大洗・ひたちなか → 茨城県 筑波山麓（石岡・かすみがうら・つくば・土浦）（国土地理院の地図と大字の位置で確認）"
+ },
+ "tsuruga-irohama-fukui": {
+  "region": {
+   "id": "rc6011",
+   "prefecture": "福井県",
+   "areaName": "敦賀・美浜",
+   "slug": "fukui-tsuruga-mihama"
+  },
+  "note": "2027-01-01 福井県 越前海岸 → 福井県 敦賀・美浜（国土地理院の地図と大字の位置で確認）"
+ },
+ "tsuruoka-kamo-south-breakwater-a12": {
+  "region": {
+   "id": "r4201",
+   "prefecture": "山形県",
+   "areaName": "鶴岡・加茂",
+   "slug": "yamagata-tsuruoka-kamo"
+  },
+  "note": "2027-01-01 山形県 鶴岡南部 → 山形県 鶴岡・加茂（国土地理院の地図と大字の位置で確認）"
+ },
+ "tsuruoka-oyamagawa-river-a12": {
+  "region": {
+   "id": "rs11022",
+   "prefecture": "山形県",
+   "areaName": "酒田南部",
+   "slug": "yamagata-sakata-south-s11"
+  },
+  "address": "山形県酒田市浜中",
+  "name": "酒田市大山川河口（赤川合流点）",
+  "note": "2027-01-01 山形県 庄内内陸 → 山形県 酒田南部、住所: 山形県鶴岡市大山 → 山形県酒田市浜中、名前: 鶴岡市大山川河口 → 酒田市大山川河口（赤川合流点）（国土地理院の地図と大字の位置で確認）"
+ },
+ "tsuruoka-yura-coast": {
+  "region": {
+   "id": "rs13024",
+   "prefecture": "山形県",
+   "areaName": "鶴岡西部",
+   "slug": "yamagata-tsuruoka-west-s13"
+  },
+  "note": "2027-01-01 山形県 鼠ヶ関 → 山形県 鶴岡西部（国土地理院の地図と大字の位置で確認）"
+ },
+ "tsuwanogawa-shimane-w7": {
+  "region": {
+   "id": "r2806",
+   "prefecture": "島根県",
+   "areaName": "益田・津和野",
+   "slug": "shimane-masuda-tsuwano"
+  },
+  "note": "2027-01-01 島根県 江津・川本 → 島根県 益田・津和野（国土地理院の地図と大字の位置で確認）"
+ },
+ "udo-gyokou-nichinan-w6": {
+  "region": {
+   "id": "rs8021",
+   "prefecture": "宮崎県",
+   "areaName": "宮崎市・日南",
+   "slug": "miyazaki-city-nichinan-s8"
+  },
+  "note": "2027-01-01 宮崎県 宮崎市・青島 → 宮崎県 宮崎市・日南（国土地理院の地図と大字の位置で確認）"
+ },
+ "umedako-tsuri6": {
+  "region": {
+   "id": "r4311",
+   "prefecture": "群馬県",
+   "areaName": "渡良瀬川・桐生",
+   "slug": "gunma-watarase-kiryu"
+  },
+  "note": "2027-01-01 群馬県 榛名湖・赤城大沼 → 群馬県 渡良瀬川・桐生（国土地理院の地図と大字の位置で確認）"
+ },
+ "upurui-fusha-shimane-w7": {
+  "region": {
+   "id": "r3002",
+   "prefecture": "島根県",
+   "areaName": "出雲・大社",
+   "slug": "shimane-izumo-taisha-add3"
+  },
+  "note": "2027-01-01 島根県 大田・温泉津 → 島根県 出雲・大社（国土地理院の地図と大字の位置で確認）"
+ },
+ "utatsu-tomari-port-a10": {
+  "region": {
+   "id": "rs12031",
+   "prefecture": "宮城県",
+   "areaName": "南三陸",
+   "slug": "miyagi-minamisanriku-s12"
+  },
+  "note": "2027-01-01 宮城県 気仙沼・唐桑 → 宮城県 南三陸（国土地理院の地図と大字の位置で確認）"
+ },
+ "uto-marina": {
+  "address": "熊本県宇土市下網田町",
+  "note": "2027-01-01 住所: 熊本県宇土市住吉町 → 熊本県宇土市下網田町（国土地理院の地図と大字の位置で確認）"
+ },
+ "utsukushigahara-sanjo-keiryuu-a12": {
+  "region": {
+   "id": "rs13125",
+   "prefecture": "長野県",
+   "areaName": "松本・梓川",
+   "slug": "nagano-matsumoto-azusagawa-s13"
+  },
+  "note": "2027-01-01 長野県 大町・仁科三湖 → 長野県 松本・梓川（国土地理院の地図と大字の位置で確認）"
+ },
+ "wadanagahama": {
+  "address": "神奈川県三浦市初声町和田",
+  "note": "2027-01-01 住所: 神奈川県横須賀市長井2丁目12 → 神奈川県三浦市初声町和田（国土地理院の地図と大字の位置で確認）"
+ },
+ "wakinosawa-gyoko": {
+  "region": {
+   "id": "rs13011",
+   "prefecture": "青森県",
+   "areaName": "むつ・川内",
+   "slug": "aomori-mutsu-kawauchi-s13"
+  },
+  "note": "2027-01-01 青森県 下北半島 → 青森県 むつ・川内（国土地理院の地図と大字の位置で確認）"
+ },
+ "yabu-oyagawa-k8": {
+  "region": {
+   "id": "r724",
+   "prefecture": "兵庫県",
+   "areaName": "円山川",
+   "slug": "hyogo-maruyamagawa"
+  },
+  "note": "2027-01-01 兵庫県 豊岡・城崎 → 兵庫県 円山川（国土地理院の地図と大字の位置で確認）"
+ },
+ "yamanakako-asahigaoka-wand-a13": {
+  "region": {
+   "id": "r44",
+   "prefecture": "山梨県",
+   "areaName": "山中湖",
+   "slug": "yamanashi-yamanakako"
+  },
+  "note": "2027-01-01 山梨県 西湖・精進湖 → 山梨県 山中湖（国土地理院の地図と大字の位置で確認）"
+ },
+ "yamanakako6": {
+  "region": {
+   "id": "r44",
+   "prefecture": "山梨県",
+   "areaName": "山中湖",
+   "slug": "yamanashi-yamanakako"
+  },
+  "note": "2027-01-01 山梨県 富士五湖・本栖湖 → 山梨県 山中湖（国土地理院の地図と大字の位置で確認）"
+ },
+ "yanasegawa-kiyose6": {
+  "region": {
+   "id": "rmp-tokyo-tama-city",
+   "prefecture": "東京都",
+   "areaName": "多摩の市街地(府中・調布・東久留米)",
+   "slug": "tokyo-tama-city-mp"
+  },
+  "address": "東京都清瀬市中里",
+  "note": "2027-01-01 埼玉県 荒川・秩父 → 東京都 多摩の市街地(府中・調布・東久留米)、住所: 埼玉県所沢市北野 → 東京都清瀬市中里（国土地理院の地図と大字の位置で確認）"
+ },
+ "yasudagawa-river": {
+  "address": "高知県安芸郡安田町大字安田",
+  "note": "2027-01-01 住所: 高知県馬路村馬路 → 高知県安芸郡安田町大字安田（国土地理院の地図と大字の位置で確認）"
+ },
+ "yonago-yamagata-port-a10": {
+  "region": {
+   "id": "re6017",
+   "prefecture": "山形県",
+   "areaName": "鶴岡・温海",
+   "slug": "yamagata-tsuruoka-atsumi6"
+  },
+  "address": "山形県鶴岡市温海",
+  "note": "2027-01-01 山形県 遊佐・吹浦 → 山形県 鶴岡・温海、住所: 山形県飽海郡遊佐町吹浦字小野曽 → 山形県鶴岡市温海（国土地理院の地図と大字の位置で確認）"
+ },
+ "yoneshirogawa-upper-trout": {
+  "address": "秋田県鹿角市花輪",
+  "note": "2027-01-01 住所: 秋田県能代市能代町下浜 → 秋田県鹿角市花輪（国土地理院の地図と大字の位置で確認）"
+ },
+ "yosasagawa-e8": {
+  "address": "栃木県那須郡那須町湯本",
+  "note": "2027-01-01 住所: 栃木県那須郡那須町高久乙 → 栃木県那須郡那須町湯本（国土地理院の地図と大字の位置で確認）"
+ },
+ "yoshinogawa-ayu": {
+  "region": {
+   "id": "r795",
+   "prefecture": "徳島県",
+   "areaName": "吉野川",
+   "slug": "tokushima-yoshinogawa"
+  },
+  "address": "徳島県美馬市穴吹町穴吹",
+  "note": "2027-01-01 徳島県 鳴門 → 徳島県 吉野川、住所: 徳島県美馬市穴吹町口山仕出原175 → 徳島県美馬市穴吹町穴吹（国土地理院の地図と大字の位置で確認）"
+ },
+ "yukawa-senjogahara-a11": {
+  "region": {
+   "id": "re6024",
+   "prefecture": "栃木県",
+   "areaName": "日光・中禅寺湖",
+   "slug": "tochigi-nikko-chuzenji6"
+  },
+  "note": "2027-01-01 栃木県 塩原・那須 → 栃木県 日光・中禅寺湖（国土地理院の地図と大字の位置で確認）"
+ },
+ "yumigahama-kaigan-w7": {
+  "region": {
+   "id": "r2801",
+   "prefecture": "鳥取県",
+   "areaName": "米子・境港",
+   "slug": "tottori-yonago-sakai"
+  },
+  "note": "2027-01-01 鳥取県 大山・淀江 → 鳥取県 米子・境港（国土地理院の地図と大字の位置で確認）"
+ },
+ "yumigahama-sakaiminato": {
+  "address": "鳥取県境港市",
+  "note": "2027-01-01 住所: 鳥取県米子市富益町 → 鳥取県境港市（国土地理院の地図と大字の位置で確認）"
+ },
+ "yura-gyokou-hokuei-a11": {
+  "address": "鳥取県東伯郡北栄町由良宿",
+  "note": "2027-01-01 住所: 鳥取県東伯郡北栄町由良 → 鳥取県東伯郡北栄町由良宿（国土地理院の地図と大字の位置で確認）"
+ },
+ "yura-port-tottori": {
+  "region": {
+   "id": "rs11243",
+   "prefecture": "鳥取県",
+   "areaName": "北栄・由良",
+   "slug": "tottori-hokuei-yura-s11"
+  },
+  "note": "2027-01-01 鳥取県 東伯・中部 → 鳥取県 北栄・由良（国土地理院の地図と大字の位置で確認）"
+ },
+ "yuragawa-river": {
+  "address": "京都府綾部市",
+  "note": "2027-01-01 住所: 京都府福知山市池部 → 京都府綾部市（国土地理院の地図と大字の位置で確認）"
+ },
+ "yurihama-tomari-port": {
+  "address": "鳥取県東伯郡湯梨浜町泊",
+  "note": "2027-01-01 住所: 鳥取県湯梨浜町泊1596 県営住宅 → 鳥取県東伯郡湯梨浜町泊（国土地理院の地図と大字の位置で確認）"
+ },
+ "yurihonjo-matsugasaki-port-a11": {
+  "region": {
+   "id": "rs12024",
+   "prefecture": "秋田県",
+   "areaName": "由利本荘・岩城",
+   "slug": "akita-yurihonjo-iwaki-s12"
+  },
+  "note": "2027-01-01 秋田県 にかほ南部 → 秋田県 由利本荘・岩城（国土地理院の地図と大字の位置で確認）"
+ },
+ "yuza-nishihama-surf6": {
+  "address": "山形県飽海郡遊佐町吹浦",
+  "note": "2027-01-01 住所: 山形県飽海郡遊佐町西浜 → 山形県飽海郡遊佐町吹浦（国土地理院の地図と大字の位置で確認）"
  }
 }

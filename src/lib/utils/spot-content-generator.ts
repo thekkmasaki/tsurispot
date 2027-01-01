@@ -889,7 +889,7 @@ export function generateSpotSummary(spot: FishingSpot): {
   if (spot.difficulty === "beginner" && spot.isFree) {
     oneLineFeature = `無料で楽しめる${spot.difficulty === "beginner" ? "初心者にやさしい" : ""}${typeLabel}の釣り場`;
   } else if (spot.spotType === "rocky") {
-    oneLineFeature = `${typeFeatures.atmosphere.split("、")[0]}。腕試しに最適な釣り場`;
+    oneLineFeature = `${typeFeatures.atmosphere.split("、")[0].replace(/は$/, "")}。腕試しに最適な釣り場`;
   } else {
     oneLineFeature = `${spot.region.areaName}エリアの${typeLabel}。${typeFeatures.merit.split("。")[0]}`;
   }
