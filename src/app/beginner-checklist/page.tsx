@@ -1,5 +1,6 @@
 "use client";
 
+import { PrBadge } from "@/components/affiliate/pr-badge";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
@@ -245,6 +246,13 @@ const categories: ChecklistCategory[] = [
       { id: "bugspray", label: "虫除けスプレー", note: "夏場は特に必須" },
       {
         id: "charger", label: "モバイルバッテリー", note: "スマホの充電切れ防止に",
+        affiliate: {
+          badge: "ケーブル一体型",
+          badgeColor: "bg-sky-100 text-sky-700",
+          name: "Anker Nano Power Bank (10000mAh, 45W, 巻取り式USB-C) A1638",
+          desc: "USB-Cケーブルが本体に巻き取れるので、ケーブルを別に持たなくていい。重さは約230g。",
+          url: "https://www.amazon.co.jp/dp/B0FKTHY9RR?tag=tsurispot-22",
+        },
       },
     ],
   },
@@ -435,7 +443,8 @@ function ChecklistPageContent() {
                             <div className="min-w-0 flex-1">
                               <Badge className={`${item.affiliate.badgeColor} mb-1 text-[10px] hover:${item.affiliate.badgeColor.split(" ")[0]}`}>
                                 {item.affiliate.badge}
-                              </Badge>
+                              </Badge>{" "}
+                              <PrBadge />
                               <p className="text-xs font-bold">{item.affiliate.name}</p>
                               <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
                                 {item.affiliate.desc}

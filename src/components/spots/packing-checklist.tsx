@@ -1,3 +1,4 @@
+import { PrBadge } from "@/components/affiliate/pr-badge";
 import { CheckSquare, AlertTriangle, Info, ExternalLink } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -175,6 +176,7 @@ function buildChecklist(props: PackingChecklistProps) {
       name: "携帯電話",
       note: "緊急時用・電波確認",
       level: "warning",
+      affiliate: { label: "予備の電源", url: "https://www.amazon.co.jp/dp/B0FKTHY9RR?tag=tsurispot-22" },
     });
   }
 
@@ -212,6 +214,7 @@ function buildChecklist(props: PackingChecklistProps) {
       name: "モバイルバッテリー",
       note: "スマホ充電切れ防止",
       level: "normal",
+      affiliate: { label: "Anker Nano 巻取り式（A1638）", url: "https://www.amazon.co.jp/dp/B0FKTHY9RR?tag=tsurispot-22" },
     },
     {
       name: "フィッシングバッグ",
@@ -279,6 +282,7 @@ export function PackingChecklist(props: PackingChecklistProps) {
         <h3 className="flex items-center gap-2 text-base font-bold">
           <CheckSquare className="size-5" />
           持ち物チェックリスト
+          <PrBadge />
         </h3>
 
         {/* 必須アイテム */}

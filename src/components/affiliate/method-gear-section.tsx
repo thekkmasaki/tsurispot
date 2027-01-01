@@ -1,3 +1,4 @@
+import { PrBadge } from "@/components/affiliate/pr-badge";
 import { ShoppingBag } from "lucide-react";
 import { RecommendProductCard } from "@/components/affiliate/recommend-product-card";
 import { getMethodGear } from "@/lib/data/method-gear";
@@ -29,9 +30,7 @@ export function MethodGearSection({ method, fishName, className, headingClassNam
           {fishName ? `${fishName}の` : ""}
           {methodLabel}に使う道具
         </h2>
-        <span className="shrink-0 rounded border border-foreground/30 px-1.5 py-0.5 text-[11px] font-bold leading-none text-foreground/80">
-          PR
-        </span>
+        <PrBadge />
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {products.map((product) => (

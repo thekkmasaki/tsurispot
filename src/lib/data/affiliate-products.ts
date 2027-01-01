@@ -237,6 +237,16 @@ export const affiliateProducts: AffiliateProduct[] = [
     priceRange: "¥3,000〜6,000",
     isRecommended: true,
   },
+  // 型番 A1638 は、メーカーの回収の案内（2023年2月〜2025年10月の対象型番）に入っていないことを 2027-01-01 に確認
+  {
+    id: "af-anker-nano",
+    name: "Anker Nano Power Bank (10000mAh, 45W, 巻取り式USB-C) A1638",
+    url: "https://www.amazon.co.jp/dp/B0FKTHY9RR?tag=tsurispot-22",
+    description: "USB-Cケーブルが本体に巻き取れる、約230gのモバイルバッテリー。潮見表や地図に使うスマホの電池切れに備えられます。",
+    methodKeywords: [],
+    seasons: ["all"],
+    category: "accessory",
+  },
   {
     id: "af-amihime",
     name: "マルキュー アミ姫 ナチュラル（コマセ）",
@@ -464,7 +474,7 @@ export const affiliateProducts: AffiliateProduct[] = [
  * - 編集部おすすめにボーナス（+20点）
  * - 釣り方マッチ（+10点/マッチ、上限30点）→ 安い消耗品の過剰優先を防止
  * - 都道府県限定書籍（+15点）
- * - 夜釣りスポットでの夜釣り向け商品（+15点。いまは該当なし）
+ * - 夜釣りスポットでのバッテリー（+15点）
  */
 export function getRelevantAffiliateProducts(
   methods: string[],
@@ -476,8 +486,7 @@ export function getRelevantAffiliateProducts(
 ): AffiliateProduct[] {
   const currentSeason = getSeasonFromMonth(currentMonth);
 
-  // 夜釣り向けの商品。以前のモバイルバッテリーは回収対象を含む型番のため外した（withdrawn-products.ts）
-  const nightFishingProductIds: string[] = [];
+  const nightFishingProductIds = ["af-anker-nano"];
 
   const scored = affiliateProducts
     .filter((product) => {

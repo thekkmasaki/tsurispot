@@ -1,5 +1,6 @@
 "use client";
 
+import { PrBadge } from "@/components/affiliate/pr-badge";
 import { useEffect, useState } from "react";
 import { ShoppingBag } from "lucide-react";
 import { RecommendProductCard } from "@/components/affiliate/recommend-product-card";
@@ -57,6 +58,7 @@ export function SpotAffiliateRecommend({ methods, isNightFishing = false, prefec
         <h3 className="flex items-center gap-2 text-base font-bold">
           <ShoppingBag className="size-5 text-primary" />
           この釣り場の釣り方に合った装備ガイド
+          <PrBadge />
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">
           {seasonMessage}
