@@ -1,13 +1,14 @@
 /**
  * 通知（Web Push）の登録で、画面側が共通で使う処理。
  *
- * 1つのブラウザの宛先は1つで、週1の釣果・朝の釣行指数・ログインした人へのお知らせが同じ宛先を使う。
+ * 1つのブラウザの宛先は1つで、週1の釣果・朝の釣行指数・お気に入りの動き・ログインした人へのお知らせが同じ宛先を使う。
  * そのため「このブラウザに宛先があるか」では、どの通知に登録したかは分からない。種類ごとの印を
  * localStorage に持ち、やめるときもサーバーの登録だけを消す（ブラウザの宛先を消すと、ほかの通知も止まる）。
  */
 export const PUSH_FLAGS = {
   weekly: "tsurispot-weekly-push",
   morning: "tsurispot-index-push",
+  news: "tsurispot-news-push",
 } as const;
 
 export type PushList = keyof typeof PUSH_FLAGS;
