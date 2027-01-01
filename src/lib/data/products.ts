@@ -563,6 +563,22 @@ export const products: Product[] = [
     priority: 37,
   },
   {
+    id: "p38",
+    name: "Anker Nano Power Bank (10000mAh, 45W, 巻取り式USB-C) A1638",
+    description:
+      "USB-Cケーブルが本体に巻き取れる、約230gのモバイルバッテリー。夜釣りのスマホの電池切れに備えられます。",
+    priceRange: "価格は商品ページで確認",
+    imageDescription: "Anker Nano Power Bank 巻取り式",
+    amazonAsin: "",
+    amazonDirectUrl: "https://www.amazon.co.jp/dp/B0FKTHY9RR?tag=tsurispot-22",
+    rakutenSearchQuery: "Anker Nano Power Bank 45W 巻取り式 A1638",
+    category: "accessory",
+    difficulty: "beginner",
+    relatedMethods: ["night-fishing"],
+    relatedFish: [],
+    priority: 38,
+  },
+  {
     id: "p39",
     name: "防寒 釣り用グローブ",
     description:

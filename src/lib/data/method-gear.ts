@@ -22,7 +22,8 @@ export const METHOD_GEAR_IDS: Record<string, string[]> = {
   jigging: ["af-shimano-polarized-wellington", "af-lifejacket", "af-fluorocarbon-line", "af-snap"],
   oyogase: ["af-rod-stand", "af-rod-holder", "af-tackle-box", "af-lifejacket"],
   "entou-kago": ["af-amihime", "af-harris", "af-tackle-box", "af-lifejacket"],
-  ajing: ["af-fluorocarbon-line", "af-fishing-vest", "af-fishing-bag-large", "af-lifejacket"],
+  // アジングは夜の釣りが中心なので、スマホの電源を入れる
+  ajing: ["af-fluorocarbon-line", "af-anker-nano", "af-fishing-bag-large", "af-lifejacket"],
 };
 
 const productById = new Map(affiliateProducts.map((p) => [p.id, p]));

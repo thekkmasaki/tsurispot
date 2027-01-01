@@ -164,6 +164,12 @@ export const blogArticles13: BlogPost[] = [
 <span style="font-size:0.82em;color:#475569">動かず待つ時間が長い冬の釣りでは、体を温め続けられる装備があると集中力が持続します。使用にはモバイルバッテリーが別途必要な製品もあります。</span>
 </div>
 
+<div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
+<span style="font-size:0.75em;font-weight:600;color:#0369a1">電源（PR）</span>
+<a href="https://www.amazon.co.jp/dp/B0FKTHY9RR?tag=tsurispot-22" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">Anker Nano 巻取り式（A1638） →</a>
+<span style="font-size:0.82em;color:#475569">スマホの予備の電源として。USB-Cケーブルが本体に巻き取れます。低温で電池の減りが早まるので、冬は予備があると安心です。</span>
+</div>
+
 <p>また、凍結した足場やテトラは滑りやすくなります。スパイクやフェルトソールの靴、ライフジャケットの着用は必須と考えてください。単独釣行は避け、天気と波予報の確認も忘れずに。</p>
 
 <h2>1月の釣りでよくある質問</h2>

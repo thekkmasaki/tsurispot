@@ -9,6 +9,9 @@
  *   対象かどうかは製造番号でしか分からないため、型番ごと紹介をやめた。
  *   - メーカー: https://corp.ankerjapan.com/news/555
  *   - 消費者庁: https://www.recall.caa.go.jp/result/detail.php?rcl=00000034018
+ *
+ * 代わりの Anker Nano Power Bank 型番 A1638 は、上の案内にも、2025年10月の回収
+ * （https://corp.ankerjapan.com/news/579）の対象型番にも入っていない（2027-01-01 に確認）。
  */
 export const WITHDRAWN_LINKS = ["amzn.to/4s3kDvE", "amzn.to/4s2zhmT", "B0CQX67KTW"] as const;
 

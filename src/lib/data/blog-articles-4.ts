@@ -502,6 +502,12 @@ export const blogArticles4: BlogPost[] = [
 <li><strong>滑り止め靴</strong>：暗い足元での転倒防止に。磯靴やフェルト底の靴が安全</li>
 </ul>
 
+<div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
+<span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム（PR）</span>
+<a href="https://www.amazon.co.jp/dp/B0FKTHY9RR?tag=tsurispot-22" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">Anker Nano 巻取り式（A1638） →</a>
+<span style="font-size:0.82em;color:#475569">夜釣りのスマホの電池切れ対策に。USB-Cケーブルが本体に巻き取れます。</span>
+</div>
+
 <div class="my-6 rounded-xl border bg-muted/30 p-4">
   <p class="mb-2 text-sm font-medium text-muted-foreground">🎬 参考動画</p>
   <a href="https://www.youtube.com/results?search_query=夜釣り+初心者+装備" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline text-sm">

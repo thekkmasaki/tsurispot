@@ -438,7 +438,7 @@ export default function TachiuoGuidePage() {
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 6);
 
-  const tachiuoProducts = ["p36", "p28", "p29", "p34"]
+  const tachiuoProducts = ["p36", "p28", "p29", "p34", "p38"]
     .map((id) => products.find((p) => p.id === id))
     .filter((p): p is NonNullable<typeof p> => p !== undefined);
 
