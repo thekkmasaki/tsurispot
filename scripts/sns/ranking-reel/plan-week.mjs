@@ -70,8 +70,8 @@ if (mode === "plan") {
       plan.push({
         date, slot, pref: topic.pref.slug, prefName: topic.pref.name, fish: topic.fish.slug, fishName: topic.fish.name,
         month: topic.month.num, url: topic.url, alternatives: topic.alternatives,
-        spots: topic.spots.map((s) => `${s.slug}|${s.name}|${s.city}|${s.type}`),
-        pool: topic.pool.map((s) => `${s.slug}|${s.name}|${s.city}|${s.type}`),
+        spots: topic.spots.map((s) => `${s.slug}|${s.name}|${s.city}|${s.type}${s.ban ? `|一部禁止: ${s.ban.label}` : ""}`),
+        pool: topic.pool.map((s) => `${s.slug}|${s.name}|${s.city}|${s.type}${s.ban ? `|一部禁止: ${s.ban}` : ""}`),
       });
       ledger.unshift({ date, slot, pref: topic.pref.slug, fish: topic.fish.slug, ok: true, simulated: true });
     }
@@ -105,20 +105,22 @@ if (mode === "plan") {
     if (spots.length + spare.length > 10 || !spare.every((s) => slugRe.test(s))) { console.error("spare は spots と合わせて10件まで:", JSON.stringify(d)); process.exit(1); }
     const lead = String(d.lead ?? "").trim();
     if ([...lead].length > 34) { console.error("lead は34文字まで:", lead); process.exit(1); }
+    let banLabels = {};
     if (spots.length) {
       // 投稿の時に初めて「3件に届かない」と分かることがないよう、同じ選定を先に動かして確かめる
       const { topic } = selectApproved({ date: d.date, pref: d.pref, fish: d.fish, spots });
       if (!topic) { console.error("このお題は作れません:", JSON.stringify(d)); process.exit(1); }
       if (topic.spots.length !== spots.length) { console.error(`載らない釣り場があります（${topic.spots.length}/${spots.length}件）:`, JSON.stringify(d)); process.exit(1); }
+      banLabels = Object.fromEntries(topic.spots.filter((s) => s.ban).map((s) => [s.slug, s.ban.label]));
       if (spare.length) {
         // 予備も、いざというときに載せられる所だけを保存する
         const all = selectApproved({ date: d.date, pref: d.pref, fish: d.fish, spots: [...spots, ...spare] }).topic;
         const ng = spare.filter((x) => !all?.spots.some((s) => s.slug === x));
         if (ng.length) { console.error(`載らない予備の釣り場があります: ${ng.join(", ")}`, JSON.stringify(d)); process.exit(1); }
       }
-      console.log(`${d.date} ${d.slot} ${topic.pref.name}×${topic.fish.name}: ${topic.spots.map((s) => s.name).join("、")}`);
+      console.log(`${d.date} ${d.slot} ${topic.pref.name}×${topic.fish.name}: ${topic.spots.map((s) => `${s.name}${s.ban ? `（${s.ban.label}）` : ""}`).join("、")}`);
     }
-    const row = { date: d.date, slot: d.slot, pref: d.pref, fish: d.fish, excludeSpots, ...(spots.length ? { spots } : {}), ...(spare.length ? { spare } : {}), ...(lead ? { lead } : {}), skip: d.skip === true,
+    const row = { date: d.date, slot: d.slot, pref: d.pref, fish: d.fish, excludeSpots, ...(spots.length ? { spots } : {}), ...(spare.length ? { spare } : {}), ...(Object.keys(banLabels).length ? { banLabels } : {}), ...(lead ? { lead } : {}), skip: d.skip === true,
       note: String(d.note ?? "").slice(0, 300), approvedAt: new Date().toISOString() };
     rows.push(row);
   }
@@ -145,6 +147,7 @@ if (mode === "plan") {
     const label = `${e.date}-${e.slot} ${r.topic ? `${r.topic.pref.name}×${r.topic.fish.name}` : `${e.pref}×${e.fish}`}`;
     if (!r.topic) bad.push(`${label}（${r.reason}）`);
     else if (r.dropped.length) fewer.push(`${label}（${r.dropped.join(", ")} が載せられなくなり、${r.topic.spots.length}か所で出る）`);
+    else if (r.banChanged.length) fewer.push(`${label}（一部禁止の説明が変わる: ${r.banChanged.join("、")}）`);
   }
   console.log(`承認済みでこれから出る回: ${next.length}`);
   console.log(`作れない回: ${bad.join("、") || "なし"}`);

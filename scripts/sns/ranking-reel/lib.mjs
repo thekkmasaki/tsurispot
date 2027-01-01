@@ -57,7 +57,7 @@ const SELECT_TOPIC = path.join(path.dirname(fileURLToPath(import.meta.url)), "se
 /**
  * 承認のとおりにお題を作る（投稿はしない）。投稿（run.mjs）・承認の保存・作れるかの確認（plan-week.mjs）が同じものを使う。
  * 承認のあとに釣り禁止や休業が登録されると、確かめた釣り場が落ちることがある。予備（spare）があればその分だけ入れ替わる。
- * 返り値: topic（作れないときは null）/ reason（作れない理由）/ dropped（落ちた釣り場の slug）/ crashed（条件ではなくエラーで止まった）
+ * 返り値: topic（作れないときは null）/ banChanged（一部禁止の説明が変わった釣り場）/ reason（作れない理由）/ dropped（落ちた釣り場の slug）/ crashed（条件ではなくエラーで止まった）
  */
 export function selectApproved(approval, extraArgs = [], runner = ["npx", "--yes", "tsx@4.23.15"]) {
   const args = ["--date", approval.date, ...extraArgs, "--pref", approval.pref, "--fish", approval.fish];
@@ -68,16 +68,21 @@ export function selectApproved(approval, extraArgs = [], runner = ["npx", "--yes
   if (r.stderr) process.stderr.write(r.stderr);
   // 終了コード2 = 条件に合わず作れない。それ以外の失敗は仕組みの故障として分ける
   if (r.status !== 0) {
-    return { topic: null, dropped: [], crashed: r.status !== 2, reason: (r.stderr || String(r.error ?? "")).trim().split("\n").pop() || "原因不明" };
+    return { topic: null, dropped: [], banChanged: [], crashed: r.status !== 2, reason: (r.stderr || String(r.error ?? "")).trim().split("\n").pop() || "原因不明" };
   }
   const topic = JSON.parse(r.stdout);
   // excludeSpots だけの承認は select-topic 側に下限が無いので、ここで同じ下限（3件）を掛ける
-  if (topic.spots.length < 3) return { topic: null, dropped: [], crashed: false, reason: `載せられる釣り場が${topic.spots.length}件しかない` };
+  if (topic.spots.length < 3) return { topic: null, dropped: [], banChanged: [], crashed: false, reason: `載せられる釣り場が${topic.spots.length}件しかない` };
   const used = new Set(topic.spots.map((s) => s.slug));
   const dropped = (approval.spots ?? []).filter((x) => !used.has(x));
+  // 承認のあとに「一部だけ禁止」の説明が付いた・変わった釣り場（保存した banLabels と比べる。載せるのは今の説明）
+  const before = approval.banLabels ?? {};
+  const banChanged = approval.spots?.length
+    ? topic.spots.filter((s) => (s.ban?.label ?? "") !== (before[s.slug] ?? "")).map((s) => `${s.slug}: ${s.ban?.label ?? "説明なし"}`)
+    : [];
   // ひとこと（営業日など）の「○か所」は、実際に載る数に合わせる
   if (approval.lead) topic.lead = approval.lead.replace(/\d+か所/, `${topic.spots.length}か所`);
-  return { topic, dropped, crashed: false, reason: null };
+  return { topic, dropped, banChanged, crashed: false, reason: null };
 }
 
 /** まだ投稿の時刻が来ていない承認だけを残す（朝は7:30、夜は19:55に出る。hour は日本時間の時） */
