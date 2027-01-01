@@ -34,20 +34,9 @@ async function run(name, path, marks = [], grep = []) {
   log.push(name + " エラー=" + (errs.join(" | ") || "なし")); await p.close();
 }
 const J = [
-["01-daimon","/spots/daimon-dam6",["基本データ","釣り禁止ですか"]],
-["02-umino","/spots/umi-no-koen",["基本データ","ルール"]],
-["03-wakasu","/spots/wakasu-seaside-park",["基本データ","足元のエサ釣り"]],
-["04-ashinoko","/spots/ashinoko-lake",["基本データ"]],
-["05-kurohae","/spots/kurohae-port",["基本データ","未確認情報"]],
-["06-fujimiko","/spots/tsuruta-fujimiko-lake-a12",["基本データ","遊漁券"]],
-["07-suwako","/spots/suwako-nagano-add5",["基本データ"]],
-["08-odaiba","/spots/odaiba-seaside-park",["基本データ","出典"]],
-["09-method","/spots/wakasa-oshima-tsuri-koen",["基本データ","観光協会"]],
-["10-asokai","/spots/amanohashidate-asokai",["基本データ"]],
-["11-kanagawa","/fishing-rules/kanagawa",["出典","出典未記載"]],
-["12-tokyo","/fishing-rules/tokyo",["お台場"]],
-["13-akatsuki","/spots/akatsuki-futo-park",["基本データ"]],
-["14-control","/spots/kisarazu-kou",[]],
+["01-azure","/spots/azure-maiko",["最新の発表","基本データ","場所ごとの可否","タコ（釣る場所","釣り禁止ですか"]],
+["02-okura","/spots/akashi-okura-coast",["釣り禁止区域があります"]],
+["03-hyogo","/fishing-rules/hyogo",["アジュール舞子"]],
 ];
 for (let i = 0; i < J.length; i += 2) await Promise.all(J.slice(i, i + 2).map((j) => run(...j, ["出典未記載", "現地掲示で要確認"])));
 await browser.close(); fs.writeFileSync("tmp-shots/out/log.txt", log.join("\n"));
