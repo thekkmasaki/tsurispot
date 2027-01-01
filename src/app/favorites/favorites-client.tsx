@@ -73,6 +73,10 @@ export function FavoritesClient({ spotMap }: { spotMap: Record<string, ListSpot>
               </Link>
             </Button>
           </div>
+          {/* 登録中の人だけに出る（やめるボタン） */}
+          <div className="mt-6 w-full max-w-md text-left">
+            <IndexPushButton card favorites={favoritesSlugs} />
+          </div>
         </div>
       )}
     </div>

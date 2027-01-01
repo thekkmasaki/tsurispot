@@ -40,7 +40,7 @@ vi.mock("@/lib/rate-limit", () => ({
 vi.mock("@/lib/push", () => ({ sendPush: store.send, getVapidPublicKey: () => process.env.TEST_VAPID ?? "" }));
 
 import { DELETE, POST as subscribe } from "../push/subscribe/route";
-import { POST as subscribeIndex } from "../push/subscribe-index/route";
+import { DELETE as unsubscribeIndex, POST as subscribeIndex } from "../push/subscribe-index/route";
 import { POST as sendWeekly } from "../push/send/route";
 import { GET as publicKey } from "../push/public-key/route";
 
@@ -123,6 +123,13 @@ describe("朝の釣行指数の通知", () => {
     expect((await subscribeIndex(body(["akashi-port", "kobe-port"]))).status).toBe(200);
     expect(store.send).toHaveBeenCalledTimes(1);
     expect(JSON.parse(store.hash.get(sub("a").endpoint)!).favorites).toHaveLength(2);
+  });
+
+  it("位置は約1km単位に丸めて保存し、やめたら保存した情報ごと消す", async () => {
+    await subscribeIndex(req({ subscription: sub("a"), favorites: ["akashi-port"], location: { lat: 34.64321, lng: 134.98765 } }));
+    expect(JSON.parse(store.hash.get(sub("a").endpoint)!).location).toEqual({ lat: 34.64, lng: 134.99 });
+    expect((await unsubscribeIndex(req({ endpoint: sub("a").endpoint }))).status).toBe(200);
+    expect(store.hash.size).toBe(0);
   });
 
   it("確認の通知を送れなければ、登録を残さない", async () => {

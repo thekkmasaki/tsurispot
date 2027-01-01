@@ -96,7 +96,9 @@ export function IndexPushButton({ favorites, card = false }: IndexPushButtonProp
       .catch(() => {});
   }, [subscribed, favorites, postSubscription]);
 
-  if (support === null || support === "unsupported" || favorites.length === 0) return null;
+  if (support === null || support === "unsupported") return null;
+  // お気に入りをすべて外したあとも、登録中の人には「やめる」ボタンを残す
+  if (favorites.length === 0 && !subscribed) return null;
 
   const handleSubscribe = async () => {
     setLoading(true);
