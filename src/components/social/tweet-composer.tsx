@@ -48,6 +48,8 @@ export function TweetComposer({ initialFishName }: { initialFishName?: string } 
 
   // 場所添付
   const [spot, setSpot] = useState<PickedSpot | null>(null);
+  // 釣り場ページにも載せるか。タイムラインだけのつもりの人がいるので、選んだときだけ載せる
+  const [showOnSpot, setShowOnSpot] = useState(false);
   const [spotPanelOpen, setSpotPanelOpen] = useState(false);
   const [showMap, setShowMap] = useState(false);
   const [query, setQuery] = useState("");
@@ -132,11 +134,12 @@ export function TweetComposer({ initialFishName }: { initialFishName?: string } 
           spotName: spot?.name || undefined,
           fishName: fishName.trim() || undefined,
           sizeCm: Number.isFinite(size) ? size : undefined,
+          showOnSpot: (spot && showOnSpot) || undefined,
         }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
-        toast.success("投稿しました！");
+        toast.success(data.message || "投稿しました！");
         router.push("/timeline");
       } else {
         setErrorMessage(data.error || "投稿に失敗しました");
@@ -201,10 +204,26 @@ export function TweetComposer({ initialFishName }: { initialFishName?: string } 
           <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-800">
             <MapPin className="size-3" aria-hidden="true" />
             {spot.name}
-            <button type="button" aria-label="場所を外す" onClick={() => setSpot(null)}>
+            <button type="button" aria-label="場所を外す" onClick={() => { setSpot(null); setShowOnSpot(false); }}>
               <X className="size-3" aria-hidden="true" />
             </button>
           </span>
+        )}
+        {spot && (
+          <label className="mt-2 flex min-h-[44px] cursor-pointer items-start gap-2 rounded-xl border p-3 text-sm">
+            <input
+              type="checkbox"
+              checked={showOnSpot}
+              onChange={(e) => setShowOnSpot(e.target.checked)}
+              className="mt-0.5 size-4 shrink-0 accent-sky-700"
+            />
+            <span>
+              {spot.name}のページにも載せる
+              <span className="block text-xs text-muted-foreground">
+                本文・写真・魚・日付・名前が、釣り場のページを見た人にも出ます。あとから投稿を消せば、そこからも消えます。
+              </span>
+            </span>
+          </label>
         )}
         {photoPreview && (
           <div className="relative mt-2 inline-block">

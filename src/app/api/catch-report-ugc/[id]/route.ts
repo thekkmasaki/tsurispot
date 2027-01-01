@@ -10,6 +10,7 @@ import { decrementReportCount } from "@/lib/user-store";
 import { savePostMeta, deletePostMeta, getPostMeta } from "@/lib/social-store";
 import { rejectInactiveUser } from "@/lib/user-status";
 import { deleteFromS3, ownS3KeyFromUrl } from "@/lib/s3";
+import { removeSpotTweet } from "@/lib/spot-tweets-store";
 import { SPOT_SLUG_RE } from "@/lib/ugc-validation";
 import {
   DELETE_KEY_HEADER,
@@ -188,7 +189,7 @@ async function invalidateSpotPage(spotSlug: string, label: string): Promise<void
 async function findOwnPost(
   tsuriId: string,
   id: string,
-): Promise<{ tsuriId?: string; spotSlug?: string } | null> {
+): Promise<{ tsuriId?: string; spotSlug?: string; showOnSpot?: boolean } | null> {
   const meta = await getPostMeta(id);
   if (meta) return meta;
   try {
@@ -301,6 +302,28 @@ export async function DELETE(
   // 指定された時は従来どおり形式を検証する（不正なら 400）
   if (spotSlugParam && !SPOT_SLUG_RE.test(spotSlugParam)) {
     return NextResponse.json({ error: "spotSlug が不正です" }, { status: 400 });
+  }
+
+  // つぶやき: 場所を付けてもスポット別の釣果一覧には無いので、正本で持ち主を確かめて消す
+  if (id.startsWith("tw-")) {
+    const found = await findOwnPost(tsuriId, id);
+    if (!found) {
+      return NextResponse.json({ error: "投稿が見つかりません" }, { status: 404 });
+    }
+    if (found.tsuriId !== tsuriId) {
+      return NextResponse.json({ error: "この投稿を削除する権限がありません" }, { status: 403 });
+    }
+    await deletePostMeta(id);
+    await syncRedisItem(tsuriId, id, null);
+    if (found.showOnSpot && found.spotSlug && SPOT_SLUG_RE.test(found.spotSlug)) {
+      try {
+        await removeSpotTweet(found.spotSlug, id);
+      } catch (err) {
+        // 正本は消えているので、次にページが作り直されたときに表示も消える
+        console.error("[つぶやき削除] 釣り場ページの更新エラー:", err);
+      }
+    }
+    return NextResponse.json({ ok: true });
   }
 
   // spotSlug 省略・空: 投稿正本（無ければ本人の投稿一覧）から投稿を引いて、場所の有無を判断する。
