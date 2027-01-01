@@ -26,6 +26,7 @@ import { applyPondVerifications } from "./managed-pond-verification";
 import { spotWeeklyEvidenceFixes, type WeeklyEvidenceFix } from "./spot-weekly-evidence-fixes";
 import { spotCatchVerificationFixes } from "./spot-catch-verification";
 import { applyGuideVerification } from "./spot-guide-verification";
+import { applyPrefTop20Fixes } from "./spot-pref-top20-fixes";
 import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
 import { spotRuleSourceFixes } from "./spot-rule-source-fixes";
@@ -523,7 +524,7 @@ function enrichWithRuleFixes(spots: FishingSpot[]): FishingSpot[] {
 export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
   enrichWithRuleFixes(
     // 週報の記録・実際の釣果で足した釣り方にも、投げ釣り禁止の直しが当たるように外側で当てる
-    applyRuleSourceFixes(applyCastingBanFixes(
+    applyRuleSourceFixes(applyCastingBanFixes(applyPrefTop20Fixes(
       applyGuideVerification(applyWeeklyEvidenceFixes(
         applyWeeklyEvidenceFixes(
           applyPondVerifications(applyPlaceTextFixes(applyAddressFixes(applyFacilityOverrides(
@@ -532,7 +533,7 @@ export const spotsBeforeFullBanFilter: FishingSpot[] = applyLocalTips(
         ),
         spotCatchVerificationFixes,
       ))
-    ))
+    )))
   )
 );
 

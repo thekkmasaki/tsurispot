@@ -14,6 +14,14 @@ export interface FishingMethodDef {
    * スポットの釣果（catchableFish）の判定にだけ使う。魚種側の釣り方（fishingMethods）には使わない。
    */
   extraCatches?: { fishSlugs: string[]; methods: string[] };
+  /**
+   * 「ショアジギング・弓角」「ブラクリ・穴釣り」のように、2つ以上の釣り方を並べて書いた記録も数えるための語。
+   * 記録を「・」「／」「（ ）」などで区切り、どれかの語と完全に一致すればこの釣り方とみなす。
+   * 「氷上の穴釣り」（ワカサギ）は区切っても「穴釣り」にならないので混ざらない。
+   */
+  methodWords?: string[];
+  /** 釣り方の名前が一致しても、この釣り方の「狙える魚」に数えない魚（毒のある外道など） */
+  excludeFishSlugs?: string[];
   icon: string;
   guide: string;
   description: string;
@@ -84,7 +92,10 @@ export const FISHING_METHODS: FishingMethodDef[] = [
   {
     slug: "anazuri",
     name: "穴釣り",
-    methods: ["穴釣り", "ブラクリ釣り", "ブラクリ", "穴釣り（磯）", "穴釣り・石積み釣り", "穴釣り・根魚釣り", "穴釣り（外道）"],
+    methods: ["穴釣り", "ブラクリ釣り", "ブラクリ", "穴釣り（磯）", "穴釣り・石積み釣り", "穴釣り・根魚釣り"],
+    methodWords: ["穴釣り", "ブラクリ", "ブラクリ釣り"],
+    // ハオコゼは背びれに毒がある外道、マゴチは砂底の魚で、どちらも穴釣りで狙う魚ではない
+    excludeFishSlugs: ["haokoze", "magochi"],
     icon: "🪨",
     guide: "/guide/anazuri",
     description:
@@ -94,6 +105,7 @@ export const FISHING_METHODS: FishingMethodDef[] = [
     slug: "jigging",
     name: "ショアジギング",
     methods: ["ショアジギング", "ジギング", "ショアルアー", "ショアプラッギング", "磯からのキャスティング"],
+    methodWords: ["ショアジギング", "ショアジギ", "ライトショアジギング", "ジギング", "ショアプラッギング"],
     icon: "💪",
     guide: "/guide/jigging",
     description:
@@ -157,15 +169,21 @@ export const MONTHS: MonthDef[] = [
 
 // ===== ヘルパー =====
 
+/** 並べて書いた釣り方の区切り */
+const METHOD_SEPARATORS = /[・、，,／/（）()]/;
+
 /**
  * スポットの釣果1件（catchableFish）が、この釣り方に当てはまるか。
- * 釣り方名の一致に加え、extraCatches（魚種×釣り方）の条件も見る。
+ * 釣り方名の一致に加え、methodWords（並べて書いた釣り方）と extraCatches（魚種×釣り方）の条件も見る。
  */
 export function catchMatchesMethod(
-  method: Pick<FishingMethodDef, "methods" | "extraCatches">,
+  method: Pick<FishingMethodDef, "methods" | "extraCatches" | "methodWords" | "excludeFishSlugs">,
   cf: { method: string; fish: { slug: string } }
 ): boolean {
+  if (method.excludeFishSlugs?.includes(cf.fish.slug)) return false;
   if (method.methods.includes(cf.method)) return true;
+  const words = method.methodWords;
+  if (words && cf.method.split(METHOD_SEPARATORS).some((w) => words.includes(w.trim()))) return true;
   const extra = method.extraCatches;
   return (
     extra !== undefined &&

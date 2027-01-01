@@ -21,6 +21,10 @@ import {
 } from "@/lib/data";
 import { FISHING_METHODS, MONTHS, isMonthInRange } from "@/lib/data/fishing-methods";
 import { REGION_GROUPS } from "@/lib/data/regions-group";
+import { compareRecommend } from "@/lib/data/recommend-order";
+import { isRecommendLast } from "@/lib/data/recommend-last";
+import { formatCheckedMonth, getPrefFishCheck } from "@/lib/data/pref-page-checks";
+import type { FishingSpot } from "@/types";
 import { getRelevantAffiliateProducts } from "@/lib/data/affiliate-products";
 import { buildPrefFishDescription } from "@/lib/seo/meta-description";
 import {
@@ -45,6 +49,21 @@ type PageProps = {
   params: Promise<{ slug: string; fishSlug: string }>;
 };
 
+/**
+ * この県×魚で並べる釣り場。入れないと伝わる釣り場は最後に回し、
+ * 時期を釣果の記録と照らして確かめたページでは、釣果の出典がある釣り場を先にする。
+ */
+function getOrderedSpots(prefName: string, prefSlug: string, fishSlug: string): FishingSpot[] {
+  const spots = getSpotsByPrefectureAndFish(prefName, fishSlug);
+  if (!getPrefFishCheck(prefSlug, fishSlug)) {
+    return [...spots].sort((a, b) => Number(isRecommendLast(a.slug)) - Number(isRecommendLast(b.slug)));
+  }
+  return spots
+    .map((spot) => ({ spot, catches: spot.catchableFish.filter((cf) => cf.fish.slug === fishSlug) }))
+    .sort((a, b) => compareRecommend(a, b, true))
+    .map(({ spot }) => spot);
+}
+
 export function generateStaticParams() {
   // 実在する全ての (都道府県, 魚種) 組み合わせを完全列挙して SSG で事前生成する。
   // 「上位300のみ生成 + 残りオンデマンド」という部分プリレンダ構成が build 時の空HTML焼き付きの
@@ -68,10 +87,12 @@ export async function generateMetadata({
   const fish = getFishBySlug(fishSlug);
   if (!fish) permanentRedirect(`/prefecture/${slug}`);
 
-  const spots = getSpotsByPrefectureAndFish(pref.name, fishSlug);
+  const spots = getOrderedSpots(pref.name, slug, fishSlug);
 
   // ベストシーズン・釣り方をメタデータ用に取得
-  const metaPeakMonths = fish.peakMonths.sort((a, b) => a - b).map((m) => `${m}月`);
+  const metaPeakMonths = [...(getPrefFishCheck(slug, fishSlug)?.peakMonths ?? fish.peakMonths)]
+    .sort((a, b) => a - b)
+    .map((m) => `${m}月`);
   const metaMethodMap = new Map<string, number>();
   for (const spot of spots) {
     const cf = spot.catchableFish.find((c) => c.fish.slug === fishSlug);
@@ -94,8 +115,8 @@ export async function generateMetadata({
     ? `${pref.name}の${fish.name}釣りスポット${metaCountLabel}｜${metaPeakLabel}が最盛期・釣り方${metaAlias}`
     : `${pref.name}で${fish.name}が釣れるスポット・時期・釣り方${metaAlias}`;
   // 実績スポット名（rating 順上位）を description に加えて一意性・情報量を高める
-  const metaTopSpotNames = [...spots]
-    .sort((a, b) => b.rating - a.rating)
+  const metaTopSpotNames = (getPrefFishCheck(slug, fishSlug) ? [...spots] : [...spots].sort((a, b) => b.rating - a.rating))
+    .filter((s) => !isRecommendLast(s.slug))
     .slice(0, 2)
     .map((s) => s.name);
   const description = buildPrefFishDescription({
@@ -155,7 +176,7 @@ export default async function PrefectureFishPage({ params }: PageProps) {
   const fish = getFishBySlug(fishSlug);
   if (!fish) permanentRedirect(`/prefecture/${slug}`);
 
-  const spots = getSpotsByPrefectureAndFish(pref.name, fishSlug);
+  const spots = getOrderedSpots(pref.name, slug, fishSlug);
   if (spots.length === 0) permanentRedirect(`/prefecture/${pref.slug}`);
 
   // 各スポットの釣れる魚情報を取得
@@ -275,8 +296,12 @@ export default async function PrefectureFishPage({ params }: PageProps) {
   // 判定はマトリクス本体の 301 判定と同じユニークスポット数 >= MATRIX_MIN_SPOTS、
   // かつ需要あり＝index 対象（isDemandPrefMonthFish）。noindex のマトリクスにはリンクしない。
   // （fish.seasonMonths は全国データのため、県別の配信有無とはズレることに注意）
-  const peakSet = new Set(fish.peakMonths);
-  const seasonSet = new Set(fish.seasonMonths);
+  // 時期は全国共通のデータ。この県の釣果の記録と照らして確かめたページだけ、確かめた月を使う
+  const check = getPrefFishCheck(pref.slug, fishSlug);
+  const seasonMonths = [...(check?.seasonMonths ?? fish.seasonMonths)].sort((a, b) => a - b);
+  const peakMonths = [...(check?.peakMonths ?? fish.peakMonths)].sort((a, b) => a - b);
+  const peakSet = new Set(peakMonths);
+  const seasonSet = new Set(seasonMonths);
   const monthTimeline = MONTHS.map((monthDef) => {
     const m = monthDef.num;
     const level: "peak" | "season" | "off" = peakSet.has(m)
@@ -313,12 +338,8 @@ export default async function PrefectureFishPage({ params }: PageProps) {
   const areaRegionGroup = REGION_GROUPS.find((rg) => rg.prefectures.includes(pref.name));
 
   // シーズン情報
-  const seasonMonthNames = fish.seasonMonths
-    .sort((a, b) => a - b)
-    .map((m) => `${m}月`);
-  const peakMonthNames = fish.peakMonths
-    .sort((a, b) => a - b)
-    .map((m) => `${m}月`);
+  const seasonMonthNames = seasonMonths.map((m) => `${m}月`);
+  const peakMonthNames = peakMonths.map((m) => `${m}月`);
 
   // FAQ用の統計（答えファースト＋数値根拠の強化に使用。実データのみ・ゼロ除算ガード付き）
   const easySpotNames = spotsWithCatchInfo
@@ -328,8 +349,8 @@ export default async function PrefectureFishPage({ params }: PageProps) {
   const easyPct = spots.length > 0 ? Math.round((easyCount / spots.length) * 100) : 0;
   const topMethod = methodBreakdown[0];
   const topMethodPct = topMethod && spots.length > 0 ? Math.round((topMethod.count / spots.length) * 100) : 0;
-  const seasonLen = fish.seasonMonths.length;
-  const peakLen = fish.peakMonths.length;
+  const seasonLen = seasonMonths.length;
+  const peakLen = peakMonths.length;
   const peakRatio = seasonLen > 0 ? Math.round((peakLen / seasonLen) * 100) : 0;
 
   const pageUrl = `https://tsurispot.com/prefecture/${pref.slug}/fish/${fish.slug}`;
@@ -345,7 +366,7 @@ export default async function PrefectureFishPage({ params }: PageProps) {
     {
       question: `${pref.name}で${fish.name}が釣れる時期はいつですか？`,
       answer: seasonMonthNames.length > 0
-        ? `${pref.name}での${fish.name}のシーズンは${seasonMonthNames.join("・")}の${seasonLen}ヶ月間です。${peakMonthNames.length > 0 ? `特に${peakMonthNames.join("・")}（${peakLen}ヶ月）が最盛期で、最も釣果が期待できます。` : ""}`
+        ? `${pref.name}での${fish.name}のシーズンは${seasonMonthNames.join("・")}の${seasonLen}ヶ月間です。${peakMonthNames.length > 0 ? `特に${peakMonthNames.join("・")}（${peakLen}ヶ月）が最盛期で、最も釣果が期待できます。` : ""}${check?.note ?? ""}`
         : `${fish.name}の詳しいシーズン情報は各スポットページでご確認ください。`,
     },
     {
@@ -466,6 +487,7 @@ export default async function PrefectureFishPage({ params }: PageProps) {
           {pref.name}で{fish.name}が釣れるおすすめの釣り場を{spots.length}件ご紹介します。
           {seasonMonthNames.length > 0 && `釣れる時期は${seasonMonthNames.join("・")}。`}
           {peakMonthNames.length > 0 && `特に${peakMonthNames.join("・")}がベストシーズンで、初心者でも釣果が期待できます。`}
+          {check?.note}
           {methodBreakdown.length > 0 && `おすすめの釣り方は${methodBreakdown.slice(0, 3).map((m) => m.method).join("・")}。`}
           {climateText && `${pref.name}は${climateText}。`}
           このページでは{pref.name}の{fish.name}が狙えるスポット一覧に加え、釣り方の攻略法・月別のベストタイミング・時間帯のコツ・おすすめタックル
@@ -491,6 +513,11 @@ export default async function PrefectureFishPage({ params }: PageProps) {
                   <p className="text-sm">
                     <Badge className="bg-orange-500 text-xs hover:bg-orange-500">最盛期</Badge>
                     <span className="ml-1.5 text-muted-foreground">{peakMonthNames.join("・")}</span>
+                  </p>
+                )}
+                {check && (
+                  <p className="text-xs text-muted-foreground">
+                    {pref.name}の釣果の記録と照らして確認（{formatCheckedMonth(check.checkedAt)}）
                   </p>
                 )}
               </div>
