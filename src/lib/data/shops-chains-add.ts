@@ -905,7 +905,6 @@ export const shopsChainsAdd: TackleShop[] = [
     longitude: 138.4728,
     address: "静岡県静岡市清水区二の丸町6-25",
     phone: "054-352-0600",
-    website: "https://www.ishiguro-gr.com/",
     businessHours: "10:00〜21:00（季節変動あり）",
     closedDays: "年中無休",
     region: {
@@ -942,7 +941,6 @@ export const shopsChainsAdd: TackleShop[] = [
     longitude: 137.6978,
     address: "静岡県浜松市中央区入野町8923-1",
     phone: "053-440-5055",
-    website: "https://www.ishiguro-gr.com/",
     businessHours: "10:00〜21:00（季節変動あり）",
     closedDays: "年中無休",
     region: {
@@ -980,7 +978,6 @@ export const shopsChainsAdd: TackleShop[] = [
     longitude: 137.1528,
     address: "愛知県豊田市元町2-31",
     phone: "0565-37-5055",
-    website: "https://www.ishiguro-gr.com/",
     businessHours: "10:00〜21:00（季節変動あり）",
     closedDays: "年中無休",
     region: {
@@ -1017,7 +1014,6 @@ export const shopsChainsAdd: TackleShop[] = [
     longitude: 137.0788,
     address: "愛知県安城市三河安城南町1-11-3",
     phone: "0566-73-5055",
-    website: "https://www.ishiguro-gr.com/",
     businessHours: "10:00〜21:00（季節変動あり）",
     closedDays: "年中無休",
     region: {
@@ -1054,7 +1050,6 @@ export const shopsChainsAdd: TackleShop[] = [
     longitude: 137.1178,
     address: "愛知県額田郡幸田町大字菱池字前田88-1",
     phone: "0564-63-5055",
-    website: "https://www.ishiguro-gr.com/",
     businessHours: "10:00〜21:00（季節変動あり）",
     closedDays: "年中無休",
     region: {
@@ -1091,7 +1086,6 @@ export const shopsChainsAdd: TackleShop[] = [
     longitude: 137.3758,
     address: "愛知県豊川市諏訪3-215",
     phone: "0533-83-5055",
-    website: "https://www.ishiguro-gr.com/",
     businessHours: "10:00〜21:00（季節変動あり）",
     closedDays: "年中無休",
     region: {
