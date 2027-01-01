@@ -8808,7 +8808,9 @@ export const spotCatchVerificationFixes: Readonly<Record<string, readonly Weekly
     { fish: "aji", months: [6], source: "釣果報告（uosoku.com 2026-06-08 ほか1件）" },
     { fish: "kurodai", months: [8,11], source: "釣果報告（uosoku.com 2023-11-03 ほか2件）" },
     { fish: "suzuki", months: [9,10], add: { method: "サグリ釣り", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2023-10-20 ほか2件）" } },
-    { fish: "aoriika", months: [3,6,10], add: { method: "エギング", catchDifficulty: "medium", source: "釣果報告（uosoku.com 2024-03-24 ほか2件）" } },
+    // アオリイカは外した（2027-01）。3件のうち2021-06の記録は鹿児島県霧島市の福山港のもの（載せた店が鹿児島の姶良店）、
+    // 2024-03の2kg超も広島の3月の記録と合わず同じ取り違えの疑いがあり、足す条件の「2件以上」を満たさない
+    // https://kameya-choka.com/m-kyu/archives/f-info/430754
   ],
   "ujina-kou-hiroshima": [ // 広島港宇品
     { fish: "aji", months: [11,10], source: "釣果報告（uosoku.com 2024-11-01 ほか1件）" },
