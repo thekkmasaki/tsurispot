@@ -103,6 +103,8 @@ import { CatchReportList } from "@/components/spots/catch-report-list";
 import { CatchReportForm } from "@/components/spots/catch-report-form";
 import { CatchlogFormPromo } from "@/components/promo/catchlog-promo";
 import { getSpotContributionsAsync } from "@/lib/data/spot-contributions";
+import { SpotTweets } from "@/components/spots/spot-tweets";
+import { getSpotTweetsAsync } from "@/lib/spot-tweets-store";
 import { SpotContributionList } from "@/components/spots/spot-contribution-list";
 import { FacilityOwnerNote } from "@/components/spots/facility-owner-note";
 import { SpotEeatFooter } from "@/components/spots/spot-eeat-footer";
@@ -1326,6 +1328,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
               <SpotContributionForm spotSlug={slug} spotName={spot.name} />
             </div>
           </section>}
+          {!fullBan && <SpotTweets spotName={spot.name} tweets={await getSpotTweetsAsync(slug)} />}
           <section id="catch-report">
             <h3 className="mb-3 flex items-center gap-2 text-lg font-bold"><MessageSquare className="size-5" />みんなの釣果報告</h3>
             <CatchReportList
