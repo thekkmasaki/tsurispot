@@ -41,7 +41,8 @@ export function FishingBanNotice({
   const spotName = spot.name;
   const isFull = ban.scope === "full";
   const unofficial = isUnofficialBan(ban);
-  const alternatives = pickBanAlternatives(spot, recommendableSpots);
+  // 釣りができる所では、別の釣り場へ誘導しない
+  const alternatives = ban.open ? [] : pickBanAlternatives(spot, recommendableSpots);
 
   return (
     <Card
@@ -66,7 +67,15 @@ export function FishingBanNotice({
               isFull ? "text-red-700/80" : "text-amber-700/80"
             )}
           >
-            {formatConfirmedAt(ban.confirmedAt)}時点の情報
+            {ban.announcedAt ? (
+              <>
+                <span className="inline-block">最新の発表 {formatConfirmedAt(ban.announcedAt)}</span>
+                {"・"}
+                <span className="inline-block">ツリスポが確かめた日 {formatConfirmedAt(ban.confirmedAt)}</span>
+              </>
+            ) : (
+              `${formatConfirmedAt(ban.confirmedAt)}時点の情報`
+            )}
           </span>
         </div>
 
@@ -76,7 +85,9 @@ export function FishingBanNotice({
             isFull ? "text-red-900" : "text-amber-900"
           )}
         >
-          {unofficial
+          {ban.open
+            ? ban.open.headline
+            : unofficial
             ? isFull
               ? `${spotName}は立入禁止になっているとの情報があります`
               : `${spotName}には立入禁止の場所があるとの情報があります`

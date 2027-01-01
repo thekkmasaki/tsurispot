@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { redis } from "@/lib/redis";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { isAllowedPushEndpoint, parsePushSubscription } from "@/lib/push-endpoint";
+import { parseStoredSubscription, WEEKLY_PUSH_KEY } from "@/lib/push-list";
+import { sendPush } from "@/lib/push";
 
 /**
  * Web Push subscription を保存 / 削除する API (Phase 4)
@@ -27,8 +29,24 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "invalid subscription" }, { status: 400 });
     }
 
-    await redis.sadd("push:subscriptions", JSON.stringify(sub));
+    const added = await redis.sadd(WEEKLY_PUSH_KEY, JSON.stringify(sub));
 
+    // 登録した本人だけに確認の通知を1通送る。届かない状態のまま「登録できた」と見せないため。
+    // すでに登録済みの宛先には送らない（ボタンの押し直しで何通も届かないように）
+    if (added !== 0 && added !== 1) throw new Error("Redis に保存できない");
+    if (added === 0) return NextResponse.json({ ok: true });
+    const res = await sendPush(sub, {
+      title: "毎週の釣果の通知を登録しました",
+      body: "毎週月曜に、今週の釣果をお知らせします。",
+      url: "/chouka",
+      tag: "weekly",
+    });
+    if (!res.ok) {
+      console.error("[push/subscribe] 確認の通知を送れない", res.status, res.error);
+      // 登録を残すと、押し直しても確認の通知が送られない
+      await redis.srem(WEEKLY_PUSH_KEY, JSON.stringify(sub));
+      return NextResponse.json({ error: "通知を送れませんでした" }, { status: 502 });
+    }
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("[push/subscribe] error", e);
@@ -53,18 +71,9 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
-    const members = (await redis.smembers("push:subscriptions")) as string[] | null;
-    if (members) {
-      for (const m of members) {
-        try {
-          const parsed = JSON.parse(m) as { endpoint?: string };
-          if (parsed.endpoint === endpoint) {
-            await redis.srem("push:subscriptions", m);
-          }
-        } catch {
-          // malformed entry は次回掃除する想定で skip
-        }
-      }
+    const members = ((await redis.smembers(WEEKLY_PUSH_KEY)) as unknown[] | null) ?? [];
+    for (const raw of members) {
+      if (parseStoredSubscription(raw)?.endpoint === endpoint) await redis.srem(WEEKLY_PUSH_KEY, raw);
     }
 
     return NextResponse.json({ ok: true });

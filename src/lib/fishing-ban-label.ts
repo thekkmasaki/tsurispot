@@ -10,7 +10,8 @@ export function isUnofficialBan(ban: Pick<FishingBan, "basis">): boolean {
 }
 
 /** 短いラベル（例: 「釣り禁止」「一部区域が釣り禁止」「一部区域が立入禁止（未確認情報）」） */
-export function banShortLabel(ban: Pick<FishingBan, "scope" | "basis">): string {
+export function banShortLabel(ban: Pick<FishingBan, "scope" | "basis" | "open">): string {
+  if (ban.open) return ban.open.label;
   if (isUnofficialBan(ban)) {
     return ban.scope === "full" ? "立入禁止の情報あり（未確認情報）" : "一部区域が立入禁止（未確認情報）";
   }
@@ -18,13 +19,15 @@ export function banShortLabel(ban: Pick<FishingBan, "scope" | "basis">): string 
 }
 
 /** 県別ルール表・MCP の要約ラベル（従来どおり「釣り禁止」「一部区域・条件付きで釣り禁止」＋未確認の明示） */
-export function banSummaryLabel(ban: Pick<FishingBan, "scope" | "basis">): string {
+export function banSummaryLabel(ban: Pick<FishingBan, "scope" | "basis" | "open">): string {
+  if (ban.open) return ban.open.label;
   const base = ban.scope === "full" ? "釣り禁止" : "一部区域・条件付きで釣り禁止";
   return isUnofficialBan(ban) ? `${base}との情報あり（公式の公表は未確認）` : base;
 }
 
 /** 文中で使う説明（例: 「一部区域・条件付きで釣り禁止」） */
-export function banScopeText(ban: Pick<FishingBan, "scope" | "basis">): string {
+export function banScopeText(ban: Pick<FishingBan, "scope" | "basis" | "open">): string {
+  if (ban.open) return ban.open.label;
   const base = ban.scope === "full" ? "全面釣り禁止" : "一部区域・条件付きで釣り禁止";
   return isUnofficialBan(ban) ? `${base}との情報あり（公式の公表は未確認）` : base;
 }

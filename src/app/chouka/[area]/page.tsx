@@ -15,6 +15,7 @@ import { splitFishNames } from "@/lib/spot-catch-summary";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { LineChoukaCta } from "@/components/line/line-chouka-cta";
+import { PushSubscribe } from "@/components/notifications/push-subscribe";
 import { ChoukaGearRecommend } from "@/components/affiliate/chouka-gear-recommend";
 import { getLatestWeeklyCatches } from "@/lib/data/weekly-report-latest";
 import { safeJsonLd } from "@/lib/safe-json-ld";
@@ -197,6 +198,7 @@ export default async function WeeklyAreaHubPage({ params }: Props) {
       )}
 
       <LineChoukaCta className="mt-8" />
+      <PushSubscribe className="mt-4" />
 
       <InArticleAd className="my-8" />
 

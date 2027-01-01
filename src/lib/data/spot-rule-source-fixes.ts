@@ -97,22 +97,22 @@ export const spotRuleSourceFixes: Record<string, RuleSourceFix> = {
     confirmedAt: CONFIRMED,
   },
 
-  // 豊浜釣り桟橋: ちょい投げ・ルアーも含めて投げる釣りは禁止（釣具店と釣りサイト。公式は記載なし）
+  // 豊浜釣り桟橋: ちょい投げ・ルアーも含めて投げる釣りは禁止（釣りサイト。公式は記載なし）
   "toyohama-fishing-pier": {
     basis: "unofficial",
     methods: { kisu: "", mebaru: "", suzuki: "", madai: "エサ釣り" },
     rules: {
       lureAllowed: false,
       otherRules: [
-        "投げ釣りは、ちょい投げやルアーを投げる釣りも含めて禁止と、地元の釣具店が案内しています",
+        "投げ釣りは、ちょい投げやルアーを投げる釣りも含めて禁止と、釣りサイトが伝えています",
         "紀州釣り（ダンゴ釣り）も禁止と案内されています",
       ],
     },
     description: [
       ["5〜10月はちょい投げでキス、", ""],
-      ["11〜4月はメバリングと季節ごとに狙いが変わります。", "11〜4月はメバルと季節ごとに狙いが変わります。投げ釣りは、ちょい投げやルアーも含めて禁止と、釣具店が案内しています。"],
+      ["11〜4月はメバリングと季節ごとに狙いが変わります。", "11〜4月はメバルと季節ごとに狙いが変わります。投げ釣りは、ちょい投げやルアーも含めて禁止と、釣りサイトが伝えています。"],
     ],
-    sourceUrls: ["https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=158", "https://deraturiblog.com/spot/toyohama-fishing-pier/"],
+    sourceUrls: ["https://deraturiblog.com/spot/toyohama-fishing-pier/"],
     confirmedAt: CONFIRMED,
   },
 
@@ -162,7 +162,7 @@ export const spotRuleSourceFixes: Record<string, RuleSourceFix> = {
     confirmedAt: CONFIRMED,
   },
 
-  // 常滑りんくう釣り護岸: 「投げ釣り禁止」の登録が誤り。釣具店は投げ釣りに向くと案内し、危ないのは空港連絡橋の方向だけ
+  // 常滑りんくう釣り護岸: 「投げ釣り禁止」の登録が誤り。危ないのは空港連絡橋の方向だけ
   "tokoname-rinku-gogan": {
     basis: "unofficial",
     rules: {
@@ -173,7 +173,7 @@ export const spotRuleSourceFixes: Record<string, RuleSourceFix> = {
         "ゴミは必ず持ち帰り",
       ],
     },
-    sourceUrls: ["https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=195", "https://www.chitamaru.jp/art/4517/"],
+    sourceUrls: ["https://hama-angler.com/archives/34638", "https://www.chitamaru.jp/art/4517/"],
     confirmedAt: CONFIRMED,
   },
 
