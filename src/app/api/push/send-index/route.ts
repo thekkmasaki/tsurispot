@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
   const all = (await redis.hgetall(KEY)) as Record<string, unknown> | null;
   const entries = Object.entries(all ?? {});
   if (entries.length === 0) {
-    return NextResponse.json({ ok: true, sent: 0, skipped: 0, removed: 0 });
+    return NextResponse.json({ ok: true, sent: 0, skipped: 0, removed: 0, failed: 0, total: 0 });
   }
 
   let webpush: typeof import("web-push");
@@ -138,6 +138,7 @@ export async function POST(req: NextRequest) {
   let sent = 0;
   let skipped = 0;
   let removed = 0;
+  let failed = 0;
   const removePromises: Promise<unknown>[] = [];
 
   for (const stored of subs) {
@@ -187,6 +188,7 @@ export async function POST(req: NextRequest) {
         removePromises.push(redis.hdel(KEY, stored.sub.endpoint));
         removed++;
       } else {
+        failed++;
         console.warn("[push/send-index] failed", stored.sub.endpoint, status);
       }
     }
@@ -198,6 +200,7 @@ export async function POST(req: NextRequest) {
     sent,
     skipped,
     removed,
+    failed,
     total: subs.length,
     spots: allSlugs.size,
   });
