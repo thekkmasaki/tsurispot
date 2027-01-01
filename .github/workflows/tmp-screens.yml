@@ -1,0 +1,38 @@
+# 画面の見本を撮るための一時的なワークフロー（このブランチだけ。撮り終えたらブランチごと消す）
+name: tmp-screens
+on:
+  push:
+    branches: [tmp/shop-sources-screens]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - run: sudo apt-get install -y fonts-noto-cjk
+      - name: 撮影
+        run: |
+          (npx next dev --turbopack --port 3000 > dev.log 2>&1 &)
+          for i in $(seq 60); do curl -s -o /dev/null http://localhost:3000/privacy && break; sleep 3; done
+          node tmp-shots/shots.mjs
+      - if: always()
+        run: tail -60 dev.log
+      - name: 画像を一時的なブランチに置く
+        if: always()
+        run: |
+          mkdir /tmp/s && cp tmp-shots/out/* /tmp/s/ && cd /tmp/s
+          git init -q -b tmp/shop-sources-shots && git config user.email dev@tsurispot.jp && git config user.name thekkmasaki
+          git add -A && git commit -qm "画面の見本（一時的。確認後に消す）"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tmp/shop-sources-shots
+        env:
+          GH_TOKEN: ${{ github.token }}
