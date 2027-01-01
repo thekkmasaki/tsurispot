@@ -13,6 +13,7 @@ import dynamic from "next/dynamic";
 import { SPOT_COUNT_FORMATTED } from "@/lib/data/spot-count";
 
 const PWAInstallHint = dynamic(() => import("@/components/pwa-install-hint").then(m => ({ default: m.PWAInstallHint })));
+const TripFollowup = dynamic(() => import("@/components/trip-followup").then(m => ({ default: m.TripFollowup })));
 const CookieBanner = dynamic(() => import("@/components/layout/cookie-banner").then(m => ({ default: m.CookieBanner })));
 const BackToTop = dynamic(() => import("@/components/ui/back-to-top").then(m => ({ default: m.BackToTop })));
 const CompareBar = dynamic(() => import("@/components/spots/compare-bar").then(m => ({ default: m.CompareBar })));
@@ -267,6 +268,7 @@ export default function RootLayout({
           <Footer />
           <MobileNav />
           <SmartMobileStickyAd />
+          <TripFollowup />
           <PWAInstallHint />
           <CompareBar />
           <BackToTop />
