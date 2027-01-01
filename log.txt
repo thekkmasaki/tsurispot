@@ -1,0 +1,12 @@
+翌日: 1
+答えたあと: 記録しました。ありがとうございます。 /  / 釣れた魚の名前も残す（ログインはいりません）
+次に開いた: 0 残り []
+当日: 0
+8日後: 0
+行かなかったあと: 0 送信 0
+予定: [{"slug":"numazu-port","name":"沼津港","date":"2027-01-02"}] 幅390/390
+つぶやき0件の釣り場の欄: 0
+初めのチェック: false
+送信 /api/field-report {"spotSlug":"numazu-port","kind":"caught","date":"2026-12-31"}
+送信 /api/posts/tweet {"text":"朝から2時間。風が弱めでした。","spotSlug":"numazu-port","spotName":"沼津港"}
+送信 /api/posts/tweet {"text":"2回目","spotSlug":"numazu-port","spotName":"沼津港","showOnSpot":true}
