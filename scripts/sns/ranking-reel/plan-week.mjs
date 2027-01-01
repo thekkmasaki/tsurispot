@@ -11,6 +11,11 @@
  *   node plan-week.mjs apply   （環境変数 PRECHECK_DECISIONS に JSON）
  *     [{ "date":"2026-12-03", "slot":"am", "pref":"hyogo", "fish":"kasago", "excludeSpots":["slug",...], "note":"..." }, ...]
  *     excludeSpots の代わりに "spots":["slug",...]（確かめた釣り場3〜10件だけで作る）、"lead":"画像に出すひとこと" も使える。
+ *     "spare":["slug",...] は予備（spots の釣り場があとから載せられなくなったときだけ、その数だけ入れ替わる）。
+ *
+ *   node plan-week.mjs check
+ *     承認済みでこれから出る枠を、今のデータで作れるか試す（投稿も承認の変更もしない）。作れない枠・釣り場が減った枠を知らせる。
+ *     本番にデータが入るたびに sns-reel-approved-check.yml が動かす（2027-01-01 夜のワカサギが、承認後の禁止登録で直前に止まったため）
  *     を検証して Redis のハッシュ sns:ranking:approved（フィールド "日付-枠"）に保存し、Discord に要約を送る。
  *     run.mjs は投稿時にこれを読み、承認されたお題・除外スポットで投稿する。承認のない枠は投稿しない。
  *
@@ -21,7 +26,7 @@ import { execFileSync } from "child_process";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { readLedger, redis, discord, hashRows, pendingApprovals, APPROVED_KEY } from "./lib.mjs";
+import { selectApproved, upcomingApprovals, readLedger, redis, discord, hashRows, pendingApprovals, APPROVED_KEY } from "./lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -95,19 +100,25 @@ if (mode === "plan") {
     // spots: 1件ずつ確かめた釣り場だけで作る（3件から。地方 region-kanto・全国 japan も可）
     const spots = d.skip === true ? [] : [...new Set(d.spots ?? [])];
     if (spots.length && (spots.length < 3 || spots.length > 10 || !spots.every((s) => slugRe.test(s)))) { console.error("spots は確かめた釣り場を3〜10件:", JSON.stringify(d)); process.exit(1); }
+    // spare: spots の釣り場があとから禁止・休業になったときに入れ替える予備。本人に見せて承認をもらったものだけを入れる
+    const spare = spots.length ? [...new Set(d.spare ?? [])].filter((s) => !spots.includes(s)) : [];
+    if (spots.length + spare.length > 10 || !spare.every((s) => slugRe.test(s))) { console.error("spare は spots と合わせて10件まで:", JSON.stringify(d)); process.exit(1); }
     const lead = String(d.lead ?? "").trim();
     if ([...lead].length > 34) { console.error("lead は34文字まで:", lead); process.exit(1); }
     if (spots.length) {
       // 投稿の時に初めて「3件に届かない」と分かることがないよう、同じ選定を先に動かして確かめる
-      let topic;
-      try {
-        topic = JSON.parse(execFileSync("npx", ["--yes", "tsx@4.23.15", path.join(here, "select-topic.ts"), "--date", d.date,
-          "--pref", d.pref, "--fish", d.fish, "--only-spots", spots.join(",")], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }));
-      } catch { console.error("このお題は作れません:", JSON.stringify(d)); process.exit(1); }
+      const { topic } = selectApproved({ date: d.date, pref: d.pref, fish: d.fish, spots });
+      if (!topic) { console.error("このお題は作れません:", JSON.stringify(d)); process.exit(1); }
       if (topic.spots.length !== spots.length) { console.error(`載らない釣り場があります（${topic.spots.length}/${spots.length}件）:`, JSON.stringify(d)); process.exit(1); }
+      if (spare.length) {
+        // 予備も、いざというときに載せられる所だけを保存する
+        const all = selectApproved({ date: d.date, pref: d.pref, fish: d.fish, spots: [...spots, ...spare] }).topic;
+        const ng = spare.filter((x) => !all?.spots.some((s) => s.slug === x));
+        if (ng.length) { console.error(`載らない予備の釣り場があります: ${ng.join(", ")}`, JSON.stringify(d)); process.exit(1); }
+      }
       console.log(`${d.date} ${d.slot} ${topic.pref.name}×${topic.fish.name}: ${topic.spots.map((s) => s.name).join("、")}`);
     }
-    const row = { date: d.date, slot: d.slot, pref: d.pref, fish: d.fish, excludeSpots, ...(spots.length ? { spots } : {}), ...(lead ? { lead } : {}), skip: d.skip === true,
+    const row = { date: d.date, slot: d.slot, pref: d.pref, fish: d.fish, excludeSpots, ...(spots.length ? { spots } : {}), ...(spare.length ? { spare } : {}), ...(lead ? { lead } : {}), skip: d.skip === true,
       note: String(d.note ?? "").slice(0, 300), approvedAt: new Date().toISOString() };
     rows.push(row);
   }
@@ -119,8 +130,31 @@ if (mode === "plan") {
   if (old.length) await redis(["HDEL", APPROVED_KEY, ...old]);
   console.log(`承認を保存: ${rows.length}枠`);
   await discord(`✅ **SNSランキング 事前チェック完了** ${rows.length}枠を承認・保存しました\n` +
-    rows.map((r) => `・${r.date} ${r.slot} ${r.skip ? "投稿しない" : `${r.pref}×${r.fish}`}${r.excludeSpots.length ? `（除外${r.excludeSpots.length}件）` : ""}${r.spots ? `（確かめた${r.spots.length}か所）` : ""}${r.note ? ` — ${r.note}` : ""}`).join("\n").slice(0, 1800));
+    rows.map((r) => `・${r.date} ${r.slot} ${r.skip ? "投稿しない" : `${r.pref}×${r.fish}`}${r.excludeSpots.length ? `（除外${r.excludeSpots.length}件）` : ""}${r.spots ? `（確かめた${r.spots.length}か所${r.spare ? `・予備${r.spare.length}` : ""}）` : ""}${r.note ? ` — ${r.note}` : ""}`).join("\n").slice(0, 1800));
+} else if (mode === "check") {
+  const flat = await redis(["HGETALL", APPROVED_KEY]);
+  if (!flat) { console.error("承認（Redis）を読めないため、確認できません"); process.exit(1); }
+  const today = jstToday();
+  const hour = new Date(Date.now() + 9 * 3600e3).getUTCHours();
+  const next = upcomingApprovals(pendingApprovals(Object.values(hashRows(flat)), await readLedger(90), today, addDays(today, 60)), today, hour);
+  const bad = [], fewer = [];
+  for (const e of next) {
+    const r = selectApproved(e);
+    // 仕組みの故障は「作れない回」と混ぜない
+    if (r.crashed) { console.error(`${e.date} ${e.slot} を試せませんでした: ${r.reason}`); process.exit(1); }
+    const label = `${e.date}-${e.slot} ${r.topic ? `${r.topic.pref.name}×${r.topic.fish.name}` : `${e.pref}×${e.fish}`}`;
+    if (!r.topic) bad.push(`${label}（${r.reason}）`);
+    else if (r.dropped.length) fewer.push(`${label}（${r.dropped.join(", ")} が載せられなくなり、${r.topic.spots.length}か所で出る）`);
+  }
+  console.log(`承認済みでこれから出る回: ${next.length}`);
+  console.log(`作れない回: ${bad.join("、") || "なし"}`);
+  console.log(`釣り場が変わる回: ${fewer.join("、") || "なし"}`);
+  // 同じ内容は1回だけ知らせる（データが入るたびに同じ通知を出さない）
+  const lines = [...bad.map((x) => `・作れない: ${x}`), ...fewer.map((x) => `・釣り場が変わる: ${x}`)];
+  const fresh = [];
+  for (const line of lines) if ((await redis(["SET", `sns:ranking:recheck:${line}`, "1", "NX", "EX", "1209600"])) === "OK") fresh.push(line);
+  if (fresh.length) await discord(`⚠️ **SNSランキング** 承認済みの回に、今のデータでは変わるものがあります。出る前に差し替えを決めてください。\n${fresh.join("\n")}`.slice(0, 1900));
 } else {
-  console.error("使い方: plan-week.mjs plan|apply");
+  console.error("使い方: plan-week.mjs plan|apply|check");
   process.exit(1);
 }
