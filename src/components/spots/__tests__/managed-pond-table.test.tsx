@@ -24,10 +24,12 @@ describe("管理釣り場の県別一覧の「公式で確かめた日」", () =
     expect(html).toContain("営業時間・定休日（自治体・観光協会の案内）");
   });
 
-  it("備考に「確認日」があるだけの施設は、日付を出さない", () => {
+  it("施設ページと食い違わず、備考に「確認日」があるだけの施設には日付を出さない", () => {
     const noted = managed.filter((s) => !s.managementInfo?.verifiedAt && s.managementInfo?.notes?.some((n) => /^確認日/.test(n)));
     expect(noted.length).toBeGreaterThan(0);
     for (const s of noted) expect(officialCheck(s), s.slug).toBeUndefined();
+    // 施設ページに確認日が出る施設は、一覧にも必ず日付が出る（食い違わせない）
+    for (const s of managed) if (s.managementInfo?.verifiedAt) expect(officialCheck(s), s.slug).toBeDefined();
     const html = rowOf(noted[0].slug);
     expect(html).toContain("未確認");
     expect(html).not.toContain("<time");

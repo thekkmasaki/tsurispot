@@ -4667,6 +4667,53 @@ export const pondVerifications: Readonly<Record<string, PondVerification>> = {
     items: ["fee"],
     notes: ["日本観光振興協会の案内(2026年3月)では、1時間1,300円にエサが付くとある", "施設自身の公式サイト・SNSなし", "営業期間は未確認", "貸切可(詳細は未確認)", "子ども料金の区分は記載なし"],
   },
+  // 太田フィッシングクラブ
+  "gunma-ota-ota-fishing-club": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://www.ota-kanko.jp/member/list/太田フィッシングクラブ",
+    verifiedBy: "municipal",
+    items: ["hours"],
+  },
+  // つりぼり本舗(室内つりぼり)
+  "gifu-toki-tsuribori-honpo": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://ameblo.jp/turiborihonpo20170701/entry-12771289051.html",
+    verifiedBy: "sns",
+    items: ["fee"],
+  },
+  // 橋本つり堀ガーデン
+  "fukushima-koriyama-hashimoto-tsuribori-garden": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://www.bandaiatami.or.jp/spot/hashimoto_tsuribori/",
+    verifiedBy: "municipal",
+    items: ["hours", "closedDays"],
+  },
+  // 小田養魚場
+  "fukushima-inawashiro-oda-yogyojo": {
+    verifiedAt: "2027-01-01",
+    sourceUrl: "https://tsuribori.bandaisan.jp/ryoukin.html",
+    items: ["fee", "hours", "closedDays"],
+  },
+  // VILLAGE FISHING
+  "gifu-gujo-village-fishing": {
+    verifiedAt: "2026-11-21",
+    sourceUrl: "https://www.instagram.com/villagefishing373/",
+    verifiedBy: "sns",
+    items: ["hours", "closedDays"],
+  },
+  // みどりフィッシングエリア
+  "tochigi-otawara-midori-fishing-area": {
+    verifiedAt: "2026-11-21",
+    sourceUrl: "http://ms3103.blog.fc2.com/blog-category-3.html",
+    verifiedBy: "sns",
+    items: ["fee", "hours", "closedDays"],
+  },
+  // すそのフィッシングパーク
+  "shizuoka-susono-fishing-park": {
+    verifiedAt: "2026-11-20",
+    sourceUrl: "http://www.susono-f-park.com/",
+    items: ["fee", "hours", "closedDays"],
+  },
 };
 
 const OLD_CHECK_NOTE = /^確認日\s*\d{4}-\d{2}-\d{2}/;

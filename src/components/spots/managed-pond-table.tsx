@@ -27,11 +27,11 @@ function OfficialCheckCell({ spot }: { spot: FishingSpot }) {
 export function ManagedPondTable({ spots, caption }: { spots: FishingSpot[]; caption: string }) {
   return (
     <div className="overflow-x-auto rounded-lg border">
-      <table className="w-full min-w-[800px] text-left text-sm">
+      <table className="w-full min-w-[920px] text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-muted/50 text-xs text-muted-foreground">
           <tr>
-            <th scope="col" className="px-3 py-2 font-medium">施設名</th>
+            <th scope="col" className="sticky left-0 z-[1] bg-muted px-3 py-2 font-medium">施設名</th>
             <th scope="col" className="px-3 py-2 font-medium">市区町村</th>
             <th scope="col" className="px-3 py-2 font-medium">種別</th>
             <th scope="col" className="px-3 py-2 font-medium">料金</th>
@@ -44,13 +44,13 @@ export function ManagedPondTable({ spots, caption }: { spots: FishingSpot[]; cap
         <tbody className="divide-y">
           {spots.map((s) => (
             <tr key={s.slug}>
-              <th scope="row" className="px-3 py-2 font-medium">
+              <th scope="row" className="sticky left-0 z-[1] min-w-[7.5rem] bg-background px-3 py-2 font-medium">
                 <Link prefetch={false} href={`/spots/${s.slug}`} className="text-primary hover:underline">
                   {s.name}
                 </Link>
               </th>
-              <td className="px-3 py-2">{municipality(s)}</td>
-              <td className="px-3 py-2">{facilityLabel(s)}</td>
+              <td className="min-w-[6rem] px-3 py-2">{municipality(s)}</td>
+              <td className="whitespace-nowrap px-3 py-2">{facilityLabel(s)}</td>
               <td className="px-3 py-2">{feeShortText(s) ?? "—"}</td>
               <td className="px-3 py-2">{openingHoursText(s) ?? "—"}</td>
               <td className="px-3 py-2">{closedDaysText(s) ?? "—"}</td>
