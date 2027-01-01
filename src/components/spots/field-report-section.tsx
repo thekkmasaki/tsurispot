@@ -44,8 +44,8 @@ export async function FieldReportSection({
           {trips && (
             <p className="mt-1 text-sm">
               <span className="font-bold">釣行 {trips.total}回</span>
-              {trips.caught + trips.noCatch > 0 && <>（釣れた {trips.caught}回・釣れなかった {trips.noCatch}回）</>}
-              <span className="ml-1 text-xs text-muted-foreground">最新 {monthDay(trips.latest)}</span>
+              {trips.caught + trips.noCatch > 0 && <span className="inline-block">（釣れた {trips.caught}回・釣れなかった {trips.noCatch}回）</span>}
+              <span className="ml-1 inline-block whitespace-nowrap text-xs text-muted-foreground">最新 {monthDay(trips.latest)}</span>
             </p>
           )}
           <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
