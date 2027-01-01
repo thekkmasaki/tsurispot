@@ -46,20 +46,20 @@ function buildChecklist(props: PackingChecklistProps) {
     {
       name: "釣り竿・リール",
       level: "normal",
-      affiliate: { label: "シマノ ロッド", url: "https://amzn.to/4s4i64m" },
+      affiliate: { label: "シマノ ホリデーパック（1.8m）", url: "https://amzn.to/4s4i64m" },
       ...(hasRentalRod ? { badgeText: "現地レンタル可" } : {}),
     },
     {
       name: "リール",
       note: "竿に合ったサイズを",
       level: "normal",
-      affiliate: { label: "シマノ リール", url: "https://amzn.to/4atW7Om" },
+      affiliate: { label: "シマノ 19 FX 2500", url: "https://amzn.to/4atW7Om" },
       ...(hasRentalRod ? { badgeText: "現地レンタル可" } : {}),
     },
     {
       name: "仕掛け・エサ",
       level: "normal",
-      affiliate: { label: "おもりセット", url: "https://amzn.to/4cFGDbl" },
+      affiliate: { label: "おもり（15号）", url: "https://amzn.to/4cFGDbl" },
       ...(hasFishingShop ? { badgeText: "現地購入可" } : {}),
     },
     {
@@ -72,7 +72,7 @@ function buildChecklist(props: PackingChecklistProps) {
       name: "スナップ・サルカン",
       note: "仕掛け交換に便利",
       level: "normal",
-      affiliate: { label: "スナップ", url: "https://amzn.to/4c9oMcU" },
+      affiliate: { label: "スナップ付きサルカン", url: "https://amzn.to/4c9oMcU" },
     },
     { name: "クーラーボックス", note: "魚を持ち帰る場合", level: "normal" },
     { name: "タオル", level: "normal" },
@@ -166,7 +166,6 @@ function buildChecklist(props: PackingChecklistProps) {
     conditional.push({
       name: "ヘッドライト",
       level: "warning",
-      affiliate: { label: "モバイルバッテリー", url: "https://amzn.to/4s2zhmT" },
     });
     conditional.push({ name: "反射ベスト", level: "warning" });
   }
@@ -176,7 +175,6 @@ function buildChecklist(props: PackingChecklistProps) {
       name: "携帯電話",
       note: "緊急時用・電波確認",
       level: "warning",
-      affiliate: { label: "モバイルバッテリー", url: "https://amzn.to/4s2zhmT" },
     });
   }
 
@@ -200,7 +198,7 @@ function buildChecklist(props: PackingChecklistProps) {
       name: "釣りボックス（座れる）",
       note: "収納＋椅子として活躍",
       level: "normal",
-      affiliate: { label: "タックルボックス", url: "https://amzn.to/4rvRhGx" },
+      affiliate: { label: "バケットマウス BM-5000", url: "https://amzn.to/4rvRhGx" },
     },
     {
       name: "ロッドスタンド",
@@ -214,7 +212,6 @@ function buildChecklist(props: PackingChecklistProps) {
       name: "モバイルバッテリー",
       note: "スマホ充電切れ防止",
       level: "normal",
-      affiliate: { label: "Anker", url: "https://amzn.to/4s2zhmT" },
     },
     {
       name: "フィッシングバッグ",

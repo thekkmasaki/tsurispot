@@ -542,12 +542,6 @@ export const blogArticles2: BlogPost[] = [
 </ul>
 <p>基本的には<strong>「できるだけ軽く」</strong>が鉄則です。軽いジグヘッドほどワームの動きがナチュラルになり、メバルの食いが良くなります。ただし軽すぎて操作感がなくなるのも問題なので、「竿先で重みを感じられる最低限の重さ」がベストです。</p>
 
-<div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
-<span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4cFGDbl" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">おもりセット（各サイズ入り） →</a>
-<span style="font-size:0.82em;color:#475569">複数の重さがセットで入っているので、状況に応じた使い分けに便利。メバリング・アジングに。</span>
-</div>
-
 <h2>常夜灯周りの攻め方</h2>
 <p>冬のナイトメバリングで最も実績が高いポイントが<strong>常夜灯周り</strong>です。常夜灯の光にプランクトンが集まり、それを食べにベイト（小魚）が寄り、さらにベイトを食べにメバルがやってくるという食物連鎖が生まれます。</p>
 

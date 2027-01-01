@@ -225,12 +225,6 @@ export const blogArticles12: BlogPost[] = [
 </ul>
 <p>足元の捨て石周りや堤防の際がポイントになるため、遠投は不要です。むしろ真下に落として底を丁寧に探るのが正解です。</p>
 
-<div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
-<span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4cFGDbl" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">おもりセット（複数号数入り） →</a>
-<span style="font-size:0.82em;color:#475569">潮の速さでオモリを替えるのがカワハギ釣りの基本。号数違いのセットがあると現場で困りません。</span>
-</div>
-
 <h2>エサはアサリが王道</h2>
 <p>カワハギエサの王道はむき身のアサリです。付け方には手順があり、まず水管（硬い突起部分）に針を刺し、ベロ（舌のような部分）を通して、最後に針先をワタ（内臓の黒い部分）に埋めます。カワハギはワタから食べにくる習性があるため、この付け方だと針ごと口に入る確率が上がるのです。塩で軽く締めてエサを固くしておくと、針持ちがさらによくなります。</p>
 <p>アサリが手に入らない場合は、青イソメの小さめカットやオキアミでも釣れます。ただしエサ持ちが悪く手返しが増えるので、本命で狙うならアサリを用意したいところです。</p>

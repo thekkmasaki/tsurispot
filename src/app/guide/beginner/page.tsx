@@ -781,7 +781,7 @@ export default function BeginnerGuidePage() {
                   万能竿またはサビキ用の竿（2〜3m）。初心者セットに含まれていることが多い。振り出し式（伸縮式）が持ち運びに便利です。{" "}
                   <a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">
                     <ShoppingBag className="size-3" />
-                    シマノ ロッドを見る
+                    シマノ ホリデーパック（1.8m）を見る
                     <ExternalLink className="size-2.5" />
                   </a>
                 </li>
@@ -790,7 +790,7 @@ export default function BeginnerGuidePage() {
                   小〜中型のスピニングリール（2000〜3000番）。糸付きのものを選べば、ライン選びの手間も省けます。{" "}
                   <a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">
                     <ShoppingBag className="size-3" />
-                    シマノ リールを見る
+                    シマノ 19 FX 2500を見る
                     <ExternalLink className="size-2.5" />
                   </a>
                 </li>
