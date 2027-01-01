@@ -232,6 +232,18 @@ export interface FishingBan {
   confirmedAt: string;
   /** 代替として案内する釣り可能スポットの slug */
   alternativeSpotSlugs?: string[];
+  /**
+   * 一部禁止のうち「釣りはできて、柵の中や時期だけが禁止」と公式の案内で確かめた所。
+   * 「一部区域が釣り禁止」だけだと釣りができない場所に見えるので、釣りができることを先に出す。
+   */
+  open?: {
+    /** バナーの見出し（例: 「海側の護岸は釣りができます。立入禁止は陸側の柵の中だけです」） */
+    headline: string;
+    /** 短いラベル（例: 「釣り可・柵の中は立入禁止」） */
+    label: string;
+  };
+  /** 管理者の最新の発表日 "YYYY-MM-DD"。confirmedAt（ツリスポが確かめた日）と分けて見せる */
+  announcedAt?: string;
 }
 
 /** 場所全体で一年中できない釣り方（FishingLimit.forbidden） */

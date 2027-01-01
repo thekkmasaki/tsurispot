@@ -106,8 +106,8 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
     fishingBan: {
       scope: "partial",
       reason: "静岡県熱海土木事務所は、管理する港湾・漁港の堤防や岸壁での釣りをすべて禁止と案内しています。いるか浜の隣の川奈港は、県が管理する伊東港の一部です。また川奈の決められた海面では、4月1日から9月30日までいか類の採捕が禁止です。",
-      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/dobokujimusho/atamidoboku/1047126/1047133.html", "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/028/141/7-10itouatamiika.pdf", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=114"],
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/dobokujimusho/atamidoboku/1047126/1047133.html", "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/028/141/7-10itouatamiika.pdf", "https://fish-beginner.com/higashiizu-kawana"],
+      confirmedAt: "2027-01-01",
     },
     description: "※隣の堤防は、県の案内では釣り禁止です。白灯のある堤防は立入禁止です。夏は海水浴場になります。4〜9月は決められた海面でイカ類も釣れません。現地の看板で確かめてください。伊東市の人工ビーチ。夏は海水浴場だが、春秋は投げ釣りでキスが好調。",
     limitedAccess: true,
@@ -117,8 +117,8 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
     fishingBan: {
       scope: "partial",
       reason: "静岡県熱海土木事務所は、港湾・漁港の堤防や岸壁での釣りを「全て禁止」と案内しています（2023年1月）。川奈港は、県が管理する伊東港の川奈地区です。案内に川奈の名前はなく、釣りサイトには一部の堤防は禁止ではないとする記述もあります。",
-      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/dobokujimusho/atamidoboku/1047126/1047133.html", "https://www.pref.shizuoka.jp/machizukuri/kowan/1003578/1029642.html", "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/028/141/7-10itouatamiika.pdf", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=114"],
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://www.pref.shizuoka.jp/machizukuri/dobokujimusho/atamidoboku/1047126/1047133.html", "https://www.pref.shizuoka.jp/machizukuri/kowan/1003578/1029642.html", "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/028/141/7-10itouatamiika.pdf", "https://fish-beginner.com/higashiizu-kawana"],
+      confirmedAt: "2027-01-01",
     },
     description: "※県は、管理する港の堤防や岸壁での釣りをすべて禁止と案内しています。この案内に川奈の名前は書かれておらず、範囲は言い切れません。釣りの前に静岡県熱海土木事務所の案内と現地の看板で確かめてください。伊東市の南部にある港です。",
     limitedAccess: true,
@@ -303,13 +303,13 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
   "osezaki": {
     fishingBan: {
       scope: "partial",
-      reason: "大瀬崎は2020年8月7日から釣り禁止だと、釣具店や複数の釣りサイトが伝えています。地元の漁協・神社・潜水協会などの連名の看板があり、ゴロタ浜や堤防も対象です。漁協の連合会も釣りはできないと答えたそうです。沼津市の公式の公表は確認できていません。",
+      reason: "大瀬崎は2020年8月7日から釣り禁止だと、釣りサイトが伝えています。地元の漁協・神社・潜水協会などの連名の看板があり、堤防や護岸も対象です。全面釣り禁止と案内する別の釣りサイトもあります。漁協の連合会も釣りはできないと答えたそうです。沼津市の公式の公表は確認できていません。",
       basis: "unofficial",
-      sourceUrls: ["https://www.ishiguro-gr.com/stores/blog/detail.php?id=15928", "https://tsuritasu.com/spot_osezaki_ban_20240628/", "https://turidoco.com/home/blog/389"],
-      sourceNote: "釣具店の告知（2020年8月）と釣りサイト2件（2024年6月、2026年5月）。沼津市・漁協の公式ページでの公表は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://tsuritasu.com/spot_osezaki_ban_20240628/", "https://turidoco.com/home/blog/389"],
+      sourceNote: "釣りサイト2件（2024年6月、2026年5月）。沼津市・漁協の公式ページでの公表は確認できていない",
+      confirmedAt: "2027-01-01",
     },
-    description: "※大瀬崎は、ゴロタ浜や堤防も含めて釣り禁止との情報があります。地元の漁協などの看板があるとされます。沼津市の公表は確認できていないので、現地の看板で確かめてください。沼津市の、駿河湾に突き出した岬です。",
+    description: "※大瀬崎は、堤防も含めて全面釣り禁止との情報があります。地元の漁協などの看板があるとされます。沼津市の公表は確認できていないので、現地の看板で確かめてください。沼津市の、駿河湾に突き出した岬です。",
     limitedAccess: true,
   },
   // 浜名湖・舞阪漁港
@@ -401,11 +401,11 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
   "oigawa-ko-teibo": {
     fishingBan: {
       scope: "partial",
-      reason: "大井川港は大部分が立入禁止になり、北防波堤にも入れないと、2026年11月更新の釣りサイトが伝えています。釣具店の案内でも、港内の半分は企業の岸壁で立入禁止です。港を管理する焼津市の公式の公表は確認できていません。",
+      reason: "大井川港は大部分が立入禁止になり、北防波堤にも入れないと、2026年11月更新の釣りサイトが伝えています。別の釣りサイトも、企業が使う岸壁や荷役の場所などは、関係者以外の立入りが制限されていると案内しています。港を管理する焼津市の公式の公表は確認できていません。",
       basis: "unofficial",
-      sourceUrls: ["https://uosoku.com/home/tokai/shizuoka/suruga/ooi/", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=112", "https://bonjourphoto.yokohama/oigawa-port-fishing-ban.html"],
-      sourceNote: "釣りサイト2件と釣具店の案内（2026年11月更新、2026年12月確認、日付なし1件）。焼津市の公式の公表は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://uosoku.com/home/tokai/shizuoka/suruga/ooi/", "https://bonjourphoto.yokohama/oigawa-port-fishing-ban.html"],
+      sourceNote: "釣りサイト2件（2026年11月更新、2026年12月更新）。焼津市の公式の公表は確認できていない",
+      confirmedAt: "2027-01-01",
     },
     description: "※港の大部分と北防波堤は立入禁止との情報があります。企業の岸壁やフェンス、立入禁止の表示がある場所には入らないでください。市などが開く釣り大会の日は扱いが変わります。大井川河口の港でクロダイ・シーバス・アオリイカが狙える。",
     limitedAccess: true,
@@ -414,11 +414,11 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
   "oigawa-ko-shizuoka": {
     fishingBan: {
       scope: "partial",
-      reason: "大井川港は大部分が立入禁止になり、北防波堤にも入れないと、2026年11月更新の釣りサイトが伝えています。釣具店の案内でも、港内の半分は企業の岸壁で立入禁止です。港を管理する焼津市の公式の公表は確認できていません。",
+      reason: "大井川港は大部分が立入禁止になり、北防波堤にも入れないと、2026年11月更新の釣りサイトが伝えています。別の釣りサイトも、企業が使う岸壁や荷役の場所などは、関係者以外の立入りが制限されていると案内しています。港を管理する焼津市の公式の公表は確認できていません。",
       basis: "unofficial",
-      sourceUrls: ["https://uosoku.com/home/tokai/shizuoka/suruga/ooi/", "https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=112", "https://bonjourphoto.yokohama/oigawa-port-fishing-ban.html"],
-      sourceNote: "釣りサイト2件と釣具店の案内（2026年11月更新、2026年12月確認、日付なし1件）。焼津市の公式の公表は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://uosoku.com/home/tokai/shizuoka/suruga/ooi/", "https://bonjourphoto.yokohama/oigawa-port-fishing-ban.html"],
+      sourceNote: "釣りサイト2件（2026年11月更新、2026年12月更新）。焼津市の公式の公表は確認できていない",
+      confirmedAt: "2027-01-01",
     },
     description: "※港の大部分と北防波堤は立入禁止との情報があります。企業の岸壁やフェンス、立入禁止の表示がある場所には入らないでください。市などが開く釣り大会の日は扱いが変わります。焼津市の大井川河口に位置する港。秋にはタチウオも接岸する。",
     limitedAccess: true,
@@ -605,11 +605,11 @@ export const SHIZUOKA_ENTRIES: Record<string, PrefBanEntry> = {
   "shimizu-ejiri-futo": {
     fishingBan: {
       scope: "partial",
-      reason: "江尻埠頭では、フェンスより先が国際船の保安のため立入禁止だと、釣具店と釣りサイトが伝えています。1号岸壁は工事のため釣り禁止だとする2026年10月の記事もあります。県の公式の公表は確認できていません。",
+      reason: "江尻埠頭では、フェンスより先が国際船の保安のため立入禁止だと、釣りサイトが伝えています。1号岸壁は工事のため釣り禁止だとする2026年10月の記事もあります。県の公式の公表は確認できていません。",
       basis: "unofficial",
-      sourceUrls: ["https://www.ishiguro-gr.com/enjoy/fishing-post/detail.php?id=103", "https://fishingoody.com/shimizu-port-fishing/", "https://bonjourphoto.yokohama/shimizu-port-fishing.html", "https://tsuritasu.com/spot_shimizuko_ban_20240418/"],
-      sourceNote: "釣具店と釣りサイト3件（2024年4月〜2026年10月）。静岡県清水港管理局の公式の公表は確認できていない",
-      confirmedAt: CONFIRMED,
+      sourceUrls: ["https://fishingoody.com/shimizu-port-fishing/", "https://bonjourphoto.yokohama/shimizu-port-fishing.html", "https://tsuritasu.com/spot_shimizuko_ban_20240418/"],
+      sourceNote: "釣りサイト3件（2024年4月〜2026年12月）。静岡県清水港管理局の公式の公表は確認できていない",
+      confirmedAt: "2027-01-01",
     },
     description: "※フェンスの先は立入禁止で、1号岸壁は工事のため釣り禁止との情報があります。釣りができるのは河岸の市の前あたりとされているため、現地の看板に従ってください。静岡市の清水駅に近いふ頭です。天気のよい日は富士山が見えます。",
     limitedAccess: true,

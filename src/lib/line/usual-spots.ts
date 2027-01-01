@@ -109,7 +109,8 @@ const banLine = (b: SpotBrief) =>
   b.restriction
     ? `${b.restriction.label}${b.restriction.confirmedAt ? `（${md(b.restriction.confirmedAt)}確認）` : ""}`
     : "禁止の登録なし（現地の看板を優先）";
-const banColor = (b: SpotBrief) => (!b.restriction ? C.text : b.restriction.full ? C.ban : C.warn);
+// 釣りができる場所を公式が示している所（open）は、禁止の色にしない
+const banColor = (b: SpotBrief) => (!b.restriction || b.restriction.open ? C.text : b.restriction.full ? C.ban : C.warn);
 const windLines = (b: SpotBrief) =>
   b.forecast ? b.forecast.days.map((d) => `${md(d.date)} ${d.wind}`) : ["予報を読めませんでした"];
 

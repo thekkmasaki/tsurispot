@@ -1,0 +1,50 @@
+name: Push お気に入りの動き
+
+# お気に入りの釣り場に新しい釣果・禁止の変更があった人にだけ、1日1回まで送る。
+# 送る相手と内容は /api/push/send-news が決める（前に見たときの様子と比べる）。
+# schedule は数時間遅れるのが普通なので昼に設定し、夜になったときは送る側が次の日へ回す。
+
+on:
+  schedule:
+    - cron: '0 3 * * *'   # JST 12:00 毎日
+  workflow_dispatch:
+
+env:
+  SITE_BASE_URL: https://tsurispot.com
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: お気に入りの動きを送る
+        env:
+          ADMIN_RECONCILE_TOKEN: ${{ secrets.ADMIN_RECONCILE_TOKEN }}
+        run: |
+          RESP=$(curl -s -w "\n%{http_code}" -X POST "${SITE_BASE_URL}/api/push/send-news" \
+            -H "Authorization: Bearer ${ADMIN_RECONCILE_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{}')
+          CODE=$(echo "$RESP" | tail -n1)
+          BODY=$(echo "$RESP" | sed '$d')
+          echo "HTTP $CODE / $BODY"
+          if [ "$CODE" != "200" ]; then
+            echo "::error::push/send-news 失敗 (HTTP $CODE)"
+            exit 1
+          fi
+          # 動きが無い日は sent=0 が正しい。送ろうとして全部失敗したときだけ失敗にする
+          SENT=$(echo "$BODY" | jq -r '.sent // 0')
+          FAILED=$(echo "$BODY" | jq -r '.failed // 0')
+          echo "登録者 $(echo "$BODY" | jq -r '.total // 0') 人 / 送れた数 ${SENT} / 失敗 ${FAILED}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$FAILED" -gt 0 ] && [ "$SENT" -eq 0 ]; then
+            echo "::error::${FAILED} 人に送れませんでした"
+            exit 1
+          fi
+
+      - name: Discord通知（失敗時のみ）
+        if: failure() && env.DISCORD_WEBHOOK_URL != ''
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl -s -H "Content-Type: application/json" \
+            -d "{\"content\":\"❌ **Push お気に入りの動き** 失敗\\nhttps://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
+            "$DISCORD_WEBHOOK_URL"

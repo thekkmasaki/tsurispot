@@ -66,7 +66,8 @@ export async function POST(request: Request) {
     typeof body.location.lng === "number" &&
     Math.abs(body.location.lat) <= 90 &&
     Math.abs(body.location.lng) <= 180
-      ? { lat: body.location.lat, lng: body.location.lng }
+      ? // 近くの釣り場を選ぶだけなので、約1km単位に丸めて保存する
+        { lat: Math.round(body.location.lat * 100) / 100, lng: Math.round(body.location.lng * 100) / 100 }
       : null;
 
   const added = await redis.hset(KEY, {

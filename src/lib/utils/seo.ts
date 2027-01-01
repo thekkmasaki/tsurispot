@@ -46,7 +46,7 @@ export function buildSpotTitle(
   spot: {
     name: string;
     catchableFish: { fish: { name: string }; method?: string }[];
-    fishingBan?: Pick<FishingBan, "scope" | "basis">;
+    fishingBan?: Pick<FishingBan, "scope" | "basis" | "open">;
   },
   /**
    * 実在する最新釣果（UGC・釣果週報。src/lib/spot-catch-summary.ts）。

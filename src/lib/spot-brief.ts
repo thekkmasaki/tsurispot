@@ -24,7 +24,7 @@ export interface SpotBrief {
   /** 28日以内の釣果。無ければ null */
   catches: { latestDate: string; count: number; fishNames: string[] } | null;
   /** 禁止・制限の登録。無ければ null（禁止が無いという意味ではない） */
-  restriction: { label: string; full: boolean; confirmedAt?: string } | null;
+  restriction: { label: string; full: boolean; open?: boolean; confirmedAt?: string } | null;
   /** 気象庁の地域ごとの予報（今日と明日）。読めなければ null */
   forecast: { areaName: string; days: SpotBriefDay[] } | null;
 }
@@ -32,7 +32,7 @@ export interface SpotBrief {
 export function toSpotBrief(
   spot: { slug: string; name: string; region: { prefecture: string } },
   catches: SpotCatchSummary | null,
-  restriction: SpotRestrictionSummary | null,
+  restriction: (SpotRestrictionSummary & { open?: boolean }) | null,
   weather: AreaWeather | null,
   today: string,
 ): SpotBrief {
@@ -56,6 +56,7 @@ export function toSpotBrief(
     restriction: restriction && {
       label: restriction.label,
       full: restriction.level === "ban-full",
+      ...(restriction.open && { open: true }),
       ...(restriction.confirmedAt && { confirmedAt: restriction.confirmedAt }),
     },
     forecast: weather && days.length ? { areaName: weather.areaName, days: days.slice(0, 2) } : null,

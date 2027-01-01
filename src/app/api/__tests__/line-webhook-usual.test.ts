@@ -9,6 +9,7 @@ const db = vi.hoisted(() => {
 vi.mock("@/lib/dynamodb", () => ({
   dbGet: vi.fn(async (pk: string, sk: string) => db.get(`${pk}/${sk}`) ?? null),
   dbPut: vi.fn(async (pk: string, sk: string, v: unknown) => void db.set(`${pk}/${sk}`, v)),
+  dbDelete: vi.fn(async (pk: string, sk: string) => void db.delete(`${pk}/${sk}`)),
 }));
 vi.mock("@/lib/data/weekly-report-latest", () => ({ getLatestWeeklyCatches: vi.fn().mockResolvedValue([]) }));
 
@@ -97,11 +98,20 @@ describe("LINE のいつもの釣り場", () => {
     expect(await say("アジュール舞子")).toContain("usual:add:azure-maiko");
   });
 
-  it("知らないボタンの値には返事をしない", async () => {
+  const post = async (event: Record<string, unknown>) => {
     replies.length = 0;
-    const body = JSON.stringify({ events: [{ type: "postback", replyToken: "r", source: { userId: "U1" }, postback: { data: "x" } }] });
+    const body = JSON.stringify({ events: [event] });
     const sig = createHmac("sha256", "test-secret").update(body).digest("base64");
     await POST(new Request("http://localhost/", { method: "POST", body, headers: { "x-line-signature": sig } }) as never);
     expect(replies).toHaveLength(0);
+  };
+
+  it("知らないボタンの値には返事をしない", () =>
+    post({ type: "postback", replyToken: "r", source: { userId: "U1" }, postback: { data: "x" } }));
+
+  it("ブロックされたら、その人の登録だけをすべて消す", async () => {
+    for (const k of ["LINE#U1/AREA", "LINE#U1/PLACES", KEY, "LINE#U1/SHOPMAPPING", "LINE#U2/USUAL"]) db.set(k, ["x"]);
+    await post({ type: "unfollow", source: { userId: "U1" } });
+    expect([...db.keys()]).toEqual(["LINE#U1/SHOPMAPPING", "LINE#U2/USUAL"]);
   });
 });

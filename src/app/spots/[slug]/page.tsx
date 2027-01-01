@@ -976,7 +976,7 @@ export default async function SpotDetailPage({ params }: PageProps) {
           /* B: 行くか決めるための要点（料金・駐車場・トイレ・難易度・釣り禁止）を1行で */
           <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs" aria-label={`${spot.name}の要点`}>
             {spot.fishingBan && (
-              <li className="font-bold text-destructive">{banShortLabel(spot.fishingBan)}</li>
+              <li className={spot.fishingBan.open ? "font-bold text-amber-700" : "font-bold text-destructive"}>{banShortLabel(spot.fishingBan)}</li>
             )}
             <li><span className="text-muted-foreground">料金 </span><span className="font-medium">{spot.isFree || spot.fishingTicket ? feeShortLabel(spot) : spot.feeDetail ? "有料" : "要確認"}</span></li>
             <li><span className="text-muted-foreground">駐車場 </span><span className={spot.hasParking ? "font-bold text-primary" : "text-muted-foreground"}>{spot.hasParking ? "○" : "−"}</span></li>

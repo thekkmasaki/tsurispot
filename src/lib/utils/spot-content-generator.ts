@@ -954,7 +954,9 @@ function partialBanFAQ(spot: FishingSpot): { question: string; answer: string } 
   const ban = spot.fishingBan;
   if (!ban || ban.scope === "full") return null;
   const [y, m, d] = ban.confirmedAt.split("-").map(Number);
-  const lead = isUnofficialBan(ban)
+  const lead = ban.open
+    ? `${ban.open.headline}。`
+    : isUnofficialBan(ban)
     ? `場所によります。一部に立入禁止・釣り禁止の場所があるとの情報があります（公式の公表は未確認）。`
     : `場所によります。釣りが禁止されている区域や条件があります。`;
   return {

@@ -28,6 +28,11 @@ describe("toSpotBrief", () => {
     });
   });
 
+  it("釣りができることを先に伝える見出しは、その印ごと渡す", () => {
+    const b = toSpotBrief(spot, null, { level: "ban-partial", label: "釣り可・柵の中は立入禁止", open: true, sourceUrls: [] }, null, "2027-01-01");
+    expect(b.restriction).toEqual({ label: "釣り可・柵の中は立入禁止", full: false, open: true });
+  });
+
   it("全面禁止かどうかと確認日を渡す", () => {
     const b = toSpotBrief(spot, null, { level: "ban-full", label: "釣り禁止", sourceUrls: [], confirmedAt: "2026-12-31" }, null, "2027-01-01");
     expect(b.restriction).toEqual({ label: "釣り禁止", full: true, confirmedAt: "2026-12-31" });
