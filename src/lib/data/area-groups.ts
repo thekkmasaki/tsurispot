@@ -10,6 +10,8 @@
  * （list-spot.ts / microcms.ts と同じ運用規約）。
  */
 import { fishingSpots } from "./spots";
+import { AREA_PAGE_PINS } from "./area-page-pins";
+import { AREA_SLUG_REDIRECTS } from "./area-slug-redirects";
 import { regions } from "./regions";
 import { extractMunicipality } from "@/lib/geo/municipality";
 import type { FishingSpot } from "@/types";
@@ -67,6 +69,10 @@ const repSlugByMuni = new Map<string, string>();
     if (override && mc.has(override)) best = override;
     if (best) muniKeyBySlug.set(slug, best);
   }
+  // 釣り場のエリアを直しても、検索に出ているURLが別の市区町村に入れ替わらないようにする
+  for (const [slug, k] of Object.entries(AREA_PAGE_PINS)) {
+    if (spotsByMuni.has(k)) muniKeyBySlug.set(slug, k);
+  }
 
   // 各市区町村の代表 slug: regions.ts掲載(=既にインデックス/sitemap候補)を優先 →
   // その市区町村スポット数が多い → slug昇順。SEO資産を失わないため既存の
@@ -95,6 +101,10 @@ const repSlugByMuni = new Map<string, string>();
     repSlugByMuni.set(k, keep && own.some(([slug]) => slug === keep) ? keep : cands[0][0]);
   }
 
+  for (const [slug, k] of Object.entries(AREA_PAGE_PINS)) {
+    if (spotsByMuni.has(k)) repSlugByMuni.set(k, slug);
+  }
+
   // スポットを評価降順で安定ソート（一覧表示の見栄え）
   for (const spots of spotsByMuni.values()) {
     spots.sort((a, b) => b.rating - a.rating || a.slug.localeCompare(b.slug));
@@ -116,7 +126,7 @@ export function getAreaMunicipalityName(regionSlug: string): string | null {
 /** その市区町村の代表 slug（canonical 集約先）。無ければ自身 */
 export function getAreaRepSlug(regionSlug: string): string {
   const k = muniKeyBySlug.get(regionSlug);
-  return (k && repSlugByMuni.get(k)) || regionSlug;
+  return (k && repSlugByMuni.get(k)) || AREA_SLUG_REDIRECTS[regionSlug] || regionSlug;
 }
 
 /** 全市区町村の代表エリア（sitemap・一覧用）。代表slug・市区町村名・県・件数 */

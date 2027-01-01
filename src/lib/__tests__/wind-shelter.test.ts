@@ -62,7 +62,8 @@ describe("地形のデータと候補", () => {
   });
 
   it("釣り禁止・立入禁止の区域がある釣り場、磯、危険とされた釣り場は候補に入れない", () => {
-    expect(candidates.length).toBeGreaterThan(1000);
+    // 地図の位置を直した釣り場は、地形を計算し直すまで候補から外れる（2027-01-01 に40か所減って1,000か所）
+    expect(candidates.length).toBeGreaterThan(900);
     for (const s of candidates) {
       expect(s.spotType, s.slug).not.toBe("rocky");
       expect(s.difficulty, s.slug).not.toBe("banned");
