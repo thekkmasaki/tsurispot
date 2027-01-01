@@ -47,10 +47,10 @@ export function getSeasonFromMonth(month: number): "spring" | "summer" | "autumn
  */
 const HIGH_VALUE_PRODUCT_IDS = new Set([
   "af-beginner-set",      // 入門セット ¥8,000-12,000
-  "af-rod-shimano",       // ロッド ¥5,000-8,000
-  "af-reel-shimano",      // リール ¥4,000-7,000
+  "af-rod-shimano",       // ロッド ¥6,000-8,000
+  "af-reel-shimano",      // リール ¥2,300-4,700
   "af-eging-rod",         // エギングロッド ¥5,000-10,000
-  "af-tackle-box",        // タックルボックス ¥3,000-5,000
+  "af-tackle-box",        // タックルボックス ¥3,900-7,200
   "af-fishing-bag-large", // バッグ40L ¥3,000-5,000
   "af-heated-vest",       // 電熱ベスト ¥3,000-6,000
   "af-daiwa-inner-down",  // ダイワ インナーダウン ¥12,000-16,000
@@ -75,27 +75,25 @@ export const affiliateProducts: AffiliateProduct[] = [
   },
   {
     id: "af-rod-shimano",
-    name: "シマノ ロッド",
+    name: "シマノ ホリデーパック 10-180T",
     url: "https://amzn.to/4s4i64m",
-    description: "信頼のシマノ製ロッド。初心者から中級者まで幅広く使えるコスパの良い1本です。",
+    description: "たたんで持ち運べる1.8mの振り出し竿。堤防のサビキ釣りやちょい投げ、船の小物釣りに使える1本です。",
     methodKeywords: ["サビキ", "ウキ釣り", "ちょい投げ", "投げ釣り", "カゴ釣り", "探り釣り"],
     seasons: ["all"],
     category: "tackle",
-    priceRange: "¥5,000〜8,000",
+    priceRange: "¥6,000〜8,000",
     isRecommended: true,
-    image: "/images/affiliate/shimano-lurematic-v2.jpg",
   },
   {
     id: "af-reel-shimano",
-    name: "シマノ リール",
+    name: "シマノ 19 FX 2500（糸付き）",
     url: "https://amzn.to/4atW7Om",
-    description: "シマノ製のコスパ最高リール。滑らかな巻き心地で初心者にもおすすめです。",
+    description: "2.5号のナイロン糸が150m巻いてある、シマノの入門用リール。サビキやウキ釣り、軽いルアー釣りに使えます。",
     methodKeywords: ["サビキ", "ウキ釣り", "ちょい投げ", "投げ釣り", "カゴ釣り", "ルアー", "エギング", "ショアジギ"],
     seasons: ["all"],
     category: "tackle",
-    priceRange: "¥4,000〜7,000",
+    priceRange: "¥2,300〜4,700",
     isRecommended: true,
-    image: "/images/affiliate/shimano-reel-nasci-v2.jpg",
   },
   {
     id: "af-eging-rod",
@@ -136,13 +134,13 @@ export const affiliateProducts: AffiliateProduct[] = [
   },
   {
     id: "af-tackle-box",
-    name: "釣りボックス（座れる大容量）",
+    name: "メイホウ バケットマウス BM-5000（座れる収納箱）",
     url: "https://amzn.to/4rvRhGx",
-    description: "大容量の収納力で座れるタックルボックス。ぶっこみ釣りや泳がせ釣りの待ち時間も快適です。",
+    description: "座れる容量20Lの収納箱。ぶっこみ釣りや泳がせ釣りの待ち時間も快適です。",
     methodKeywords: [],
     seasons: ["all"],
     category: "accessory",
-    priceRange: "¥3,000〜5,000",
+    priceRange: "¥3,900〜7,200",
   },
   {
     id: "af-fishing-bag-large",
@@ -168,13 +166,13 @@ export const affiliateProducts: AffiliateProduct[] = [
   },
   {
     id: "af-rod-holder",
-    name: "第一精工 受太郎 竿受け",
+    name: "第一精工 スーパー受太郎（竿受け）",
     url: "https://amzn.to/4cuGPu5",
-    description: "堤防の柵やパイプに取り付けられる竿受け。ぶっこみ釣りやサビキの置き竿に便利で、両手が空くので仕掛け交換も楽々。",
+    description: "幅15〜85mmの場所に取り付けられる竿受け。ぶっこみ釣りやサビキの置き竿に便利で、両手が空くので仕掛け交換も楽になります。",
     methodKeywords: ["サビキ", "ちょい投げ", "投げ釣り", "ぶっこみ", "ぶっ込み", "ブッコミ", "胴突き", "泳がせ", "吸い込み", "吸込み", "石鯛", "打ち込み", "筏釣り"],
     seasons: ["all"],
     category: "accessory",
-    priceRange: "¥1,000〜2,000",
+    priceRange: "¥2,600〜3,900",
   },
   {
     id: "af-harris",
@@ -251,9 +249,9 @@ export const affiliateProducts: AffiliateProduct[] = [
   },
   {
     id: "af-amihime",
-    name: "マルキュー アミ姫（コマセ）",
+    name: "マルキュー アミ姫 ナチュラル（コマセ）",
     url: "https://amzn.to/4c6gaUn",
-    description: "チューブタイプで手が汚れにくいコマセ。フルーティーな香りでにおいも少なく、サビキ釣りの必須アイテムです。",
+    description: "チューブタイプで手が汚れにくいコマセ。サビキ釣りのカゴにそのまま詰めて使えます。",
     methodKeywords: ["サビキ", "カゴ釣り"],
     fishKeywords: ["アジ", "イワシ", "サバ", "サッパ", "コノシロ", "メバル"],
     seasons: ["all"],
@@ -343,19 +341,19 @@ export const affiliateProducts: AffiliateProduct[] = [
   },
   {
     id: "af-sinker",
-    name: "おもりセット",
+    name: "第一精工 パックオモリ 六角型 15号",
     url: "https://amzn.to/4cFGDbl",
-    description: "意外と忘れがちなおもり。まとめ買いがお得です。",
+    description: "ちょい投げや投げ釣り、ぶっこみ釣りに使う15号のおもり。根がかりで減りやすいので、予備があると安心です。",
     methodKeywords: ["ちょい投げ", "チョイ投げ", "投げ釣り", "ウキ釣り", "カゴ釣り", "胴突き", "探り釣り", "ぶっこみ", "ぶっ込み", "ブッコミ", "穴釣り", "ブラクリ", "ミャク釣り", "エサ釣り", "餌釣り"],
     seasons: ["all"],
     category: "tackle",
-    priceRange: "¥300〜800",
+    priceRange: "¥400〜600",
   },
   {
     id: "af-snap",
-    name: "スナップ（まとめ買い）",
+    name: "ベアリング入りスナップ付きサルカン",
     url: "https://amzn.to/4c9oMcU",
-    description: "ルアーや仕掛けの交換に必須のスナップ。まとめ買いが断然お得です。",
+    description: "糸のよれを逃がすサルカンとスナップが一体になった金具。ルアーや仕掛けをすぐ付け替えられます。",
     methodKeywords: ["ルアー", "エギング", "アジング", "メバリング", "ショアジギ", "サーフルアー", "ワインド", "ワーム", "ミノー", "スプーン", "タイラバ", "ロックフィッシュ", "トップウォーター"],
     seasons: ["all"],
     category: "tackle",
@@ -413,7 +411,7 @@ export const affiliateProducts: AffiliateProduct[] = [
   },
   {
     id: "af-jet-sinker",
-    name: "ジェット天秤",
+    name: "富士工業 ジェット天秤 15号",
     url: "https://amzn.to/4l7BnQg",
     description: "ちょい投げ・投げ釣りの必需品。遠投性能が高く、海底を引いても根がかりしにくい設計です。",
     methodKeywords: ["ちょい投げ", "チョイ投げ", "投げ釣り", "カレイ", "キス", "ぶっ込み", "打ち込み"],
