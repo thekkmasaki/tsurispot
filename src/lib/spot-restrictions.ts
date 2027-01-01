@@ -14,6 +14,8 @@ export interface SpotRestrictionSummary {
   level: SpotRestrictionLevel;
   /** 表示用ラベル（例: 「釣り禁止」「一部区域で釣り禁止」「投げ釣り・コマセ禁止」） */
   label: string;
+  /** 釣りができる場所を公式が示していて、先にそれを伝えるもの（赤い太字にしない） */
+  open?: boolean;
   /** 補足（禁止理由・区域の説明） */
   detail?: string;
   /** 出典。rules の禁止は、公式で確かめたもの（rules.restriction）だけに付く */
@@ -62,6 +64,7 @@ export function getSpotRestrictionSummary(
     return {
       level: ban.scope === "full" ? "ban-full" : "ban-partial",
       label: banSummaryLabel(ban),
+      ...(ban.open ? { open: true } : {}),
       detail: ban.reason,
       sourceUrls: ban.sourceUrls,
       confirmedAt: ban.confirmedAt,
