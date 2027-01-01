@@ -25,6 +25,7 @@ import {
 import { redis } from "@/lib/redis";
 import { getUserById } from "@/lib/user-store";
 import { isSitemapEligible } from "@/lib/seo-quality";
+import { getSpotFieldGuide } from "@/lib/spot-field-guide";
 import { getManagedByPrefecture, MIN_MANAGED_PER_PREF } from "@/lib/managed-pond-hub";
 import { monthLastModified } from "@/lib/sitemap-dates";
 import { STATION_SLUGS } from "@/lib/tide/station-slugs";
@@ -439,7 +440,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 品質フィルタ厳格化: description >= 100 AND catchableFish >= 2
     // （判定基準は src/lib/seo-quality.ts に一元化）
     ...fishingSpots
-      .filter((spot) => isSitemapEligible(spot))
+      .filter((spot) => isSitemapEligible(spot) || getSpotFieldGuide(spot.slug) !== undefined)
       .map((spot) => {
         const spotUpdatedAt = (spot as unknown as { updatedAt?: string }).updatedAt;
         return {

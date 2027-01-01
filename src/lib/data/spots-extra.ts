@@ -208,9 +208,9 @@ export const extraSpots: FishingSpot[] = [
     description: "日本海に面した留萌の港。ニシンの回遊で知られ、春先のニシン釣りは風物詩。カレイやホッケも好調。",
     latitude: 43.9456, longitude: 141.6369,
     address: "〒077-0048 北海道留萌市大町1丁目",
-    accessInfo: "JR留萌駅から徒歩約15分。深川留萌自動車道留萌ICから約10分。",
+    accessInfo: "深川留萌自動車道留萌ICから約10分。",
     region: localRegion("r64"), spotType: "port", difficulty: "beginner",
-    isFree: true, hasParking: true, parkingDetail: "無料駐車場あり（30台）",
+    isFree: true, hasParking: true, parkingDetail: "専用の駐車場は確かめられていません（道の駅るもいの駐車場を使えるとの案内あり）",
     hasToilet: true, hasConvenienceStore: true, hasFishingShop: true, hasRentalRod: false,
     mainImageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/%E7%95%99%E8%90%8C%E6%B8%AF%EF%BC%88Rumoi_Port%EF%BC%89_-_panoramio.jpg/960px-%E7%95%99%E8%90%8C%E6%B8%AF%EF%BC%88Rumoi_Port%EF%BC%89_-_panoramio.jpg", imageAttribution: "Photo: t-konno / Wikimedia Commons (CC BY-SA 3.0)", images: [], rating: 4.0, reviewCount: 89, googleRating: 4.4, googleReviewCount: 34,
     catchableFish: [
@@ -221,7 +221,7 @@ export const extraSpots: FishingSpot[] = [
     bestTimes: btMorning, tackleRecommendations: [],
     tideAdvice: tideStandard, mazumeInfo: mazumeHokkaido,
     gearGuides: [gearSabiki, gearNage],
-    safetyLevel: "safe", safetyNotes: ["足場が良く初心者向け", "冬季は積雪注意"],
+    safetyLevel: "safe", safetyNotes: ["防波堤はすべて立入禁止", "冬季は積雪注意"],
     youtubeLinks: [{ label: "留萌港の釣り", searchQuery: "留萌港 釣り サビキ", description: "留萌港でサビキ釣りを楽しむ" }],
   },
   {

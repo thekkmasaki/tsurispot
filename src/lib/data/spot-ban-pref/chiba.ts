@@ -46,13 +46,13 @@ export const CHIBA_ENTRIES: Record<string, PrefBanEntry> = {
   "kemigawahama-tottei": {
     fishingBan: {
       scope: "partial",
-      reason: "検見川の浜の突堤は、老朽化などのため沖側や一部の突堤が柵で閉鎖され、立入禁止・釣り禁止だと複数の釣りサイトが伝えています。2026年6月には、入れる範囲が広がったとの口コミもあります。千葉県・千葉市の公式の案内は確認できていません。",
+      reason: "検見川の浜の突堤は、老朽化などのため沖側や一部の突堤が柵で閉鎖され、立入禁止・釣り禁止だと複数の釣りサイトが伝えています。2026年6月には、入れる範囲が広がったとの口コミもあります。千葉県は2023年10月の案内で、3基の突堤に絶対に立ち入らないよう求めていましたが、そのページは2027年1月1日に開けなくなっており、いまの扱いは公式に確かめられていません。",
       basis: "unofficial",
       sourceUrls: ["https://uosoku.com/home/kanto/chiba/chiba/kemi/", "https://jpcmap.com/fishing/map/chiba/tokyowan/kemigawahama-jetty", "https://fish-on-search.jp/feature/tsuriba/close/", "https://bonjourphoto.yokohama/kemihawa-tottei.html"],
       sourceNote: "釣りサイト4件（2025年1月〜2026年10月更新）。どの突堤が閉鎖中かは記述が分かれます。千葉県・千葉市の公式の公表は確認できていません",
-      confirmedAt: CONFIRMED,
+      confirmedAt: "2027-01-01",
     },
-    description: "※突堤の沖側や一部の突堤は柵があり立入禁止とされています。釣りができるのは柵の手前までです。入れる範囲は年によって変わるため、現地の柵と看板に従ってください。冬はカレイの投げ釣りも実績あり。",
+    description: "※突堤の沖側や一部の突堤は柵があり立入禁止とされています。柵の手前でも、釣りを認める公式の案内は確かめられていません。入れる範囲は年によって変わるため、現地の柵と看板に従ってください。冬はカレイの投げ釣りも実績あり。",
     limitedAccess: true,
   },
   // 千倉漁港
