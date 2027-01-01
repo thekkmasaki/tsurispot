@@ -28,13 +28,16 @@ import { MONTHS, getMonthBySlug, isMonthInRange } from "@/lib/data/fishing-metho
 import { MATRIX_MIN_SPOTS, isDemandPrefMonthFish } from "@/lib/data";
 import { isFishListedAtSpot } from "@/lib/data/fish-aptitude";
 import { SPOT_TYPE_LABELS } from "@/types";
+import { compareRecommend, uniqueFish } from "@/lib/data/recommend-order";
+import { isMonthPageChecked } from "@/lib/data/pref-page-checks";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { getRelevantAffiliateProducts } from "@/lib/data/affiliate-products";
 import { ShareButtons } from "@/components/ui/share-buttons";
 import {
   REGIONAL_WATER_TEMP,
   REGIONAL_SEASON_OVERVIEW,
-  MONTHLY_TIPS,
+  getMonthlyTip,
+  PREF_WATER_TEMP,
   MONTHLY_CAUTIONS,
   type RegionGroup,
 } from "@/lib/data/prefecture-month-enrichment";
@@ -64,7 +67,7 @@ export const maxDuration = 60;
  * この県・この月の「釣れる魚」「おすすめスポット」を集計。
  * generateMetadata と本体の二重集計を react cache() で 1 回にまとめる。
  */
-const getMonthAggregates = cache((prefName: string, monthNum: number) => {
+const getMonthAggregates = cache((prefName: string, prefSlug: string, monthNum: number) => {
   const prefSpots = fishingSpots.filter((s) => s.region.prefecture === prefName);
 
   const fishCountMap = new Map<
@@ -111,18 +114,20 @@ const getMonthAggregates = cache((prefName: string, monthNum: number) => {
     return b.count - a.count;
   });
 
+  const evidenceFirst = isMonthPageChecked(prefSlug, monthNum);
   const spotsWithMatchCount = prefSpots
     .map((spot) => ({
       spot,
-      matchCount: spot.catchableFish.filter((cf) =>
-        isMonthInRange(monthNum, cf.monthStart, cf.monthEnd)
-      ).length,
+      // 釣れる魚の一覧と同じく、生息域外の魚は数えない
+      catches: spot.catchableFish.filter(
+        (cf) =>
+          isMonthInRange(monthNum, cf.monthStart, cf.monthEnd) &&
+          isFishListedAtSpot(spot, cf.fish.slug)
+      ),
     }))
-    .filter(({ matchCount }) => matchCount > 0)
-    .sort((a, b) => {
-      if (b.matchCount !== a.matchCount) return b.matchCount - a.matchCount;
-      return b.spot.rating - a.spot.rating;
-    });
+    .filter(({ catches }) => catches.length > 0)
+    .sort((a, b) => compareRecommend(a, b, evidenceFirst))
+    .map(({ spot, catches }) => ({ spot, matchCount: uniqueFish(catches).length }));
 
   return { catchableFishList, spotsWithMatchCount };
 });
@@ -147,6 +152,7 @@ export async function generateMetadata({
   // 集計は cache() で本体と共有。
   const { catchableFishList, spotsWithMatchCount } = getMonthAggregates(
     pref.name,
+    pref.slug,
     month.num
   );
 
@@ -170,7 +176,7 @@ export async function generateMetadata({
     topFishNames: catchableFishList.slice(0, 3).map((f) => f.name),
     spotCount: spotsWithMatchCount.length,
     topSpotNames: spotsWithMatchCount.slice(0, 2).map((x) => x.spot.name),
-    waterTemp: getWaterTemp(pref.regionGroup, month.num),
+    waterTemp: getWaterTemp(pref, month.num),
     season: month.season,
   });
 
@@ -211,8 +217,12 @@ function getCurrentMonthJst(): number {
   );
 }
 
-function getWaterTemp(regionGroup: string, monthNum: number): string {
-  return REGIONAL_WATER_TEMP[regionGroup as RegionGroup]?.[monthNum] ?? "—";
+function getWaterTemp(pref: { slug: string; regionGroup: string }, monthNum: number): string {
+  return (
+    PREF_WATER_TEMP[pref.slug]?.[monthNum]?.range ??
+    REGIONAL_WATER_TEMP[pref.regionGroup as RegionGroup]?.[monthNum] ??
+    "—"
+  );
 }
 
 function getSeasonOverview(regionGroup: string, monthNum: number): string {
@@ -233,6 +243,7 @@ export default async function PrefectureMonthPage({ params }: PageProps) {
   // 釣れる魚・おすすめスポットの集計は generateMetadata と cache() で共有
   const { catchableFishList, spotsWithMatchCount } = getMonthAggregates(
     pref.name,
+    pref.slug,
     month.num
   );
 
@@ -249,6 +260,7 @@ export default async function PrefectureMonthPage({ params }: PageProps) {
   const methodMap = new Map<string, number>();
   for (const spot of prefSpots) {
     for (const cf of spot.catchableFish) {
+      if (!isFishListedAtSpot(spot, cf.fish.slug)) continue; // 釣れる度ゲート
       if (cf.method && isMonthInRange(month.num, cf.monthStart, cf.monthEnd)) {
         methodMap.set(cf.method, (methodMap.get(cf.method) || 0) + 1);
       }
@@ -316,7 +328,7 @@ export default async function PrefectureMonthPage({ params }: PageProps) {
     },
     {
       question: `${pref.name}の${month.name}の水温と釣り方のコツは？`,
-      answer: `${month.name}の${pref.name}（${pref.regionGroup}地方）の水温目安は${getWaterTemp(pref.regionGroup, month.num)}です。${getSeasonOverview(pref.regionGroup, month.num)}${
+      answer: `${month.name}の${pref.name}（${pref.regionGroup}地方）の水温目安は${getWaterTemp(pref, month.num)}です。${getSeasonOverview(pref.regionGroup, month.num)}${
         methodBreakdown.length > 0
           ? `${pref.name}では${methodBreakdown
               .slice(0, 3)
@@ -331,7 +343,7 @@ export default async function PrefectureMonthPage({ params }: PageProps) {
     },
     {
       question: `${pref.name}の${month.name}に釣果を伸ばすコツは？`,
-      answer: MONTHLY_TIPS[month.num] ?? "",
+      answer: getMonthlyTip(pref.regionGroup, month.num),
     },
   ];
 
@@ -495,7 +507,7 @@ export default async function PrefectureMonthPage({ params }: PageProps) {
 
       {/* 翌月（当月ページでは「来月」）の先回り導線: 翌月の実集計（魚種数・旬の魚・水温）で目立たせる */}
       {(() => {
-        const next = getMonthAggregates(pref.name, nextMonth.num);
+        const next = getMonthAggregates(pref.name, pref.slug, nextMonth.num);
         if (next.catchableFishList.length === 0) return null;
         const nextPeak = next.catchableFishList.filter((f) => f.isPeak);
         const nextTop = (nextPeak.length > 0 ? nextPeak : next.catchableFishList).slice(0, 4).map((f) => f.name);
@@ -514,8 +526,8 @@ export default async function PrefectureMonthPage({ params }: PageProps) {
               </span>
               <span className="mt-0.5 block text-xs text-muted-foreground">
                 {nextPeak.length > 0 ? "旬" : "狙える魚"}: {nextTop.join("・")}
-                {getWaterTemp(pref.regionGroup, nextMonth.num) !== "—" &&
-                  `｜水温目安 ${getWaterTemp(pref.regionGroup, nextMonth.num)}`}
+                {getWaterTemp(pref, nextMonth.num) !== "—" &&
+                  `｜水温目安 ${getWaterTemp(pref, nextMonth.num)}`}
               </span>
             </span>
             <ChevronRight className="size-5 shrink-0 text-sky-700" />
@@ -534,10 +546,10 @@ export default async function PrefectureMonthPage({ params }: PageProps) {
                 水温目安
               </h2>
               <p className="text-lg font-bold text-primary">
-                {getWaterTemp(pref.regionGroup, month.num)}
+                {getWaterTemp(pref, month.num)}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                {month.season}シーズン
+                {PREF_WATER_TEMP[pref.slug]?.[month.num]?.byArea ?? `${month.season}シーズン`}
               </p>
             </CardContent>
           </Card>
@@ -696,7 +708,7 @@ export default async function PrefectureMonthPage({ params }: PageProps) {
                 {month.name}に釣果を伸ばすコツ（時間帯・タックル）
               </h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                {MONTHLY_TIPS[month.num] ?? ""}
+                {getMonthlyTip(pref.regionGroup, month.num)}
               </p>
             </CardContent>
           </Card>
