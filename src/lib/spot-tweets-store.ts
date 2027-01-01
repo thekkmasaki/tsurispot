@@ -2,7 +2,6 @@ import { revalidatePath } from "next/cache";
 import { purgeCloudflareUrls } from "@/lib/cloudflare";
 import { dbGet, dbUpdateList } from "@/lib/dynamodb";
 import { maskPrivateAuthors } from "@/lib/private-author";
-import { getUserVisibilityCached } from "@/lib/private-author-lookup";
 import { resolveFeedPosts, type PostMeta } from "@/lib/social-store";
 import { pickSpotTweets, SPOT_TWEETS_MAX_REFS, SPOT_TWEETS_SK, type SpotTweetRef } from "@/lib/spot-tweets";
 import { todayJst } from "@/lib/ugc-validation";
@@ -17,6 +16,7 @@ export async function getSpotTweetsAsync(spotSlug: string): Promise<PostMeta[]> 
     if (!Array.isArray(refs) || refs.length === 0) return [];
     const posts = await resolveFeedPosts(refs.map((r) => ({ reportId: r.id })));
     // プロフィール非公開の人は名前とプロフィールへのリンクを伏せる（引けなかったときも伏せる）
+    const { getUserVisibilityCached } = await import("@/lib/private-author-lookup");
     return await maskPrivateAuthors(pickSpotTweets(posts, spotSlug, todayJst()), getUserVisibilityCached);
   } catch (err) {
     console.error("[spot-tweets] DynamoDB fetch error:", err);
