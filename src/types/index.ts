@@ -242,6 +242,8 @@ export interface FishingBan {
     /** 短いラベル（例: 「釣り可・柵の中は立入禁止」） */
     label: string;
   };
+  /** 禁止の場所や条件を名指しするバナーの見出し（無ければ「◯◯には釣り禁止区域があります」）。短いラベルや色は変えない */
+  headline?: string;
   /** 管理者の最新の発表日 "YYYY-MM-DD"。confirmedAt（ツリスポが確かめた日）と分けて見せる */
   announcedAt?: string;
 }

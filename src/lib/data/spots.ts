@@ -30,6 +30,7 @@ import { applyPrefTop20Fixes } from "./spot-pref-top20-fixes";
 import { getFishBySlug } from "./fish";
 import { spotCastingBanFixes } from "./spot-casting-ban-fixes";
 import { spotRuleSourceFixes } from "./spot-rule-source-fixes";
+import { applyBanHeadlines } from "./ban-headlines";
 import { RULE_SOURCES_CONFIRMED_AT, spotRuleSources } from "./spot-rule-sources";
 import { spotLocationFixes } from "./spot-location-fixes";
 import { spotPlaceTextFixes } from "./spot-place-text-fixes";
@@ -527,7 +528,7 @@ function applyRuleSources(spots: FishingSpot[]): FishingSpot[] {
  * 本文は「釣れる魚」の釣り方から組み立てるので、必ず釣り方を直した後に通す。
  */
 function enrichWithRuleFixes(spots: FishingSpot[]): FishingSpot[] {
-  return enrichDescriptions(applyFishingTickets(applyNightBan(applyPrefectureChumBan(applyRuleSources(spots)))));
+  return enrichDescriptions(applyFishingTickets(applyNightBan(applyPrefectureChumBan(applyRuleSources(applyBanHeadlines(spots))))));
 }
 
 /**
