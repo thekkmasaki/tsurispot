@@ -24,7 +24,7 @@ export default async function PostPage({
   const initialFishName =
     typeof fish === "string" && fish.trim() ? fish.trim().slice(0, 30) : undefined;
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-8">
+    <div className="google-anno-skip mx-auto w-full max-w-2xl px-4 py-8">
       <h1 className="flex items-center gap-2 text-xl font-bold">
         <Send className="size-5 text-sky-700" aria-hidden="true" />
         投稿する
