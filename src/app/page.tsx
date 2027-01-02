@@ -44,6 +44,7 @@ import { HeroSlideshow } from "@/components/home/hero-slideshow";
 import { WantedBand } from "@/components/photo-wanted/wanted-band";
 import { getWantedSpots } from "@/lib/photo-wanted";
 import { SpotCardCompact } from "@/components/spots/spot-card";
+import { spotBanLabel } from "@/lib/fishing-ban-label";
 import { DIFFICULTY_LABELS } from "@/types";
 import { pickSeasonalSpots, type RecentPickCatch } from "@/lib/data/seasonal-picks";
 import { getLatestWeeklyCatches } from "@/lib/data/weekly-report-latest";
@@ -607,6 +608,7 @@ export default async function Home() {
                     spotType: spot.spotType,
                     region: { prefecture: spot.region.prefecture, areaName: spot.region.areaName },
                     rating: spot.rating,
+                    banLabel: spotBanLabel(spot),
                   }}
                 >
                   <p className="text-muted-foreground">

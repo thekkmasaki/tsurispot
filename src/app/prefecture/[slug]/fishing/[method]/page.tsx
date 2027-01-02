@@ -13,8 +13,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { SpotCard } from "@/components/spots/spot-card";
-import { toListSpot } from "@/lib/data/list-spot";
+import { MethodSpotList } from "@/components/prefecture/method-spot-list";
+import { toMethodSpotRows } from "@/lib/data/method-spot-rows";
 import { prefectures, getPrefectureBySlug } from "@/lib/data/prefectures";
 import { fishingSpots } from "@/lib/data/spots";
 import { isFishListedAtSpot } from "@/lib/data/fish-aptitude";
@@ -28,7 +28,7 @@ import {
 import { REGION_GROUPS } from "@/lib/data/regions-group";
 import { compareRecommend, uniqueFish } from "@/lib/data/recommend-order";
 import { formatCheckedMonth, formatMonthRuns, getMethodPageCheck } from "@/lib/data/pref-page-checks";
-import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS, type FishingSpot } from "@/types";
+import type { FishingSpot } from "@/types";
 import { InArticleAd } from "@/components/ads/ad-unit";
 import { MethodGearSection } from "@/components/affiliate/method-gear-section";
 import { buildPrefMethodDescription } from "@/lib/seo/meta-description";
@@ -408,15 +408,30 @@ export default async function PrefectureFishingMethodPage({
       </Link>
 
       {/* ヘッダー */}
-      <div className="mb-6 sm:mb-8">
+      <div className="mb-4 sm:mb-6">
         <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">
           {pref.name}の{method.name}ポイント・おすすめ釣り場
         </h1>
         <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-          おすすめスポット{matchingSpots.length}件・狙える魚
-          {catchableFishList.length}種
+          釣り場{matchingSpots.length}か所・狙える魚{catchableFishList.length}種・ベストシーズンは{bestSeason}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+      </div>
+
+      {/* 釣り場の一覧。探しに来た人が最初の画面で釣り場の名前を見られるよう、説明より先に出す */}
+      {matchingSpots.length > 0 && (
+        <section className="mb-6 sm:mb-8">
+          <h2 className="mb-3 flex items-center gap-2 text-base font-bold sm:text-lg">
+            <MapPin className="size-5 text-primary" />
+            {pref.name}の{method.name}おすすめ釣り場・ポイント
+          </h2>
+          <MethodSpotList spots={toMethodSpotRows(matchingSpots)} />
+        </section>
+      )}
+
+      <InArticleAd />
+
+      <div className="mb-6 sm:mb-8">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           {pref.name}で{method.name}ができるおすすめの釣り場・ポイントを
           {matchingSpots.length}件紹介します。
           {catchableFishList.length > 0 &&
@@ -425,58 +440,6 @@ export default async function PrefectureFishingMethodPage({
           {method.description}
         </p>
       </div>
-
-      {/* サマリーカード */}
-      <section className="mb-6 sm:mb-8">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Card className="gap-0 py-0">
-            <CardContent className="p-4">
-              <h2 className="mb-2 flex items-center gap-2 text-sm font-bold">
-                <MapPin className="size-4 text-primary" />
-                対応スポット
-              </h2>
-              <p className="text-lg font-bold text-primary">
-                {matchingSpots.length}件
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {pref.name}内の{method.name}スポット
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="gap-0 py-0">
-            <CardContent className="p-4">
-              <h2 className="mb-2 flex items-center gap-2 text-sm font-bold">
-                <Fish className="size-4 text-primary" />
-                狙える魚
-              </h2>
-              <p className="text-lg font-bold text-primary">
-                {catchableFishList.length}種
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {method.name}で釣れる魚種
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="gap-0 py-0">
-            <CardContent className="p-4">
-              <h2 className="mb-2 flex items-center gap-2 text-sm font-bold">
-                <Calendar className="size-4 text-primary" />
-                ベストシーズン
-              </h2>
-              <p className="text-lg font-bold text-primary">
-                {bestSeason}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {check
-                  ? `釣具店や釣果サイトの記録と照らして確認（${formatCheckedMonth(check.checkedAt)}）`
-                  : "対象魚が多い時期"}
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
 
       {/* 釣れる魚一覧 */}
       {catchableFishList.length > 0 && (
@@ -502,8 +465,6 @@ export default async function PrefectureFishingMethodPage({
           </div>
         </section>
       )}
-
-      <InArticleAd />
 
       {/* 月別シーズンカレンダー */}
       <section className="mb-8 sm:mb-10">
@@ -535,96 +496,9 @@ export default async function PrefectureFishingMethodPage({
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
           ※ 数字はこの釣り方で対象魚が釣れるスポット数
+          {check && `。ベストシーズンは釣具店や釣果サイトの記録と照らして確認（${formatCheckedMonth(check.checkedAt)}）`}
         </p>
       </section>
-
-      {/* おすすめスポットTOP */}
-      {topSpots.length > 0 && (
-        <section className="mb-8 sm:mb-10">
-          <h2 className="mb-4 flex items-center gap-2 text-base font-bold sm:text-lg">
-            <MapPin className="size-5 text-primary" />
-            {pref.name}の{method.name}おすすめ釣り場・ポイント（TOP
-            {topSpots.length}）
-          </h2>
-
-          <div className="mb-6 overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b bg-muted/50">
-                  <th className="px-3 py-2 text-left font-medium">
-                    スポット名
-                  </th>
-                  <th className="hidden px-3 py-2 text-left font-medium sm:table-cell">
-                    タイプ
-                  </th>
-                  <th className="px-3 py-2 text-left font-medium">
-                    対象魚
-                  </th>
-                  <th className="hidden px-3 py-2 text-left font-medium md:table-cell">
-                    評価
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {topSpots.map(({ spot, matchingFishCount, matchingFishNames }) => (
-                  <tr key={spot.id} className="border-b hover:bg-muted/30">
-                    <td className="px-3 py-2">
-                      <Link prefetch={false}
-                        href={`/spots/${spot.slug}`}
-                        className="font-medium text-primary hover:underline"
-                      >
-                        {spot.name}
-                      </Link>
-                      <p className="text-xs text-muted-foreground sm:hidden">
-                        {SPOT_TYPE_LABELS[spot.spotType]}
-                      </p>
-                    </td>
-                    <td className="hidden px-3 py-2 sm:table-cell">
-                      <Badge variant="secondary" className="text-xs">
-                        {SPOT_TYPE_LABELS[spot.spotType]}
-                      </Badge>
-                    </td>
-                    <td className="px-3 py-2">
-                      <span className="font-medium">
-                        {matchingFishCount}種
-                      </span>
-                      <p className="text-xs text-muted-foreground">
-                        {matchingFishNames.slice(0, 3).join("・")}
-                      </p>
-                    </td>
-                    <td className="hidden px-3 py-2 md:table-cell">
-                      <span className="text-yellow-600">
-                        {"★".repeat(Math.round(spot.rating))}
-                      </span>
-                      <span className="ml-1 text-muted-foreground">
-                        {spot.rating.toFixed(1)}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {topSpots.slice(0, 6).map(({ spot }) => (
-              <SpotCard key={spot.id} spot={toListSpot(spot)} />
-            ))}
-          </div>
-
-          {matchingSpots.length > 15 && (
-            <div className="mt-4 text-center">
-              <Link prefetch={false}
-                href={`/prefecture/${pref.slug}`}
-                className="text-sm text-primary hover:underline"
-              >
-                {pref.name}の全{matchingSpots.length}
-                スポットを見る
-              </Link>
-            </div>
-          )}
-        </section>
-      )}
 
       <MethodGearSection method={method} />
 

@@ -39,6 +39,8 @@ interface SpotData {
   mainImageUrl: string;
   /** 穴場（口コミが少なく混みにくい釣り場。サーバーで判定: lib/quiet-spot.ts） */
   isQuiet?: boolean;
+  /** 釣り禁止の短いラベル（登録が無ければ無し） */
+  banLabel?: string;
 }
 
 function getDistanceKm(
@@ -82,6 +84,7 @@ function SpotItem({
         region: { prefecture: spot.prefecture, areaName: spot.areaName },
         fishNames,
         rating: spot.rating,
+        banLabel: spot.banLabel,
       }}
     >
       <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-muted px-2.5 py-1.5">
@@ -155,6 +158,7 @@ function toSpotData(s: ListSpot): SpotData {
     fishingTicket: s.fishingTicket,
     hasRentalRod: s.hasRentalRod,
     isQuiet: Boolean(s.isQuietSpot),
+    banLabel: s.banLabel,
     mainImageUrl: s.mainImageUrl,
   };
 }

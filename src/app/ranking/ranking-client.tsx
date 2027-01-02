@@ -24,6 +24,8 @@ export interface RankingSpot {
   hasToilet: boolean;
   hasRentalRod: boolean;
   isFree: boolean;
+  /** 釣り禁止の短いラベル（登録が無ければ無し） */
+  banLabel?: string;
   fishCount: number;
   /** サーバーで事前計算したランキングスコア（@/lib/ranking-score） */
   score: number;
@@ -127,6 +129,7 @@ function RankingSpotCard({ spot, rank, distanceKm }: SpotCardProps) {
         spotType: spot.spotType as ListSpot["spotType"],
         region: { prefecture: spot.prefecture, areaName: "" },
         rating: spot.rating,
+        banLabel: spot.banLabel,
       }}
       rank={rank}
       distance={distanceKm}

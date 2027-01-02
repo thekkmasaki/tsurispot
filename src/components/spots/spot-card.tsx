@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Star, Car, Toilet, Navigation, Gem, Crown, Fish, ShoppingBag } from "lucide-react";
+import { AlertTriangle, Star, Car, Toilet, Navigation, Gem, Crown, Fish, ShoppingBag } from "lucide-react";
 import { ListSpot, SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from "@/types";
 import { SpotImage } from "@/components/ui/spot-image";
 import { resolveSpotImageSrc } from "@/lib/data/spot-image-resolver";
@@ -38,6 +38,21 @@ function Spec({ ok, icon, label }: { ok: boolean; icon: React.ReactNode; label: 
       {label}
       <span className={ok ? "text-primary" : ""}>{ok ? "○" : "−"}</span>
     </span>
+  );
+}
+
+/** 一覧で見せる釣り禁止の印。開く前に「一部だけ禁止」が分かるようにする */
+export function SpotBanBadge({ label, className }: { label: string; className?: string }) {
+  return (
+    <p
+      className={cn(
+        "flex w-fit items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-xs font-bold text-amber-900",
+        className,
+      )}
+    >
+      <AlertTriangle className="size-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+      {label}
+    </p>
   );
 }
 
@@ -116,6 +131,9 @@ export function SpotCard({
           )}
         </p>
 
+        {/* 一部禁止の印（全面禁止は難易度の欄に「釣り禁止」と出るので重ねない） */}
+        {spot.banLabel && spot.difficulty !== "banned" && <SpotBanBadge label={spot.banLabel} />}
+
         {/* スペック行（アイコン＋○/−） */}
         <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-muted px-2.5 py-1.5 text-xs">
           <Spec ok={spot.hasParking} icon={<Car className="size-3.5" aria-hidden="true" />} label="駐車場" />
@@ -182,6 +200,7 @@ export type SpotCardCompactData = Pick<ListSpot, "slug" | "name" | "spotType"> &
   facilityKind?: "managed" | "tsuribori" | "kaijo";
   fishNames?: string[];
   rating?: number;
+  banLabel?: string;
 };
 
 export function SpotCardCompact({
@@ -237,6 +256,7 @@ export function SpotCardCompact({
             <span className="ml-1.5 font-bold text-primary">約{formatDistance(distance)}</span>
           )}
         </p>
+        {spot.banLabel && <SpotBanBadge label={spot.banLabel} className="mt-1" />}
         {(fish.length > 0 || spot.rating != null) && (
           <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
             {spot.rating != null && (

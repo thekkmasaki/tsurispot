@@ -1,4 +1,5 @@
 import { recommendableSpots } from "@/lib/data/spots";
+import { spotBanLabel } from "@/lib/fishing-ban-label";
 import { spotRankScore } from "@/lib/ranking-score";
 import type { RankingSpot } from "@/app/ranking/ranking-client";
 
@@ -25,6 +26,7 @@ export function buildRankingSpots(): RankingSpot[] {
       hasToilet: s.hasToilet,
       hasRentalRod: s.hasRentalRod,
       isFree: s.isFree,
+      banLabel: spotBanLabel(s),
       fishCount,
       score: spotRankScore(s),
       topFish: s.catchableFish.slice(0, 3).map((cf) => ({ id: cf.fish.id, name: cf.fish.name })),
