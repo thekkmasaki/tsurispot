@@ -3,9 +3,11 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useBottomLayerActive } from "@/components/layout/bottom-layer";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
+  const layerActive = useBottomLayerActive();
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleScroll = useCallback(() => {
@@ -53,7 +55,9 @@ export function BackToTop() {
         "cursor-pointer",
         visible
           ? "scale-100 opacity-100"
-          : "pointer-events-none scale-75 opacity-0"
+          : "pointer-events-none scale-75 opacity-0",
+        // スマホで下部の案内が出ている間は、案内の「閉じる」に重ならないよう隠す
+        layerActive && "max-md:hidden",
       )}
     >
       <ArrowUp className="size-5" />

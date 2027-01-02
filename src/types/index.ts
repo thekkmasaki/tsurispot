@@ -151,6 +151,8 @@ export interface ListSpot {
   hasRentalRod: boolean;
   mainImageUrl: string;
   rating: number;
+  /** サーバー事前計算: 人気順の点数（/ranking と同じ計算。lib/ranking-score.ts） */
+  popularity?: number;
   /** 釣れる魚の名前（first-seen 順で unique。表示・対象魚フィルタ用） */
   fishNames: string[];
   /** 釣法（unique。釣法フィルタ用） */

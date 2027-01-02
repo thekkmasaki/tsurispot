@@ -14,6 +14,7 @@ import { getIndexableCities } from "@/lib/data/city-origins";
 import { isQuietSpot, QUIET_MAX_REVIEWS } from "@/lib/quiet-spot";
 import { SpotCard } from "@/components/spots/spot-card";
 import { toListSpot } from "@/lib/data/list-spot";
+import { spotRankScore } from "@/lib/ranking-score";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { getTitleYearJst } from "@/lib/seo/title-year";
 
@@ -52,7 +53,7 @@ const nearCities = getIndexableCities();
 function getRegionTopSpots(regionPrefectures: string[], limit = 5) {
   return recommendableSpots
     .filter((s) => regionPrefectures.includes(s.region.prefecture))
-    .sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount)
+    .sort((a, b) => spotRankScore(b) - spotRankScore(a))
     .slice(0, limit);
 }
 
@@ -106,7 +107,7 @@ function getSpotsByType(type: string, limit = 3) {
   const types = type === "breakwater" ? ["port", "breakwater", "pier"] : [type];
   return recommendableSpots
     .filter((s) => types.includes(s.spotType))
-    .sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount)
+    .sort((a, b) => spotRankScore(b) - spotRankScore(a))
     .slice(0, limit);
 }
 
@@ -186,7 +187,7 @@ const faqItems = [
   {
     question: "位置情報を許可しなくても使えますか？",
     answer:
-      "はい、位置情報を許可しない場合でも全国の人気釣りスポットを評価順に表示します。地域や釣り場のタイプで絞り込むこともできます。このページ下部の都道府県別リンク一覧からも探せます。",
+      "はい、位置情報を許可しない場合でも全国の釣りスポットを人気順に表示します。地域や釣り場のタイプで絞り込むこともできます。このページ下部の都道府県別リンク一覧からも探せます。",
   },
   {
     question: "近くの釣り場に行く前に確認すべきことは？",
@@ -269,10 +270,13 @@ const webPageJsonLd = {
 /* ---------- Component ---------- */
 export default function NearMePage() {
   // 初期 HTML は人気順の先頭30件だけ（全件はクライアントが /api/spots/list から必要時に取得）
-  const spotData = [...recommendableSpots]
-    .sort((a, b) => b.rating - a.rating)
+  // 並びは /ranking と同じ点数。評価だけで並べると、船で渡る上級者向けの磯ばかりになる
+  const spotData = recommendableSpots
+    .map((s) => ({ s, popularity: Math.round(spotRankScore(s) * 10) / 10 }))
+    .sort((a, b) => b.popularity - a.popularity)
     .slice(0, 30)
-    .map((s) => ({
+    .map(({ s, popularity }) => ({
+      popularity,
       id: s.id,
       name: s.name,
       slug: s.slug,
@@ -396,7 +400,7 @@ export default function NearMePage() {
           地域別 人気釣り場ランキング
         </h2>
         <p className="mb-6 text-sm text-muted-foreground">
-          全国{totalSpotCount.toLocaleString()}箇所の釣りスポットを8地域に分けて、評価の高い人気釣り場をランキング形式でご紹介します。
+          全国{totalSpotCount.toLocaleString()}箇所の釣りスポットを8地域に分けて、評価・口コミの数・釣れる魚の種類・設備・行きやすさを合わせた点数の高い順にご紹介します。
           お住まいの地域や旅行先の近くにある釣り場探しにお役立てください。
         </p>
 
