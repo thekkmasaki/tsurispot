@@ -205,10 +205,9 @@ describe("エリア別最新釣果ページ用ヘルパー", () => {
   });
 
   it("魚種セルが魚（別名含む）を含むか判定する", () => {
-    const buri = { name: "ブリ", aliases: ["ハマチ", "メジロ"] };
-    expect(catchRowHasFish("ハマチ・メジロ・シオほか", buri)).toBe(true);
+    expect(catchRowHasFish("ハマチ・メジロ・シオほか", { name: "ブリ" })).toBe(true);
     expect(catchRowHasFish("タチウオ（指3本）", { name: "タチウオ" })).toBe(true);
-    expect(catchRowHasFish("アオリイカ", buri)).toBe(false);
+    expect(catchRowHasFish("アオリイカ", { name: "ブリ" })).toBe(false);
   });
 
   it("表が無い記事では空文字を返す", () => {
