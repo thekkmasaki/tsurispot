@@ -312,7 +312,8 @@ jobs:
           echo "Calling update-service with new image: $NEW_IMAGE"
           aws apprunner update-service \
             --service-arn ${{ env.APP_RUNNER_SERVICE_ARN }} \
-            --source-configuration file:///tmp/source-config-new.json
+            --source-configuration file:///tmp/source-config-new.json \
+            --query "OperationId" --output text
 
       - name: Wait for deployment
         if: github.ref == 'refs/heads/master'
