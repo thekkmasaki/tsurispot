@@ -45,7 +45,7 @@ export default function MapPage() {
   // サーバー側で軽量 MapSpot[] へ変換してクライアントへ渡す（重い FishingSpot 全件の埋め込みを回避）。
   const mapSpots = toMapSpots(fishingSpots);
   return (
-    <main className="container mx-auto px-4 py-4 sm:py-8">
+    <main className="google-anno-skip container mx-auto px-4 py-4 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}

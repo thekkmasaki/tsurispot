@@ -319,7 +319,7 @@ export default async function Home() {
       {/* ヒーローセクション */}
       {/* ATFのLinkはprefetch={false}: 初期ロード中のRSC自動プリフェッチ(実測442KB、/spotsだけで354KB)が低速回線でLCPと帯域競合するため。タップ時取得に変更（体感+100-300msだが初期表示を優先） */}
       {/* UI/UX刷新Phase1: 3色グラデ・水平線グロー・波アニメ2層を撤去し、海の青1色＋さかなっちに */}
-      <section className="relative overflow-hidden bg-[oklch(0.45_0.13_242)]">
+      <section className="google-anno-skip relative overflow-hidden bg-[oklch(0.45_0.13_242)]">
         {/* 背景写真（編集部撮影6枚）を順番に切り替え。サウナイキタイ型: グレー化して海の青に乗算し明暗だけ残す */}
         <HeroSlideshow />
         <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-16">

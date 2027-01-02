@@ -101,7 +101,7 @@ export default function RankingPage() {
       />
 
       {/* ヘッダーグラデーション（ブランドの ocean トークンに統一） */}
-      <div className="bg-gradient-to-br from-ocean-deep via-ocean-mid to-sea-foam px-4 py-10 text-white">
+      <div className="google-anno-skip bg-gradient-to-br from-ocean-deep via-ocean-mid to-sea-foam px-4 py-10 text-white">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm">

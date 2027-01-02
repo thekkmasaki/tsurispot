@@ -96,7 +96,7 @@ export function PushSubscribe({ className }: { className?: string }) {
   return (
     <aside
       aria-label="毎週の釣果の通知"
-      className={`rounded-2xl border bg-card p-4 sm:p-5 ${className ?? ""}`}
+      className={`google-anno-skip rounded-2xl border bg-card p-4 sm:p-5 ${className ?? ""}`}
     >
       <p className="text-base font-bold">毎週の釣果をスマホに通知</p>
       <p className="mt-1 text-sm text-muted-foreground">

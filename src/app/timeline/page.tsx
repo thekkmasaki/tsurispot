@@ -26,7 +26,7 @@ const SIDE_LINKS = [
 export default function TimelinePage() {
   return (
     // PC: フィード(最大720px)+右サイドバー(300px)の2カラム。モバイルは1カラムで左右余白を詰める
-    <main className="mx-auto w-full max-w-6xl px-3 py-5 sm:px-6 sm:py-8">
+    <main className="google-anno-skip mx-auto w-full max-w-6xl px-3 py-5 sm:px-6 sm:py-8">
       <div className="lg:grid lg:grid-cols-[minmax(0,720px)_300px] lg:justify-center lg:gap-8">
         <div className="min-w-0">
           {/* 狭い端末(〜360px)では見出しとボタンが1行に収まらないため行ごと wrap */}

@@ -128,7 +128,7 @@ export function SeasonalRecommend({ maxItems = 4 }: SeasonalRecommendProps) {
   const SeasonIcon = config.icon;
 
   return (
-    <section className="rounded-2xl bg-card p-5 sm:p-8">
+    <section className="google-anno-skip rounded-2xl bg-card p-5 sm:p-8">
       <div className="mb-4 flex items-center gap-2">
         <div className={`flex size-8 items-center justify-center rounded-full bg-white/80 ${config.accent}`}>
           <SeasonIcon className="size-4" />

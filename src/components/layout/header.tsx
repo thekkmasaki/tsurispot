@@ -105,7 +105,7 @@ export function Header() {
   const { count: favCount } = useFavorites();
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur-lg">
+    <header className="google-anno-skip sticky top-0 z-50 border-b bg-background/95 backdrop-blur-lg">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
         <Link href="/" prefetch={false} className="flex shrink-0 items-center gap-2">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">

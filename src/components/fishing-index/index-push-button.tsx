@@ -217,7 +217,7 @@ export function IndexPushButton({ favorites, list = "morning", card = false }: I
 
   if (!card) return control;
   return (
-    <section aria-label={t.label} className="mb-6 rounded-xl border bg-card p-4">
+    <section aria-label={t.label} className="google-anno-skip mb-6 rounded-xl border bg-card p-4">
       <p className="text-sm font-bold">{t.heading}</p>
       <p className="mb-3 mt-1 text-sm text-muted-foreground">
         {t.lead}

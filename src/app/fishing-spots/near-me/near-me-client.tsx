@@ -286,7 +286,7 @@ export function NearMeClient({
   const resultCount = allSpots || loadFailed ? displaySpots.length : totalCount;
 
   return (
-    <div>
+    <div className="google-anno-skip">
       {/* Locate button */}
       <div className="mb-6">
         <button

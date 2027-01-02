@@ -8,7 +8,7 @@ export function LineChoukaCta({ className = "" }: { className?: string }) {
   return (
     <aside
       aria-label="LINEで最新釣果を受け取る"
-      className={`rounded-2xl border border-[#06c755]/40 bg-[#06c755]/5 p-4 sm:p-5 ${className}`}
+      className={`google-anno-skip rounded-2xl border border-[#06c755]/40 bg-[#06c755]/5 p-4 sm:p-5 ${className}`}
     >
       <p className="text-base font-bold">LINEで今週の釣果をすぐチェック</p>
       <p className="mt-1 text-sm text-muted-foreground">
