@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Bell, BellOff } from "lucide-react";
 import { trackPush } from "@/lib/analytics";
+import { IphonePushSteps } from "@/components/notifications/iphone-push-steps";
 import {
   currentPushSubscription,
   detectPushSupport,
@@ -178,9 +179,12 @@ export function IndexPushButton({ favorites, list = "morning", card = false }: I
 
   const control =
     support === "ios-needs-home" ? (
-      <p className="text-xs text-muted-foreground">
-        iPhoneでは、Safariの共有ボタンから「ホーム画面に追加」して、追加したツリスポを開くと登録できます。
-      </p>
+      card && list === "morning" ? (
+        // お気に入りの画面では、すぐ上の「動きの通知」の枠に手順のボタンがある
+        <p className="text-sm">受け取り方は、上の「iPhoneで受け取る手順を見る」と同じです。</p>
+      ) : (
+        <IphonePushSteps favorites />
+      )
     ) : (
       <div>
         {subscribed ? (

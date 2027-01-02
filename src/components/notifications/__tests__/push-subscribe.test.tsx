@@ -3,6 +3,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { PushSubscribe } from "../push-subscribe";
+import { IndexPushButton } from "@/components/fishing-index/index-push-button";
 
 const KEY = "AQID"; // [1, 2, 3]
 const browserSub = { endpoint: "https://fcm.googleapis.com/fcm/send/x", toJSON: () => ({ endpoint: "x" }) };
@@ -55,6 +56,35 @@ describe("毎週の釣果の通知ボタン", () => {
     pushManager.getSubscription.mockResolvedValue(browserSub);
     render(<PushSubscribe />);
     await waitFor(() => expect(screen.getByRole("button", { name: "毎週の釣果を受け取る" })).toBeTruthy());
+  });
+});
+
+describe("iPhoneのブラウザで開いたとき", () => {
+  const ua = navigator.userAgent;
+  beforeEach(() => {
+    Object.defineProperty(navigator, "userAgent", { configurable: true, value: "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)" });
+  });
+  afterEach(() => {
+    Object.defineProperty(navigator, "userAgent", { configurable: true, value: ua });
+  });
+
+  it("手順のボタンが出て、押すと3つの手順が開く", async () => {
+    render(<PushSubscribe />);
+    const button = await screen.findByRole("button", { name: "iPhoneで受け取る手順を見る" });
+    expect(screen.queryByRole("list")).toBeNull();
+    fireEvent.click(button);
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("お気に入りの画面では、手順のボタンは1つだけ", async () => {
+    render(
+      <>
+        <IndexPushButton card list="news" favorites={["a"]} />
+        <IndexPushButton card favorites={["a"]} />
+      </>,
+    );
+    expect(await screen.findAllByRole("button", { name: "iPhoneで受け取る手順を見る" })).toHaveLength(1);
   });
 });
 
