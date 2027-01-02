@@ -714,11 +714,12 @@ export default async function Home() {
           <div className="flex flex-wrap gap-1.5">
             {[
               ["/fishing/sabiki", "サビキ釣り"],
-              ["/fishing/nagezuri", "投げ釣り"],
-              ["/fishing/ukizuri", "ウキ釣り"],
-              ["/fishing/lure", "ルアー"],
+              ["/fishing/choinage", "ちょい投げ"],
+              ["/fishing/float-fishing", "ウキ釣り・フカセ釣り"],
+              ["/fishing/anazuri", "穴釣り"],
               ["/fishing/eging", "エギング"],
-              ["/fishing/fukasezuri", "フカセ釣り"],
+              ["/fishing/jigging", "ショアジギング"],
+              ["/fishing/lure", "ルアー"],
             ].map(([href, label]) => (
               <Link
                 key={href}

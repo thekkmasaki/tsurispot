@@ -163,7 +163,7 @@ export function Footer() {
             <span>·</span>
             <Link href="/fish/kurodai" prefetch={false} className="hover:text-white">クロダイの釣り方</Link>
             <span>·</span>
-            <Link href="/fish/aori-ika" prefetch={false} className="hover:text-white">アオリイカの釣り方</Link>
+            <Link href="/fish/aoriika" prefetch={false} className="hover:text-white">アオリイカの釣り方</Link>
             <span>·</span>
             <Link href="/fish/mebaru" prefetch={false} className="hover:text-white">メバルの釣り方</Link>
             <span>·</span>
