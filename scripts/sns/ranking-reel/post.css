@@ -40,6 +40,8 @@ footer{position:absolute;left:0;right:0;bottom:0;background:var(--navy);color:#f
 .cta{margin-left:auto;text-align:right;font-weight:900;font-size:32px;color:var(--sun)}
 .cta small{font-size:20px;color:#fff;font-weight:700}
 .note{width:100%;font-size:17px;opacity:.75;font-weight:600}
+/* 一部だけ禁止の所の説明。切れないよう2行まで折り返す */
+.tx p.ban{white-space:normal;overflow:visible;text-overflow:clip;color:#A32A14;font-size:18px;font-weight:800;line-height:1.25}
 /* 5件以下: 1列にして1件ずつ大きく見せる。--h は1枚の高さ（render.mjs が件数から決める） */
 main.few{grid-template-columns:minmax(0,1fr);gap:16px}
 .few .card{height:var(--h);padding:14px 20px;gap:22px}
@@ -49,3 +51,4 @@ main.few{grid-template-columns:minmax(0,1fr);gap:16px}
 .few .tx em{font-size:min(28px,calc(var(--h) * .15))}
 .few .tx p{margin-top:0;font-size:min(27px,calc(var(--h) * .145))}
 .few .tx p span{font-size:.93em}
+.few .tx p.ban{font-size:min(27px,calc(var(--h) * .145))}

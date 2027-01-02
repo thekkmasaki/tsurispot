@@ -23,6 +23,7 @@ import { SPOT_TYPE_LABELS } from "@/types";
 import { facilityLabel, feeShortText, openingHoursText } from "@/lib/managed-pond";
 import banAudit from "./ban-audit.json";
 import spotExclude from "./spot-exclude.json";
+import { reelBan } from "./partial-ban-open";
 
 const TOP_N = 10;
 const MIN_FOR_POST = 6; // これ未満の組合せはランキングとして薄いので投稿しない
@@ -97,12 +98,13 @@ const SNS_EXCLUDE_SLUGS = new Set([
   "katakai-gyoko", "kujukuri-katakai-shinteibu-a13",
 ]);
 // 2026-11-25 個別調査（掲載候補を1件ずつ WebSearch。二次情報も含む）で禁止・立入禁止の指摘が見つかった所。
-// 一部禁止でも「〇〇港」と載せると全体で釣れるように見えるので除く（禁止が解除済み＝lifted は除かない）
-const BAN_AUDIT_EXCLUDE = new Set(
-  Object.entries((banAudit as { entries: Record<string, { verdict: string }> }).entries)
-    .filter(([, e]) => e.verdict !== "lifted")
-    .map(([slug]) => slug)
-);
+// 一部禁止でも「〇〇港」と載せると全体で釣れるように見えるので除く（禁止が解除済み＝lifted は除かない）。
+// 2027-01-01 から、釣りができる場所を公式で確かめた所（partial-ban-open.ts）だけは、場所の説明を付けて載せる
+const BAN_AUDIT = (banAudit as { entries: Record<string, { verdict: string }> }).entries;
+const banAuditExcluded = (slug: string, open: boolean) => {
+  const v = BAN_AUDIT[slug]?.verdict;
+  return !!v && v !== "lifted" && !(open && v.endsWith("_partial"));
+};
 // 2026-11-25 冬のお題（管理釣り場・釣り堀・海上釣り堀・ワカサギ）の個別調査で見つかった、閉業・名称変更・実在不明・冬季休業・禁漁/不漁の所。
 // months があればその月だけ除外（冬季休業など）、無ければ常に除外
 // fish があればその魚のお題のときだけ除外（例: 新舞子のアオリイカ）
@@ -114,8 +116,11 @@ const spotExcluded = (slug: string, fishKey?: string) => {
 };
 function snsSafe(s: (typeof fishingSpots)[number]) {
   if (spotExcluded(s.slug)) return false;
-  if (s.fishingBan || SNS_EXCLUDE_NAME.test(s.name) || SNS_EXCLUDE_SLUGS.has(s.slug) || BAN_AUDIT_EXCLUDE.has(s.slug) || excludeSpots.has(s.slug)) return false;
-  return !BAN_HINT.test(JSON.stringify({ ...s, catchableFish: undefined }));
+  const open = reelBan(s) !== null; // 一部だけ禁止で、釣りができる場所が公式で分かっている
+  if (s.fishingBan && !open) return false;
+  if (SNS_EXCLUDE_NAME.test(s.name) || SNS_EXCLUDE_SLUGS.has(s.slug) || banAuditExcluded(s.slug, open) || excludeSpots.has(s.slug)) return false;
+  // 本文の「立入禁止」は、公式で確かめた一部禁止の説明そのものなので、その所では見ない
+  return open || !BAN_HINT.test(JSON.stringify({ ...s, catchableFish: undefined }));
 }
 
 type Spot = (typeof fishingSpots)[number];
@@ -567,11 +572,13 @@ const out = {
       isPeak,
       others,
       note,
+      // 一部だけ禁止の所: 釣れる場所と禁止の場所（画像は label、キャプションは text）
+      ban: reelBan(spot),
       photo: usablePhoto(spot),
     };
   }),
   // 母集団（上位20件）。事前チェックでは除外が出たときの繰り上がり候補も確認する
-  pool: lastPool.map(({ spot }) => ({ slug: spot.slug, name: spot.name, city: cityOf(spot), type: SPOT_TYPE_LABELS[spot.spotType] ?? "" })),
+  pool: lastPool.map(({ spot }) => ({ slug: spot.slug, name: spot.name, city: cityOf(spot), type: SPOT_TYPE_LABELS[spot.spotType] ?? "", ban: reelBan(spot)?.label })),
   alternatives: scored.filter((_, i) => i !== pickIndex).slice(0, 5).map((x) => `${x.c.area.slug}/${x.c.key}`),
 };
 console.log(JSON.stringify(out, null, 2));

@@ -50,9 +50,13 @@ const photoHtml = (s) => {
 const cards = t.spots.map((s, i) => {
   const [lv, lvCls] = LV[s.difficulty] ?? ["", ""];
   const cls = s.name.length > 11 ? "xl" : s.name.length > 9 ? "long" : "";
+  // 一部だけ禁止の所は、釣れる場所と禁止の場所を必ず出す（難易度や「一緒に釣れる魚」より優先）
+  const info = s.ban
+    ? `<p class="ban">⚠️${esc(s.ban.label)}</p>`
+    : `<p>${lv ? `<span class="${lvCls}">${lv}</span>` : ""}${esc(s.note ?? (s.others.length ? "一緒に: " + s.others.join("・") : ""))}</p>`;
   return `<div class="card"><div class="no n${i < 3 && !isPicked ? i + 1 : 0}">${i + 1}</div>${photoHtml(s)}
   <div class="tx"><b class="${cls}">${esc(s.name)}</b><em>${esc(s.city)}｜${esc(s.type)}</em>
-  <p>${lv ? `<span class="${lvCls}">${lv}</span>` : ""}${esc(s.note ?? (s.others.length ? "一緒に: " + s.others.join("・") : ""))}</p></div></div>`;
+  ${info}</div></div>`;
 }).join("");
 
 const shortTip = (arr) => [...arr].sort((a, b) => a.length - b.length).slice(0, 2);
@@ -94,14 +98,18 @@ const check = await page.evaluate(() => {
   const r = (q) => document.querySelector(q)?.getBoundingClientRect();
   const tips = r(".tips") ?? r("main"), foot = r("footer");
   const cardOverflow = [...document.querySelectorAll(".card")].some((c) => c.getBoundingClientRect().right > 1080);
-  return { overlap: tips.bottom > foot.top, h1Overflow: document.querySelector("h1").scrollWidth > 1080 - 56, cardOverflow };
+  // 禁止の説明は途中で切れてはいけない
+  const banCut = [...document.querySelectorAll(".ban")].some((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().bottom > e.closest(".card").getBoundingClientRect().bottom - 6);
+  return { banCut, overlap: tips.bottom > foot.top, h1Overflow: document.querySelector("h1").scrollWidth > 1080 - 56, cardOverflow };
 });
 await page.screenshot({ path: path.join(outDir, "post.png") });
 await browser.close();
-if (check.overlap || check.h1Overflow || check.cardOverflow) { console.error("レイアウト崩れ:", check); process.exit(3); }
+if (check.banCut || check.overlap || check.h1Overflow || check.cardOverflow) { console.error("レイアウト崩れ:", check); process.exit(3); }
 
 // ── キャプション ──
-const lines = t.spots.map((s, i) => `${i + 1}. ${s.name}（${s.city}）`).join("\n");
+const lines = t.spots.map((s, i) => `${i + 1}. ${s.name}（${s.city}）${s.ban ? `\n　⚠️ ${s.ban.text}` : ""}`).join("\n");
+// 文字数の少ない Threads・X では短い説明を付ける（名前だけを出して禁止の場所を省くことはしない）
+const shortLine = (s, i) => `${i + 1}. ${s.name}${s.ban ? `（${s.ban.label}）` : ""}`;
 const credits = t.spots.filter((s) => s.photo).map((s) => `・${s.name}: ${s.photo.credit}`).join("\n");
 const tag = (x) => "#" + x.replace(/[\s・（）()]/g, "");
 const areaTags = isWide ? [] : [tag(t.pref.short + "釣り"), tag(t.pref.short + "釣り場")];
@@ -127,7 +135,7 @@ ${fc ? "⚠️ 料金・営業日は変わることがあります。出かけ�
 ${credits ? `\n📷 写真\n${credits}\n` : ""}
 ${hashtags}`;
 const more = (k) => (n > k ? (isPicked ? `…ほか${n - k}か所` : `…${k + 1}位以下`) : "");
-const threadsText = `${title}\n${t.lead ? `${t.lead}\n` : ""}\n${t.spots.slice(0, 5).map((s, i) => `${i + 1}. ${s.name}`).join("\n")}\n${n > 5 ? `${more(5)}と` : ""}${fc ? "料金・営業時間" : "駐車場・釣果情報"}はこちら👇\n${t.url}?utm_source=threads&utm_medium=social&utm_campaign=ranking`;
+const threadsText = `${title}\n${t.lead ? `${t.lead}\n` : ""}\n${t.spots.slice(0, 5).map(shortLine).join("\n")}\n${n > 5 ? `${more(5)}と` : ""}${fc ? "料金・営業時間" : "駐車場・釣果情報"}はこちら👇\n${t.url}?utm_source=threads&utm_medium=social&utm_campaign=ranking`;
 // X: 本文に URL を入れない（外部リンク付きは表示が絞られやすく、API 料金も約13倍）。
 // 文字数は X の重み付き（全角2・半角1）で 280 以内。写真の出典は投稿への返信で別に出す（caption-x-credits.txt）
 const xLen = (s) => [...s].reduce((a, c) => a + (c.codePointAt(0) <= 0x10ff ? 1 : 2), 0);
@@ -135,7 +143,7 @@ const xTags = fc ? `${fc.tags[0]} ${isWide ? "#冬のお出かけ" : `#${t.pref.
 let xTop = 5;
 let xText;
 do {
-  xText = `${title}\n\n${t.spots.slice(0, xTop).map((s, i) => `${i + 1}. ${s.name}`).join("\n")}${n > xTop ? `\n${more(xTop)}は動画で` : ""}\n\n${xTags}`;
+  xText = `${title}\n\n${t.spots.slice(0, xTop).map(shortLine).join("\n")}${n > xTop ? `\n${more(xTop)}は動画で` : ""}\n\n${xTags}`;
 } while (xLen(xText) > 280 && --xTop > 0);
 const xCredits = credits ? `📷 写真\n${credits}` : "";
 fs.writeFileSync(path.join(outDir, "caption-instagram.txt"), igCaption);
