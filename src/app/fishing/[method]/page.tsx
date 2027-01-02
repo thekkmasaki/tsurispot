@@ -13,6 +13,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { InArticleAd } from "@/components/ads/ad-unit";
+import { MethodGearSection } from "@/components/affiliate/method-gear-section";
 import {
   FISHING_METHODS,
   MONTHS,
@@ -282,6 +283,8 @@ export default async function MethodPage({ params }: Props) {
             })}
           </div>
         </section>
+
+        <MethodGearSection method={method} className="mb-12 sm:mb-12" headingClassName="text-xl sm:text-xl" />
 
         {method.slug === "eging" && (
           <div className="mb-12">

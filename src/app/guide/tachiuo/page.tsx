@@ -438,7 +438,7 @@ export default function TachiuoGuidePage() {
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 6);
 
-  const tachiuoProducts = ["p35", "p36", "p28", "p29", "p34", "p38"]
+  const tachiuoProducts = ["p36", "p28", "p29", "p34", "p38"]
     .map((id) => products.find((p) => p.id === id))
     .filter((p): p is NonNullable<typeof p> => p !== undefined);
 
@@ -965,7 +965,7 @@ export default function TachiuoGuidePage() {
           <ProductList
             products={tachiuoProducts}
             title="タチウオ釣りにおすすめの道具"
-            description="ルアータックルの基本装備と夜釣りの必需品。タチウオ入門はこのあたりから揃えるのがおすすめです。"
+            description="リール、道糸、リーダーなどの基本装備。ルアーの竿は、上の説明に合わせて選んでください。"
             pageType="guide"
           />
         </section>

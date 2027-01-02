@@ -1116,7 +1116,7 @@ export default function JetSinkerGuidePage() {
           <ProductList
             products={getProductsByMethod("jet-sinker")}
             title="ジェット天秤・オモリのおすすめ"
-            description="投げ釣りの定番ジェット天秤と号数違いのオモリ。飛距離と根掛かり回避のバランスで選びましょう。"
+            description="ちょい投げや投げ釣りに使うジェット天秤とオモリ。飛距離と根掛かり回避のバランスで選びましょう。"
             pageType="guide"
           />
         </section>

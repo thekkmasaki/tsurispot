@@ -1,3 +1,4 @@
+import { PrBadge } from "@/components/affiliate/pr-badge";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -986,7 +987,10 @@ export default async function MonthlyGuidePage({ params }: Props) {
           {/* 冬月の防寒アフィリエイト (11,12,1,2,3月) */}
           {[1, 2, 3, 11, 12].includes(guide.month) && (
             <div className="mt-6 space-y-3">
-              <h3 className="text-sm font-bold text-blue-900">冬の釣りにおすすめの防寒アイテム</h3>
+              <h3 className="flex items-center gap-2 text-sm font-bold text-blue-900">
+                冬の釣りにおすすめの防寒アイテム
+                <PrBadge />
+              </h3>
               <Card className="border-orange-200 bg-orange-50/50 py-0">
                 <CardContent className="p-4">
                   <p className="mb-1 text-sm font-bold text-orange-900">電熱ベスト — 釣り中の寒さ対策に最強</p>
@@ -1011,14 +1015,15 @@ export default async function MonthlyGuidePage({ params }: Props) {
                   <p className="mb-3 text-xs text-blue-800 leading-relaxed">
                     電熱ベストの給電だけでなく、<strong>釣り中にスマホの充電が切れると潮汐アプリや地図、緊急連絡が使えなくなり危険</strong>です。
                     安全のためにも信頼できるメーカーの大容量モバイルバッテリーを必ず持参しましょう。
+                    お手持ちの製品が回収の対象でないか、消費者庁のリコール情報サイトで型番を確かめておくと安心です。
                   </p>
                   <a
-                    href="https://amzn.to/4s3kDvE"
+                    href="https://www.amazon.co.jp/dp/B0FKTHY9RR?tag=tsurispot-22"
                     target="_blank"
                     rel="sponsored noopener noreferrer"
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#FF9900] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#E88B00]"
                   >
-                    Amazonでモバイルバッテリーを見る
+                    AmazonでAnker Nano 巻取り式（A1638）を見る
                     <ExternalLink className="size-3.5" />
                   </a>
                 </CardContent>
@@ -1067,16 +1072,16 @@ export default async function MonthlyGuidePage({ params }: Props) {
                  className="flex items-center gap-3 rounded-lg border p-3 transition-shadow hover:shadow-md">
                 <span className="text-2xl">🎣</span>
                 <div>
-                  <p className="text-sm font-bold">ロッド（シマノ）</p>
-                  <p className="text-xs text-muted-foreground">万能竿で堤防〜サーフまで対応</p>
+                  <p className="text-sm font-bold">シマノ ホリデーパック</p>
+                  <p className="text-xs text-muted-foreground">1.8mの振り出し竿。サビキやちょい投げに</p>
                 </div>
               </a>
               <a href="https://amzn.to/4atW7Om" target="_blank" rel="sponsored noopener noreferrer"
                  className="flex items-center gap-3 rounded-lg border p-3 transition-shadow hover:shadow-md">
                 <span className="text-2xl">🔄</span>
                 <div>
-                  <p className="text-sm font-bold">リール（シマノ）</p>
-                  <p className="text-xs text-muted-foreground">コスパ最高の定番リール</p>
+                  <p className="text-sm font-bold">シマノ 19 FX 2500</p>
+                  <p className="text-xs text-muted-foreground">糸付きの入門用リール</p>
                 </div>
               </a>
               <a href="https://amzn.to/4s45H0i" target="_blank" rel="sponsored noopener noreferrer"
@@ -1091,8 +1096,8 @@ export default async function MonthlyGuidePage({ params }: Props) {
                  className="flex items-center gap-3 rounded-lg border p-3 transition-shadow hover:shadow-md">
                 <span className="text-2xl">⚓</span>
                 <div>
-                  <p className="text-sm font-bold">おもりセット</p>
-                  <p className="text-xs text-muted-foreground">まとめ買いがお得</p>
+                  <p className="text-sm font-bold">おもり（15号）</p>
+                  <p className="text-xs text-muted-foreground">ちょい投げや投げ釣りに</p>
                 </div>
               </a>
             </div>

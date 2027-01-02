@@ -1,5 +1,6 @@
 "use client";
 
+import { PrBadge } from "@/components/affiliate/pr-badge";
 import { ShoppingBag } from "lucide-react";
 import { ProductCard } from "./product-card";
 import type { Product } from "@/lib/data/products";
@@ -31,6 +32,7 @@ export function ProductList({
           <h2 className="flex items-center gap-2 text-lg font-bold sm:text-xl">
             <ShoppingBag className="size-5 text-primary" />
             {title}
+            <PrBadge />
           </h2>
           {description && (
             <p className="mt-1 text-sm text-muted-foreground">{description}</p>

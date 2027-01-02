@@ -36,8 +36,8 @@ export const blogArticles8: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ 万能ロッド →</a>
-<span style="font-size:0.82em;color:#475569">サビキからちょい投げまでこれ1本でOK。荷物を減らしたい朝マヅメ釣行に。</span>
+<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ ホリデーパック（1.8m） →</a>
+<span style="font-size:0.82em;color:#475569">たたんで持ち運べる短い竿。サビキやちょい投げに、荷物を減らしたい朝マヅメ釣行に。</span>
 </div>
 
 <h2>釣った豆アジは唐揚げが定番</h2>
@@ -81,8 +81,8 @@ export const blogArticles8: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ リール 2500番 →</a>
-<span style="font-size:0.82em;color:#475569">フカセ釣りに最適なスピニングリール。</span>
+<a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ 19 FX 2500（糸付き） →</a>
+<span style="font-size:0.82em;color:#475569">2500番の入門用リール。ナイロン2.5号の糸が150m巻いてあります。</span>
 </div>
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
@@ -243,12 +243,6 @@ export const blogArticles8: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ リール 2500〜3000番 →</a>
-<span style="font-size:0.82em;color:#475569">ワインド釣法に最適なスピニングリール。</span>
-</div>
-
-<div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
-<span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
 <a href="https://amzn.to/4s45H0i" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">東レ PEライン 0.8〜1号 →</a>
 <span style="font-size:0.82em;color:#475569">タチウオのワインド釣法に最適な道糸。</span>
 </div>
@@ -372,12 +366,6 @@ export const blogArticles8: BlogPost[] = [
 <li>テトラ帯は落ちると危険。無理な体勢で釣らない</li>
 <li>風を遮るものがない</li>
 </ul>
-
-<div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
-<span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4cFGDbl" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">おもりセット →</a>
-<span style="font-size:0.82em;color:#475569">穴釣りのブラクリに。根がかりで消耗するので多めに持っていこう。</span>
-</div>
 
 <p>穴釣りの仕掛けはシンプルで、ブラクリ（おもり付きの針）にオキアミやイソメを付けてテトラの隙間に落とすだけ。「根がかりした！」は穴釣りの日常なので、仕掛けは多めに持っていこう。車横付けエリアの場所など詳細は<a href="/spots/futami-jinkoutou">東二見人工島の釣り場情報</a>をどうぞ。</p>
 
