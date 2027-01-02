@@ -5,6 +5,7 @@ import { AreaFilteredSpotList, type SpotCardData } from "@/components/spots/area
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { getTitleYearJst } from "@/lib/seo/title-year";
+import { spotBanLabel } from "@/lib/fishing-ban-label";
 
 // 年号は日本時間で自動更新（直書きすると年明けに古く見えて CTR が落ちる）
 const TITLE_YEAR = getTitleYearJst();
@@ -116,6 +117,7 @@ export default function BreakwaterBeginnerPage() {
       hasRentalRod: s.hasRentalRod, hasConvenienceStore: s.hasConvenienceStore,
       mainImageUrl: s.mainImageUrl, region: s.region,
       fishNames: s.catchableFish.map((cf) => cf.fish.name),
+      banLabel: spotBanLabel(s),
     }));
 
   return (

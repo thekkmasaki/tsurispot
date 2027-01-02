@@ -22,6 +22,7 @@ export type SpotCardData = {
   mainImageUrl?: string;
   region: { prefecture: string; areaName: string };
   fishNames: string[];
+  banLabel?: string;
   isManagedPond?: boolean;
   facilityKind?: "managed" | "tsuribori" | "kaijo";
 };
@@ -102,6 +103,7 @@ function toCardSpot(spot: SpotCardData): ListSpot {
     methods: [],
     isHiddenGem: false,
     hasPremiumFish: false,
+    banLabel: spot.banLabel,
   };
 }
 

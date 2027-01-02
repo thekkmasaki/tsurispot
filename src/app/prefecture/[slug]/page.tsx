@@ -29,6 +29,7 @@ import { fishSpecies, getFishSeasons } from "@/lib/data/fish";
 import { REGION_NAME_TO_SLUG } from "@/lib/data/fish-regional-seasons";
 import type { RegionSlug } from "@/types";
 import { toListSpot } from "@/lib/data/list-spot";
+import { spotBanLabel } from "@/lib/fishing-ban-label";
 import { getPrefectureAreaGroups } from "@/lib/data/area-groups";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getPrefectureInfoBySlug, adjacentPrefectures, getPrefectureFAQs } from "@/lib/data/prefecture-info";
@@ -877,7 +878,7 @@ export default async function PrefecturePage({ params }: PageProps) {
               return (
                 <SpotCardCompact
                   key={spot.id}
-                  spot={{ ...spot, fishNames: topFish }}
+                  spot={{ ...spot, fishNames: topFish, banLabel: spotBanLabel(spot) }}
                   rank={index + 1}
                   headingSuffix={`（${topFish.join("・")}が釣れる${SPOT_TYPE_LABELS[spot.spotType]}）`}
                   linkTitle={`${spot.name}（${topFish.join("・")}が釣れる${SPOT_TYPE_LABELS[spot.spotType]}）`}
@@ -933,7 +934,7 @@ export default async function PrefecturePage({ params }: PageProps) {
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {strikingSpotsForPref.map((spot) => (
-              <SpotCardCompact key={spot.id} spot={spot} />
+              <SpotCardCompact key={spot.id} spot={{ ...spot, banLabel: spotBanLabel(spot) }} />
             ))}
           </div>
         </section>
@@ -952,7 +953,7 @@ export default async function PrefecturePage({ params }: PageProps) {
           </p>
           <div className="grid gap-3 sm:gap-4">
             {hiddenGemSpots.map((spot) => (
-              <SpotCardCompact key={spot.id} spot={{ ...spot, fishNames: undefined }}>
+              <SpotCardCompact key={spot.id} spot={{ ...spot, fishNames: undefined, banLabel: spotBanLabel(spot) }}>
                 <div className="flex flex-wrap items-center gap-1">
                   <span className="inline-flex items-center gap-0.5 font-medium text-emerald-600">
                     <Gem className="size-3" aria-hidden="true" />穴場
@@ -993,7 +994,7 @@ export default async function PrefecturePage({ params }: PageProps) {
             {topSeasonalSpots.map((item, index) => (
               <SpotCardCompact
                 key={item.spot.id}
-                spot={{ ...item.spot, fishNames: undefined }}
+                spot={{ ...item.spot, fishNames: undefined, banLabel: spotBanLabel(item.spot) }}
                 rank={index + 1}
               >
                 <p className="mb-1 font-medium text-muted-foreground">旬の魚{item.score}種</p>

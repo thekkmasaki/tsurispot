@@ -14,6 +14,7 @@ import { getIndexableCities } from "@/lib/data/city-origins";
 import { isQuietSpot, QUIET_MAX_REVIEWS } from "@/lib/quiet-spot";
 import { SpotCard } from "@/components/spots/spot-card";
 import { toListSpot } from "@/lib/data/list-spot";
+import { spotBanLabel } from "@/lib/fishing-ban-label";
 import { spotRankScore } from "@/lib/ranking-score";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { getTitleYearJst } from "@/lib/seo/title-year";
@@ -295,6 +296,7 @@ export default function NearMePage() {
       hasRentalRod: s.hasRentalRod,
       mainImageUrl: s.mainImageUrl,
       isQuiet: isQuietSpot(s),
+      banLabel: spotBanLabel(s),
     }));
 
   // 魚種セレクトの選択肢: 掲載スポット数の多い順

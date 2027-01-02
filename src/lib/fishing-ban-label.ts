@@ -18,6 +18,11 @@ export function banShortLabel(ban: Pick<FishingBan, "scope" | "basis" | "open">)
   return ban.scope === "full" ? "釣り禁止" : "一部区域が釣り禁止";
 }
 
+/** 一覧のカードに出す釣り禁止の印。登録が無ければ undefined */
+export function spotBanLabel(spot: { fishingBan?: FishingBan }): string | undefined {
+  return spot.fishingBan ? banShortLabel(spot.fishingBan) : undefined;
+}
+
 /** 県別ルール表・MCP の要約ラベル（従来どおり「釣り禁止」「一部区域・条件付きで釣り禁止」＋未確認の明示） */
 export function banSummaryLabel(ban: Pick<FishingBan, "scope" | "basis" | "open">): string {
   if (ban.open) return ban.open.label;

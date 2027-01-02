@@ -168,6 +168,8 @@ export interface ListSpot {
    * 海のスポットのみ。川・池・湖やデータが無いスポットは undefined
    */
   depthTerrain?: "steep" | "moderate" | "shallow";
+  /** サーバー事前計算: 釣り禁止の短いラベル（例:「一部区域が釣り禁止」）。禁止の登録が無ければ undefined */
+  banLabel?: string;
 }
 
 /**

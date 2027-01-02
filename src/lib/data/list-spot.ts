@@ -12,6 +12,7 @@ import { spotRankScore } from "@/lib/ranking-score";
 import { isQuietSpot } from "@/lib/quiet-spot";
 import { getSpotCategory, getSpotCategoryDetail } from "@/lib/spot-category";
 import { getSpotDepthKind } from "@/lib/spot-depth-terrain";
+import { spotBanLabel } from "@/lib/fishing-ban-label";
 
 export function toListSpot(spot: FishingSpot): ListSpot {
   // fishNames/methods は first-seen 順を保ったまま unique 化する
@@ -59,6 +60,7 @@ export function toListSpot(spot: FishingSpot): ListSpot {
     isQuietSpot: isQuietSpot(spot),
     hasPremiumFish: getPremiumFishForSpot(spot).length > 0,
     depthTerrain: getSpotDepthKind(spot.slug),
+    banLabel: spotBanLabel(spot),
   };
 }
 
