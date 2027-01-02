@@ -56,7 +56,7 @@ export function SpotWeatherTide(props: SpotWeatherTideProps) {
 
 function ConditionPlaceholder({ tideMode, tideStation }: SpotWeatherTideProps) {
   return (
-    <Card className="overflow-hidden">
+    <Card className="google-anno-skip overflow-hidden">
       <div className="flex items-center gap-2 bg-sky-50 px-4 py-3">
         <ThermometerSun className="h-5 w-5 text-sky-600" />
         <h3 className="text-sm font-bold">今日のコンディション</h3>
@@ -179,7 +179,7 @@ function ConditionCard({
       : null;
 
   return (
-    <Card className="overflow-hidden">
+    <Card className="google-anno-skip overflow-hidden">
       <div className="bg-sky-50 px-4 py-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <ThermometerSun className="h-5 w-5 text-sky-600" />

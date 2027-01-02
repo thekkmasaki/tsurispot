@@ -23,7 +23,7 @@ export function MethodGearSection({ method, fishName, className, headingClassNam
   const methodLabel = method.slug === "lure" ? "ルアー釣り" : method.name;
 
   return (
-    <section className={cn("mb-8 sm:mb-10", className)}>
+    <section className={cn("google-anno-skip mb-8 sm:mb-10", className)}>
       <div className="mb-4 flex items-center gap-2">
         <ShoppingBag className="size-5 shrink-0 text-primary" aria-hidden="true" />
         <h2 className={cn("text-base font-bold sm:text-lg", headingClassName)}>

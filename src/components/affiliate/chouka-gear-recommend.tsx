@@ -28,7 +28,7 @@ export function ChoukaGearRecommend({ subject, rows, fishNames, className }: Pro
   const top = tally.slice(0, 3);
 
   return (
-    <section aria-labelledby="chouka-gear" className={className}>
+    <section aria-labelledby="chouka-gear" className={`google-anno-skip ${className ?? ""}`}>
       <div className="mb-3 rounded-lg bg-gradient-to-r from-primary/10 to-primary/5 p-4">
         <h2 id="chouka-gear" className="flex items-center gap-2 text-base font-bold sm:text-lg">
           <ShoppingBag className="size-5 text-primary" />

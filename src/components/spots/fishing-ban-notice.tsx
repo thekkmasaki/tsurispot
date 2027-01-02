@@ -47,7 +47,7 @@ export function FishingBanNotice({
   return (
     <Card
       className={cn(
-        "overflow-hidden border-2 py-0",
+        "google-anno-skip overflow-hidden border-2 py-0",
         isFull ? "border-red-300 bg-red-50" : "border-amber-300 bg-amber-50"
       )}
     >

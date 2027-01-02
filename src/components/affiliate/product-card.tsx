@@ -48,7 +48,7 @@ export function ProductCard({ product, pageType = "gear" }: ProductCardProps) {
   const categoryLabel = CATEGORY_LABEL[product.category] || "";
 
   return (
-    <Card className="group h-full gap-0 overflow-hidden py-0 transition-shadow hover:shadow-md">
+    <Card className="google-anno-skip group h-full gap-0 overflow-hidden py-0 transition-shadow hover:shadow-md">
       {/* カテゴリカラーストライプ */}
       <div className={`h-1.5 bg-gradient-to-r ${stripe}`} />
 

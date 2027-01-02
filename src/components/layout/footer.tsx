@@ -6,7 +6,7 @@ import { SITE_LAUNCHED } from "@/lib/site-facts";
 
 export function Footer() {
   return (
-    <footer className="relative">
+    <footer className="google-anno-skip relative">
       {/* SVG波ボーダー */}
       <div className="relative -mb-px">
         <svg viewBox="0 0 1440 60" fill="none" className="w-full" preserveAspectRatio="none" aria-hidden="true">

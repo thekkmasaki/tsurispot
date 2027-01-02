@@ -19,7 +19,7 @@ export function MascotBand({
   return (
     <div
       className={cn(
-        "relative h-28 overflow-hidden rounded-2xl bg-blue-700 px-5 pt-4 sm:h-32 sm:px-8 sm:pt-5",
+        "google-anno-skip relative h-28 overflow-hidden rounded-2xl bg-blue-700 px-5 pt-4 sm:h-32 sm:px-8 sm:pt-5",
         className
       )}
     >

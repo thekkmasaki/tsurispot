@@ -26,7 +26,7 @@ export function ProductList({
   if (displayProducts.length === 0) return null;
 
   return (
-    <section>
+    <section className="google-anno-skip">
       {title && (
         <div className="mb-4">
           <h2 className="flex items-center gap-2 text-lg font-bold sm:text-xl">

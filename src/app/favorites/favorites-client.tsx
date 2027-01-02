@@ -27,7 +27,7 @@ export function FavoritesClient({ spotMap }: { spotMap: Record<string, ListSpot>
     .filter(Boolean);
 
   return (
-    <div className="container mx-auto px-4 py-6 sm:py-8">
+    <div className="google-anno-skip container mx-auto px-4 py-6 sm:py-8">
       <div className="mb-5 sm:mb-8">
         <h1 className="flex items-center gap-2 text-xl font-bold sm:text-2xl md:text-3xl">
           <Heart className="size-6 fill-red-500 text-red-500 sm:size-7" />
