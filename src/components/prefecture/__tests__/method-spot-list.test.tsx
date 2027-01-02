@@ -1,6 +1,9 @@
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { MethodSpotList, type MethodSpotRow } from "@/components/prefecture/method-spot-list";
+
+// お気に入りボタンはログイン状態（SessionProvider）に依存するので、一覧のテストでは外す
+vi.mock("@/components/spots/favorite-button", () => ({ FavoriteButton: () => null }));
 
 const row = (n: number, over: Partial<MethodSpotRow> = {}): MethodSpotRow => ({
   slug: `spot-${n}`,
