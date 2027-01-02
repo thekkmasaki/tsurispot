@@ -782,12 +782,12 @@ export default function CastingGuidePage() {
           <div className="flex flex-wrap gap-2">
             <a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">
               <ShoppingBag className="size-3" />
-              シマノ ロッドを見る
+              ちょい投げ用の竿（シマノ ホリデーパック 1.8m）を見る
               <ExternalLink className="size-2.5" />
             </a>
             <a href="https://amzn.to/4cFGDbl" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">
               <ShoppingBag className="size-3" />
-              おもりセットを見る
+              おもり（15号）を見る
               <ExternalLink className="size-2.5" />
             </a>
             <a href="https://amzn.to/4l7BnQg" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">

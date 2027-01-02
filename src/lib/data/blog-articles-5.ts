@@ -170,7 +170,7 @@ export const blogArticles5: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4rvRhGx" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">釣りボックス（座れるタイプ） →</a>
+<a href="https://amzn.to/4rvRhGx" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">メイホウ バケットマウス BM-5000 →</a>
 <span style="font-size:0.82em;color:#475569">収納力抜群で現場では椅子にもなる万能タックルボックス。車載にも便利なサイズです。</span>
 </div>
 

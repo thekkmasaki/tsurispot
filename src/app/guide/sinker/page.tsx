@@ -781,23 +781,23 @@ export default function SinkerGuidePage() {
         </div>
       </section>
 
-      {/* おすすめのおもりセット */}
+      {/* おすすめのおもり */}
       <section className="mb-10">
-        <h2 className="mb-4 text-xl font-bold">おすすめのおもりセット</h2>
+        <h2 className="mb-4 text-xl font-bold">おすすめのおもり</h2>
         <Card className="border-blue-200 py-0">
           <CardContent className="p-4 sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <div className="flex-1">
                 <Badge className="mb-2 bg-blue-600">初心者におすすめ</Badge>
-                <h3 className="mb-1 font-bold">おもりセット（各種号数入り）</h3>
+                <h3 className="mb-1 font-bold">第一精工 パックオモリ 六角型 15号</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  複数の号数がセットになったおもりセットなら、釣り場の状況に合わせて使い分けができます。サビキ釣り、ちょい投げ、ぶっこみ釣りなど、さまざまな釣り方に対応。最初の一つとしておすすめです。
+                  ちょい投げや投げ釣り、ぶっこみ釣りに使う15号のおもりです。根がかりで減りやすいので、予備を持っておくと安心です。サビキ釣りや穴釣りには、上の表を見て軽い号数を選んでください。
                 </p>
               </div>
               <a
                 href="https://amzn.to/4cFGDbl"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer sponsored"
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FF9900] px-6 py-3 text-sm font-bold text-white shadow transition-all hover:bg-[#E88B00] hover:shadow-md active:scale-95 min-h-[44px]"
               >
                 <ExternalLink className="size-4" />
@@ -816,7 +816,7 @@ export default function SinkerGuidePage() {
         <ProductList
           products={getProductsByMethod("sinker")}
           title="おすすめのオモリ・天秤"
-          description="号数違いのオモリセットと投げ釣りの定番ジェット天秤。状況に合わせて重さを変えられると釣果が安定します。"
+          description="ちょい投げや投げ釣りに使うオモリとジェット天秤です。ほかの釣り方では、上の表に合わせて重さを選んでください。"
           pageType="guide"
         />
       </section>

@@ -3,12 +3,14 @@ import { BAN_ALTERNATIVE_MIN_KM, isSafeBanAlternative, pickBanAlternatives } fro
 import { fishingSpots, recommendableSpots } from "@/lib/data/spots";
 
 const banned = fishingSpots.filter((s) => s.fishingBan);
+// 約1,500か所 × 約5,400か所の総当たりで数秒かかる。テストごとに計算し直すと、CIの機械が遅い日に1件5秒の上限を超えるので、1回だけ計算して使い回す
+const picks = banned.map((spot) => ({ spot, alternatives: pickBanAlternatives(spot, recommendableSpots) }));
 
 describe("pickBanAlternatives", () => {
   it("禁止・立入禁止の情報がある釣り場と、自分自身は出さない", () => {
-    for (const spot of banned) {
+    for (const { spot, alternatives } of picks) {
       const curated = spot.fishingBan?.alternativeSpotSlugs ?? [];
-      for (const { spot: alt, distanceKm } of pickBanAlternatives(spot, recommendableSpots)) {
+      for (const { spot: alt, distanceKm } of alternatives) {
         expect(alt.slug).not.toBe(spot.slug);
         expect(isSafeBanAlternative(alt), `${spot.slug} → ${alt.slug}`).toBe(true);
         if (!curated.includes(alt.slug)) {
@@ -19,7 +21,7 @@ describe("pickBanAlternatives", () => {
   });
 
   it("9割以上の禁止ページで3つ出せる", () => {
-    const full = banned.filter((s) => pickBanAlternatives(s, recommendableSpots).length === 3);
+    const full = picks.filter((p) => p.alternatives.length === 3);
     expect(full.length / banned.length).toBeGreaterThan(0.9);
   });
 

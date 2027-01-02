@@ -59,8 +59,8 @@ export const blogPosts: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ ロッド（初心者向け万能竿） →</a>
-<span style="font-size:0.82em;color:#475569">サビキ・ウキ釣り・ちょい投げまで対応。初心者にちょうど良いコスパモデルです。</span>
+<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ ホリデーパック（1.8m） →</a>
+<span style="font-size:0.82em;color:#475569">上の磯竿より短い1.8mの竿。たたんで持ち運べて、足元のサビキやちょい投げに向きます。</span>
 </div>
 
 <h2>2. スピニングリール（2500〜3000番）</h2>
@@ -69,8 +69,8 @@ export const blogPosts: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ リール（2500番 初心者向け） →</a>
-<span style="font-size:0.82em;color:#475569">滑らかな巻き心地でトラブルが少なく、初心者に最適なコスパモデルです。</span>
+<a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ 19 FX 2500（糸付き） →</a>
+<span style="font-size:0.82em;color:#475569">ナイロン2.5号の糸が150m巻いてある入門用リール。買った日から使えます。</span>
 </div>
 
 <h2>3. サビキ仕掛けセット</h2>
@@ -231,8 +231,8 @@ export const blogPosts: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ ロッド →</a>
-<span style="font-size:0.82em;color:#475569">ちょい投げから本格投げ釣りまで対応。コスパに優れた信頼のシマノ製です。</span>
+<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ ホリデーパック（1.8m） →</a>
+<span style="font-size:0.82em;color:#475569">近くに投げるちょい投げ用の短い竿です。遠くへ投げるなら、上の投げ専用の竿を選んでください。</span>
 </div>
 
 <h3>リール</h3>
@@ -240,8 +240,8 @@ export const blogPosts: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ リール →</a>
-<span style="font-size:0.82em;color:#475569">滑らかな巻き心地のシマノ製リール。投げ釣り初心者にもおすすめです。</span>
+<a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ 19 FX 2500（糸付き） →</a>
+<span style="font-size:0.82em;color:#475569">ちょい投げ用の2500番。ナイロン2.5号の糸が150m巻いてあります。遠投には上の4000〜5000番を選んでください。</span>
 </div>
 
 <h3>ライン</h3>
@@ -252,8 +252,8 @@ export const blogPosts: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4cFGDbl" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">おもりセット（まとめ買い） →</a>
-<span style="font-size:0.82em;color:#475569">投げ釣りに欠かせないおもり。複数の号数が入ったセットでまとめ買いがお得です。</span>
+<a href="https://amzn.to/4cFGDbl" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">第一精工 パックオモリ 六角型 15号 →</a>
+<span style="font-size:0.82em;color:#475569">ちょい投げに使いやすい15号のおもり。根がかりで減るので、予備があると安心です。</span>
 </div>
 
 <h2>基本テクニック</h2>
@@ -357,8 +357,8 @@ export const blogPosts: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4c9oMcU" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">スナップ（まとめ買い） →</a>
-<span style="font-size:0.82em;color:#475569">ルアーの交換がワンタッチで素早くなる必須小物。まとめ買いが断然お得です。</span>
+<a href="https://amzn.to/4c9oMcU" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">ベアリング入りスナップ付きサルカン →</a>
+<span style="font-size:0.82em;color:#475569">ルアーの交換がワンタッチで素早くなる小物。糸のよれも逃がせます。</span>
 </div>
 
 <h2>基本テクニック</h2>
@@ -451,8 +451,8 @@ export const blogPosts: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4c9oMcU" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">スナップ（まとめ買い） →</a>
-<span style="font-size:0.82em;color:#475569">ルアー交換がワンタッチで素早くなる便利アイテム。消耗品なのでまとめ買いがお得です。</span>
+<a href="https://amzn.to/4c9oMcU" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">ベアリング入りスナップ付きサルカン →</a>
+<span style="font-size:0.82em;color:#475569">ルアー交換がワンタッチで素早くなる小物。糸のよれも逃がせます。</span>
 </div>
 `,
   },
@@ -577,12 +577,6 @@ export const blogPosts: BlogPost[] = [
 <span style="font-size:0.82em;color:#475569">船釣りの道糸に最適なPEライン。感度が高く深場のアタリもしっかり伝わります。</span>
 </div>
 
-<div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
-<span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ リール →</a>
-<span style="font-size:0.82em;color:#475569">自分のリールがあればレンタル不要。滑らかな巻き心地で船釣りにも対応するコスパモデルです。</span>
-</div>
-
 <h2>持ち物リスト</h2>
 <p>(1)クーラーボックス（釣った魚を持ち帰るため）。(2)酔い止め薬（乗船30分前に服用）。(3)長靴（デッキは滑りやすい）。(4)防水ジャケット（波しぶきで濡れる）。(5)サングラス・帽子（日差し対策）。(6)タオル2〜3枚。(7)飲み物・軽食。(8)ゴミ袋。</p>
 
@@ -635,8 +629,8 @@ export const blogPosts: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ ロッド（サビキ向け万能竿） →</a>
-<span style="font-size:0.82em;color:#475569">サビキ・ウキ釣り・ちょい投げまで対応する万能竿。初心者のコスパ最優先ならこの1本です。</span>
+<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ ホリデーパック（1.8m） →</a>
+<span style="font-size:0.82em;color:#475569">上の磯竿より短い1.8mの竿。足元のサビキなら、軽くて子どもでも扱いやすい長さです。</span>
 </div>
 
 <h3>リール</h3>
@@ -778,8 +772,8 @@ export const blogPosts: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ ロッド（堤防向け万能竿） →</a>
-<span style="font-size:0.82em;color:#475569">サビキ・ちょい投げ・ウキ釣りの三大釣法すべてに対応。最初の1本にぴったりです。</span>
+<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ ホリデーパック（1.8m） →</a>
+<span style="font-size:0.82em;color:#475569">上の磯竿より短い1.8mの竿。たたんで持ち運べて、足元のサビキやちょい投げに向きます。</span>
 </div>
 
 <h3>ライン（糸）</h3>

@@ -107,12 +107,13 @@ export function RecommendProductCard({
         {product.priceRange && (
           <p className="mt-1 text-base font-bold tabular-nums text-red-600 dark:text-red-400">
             {product.priceRange}
-            <span className="ml-1 text-[10px] font-normal text-muted-foreground">目安</span>
+            <span className="ml-1 inline-block whitespace-nowrap text-[10px] font-normal text-muted-foreground">目安</span>
           </p>
         )}
-        <p className="mt-1 line-clamp-2 flex-1 text-xs leading-relaxed text-muted-foreground">
-          {product.description}
-        </p>
+        {/* line-clamp の要素に flex-1 を付けると高さが伸び、3行目が「…」の下に見えてしまうため、外側の箱で伸ばす */}
+        <div className="mt-1 flex-1">
+          <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{product.description}</p>
+        </div>
 
         <a
           href={product.url}

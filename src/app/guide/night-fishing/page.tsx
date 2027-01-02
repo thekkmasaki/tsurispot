@@ -700,7 +700,7 @@ export default function NightFishingGuidePage() {
           <ProductList
             products={getProductsByMethod("night-fishing")}
             title="夜釣りにおすすめの装備"
-            description="夜釣りは安全と防寒が最優先。ライトの電源、電熱ウェア、防寒グローブで快適に過ごせます。"
+            description="夜釣りは安全と防寒が最優先。電熱ウェア、防寒グローブ、スマホの予備電源で快適に過ごせます。"
             pageType="guide"
           />
         </section>

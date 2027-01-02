@@ -15,7 +15,7 @@ import { execFileSync } from "child_process";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { readLedger, appendLedger, getToken, discord, uploadPublic, removePublic, redis, APPROVED_KEY } from "./lib.mjs";
+import { readLedger, appendLedger, getToken, discord, uploadPublic, removePublic, redis, selectApproved, APPROVED_KEY } from "./lib.mjs";
 import { postInstagramReel, postThreadsImage, postXVideo, xConfigured } from "./platforms.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -89,16 +89,25 @@ const selArgs = ["--yes", "tsx@4.23.15", path.join(here, "select-topic.ts"), "--
   // 冬など月ごとの重点お題を均等に回すための使用履歴（新しい順）
   "--history", ledger.slice(0, 30).map((e) => e.fish).join(",")];
 for (const k of ["pref", "fish", "month"]) if (arg(k)) selArgs.push(`--${k}`, arg(k));
-if (approval && !approval.skip) {
-  selArgs.push("--pref", approval.pref, "--fish", approval.fish);
-  if (approval.excludeSpots?.length) selArgs.push("--exclude-spots", approval.excludeSpots.join(","));
-  if (approval.spots?.length) selArgs.push("--only-spots", approval.spots.join(","));
-  console.log(`事前チェック承認済み: ${approval.pref}×${approval.fish}（${approval.spots?.length ? `確かめた ${approval.spots.length} 件だけ` : `除外 ${approval.excludeSpots?.length ?? 0} 件`}）`);
-}
 const topicPath = path.join(outDir, "topic.json");
-const topic = JSON.parse(execFileSync("npx", selArgs, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }));
-// 承認に付けたひとこと（営業日など）。画像の小見出しとキャプションに出す
-if (approval?.lead) topic.lead = approval.lead;
+let topic;
+if (approval && !approval.skip) {
+  console.log(`事前チェック承認済み: ${approval.pref}×${approval.fish}（${approval.spots?.length ? `確かめた ${approval.spots.length} 件だけ` : `除外 ${approval.excludeSpots?.length ?? 0} 件`}）`);
+  const r = selectApproved({ ...approval, date });
+  if (r.crashed) throw new Error(`お題を作れませんでした: ${r.reason}`);
+  if (!r.topic) {
+    // 承認のあとに釣り禁止などが登録されて、載せられる釣り場が足りない回。仕組みの故障ではないので失敗にしない
+    // （失敗にすると GitHub からメールが届く。2027-01-01 夜のワカサギ）。毎時の予備起動で何度も知らせない
+    console.log(`${date} ${slot} は承認のとおりに作れないため投稿しない: ${r.reason}`);
+    const first = dryRun ? "OK" : await redis(["SET", `sns:ranking:unmakeable:${date}-${slot}`, "1", "NX", "EX", "172800"]).catch(() => "OK");
+    if (first === "OK") await discord(`⚠️ **SNSランキング** ${date} ${slot} は投稿しませんでした。承認のあとに載せられる釣り場が減ったためです（${r.reason}）。`);
+    process.exit(0);
+  }
+  if (r.dropped.length) console.log(`承認のあとに載せられなくなった釣り場: ${r.dropped.join(", ")}`);
+  topic = r.topic;
+} else {
+  topic = JSON.parse(execFileSync("npx", selArgs, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }));
+}
 fs.writeFileSync(topicPath, JSON.stringify(topic, null, 2));
 const label = `${topic.month.name}×${topic.pref.name}×${topic.fish.name}`;
 console.log(`お題: ${label}（${topic.spots.length}件）`);

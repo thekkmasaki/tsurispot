@@ -1,6 +1,7 @@
 import { createClient } from "microcms-js-sdk";
 import type { BlogPost } from "./data/blog";
 import { addSponsoredRel } from "./blog/affiliate-rel";
+import { removeWithdrawnProducts } from "./blog/withdrawn-products";
 import { unlinkNoLinkShops } from "./no-link-shops";
 import { sanitizeArticleHtml } from "./sanitize-html";
 
@@ -86,8 +87,9 @@ export function microCMSToBlogPost(item: MicroCMSBlogResponse): BlogPost {
     // 詳細フェッチ(fetchMicroCMSBlogBySlug)では全文が入る。BlogPost.content:string を満たすため既定 ""。
     // microCMS は保存時に rel="sponsored" を剥がすため、アフィリエイトリンクに表示時に付け直す。
     // 本文は dangerouslySetInnerHTML で描画されるため、先に許可リストで無害化する（XSS 対策・表示は不変）
+    // 回収の対象を含む商品など、紹介をやめた商品は囲みごと外す
     // 週報には、リンクを断っている店への出典リンクが残っている。文字は残してリンクだけ外す
-    content: unlinkNoLinkShops(addSponsoredRel(sanitizeArticleHtml(item.content ?? ""))),
+    content: unlinkNoLinkShops(addSponsoredRel(removeWithdrawnProducts(sanitizeArticleHtml(item.content ?? "")))),
     category,
     tags: item.tags ? item.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
     publishedAt: item.publishedAt.split("T")[0],

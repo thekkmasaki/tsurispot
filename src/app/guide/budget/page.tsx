@@ -486,12 +486,12 @@ export default function BudgetGuidePage() {
                 <li className="flex flex-wrap justify-center gap-2">
                   <a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">
                     <ShoppingBag className="size-3" />
-                    シマノ ロッドを見る
+                    シマノ ホリデーパック（1.8m）を見る
                     <ExternalLink className="size-2.5" />
                   </a>
                   <a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">
                     <ShoppingBag className="size-3" />
-                    シマノ リールを見る
+                    シマノ 19 FX 2500を見る
                     <ExternalLink className="size-2.5" />
                   </a>
                 </li>
@@ -562,7 +562,7 @@ export default function BudgetGuidePage() {
                 <li className="flex justify-center">
                   <a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">
                     <ShoppingBag className="size-3" />
-                    シマノ ロッドを見る
+                    シマノ ホリデーパック（1.8m）を見る
                     <ExternalLink className="size-2.5" />
                   </a>
                 </li>
@@ -570,13 +570,6 @@ export default function BudgetGuidePage() {
                   name="リール（シマノ/ダイワ2500番）"
                   price="~8,000円"
                 />
-                <li className="flex justify-center">
-                  <a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">
-                    <ShoppingBag className="size-3" />
-                    シマノ リールを見る
-                    <ExternalLink className="size-2.5" />
-                  </a>
-                </li>
                 <BudgetItem name="ライン" price="~1,500円" />
                 <li className="flex flex-wrap justify-center gap-2">
                   <a href="https://amzn.to/4s1SPaX" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100">

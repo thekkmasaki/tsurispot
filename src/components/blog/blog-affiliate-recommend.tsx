@@ -1,5 +1,6 @@
 "use client";
 
+import { PrBadge } from "@/components/affiliate/pr-badge";
 import { useEffect, useState } from "react";
 import { ShoppingBag } from "lucide-react";
 import { RecommendProductCard } from "@/components/affiliate/recommend-product-card";
@@ -90,6 +91,7 @@ export function BlogAffiliateRecommend({
         <h2 className="flex items-center gap-2 text-base font-bold sm:text-lg">
           <ShoppingBag className="size-5 text-primary" />
           この記事で紹介した釣りに合う装備
+          <PrBadge />
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           編集部が実際の釣行を想定して選んだ道具です。これから揃える方の参考にどうぞ。

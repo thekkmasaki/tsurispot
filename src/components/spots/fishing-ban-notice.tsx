@@ -93,7 +93,7 @@ export function FishingBanNotice({
               : `${spotName}には立入禁止の場所があるとの情報があります`
             : isFull
               ? `${spotName}は現在、釣りが禁止されています`
-              : `${spotName}には釣り禁止区域があります`}
+              : ban.headline ?? `${spotName}には釣り禁止区域があります`}
         </h2>
 
         <p
