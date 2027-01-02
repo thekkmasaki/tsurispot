@@ -8,6 +8,7 @@
  */
 import type { FishingSpot, ListSpot, MapSpot } from "@/types";
 import { isHiddenGem, getPremiumFishForSpot } from "@/lib/hidden-gem";
+import { spotRankScore } from "@/lib/ranking-score";
 import { isQuietSpot } from "@/lib/quiet-spot";
 import { getSpotCategory, getSpotCategoryDetail } from "@/lib/spot-category";
 import { getSpotDepthKind } from "@/lib/spot-depth-terrain";
@@ -51,6 +52,7 @@ export function toListSpot(spot: FishingSpot): ListSpot {
     hasRentalRod: spot.hasRentalRod,
     mainImageUrl: spot.mainImageUrl,
     rating: spot.rating,
+    popularity: Math.round(spotRankScore(spot) * 10) / 10,
     fishNames,
     methods,
     isHiddenGem: isHiddenGem(spot),

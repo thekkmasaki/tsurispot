@@ -149,3 +149,11 @@ export function useBottomAdSuspended(): boolean {
   if (ctx === null || ctx.activeId === null) return false;
   return AD_SUSPENDING_LAYERS.has(ctx.activeId);
 }
+
+/**
+ * 上へ戻るボタン用: 下部の一時UIが出ているか。
+ * 幅いっぱいの案内と同じ高さに丸いボタンが重なり、案内の「閉じる」を隠していた（2027-01 の見直し）。
+ */
+export function useBottomLayerActive(): boolean {
+  return (useContext(BottomLayerContext)?.activeId ?? null) !== null;
+}

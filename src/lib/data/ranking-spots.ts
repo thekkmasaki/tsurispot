@@ -1,5 +1,5 @@
 import { recommendableSpots } from "@/lib/data/spots";
-import { calcRankScore } from "@/lib/ranking-score";
+import { spotRankScore } from "@/lib/ranking-score";
 import type { RankingSpot } from "@/app/ranking/ranking-client";
 
 /**
@@ -26,16 +26,7 @@ export function buildRankingSpots(): RankingSpot[] {
       hasRentalRod: s.hasRentalRod,
       isFree: s.isFree,
       fishCount,
-      score: calcRankScore({
-        rating: s.rating,
-        reviewCount: s.reviewCount,
-        fishCount,
-        hasParking: s.hasParking,
-        hasToilet: s.hasToilet,
-        hasRentalRod: s.hasRentalRod,
-        isFree: s.isFree,
-        difficulty: s.difficulty,
-      }),
+      score: spotRankScore(s),
       topFish: s.catchableFish.slice(0, 3).map((cf) => ({ id: cf.fish.id, name: cf.fish.name })),
       bestTimes: s.bestTimes.map((t) => ({ label: t.label, rating: t.rating })),
     };

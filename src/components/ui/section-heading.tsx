@@ -36,7 +36,7 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("flex items-end justify-between gap-3", className)}>
+    <div className={cn("google-anno-skip flex items-end justify-between gap-3", className)}>
       <div className="min-w-0 sm:flex sm:items-baseline sm:gap-4">
         <div className="flex items-center gap-2">
           {icon && <span className="shrink-0 text-primary">{icon}</span>}

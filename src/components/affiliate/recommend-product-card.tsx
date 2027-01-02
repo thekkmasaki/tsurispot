@@ -62,7 +62,7 @@ export function RecommendProductCard({
     });
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-md">
+    <article className="google-anno-skip group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-md">
       <a
         href={product.url}
         target="_blank"

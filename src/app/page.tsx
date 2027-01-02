@@ -45,6 +45,10 @@ import { WantedBand } from "@/components/photo-wanted/wanted-band";
 import { getWantedSpots } from "@/lib/photo-wanted";
 import { SpotCardCompact } from "@/components/spots/spot-card";
 import { DIFFICULTY_LABELS } from "@/types";
+import { pickSeasonalSpots, type RecentPickCatch } from "@/lib/data/seasonal-picks";
+import { getLatestWeeklyCatches } from "@/lib/data/weekly-report-latest";
+import { splitFishNames } from "@/lib/spot-catch-summary";
+import { formatMonthDay, getJstMonth } from "@/lib/spot-recent-catch";
 import { safeJsonLd } from "@/lib/safe-json-ld";
 import { AD_MEDIA_MOBILE } from "@/lib/ads-config";
 
@@ -248,11 +252,11 @@ const homeFaqJsonLd = {
 };
 
 export default async function Home() {
-  // 評価順にトップ30件を軽量データ化してクライアントへ（200→30に削減でHTMLサイズ大幅縮小）
+  // 構造化データの「人気の釣りスポット」。画面の人気スポットTOP10と同じ並びにそろえる
   const popularSpotsData = recommendableSpots
     .slice()
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, 30)
+    .sort((a, b) => b.rating * b.reviewCount - a.rating * a.reviewCount)
+    .slice(0, 6)
     .map((s) => ({
       id: s.id,
       slug: s.slug,
@@ -268,6 +272,15 @@ export default async function Home() {
       fishNames: s.catchableFish.slice(0, 6).map((cf) => cf.fish.name),
     }));
   const allPosts = await getLatestBlogPostsAsync(100);
+  // 今月は日本時間で決める（サーバーの時計はUTC）
+  const currentMonth = getJstMonth();
+  const recentBySlug = new Map<string, RecentPickCatch>();
+  for (const r of await getLatestWeeklyCatches()) {
+    const slug = r.spotHref?.replace(/^\/spots\//, "");
+    if (!slug || r.heat <= 0 || !r.fish) continue;
+    recentBySlug.set(slug, { fish: splitFishNames(r.fish).slice(0, 3).join("・"), publishedAt: r.publishedAt });
+  }
+  const seasonalSpots = pickSeasonalSpots(recommendableSpots, currentMonth, recentBySlug, isFishListedAtSpot);
   const weeklyReports = allPosts.filter((p) => p.tags.includes("釣果週報")).slice(0, 6);
 
   // Stats for hero section
@@ -306,7 +319,7 @@ export default async function Home() {
       {/* ヒーローセクション */}
       {/* ATFのLinkはprefetch={false}: 初期ロード中のRSC自動プリフェッチ(実測442KB、/spotsだけで354KB)が低速回線でLCPと帯域競合するため。タップ時取得に変更（体感+100-300msだが初期表示を優先） */}
       {/* UI/UX刷新Phase1: 3色グラデ・水平線グロー・波アニメ2層を撤去し、海の青1色＋さかなっちに */}
-      <section className="relative overflow-hidden bg-[oklch(0.45_0.13_242)]">
+      <section className="google-anno-skip relative overflow-hidden bg-[oklch(0.45_0.13_242)]">
         {/* 背景写真（編集部撮影6枚）を順番に切り替え。サウナイキタイ型: グレー化して海の青に乗算し明暗だけ残す */}
         <HeroSlideshow />
         <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-16">
@@ -576,97 +589,68 @@ export default async function Home() {
       {/* 広告: 今釣れる魚セクション後 */}
       <div className={SECTION_INNER}><InArticleAd className="my-0!" /></div>
 
-      {/* 今月おすすめの釣り場 */}
-      {(() => {
-        const currentMonth = new Date().getMonth() + 1;
-        const seasonalSpots = recommendableSpots
-          .filter((spot) =>
-            spot.catchableFish.some((cf) => {
-              if (!isFishListedAtSpot(spot, cf.fish.slug)) return false; // 釣れる度ゲート
-              if (cf.monthStart <= cf.monthEnd) {
-                return cf.monthStart <= currentMonth && cf.monthEnd >= currentMonth;
-              }
-              return currentMonth >= cf.monthStart || currentMonth <= cf.monthEnd;
-            })
-          )
-          .sort((a, b) => b.rating - a.rating)
-          .slice(0, 6);
-
-        return seasonalSpots.length > 0 ? (
-          <PageSection>
-            <SectionHeading
-              title="今月おすすめの釣り場"
-              subtitle={`${currentMonth}月に釣れる魚がいるスポットをピックアップ`}
-              className={SECTION_HEADING_GAP}
-            />
-            <div className={CARD_LIST}>
-              {seasonalSpots.map((spot) => {
-                const catchableNow = spot.catchableFish
-                  .filter((cf) => {
-                    if (cf.monthStart <= cf.monthEnd) {
-                      return cf.monthStart <= currentMonth && cf.monthEnd >= currentMonth;
-                    }
-                    return currentMonth >= cf.monthStart || currentMonth <= cf.monthEnd;
-                  })
-                  .slice(0, 3);
-                return (
-                  <SpotCardCompact
-                    key={spot.id}
-                    spot={{
-                      slug: spot.slug,
-                      name: spot.name,
-                      spotType: spot.spotType,
-                      region: { prefecture: spot.region.prefecture, areaName: spot.region.areaName },
-                      rating: spot.rating,
-                    }}
-                  >
-                    <p className="text-muted-foreground">
-                      {DIFFICULTY_LABELS[spot.difficulty] ?? spot.difficulty}
-                      {catchableNow.length > 0 && (
-                        <>
-                          {" ・ "}今月釣れる:{" "}
-                          <span className="font-bold text-foreground">
-                            {catchableNow.map((cf) => cf.fish.name).join("・")}
-                          </span>
-                        </>
-                      )}
-                    </p>
-                  </SpotCardCompact>
-                );
-              })}
-            </div>
-            {/* 月別ガイドへの導線（/monthly はトップから未リンクだったためクロール導線を確保） */}
-            <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-              <Link
-                prefetch={false}
-                href={`/monthly/${monthSlugs[currentMonth - 1]}`}
-                className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-              >
-                {currentMonth}月に釣れる魚一覧・釣り方ガイド
-                <ChevronRight className="size-3.5" />
-              </Link>
-              {/* 来月の先回り導線（季節の変わり目に月別ページの検索が伸びるため） */}
-              <Link
-                prefetch={false}
-                href={`/monthly/${monthSlugs[currentMonth % 12]}`}
-                className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-              >
-                来月（{(currentMonth % 12) + 1}月）の釣りを先取り
-                <ChevronRight className="size-3.5" />
-              </Link>
-              <Link
-                prefetch={false}
-                href="/monthly"
-                className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-              >
-                月別釣りカレンダー
-                <ChevronRight className="size-3.5" />
-              </Link>
-            </div>
-            <SectionMore href="/catchable-now" />
-          </PageSection>
-        ) : null;
-      })()}
+      {/* 今月おすすめの釣り場（選び方: lib/data/seasonal-picks.ts） */}
+      {seasonalSpots.length > 0 && (
+        <PageSection>
+          <SectionHeading
+            title="今月おすすめの釣り場"
+            subtitle={`${currentMonth}月に釣れる魚がいて、行きやすい釣り場。最近の釣果がある所を先に選んでいます`}
+            className={SECTION_HEADING_GAP}
+          />
+          <div className={CARD_LIST}>
+            {seasonalSpots.map(({ spot, monthFish, recent }) => (
+                <SpotCardCompact
+                  key={spot.id}
+                  spot={{
+                    slug: spot.slug,
+                    name: spot.name,
+                    spotType: spot.spotType,
+                    region: { prefecture: spot.region.prefecture, areaName: spot.region.areaName },
+                    rating: spot.rating,
+                  }}
+                >
+                  <p className="text-muted-foreground">
+                    {DIFFICULTY_LABELS[spot.difficulty] ?? spot.difficulty}
+                    {" ・ "}
+                    {recent ? `最近の釣果（${formatMonthDay(recent.publishedAt)}の週報）: ` : "今月釣れる: "}
+                    <span className="font-bold text-foreground">
+                      {recent ? recent.fish : monthFish.slice(0, 3).map((cf) => cf.fish.name).join("・")}
+                    </span>
+                  </p>
+                </SpotCardCompact>
+            ))}
+          </div>
+          {/* 月別ガイドへの導線（/monthly はトップから未リンクだったためクロール導線を確保） */}
+          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            <Link
+              prefetch={false}
+              href={`/monthly/${monthSlugs[currentMonth - 1]}`}
+              className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+            >
+              {currentMonth}月に釣れる魚一覧・釣り方ガイド
+              <ChevronRight className="size-3.5" />
+            </Link>
+            {/* 来月の先回り導線（季節の変わり目に月別ページの検索が伸びるため） */}
+            <Link
+              prefetch={false}
+              href={`/monthly/${monthSlugs[currentMonth % 12]}`}
+              className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+            >
+              来月（{(currentMonth % 12) + 1}月）の釣りを先取り
+              <ChevronRight className="size-3.5" />
+            </Link>
+            <Link
+              prefetch={false}
+              href="/monthly"
+              className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+            >
+              月別釣りカレンダー
+              <ChevronRight className="size-3.5" />
+            </Link>
+          </div>
+          <SectionMore href="/catchable-now" />
+        </PageSection>
+      )}
 
       {/* モバイル広告: おすすめ釣り場後 */}
       <div className="lg:hidden"><NativeAdBreak media={AD_MEDIA_MOBILE} /></div>

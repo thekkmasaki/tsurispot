@@ -17,6 +17,8 @@
  * src/lib/data/weekly-report-latest.ts 側。
  */
 
+import { fishNamesInCell } from "@/lib/fish-cell-match";
+
 export interface WeeklyReportArea {
   /** 週報 slug のエリア部分（chouka-shuho-{slug}-…） */
   slug: string;
@@ -325,7 +327,6 @@ export function parseWeeklyCatchRows(html: string): WeeklyCatchRow[] {
 }
 
 /** 表の魚種セル（例「タチウオ・カマス・アジ」「豆アジ（15cm）」）が、その魚を含むか */
-export function catchRowHasFish(fishCell: string, fish: { name: string; aliases?: string[] }): boolean {
-  const cell = fishCell.replace(/[（(][^）)]*[）)]/g, "");
-  return [fish.name, ...(fish.aliases ?? [])].filter((n) => n.length >= 2).some((n) => cell.includes(n));
+export function catchRowHasFish(fishCell: string, fish: { name: string }): boolean {
+  return fishNamesInCell(fishCell).has(fish.name);
 }

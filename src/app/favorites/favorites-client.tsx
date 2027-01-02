@@ -27,7 +27,7 @@ export function FavoritesClient({ spotMap }: { spotMap: Record<string, ListSpot>
     .filter(Boolean);
 
   return (
-    <div className="container mx-auto px-4 py-6 sm:py-8">
+    <div className="google-anno-skip container mx-auto px-4 py-6 sm:py-8">
       <div className="mb-5 sm:mb-8">
         <h1 className="flex items-center gap-2 text-xl font-bold sm:text-2xl md:text-3xl">
           <Heart className="size-6 fill-red-500 text-red-500 sm:size-7" />
@@ -74,7 +74,7 @@ export function FavoritesClient({ spotMap }: { spotMap: Record<string, ListSpot>
             まだお気に入りがありません
           </h2>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
-            気になる釣りスポットのハートアイコンをクリックして、お気に入りに追加しましょう
+            釣り場のページにあるハートを押すと、ここに並びます。新しい釣果や禁止の情報も、ここでまとめて見られます。
           </p>
           <div className="mt-6 flex gap-3">
             <Button asChild>
@@ -84,7 +84,7 @@ export function FavoritesClient({ spotMap }: { spotMap: Record<string, ListSpot>
               </Link>
             </Button>
             <Button variant="outline" asChild>
-              <Link prefetch={false} href="/">
+              <Link prefetch={false} href="/map">
                 <Map className="mr-1 size-4" />
                 地図で探す
               </Link>

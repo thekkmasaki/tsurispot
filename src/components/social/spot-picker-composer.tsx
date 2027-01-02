@@ -29,7 +29,7 @@ interface SpotHit {
 
 // タイムライン発の投稿導線: スポットを検索 or 地図で選んでから既存の釣果フォームを開く。
 // フォーム本体は spots 詳細と同じ CatchReportForm を共用（バリデーション・写真・タグ全部そのまま）
-export function SpotPickerComposer() {
+export function SpotPickerComposer({ initialFishName }: { initialFishName?: string } = {}) {
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<SpotHit[]>([]);
   const [searching, setSearching] = useState(false);
@@ -79,7 +79,13 @@ export function SpotPickerComposer() {
               スポットを変更
             </button>
           </div>
-          <CatchReportForm spotSlug={selected.slug} spotName={selected.name} />
+          <CatchReportForm
+            key={selected.slug}
+            spotSlug={selected.slug}
+            spotName={selected.name}
+            initial={initialFishName ? { fishName: initialFishName } : undefined}
+            defaultOpen
+          />
         </CardContent>
       </Card>
     );

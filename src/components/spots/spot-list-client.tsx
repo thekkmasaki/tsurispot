@@ -401,7 +401,7 @@ export function SpotListClient({ initialSpots, totalCount }: { initialSpots: Lis
   const isFiltering = isPending || searchText !== deferredSearchText || (isLoadingAll && (Boolean(hasFilters) || currentPage > 1));
 
   return (
-    <div className="space-y-4 sm:space-y-6">
+    <div className="google-anno-skip space-y-4 sm:space-y-6">
       {/* Search bar - prominent */}
       <div className="relative">
         <Search className="absolute left-3 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />

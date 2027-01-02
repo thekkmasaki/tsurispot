@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Send } from "lucide-react";
+import { SpotPickerComposer } from "@/components/social/spot-picker-composer";
 import { TweetComposer } from "@/components/social/tweet-composer";
 import { auth } from "@/lib/auth";
 
 // 投稿ページ: Twitter型のつぶやきコンポーザー（本文のみ必須・場所/写真/釣果は任意添付）。
-// スポット詳細ページの釣果フォーム(CatchReportForm)は従来どおり別導線で残る
+// ログインしていない人には、釣り場を選んで投稿する釣果フォーム(CatchReportForm)を出す
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default async function PostPage({
   const initialFishName =
     typeof fish === "string" && fish.trim() ? fish.trim().slice(0, 30) : undefined;
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-8">
+    <div className="google-anno-skip mx-auto w-full max-w-2xl px-4 py-8">
       <h1 className="flex items-center gap-2 text-xl font-bold">
         <Send className="size-5 text-sky-700" aria-hidden="true" />
         投稿する
@@ -33,23 +34,31 @@ export default async function PostPage({
         <Link prefetch={false} href="/timeline" className="mx-1 text-sky-700 hover:underline">
           タイムライン
         </Link>
-        に表示されます。場所を付けて選ぶと、釣り場のページにも載せられます。
+        {session?.user
+          ? "に表示されます。場所を付けて選ぶと、釣り場のページにも載せられます。"
+          : "と、選んだ釣り場のページに載ります。"}
       </p>
 
-      <div className="mt-4">
-        <TweetComposer initialFishName={initialFishName} />
-      </div>
-
-      {/* つぶやき投稿はログイン必須のため、匿名にはログイン不要の釣果報告への分岐を示す */}
-      {!session?.user && (
-        <div className="mt-4 rounded-lg border border-dashed px-4 py-3 text-sm text-muted-foreground">
-          ログインせずに投稿したい場合は、
-          <Link prefetch={false} href="/spots" className="mx-1 text-sky-700 hover:underline">
-            釣りスポット
-          </Link>
-          の詳細ページにある「釣果を報告する」（ログイン不要）が使えます。
+      {session?.user ? (
+        <div className="mt-4">
+          <TweetComposer initialFishName={initialFishName} />
         </div>
+      ) : (
+        // ログインしていない人には、ログイン不要の釣果フォームをその場で出す
+        // （以前は「ログインが必要です」だけの画面で、下の真ん中の投稿ボタンが行き止まりだった）
+        <>
+          <div className="mt-4">
+            <SpotPickerComposer initialFishName={initialFishName} />
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground">
+            釣果はログインなしで投稿できます。釣果のないつぶやきは、
+            <Link prefetch={false} href="/login?callbackUrl=%2Fpost" className="mx-1 text-sky-700 underline">
+              ログイン
+            </Link>
+            すると使えます。
+          </p>
+        </>
       )}
-    </main>
+    </div>
   );
 }
