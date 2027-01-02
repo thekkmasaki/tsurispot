@@ -184,8 +184,8 @@ export const blogArticles4: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ スピニングリール（2500番 初心者向け） →</a>
-<span style="font-size:0.82em;color:#475569">滑らかな巻き心地とトラブルの少なさが魅力。初心者の最初の1台に最適なコスパモデルです。</span>
+<a href="https://amzn.to/4atW7Om" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ 19 FX 2500（糸付き） →</a>
+<span style="font-size:0.82em;color:#475569">ナイロン2.5号の糸が150m巻いてある入門用リール。最初の1台として、買った日から使えます。</span>
 </div>
 
 <div class="my-6 rounded-xl border-2 border-blue-200 bg-blue-50 p-4">
@@ -276,8 +276,8 @@ export const blogArticles4: BlogPost[] = [
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
 <span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ ロッド（初心者向け万能竿） →</a>
-<span style="font-size:0.82em;color:#475569">サビキ・ウキ釣り・ちょい投げまで対応。初心者にちょうど良いコスパの万能モデルです。</span>
+<a href="https://amzn.to/4s4i64m" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">シマノ ホリデーパック（1.8m） →</a>
+<span style="font-size:0.82em;color:#475569">たたんで持ち運べる1.8mの竿。足元のサビキやちょい投げに向く、短めのモデルです。</span>
 </div>
 
 <div class="my-6 rounded-xl border-2 border-blue-200 bg-blue-50 p-4">
@@ -503,9 +503,9 @@ export const blogArticles4: BlogPost[] = [
 </ul>
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
-<span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム</span>
-<a href="https://amzn.to/4s2zhmT" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">Anker モバイルバッテリー →</a>
-<span style="font-size:0.82em;color:#475569">夜釣りのスマホ電池切れ対策に。大容量で複数回充電可能な安心モデルです。</span>
+<span style="font-size:0.75em;font-weight:600;color:#0369a1">おすすめアイテム（PR）</span>
+<a href="https://www.amazon.co.jp/dp/B0FKTHY9RR?tag=tsurispot-22" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">Anker Nano 巻取り式（A1638） →</a>
+<span style="font-size:0.82em;color:#475569">夜釣りのスマホの電池切れ対策に。USB-Cケーブルが本体に巻き取れます。</span>
 </div>
 
 <div class="my-6 rounded-xl border bg-muted/30 p-4">

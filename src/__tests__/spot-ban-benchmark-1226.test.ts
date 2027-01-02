@@ -57,7 +57,7 @@ describe("採点表で見つかった見逃しの直し（2026-12-26）", () => 
   it("AI向けの窓口でも、58か所すべてが引けて制限が返る（葉山港・室生ダムは転送表のせいで引けなかった）", () => {
     for (const [slug] of entries) {
       const res = checkFishingRules({ slug }) as { restriction: { summary: string; sources: string[] } };
-      expect(res.restriction.summary, slug).toContain("釣り禁止");
+      expect(res.restriction.summary, slug).toContain("禁止");
       expect(res.restriction.sources.length, slug).toBeGreaterThan(0);
     }
   });

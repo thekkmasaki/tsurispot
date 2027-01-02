@@ -15,16 +15,15 @@ const ITEM_AFFILIATE: { pattern: RegExp; name: string; url: string }[] = [
   { pattern: /道糸.*PE|PE.*道糸|PEライン/i, name: "PEライン（東レ）", url: "https://amzn.to/4s45H0i" },
   { pattern: /フロロカーボン|フロロライン/i, name: "フロロカーボンライン", url: "https://amzn.to/4tKXyzu" },
   { pattern: /天秤|ジェット天秤/i, name: "ジェット天秤", url: "https://amzn.to/4l7BnQg" },
-  { pattern: /おもり|オモリ|ガン玉|中通し/i, name: "おもりセット", url: "https://amzn.to/4cFGDbl" },
-  { pattern: /スナップ/i, name: "スナップ", url: "https://amzn.to/4c9oMcU" },
+  { pattern: /おもり|オモリ|中通し/i, name: "おもり（15号）", url: "https://amzn.to/4cFGDbl" },
+  { pattern: /スナップ/i, name: "スナップ付きサルカン", url: "https://amzn.to/4c9oMcU" },
   { pattern: /コマセ|アミ姫|オキアミ.*集魚/i, name: "マルキュー アミ姫", url: "https://amzn.to/4c6gaUn" },
   { pattern: /エギ|餌木/i, name: "エギ10本セット", url: "https://amzn.to/3Nc9r10" },
 ];
 
 /** 仕掛けセットの釣り方 → おすすめ道具のマッピング */
 const METHOD_AFFILIATE: { pattern: RegExp; name: string; desc: string; url: string }[] = [
-  { pattern: /サビキ|投げ|ちょい投げ|ウキ|フカセ|カゴ/i, name: "万能ロッド（シマノ）", desc: "堤防〜サーフまで対応", url: "https://amzn.to/4s4i64m" },
-  { pattern: /ルアー|ジギング|アジング|メバリング/i, name: "万能ロッド（シマノ）", desc: "ルアーにも対応", url: "https://amzn.to/4s4i64m" },
+  { pattern: /サビキ|投げ|ちょい投げ|ウキ|フカセ|カゴ/i, name: "シマノ ホリデーパック（1.8m）", desc: "サビキやちょい投げに", url: "https://amzn.to/4s4i64m" },
   { pattern: /エギング/i, name: "エギ10本セット（ラトル内蔵・夜光）", desc: "2.5〜3.5号セットで即戦力", url: "https://amzn.to/3Nc9r10" },
 ];
 

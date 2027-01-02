@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { noLinkShopOf, unlinkNoLinkShops } from "@/lib/no-link-shops";
 import { spotFieldGuides } from "@/lib/data/spot-field-guides";
+import { tackleShops } from "@/lib/data/shops";
 import { fishingSpots } from "@/lib/data/spots";
 
 describe("リンクを断っている店", () => {
@@ -41,5 +42,12 @@ describe("釣り場の出典", () => {
     for (const [slug, g] of Object.entries(spotFieldGuides)) for (const u of g.sourceUrls) urls.push([slug, u]);
     expect(urls.length).toBeGreaterThan(500);
     expect(urls.filter(([, u]) => noLinkShopOf(u))).toEqual([]);
+  });
+});
+
+describe("店舗ページの公式サイト", () => {
+  it("イシグロの店舗は残し、公式サイトへのリンクだけ載せない", () => {
+    expect(tackleShops.filter((s) => s.name.includes("イシグロ")).length).toBeGreaterThanOrEqual(24);
+    expect(tackleShops.filter((s) => s.website && noLinkShopOf(s.website)?.name === "イシグロ").map((s) => s.slug)).toEqual([]);
   });
 });

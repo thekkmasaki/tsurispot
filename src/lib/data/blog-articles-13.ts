@@ -165,9 +165,9 @@ export const blogArticles13: BlogPost[] = [
 </div>
 
 <div style="margin:1.5em 0;padding:1em 1.2em;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:flex;flex-direction:column;gap:0.5em">
-<span style="font-size:0.75em;font-weight:600;color:#0369a1">電源</span>
-<a href="https://amzn.to/4s2zhmT" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">Anker モバイルバッテリー →</a>
-<span style="font-size:0.82em;color:#475569">電熱ベストやスマホの電源として。低温でバッテリー消耗が早まるので、容量に余裕を持たせると安心です。</span>
+<span style="font-size:0.75em;font-weight:600;color:#0369a1">電源（PR）</span>
+<a href="https://www.amazon.co.jp/dp/B0FKTHY9RR?tag=tsurispot-22" target="_blank" rel="noopener noreferrer sponsored" style="font-weight:700;color:#0c4a6e;text-decoration:none;font-size:0.95em">Anker Nano 巻取り式（A1638） →</a>
+<span style="font-size:0.82em;color:#475569">スマホの予備の電源として。USB-Cケーブルが本体に巻き取れます。低温で電池の減りが早まるので、冬は予備があると安心です。</span>
 </div>
 
 <p>また、凍結した足場やテトラは滑りやすくなります。スパイクやフェルトソールの靴、ライフジャケットの着用は必須と考えてください。単独釣行は避け、天気と波予報の確認も忘れずに。</p>
