@@ -74,7 +74,7 @@ export function FavoritesClient({ spotMap }: { spotMap: Record<string, ListSpot>
             まだお気に入りがありません
           </h2>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
-            気になる釣りスポットのハートアイコンをクリックして、お気に入りに追加しましょう
+            釣り場のページにあるハートを押すと、ここに並びます。新しい釣果や禁止の情報も、ここでまとめて見られます。
           </p>
           <div className="mt-6 flex gap-3">
             <Button asChild>
@@ -84,7 +84,7 @@ export function FavoritesClient({ spotMap }: { spotMap: Record<string, ListSpot>
               </Link>
             </Button>
             <Button variant="outline" asChild>
-              <Link prefetch={false} href="/">
+              <Link prefetch={false} href="/map">
                 <Map className="mr-1 size-4" />
                 地図で探す
               </Link>
