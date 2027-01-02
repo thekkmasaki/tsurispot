@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Bell, BellOff } from "lucide-react";
 import { trackPush } from "@/lib/analytics";
+import { IphonePushSteps } from "./iphone-push-steps";
 import {
   currentPushSubscription,
   detectPushSupport,
@@ -102,9 +103,9 @@ export function PushSubscribe({ className }: { className?: string }) {
         毎週月曜に1回だけお知らせします。ログインはいりません。いつでもやめられます。
       </p>
       {support === "ios-needs-home" ? (
-        <p className="mt-3 text-sm">
-          iPhoneでは、Safariの共有ボタンから「ホーム画面に追加」して、追加したツリスポを開くと登録できます。
-        </p>
+        <div className="mt-3">
+          <IphonePushSteps />
+        </div>
       ) : blocked ? (
         <p className="mt-3 text-sm">
           通知がブロックされています。ブラウザの設定で、ツリスポの通知を許可してください。
