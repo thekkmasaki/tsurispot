@@ -796,6 +796,9 @@ export default async function PrefecturePage({ params }: PageProps) {
         <section className="mb-8 sm:mb-10" id="features">
           <h2 className="mb-3 text-base font-bold sm:text-lg">{pref.name}の釣り場を条件から探す</h2>
           <FeatureChipGrid items={prefFeatureLinks} prefSlug={pref.slug} />
+          <p className="mt-2 text-xs text-muted-foreground">
+            ※ 一部でも釣り禁止の場所がある釣り場は、この件数に入れていません。
+          </p>
         </section>
       )}
 

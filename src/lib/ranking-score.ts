@@ -16,6 +16,20 @@ export interface RankScoreInput {
   difficulty: string;
 }
 
+/** 釣り場のデータから、ランキングと同じ点数を出す（「人気順」の並びをサイト全体でそろえる） */
+export function spotRankScore(s: {
+  rating: number;
+  reviewCount: number;
+  catchableFish: readonly unknown[];
+  hasParking: boolean;
+  hasToilet: boolean;
+  hasRentalRod: boolean;
+  isFree: boolean;
+  difficulty: string;
+}): number {
+  return calcRankScore({ ...s, fishCount: s.catchableFish.length });
+}
+
 export function calcRankScore(spot: RankScoreInput): number {
   const C = 10;
   const M = 3.8;

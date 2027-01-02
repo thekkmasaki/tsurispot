@@ -24,6 +24,8 @@ interface SpotData {
   spotType: FishingSpot["spotType"];
   difficulty: FishingSpot["difficulty"];
   rating: number;
+  /** 人気順の点数（/ranking と同じ計算。サーバーで計算） */
+  popularity: number;
   latitude: number;
   longitude: number;
   prefecture: string;
@@ -141,6 +143,7 @@ function toSpotData(s: ListSpot): SpotData {
     spotType: s.spotType,
     difficulty: s.difficulty,
     rating: s.rating,
+    popularity: s.popularity ?? 0,
     latitude: s.latitude,
     longitude: s.longitude,
     prefecture: s.region.prefecture,
@@ -273,9 +276,9 @@ export function NearMeClient({
         .sort((a, b) => a.distanceKm - b.distanceKm);
       return maxKm ? withDistance.filter((s) => s.distanceKm <= maxKm) : withDistance;
     }
-    // No location: show by rating
+    // 現在地がないときは人気順（/ranking と同じ点数）
     return [...filteredSpots]
-      .sort((a, b) => b.rating - a.rating)
+      .sort((a, b) => b.popularity - a.popularity)
       .map((s) => ({ ...s, distanceKm: undefined as number | undefined }));
   }, [filteredSpots, userLocation, maxKm]);
 
