@@ -17,7 +17,7 @@ export const blogArticles10: BlogPost[] = [
 <p>5月から6月にかけての関東は、水温が16℃〜22℃に上昇し、多くの魚が活発に動き始める「初夏の釣り絶好期」です。冬の低活性から一転、堤防・砂浜・河口でアタリが連発する季節。この記事では、東京湾・房総半島・神奈川エリアを中心に、5-6月にぜひ狙ってほしい魚をランキング形式で紹介します。</p>
 
 <h2>1位: シロギス (5月〜10月のメインターゲット)</h2>
-<p>初夏といえばシロギス。5月中旬から砂浜・サーフ・河口で本格的にシーズン入り。15cm〜25cm級が群れで回遊するため、初心者でも数釣りが楽しめます。投げ釣りで2〜3色 (40-60m) 先を狙うのが基本。<a href="/spots/chiba-minamiboso">千葉・南房総</a>や<a href="/spots/jonanjima-seaside-park">城南島海浜公園</a>が好ポイント。</p>
+<p>初夏といえばシロギス。5月中旬から砂浜・サーフ・河口で本格的にシーズン入り。15cm〜25cm級が群れで回遊するため、初心者でも数釣りが楽しめます。投げ釣りで2〜3色 (40-60m) 先を狙うのが基本。<a href="/prefecture/chiba/fish/kisu">千葉・南房総</a>や<a href="/spots/jonanjima-seaside-park">城南島海浜公園</a>が好ポイント。</p>
 
 <h2>2位: アジ (サビキ釣りで親子におすすめ)</h2>
 <p>豆アジ〜中アジが堤防のサビキ釣りで好調。<a href="/spots/kasai-rinkai-park">葛西臨海公園</a>や<a href="/spots/akatsuki-futo-park">暁ふ頭公園</a>で朝マズメ・夕マズメに狙うと20〜50匹も夢ではありません。コマセに群が寄れば子供でも釣れる、ファミリーフィッシングの定番。</p>
@@ -29,7 +29,7 @@ export const blogArticles10: BlogPost[] = [
 <p>テトラの穴釣りでカサゴが連発。エサはオキアミ・サンマの切り身が定番。<a href="/spots/akatsuki-futo-park">暁ふ頭公園</a>、<a href="/spots/jonanjima-seaside-park">城南島</a>のテトラで20cm前後が手堅く釣れます。短竿1本で楽しめる。</p>
 
 <h2>5位: スズキ (シーバス、河口・港湾のルアー)</h2>
-<p>5月のスズキは「乗っ込み」と呼ばれる産卵後の捕食期で、ルアーへの反応が抜群。<a href="/spots/tokyo-bay-inner">東京湾奥</a>・荒川河口・多摩川河口のシーバスポイントが旬。</p>
+<p>5月のスズキは「乗っ込み」と呼ばれる産卵後の捕食期で、ルアーへの反応が抜群。<a href="/prefecture/tokyo/fish/suzuki">東京湾奥</a>・荒川河口・多摩川河口のシーバスポイントが旬。</p>
 
 <h2>6位: クロダイ (チヌ、フカセ釣りの主役)</h2>
 <p>5月のクロダイはノッコミ (産卵接岸期) で、フカセ釣りでオキアミに反応が良い。50cm超の年無しチヌも夢ではありません。房総半島・三浦半島の磯場。</p>
@@ -86,9 +86,9 @@ export const blogArticles10: BlogPost[] = [
 
 <h2>関東の人気スポット (5選)</h2>
 <ul>
-<li><a href="/spots/chiba-minamiboso">千葉・南房総のサーフ</a> — 6月の数釣り定番</li>
-<li><a href="/spots/kanagawa-yokosuka">神奈川・横須賀の砂浜</a> — 都心からアクセス良好</li>
-<li><a href="/spots/chiba-choshi-kujukuri">千葉・九十九里浜</a> — 大型キスが期待できる</li>
+<li><a href="/prefecture/chiba/fish/kisu">千葉・南房総のサーフ</a> — 6月の数釣り定番</li>
+<li><a href="/prefecture/kanagawa/fish/kisu">神奈川・横須賀の砂浜</a> — 都心からアクセス良好</li>
+<li><a href="/spots/kujukurihama-katakai6">千葉・九十九里浜</a> — 大型キスが期待できる</li>
 <li><a href="/spots/jonanjima-seaside-park">城南島海浜公園</a> — 都内で手軽に</li>
 <li>茅ヶ崎・湘南エリア — 朝マズメが激熱</li>
 </ul>
@@ -174,7 +174,7 @@ export const blogArticles10: BlogPost[] = [
 </ul>
 
 <h2>関東のおすすめポイント</h2>
-<p><a href="/spots/manazuru-port">真鶴港</a>・三浦半島の磯 (城ヶ島、油壺)・<a href="/spots/chiba-uchibou">千葉・内房</a>の堤防が定番。<a href="/spots/kanagawa-yokosuka">横須賀</a>の堤防もアクセス良好で人気。</p>
+<p><a href="/spots/manazuru-port">真鶴港</a>・三浦半島の磯 (城ヶ島、油壺)・<a href="/prefecture/chiba/fish/aoriika">千葉・内房</a>の堤防が定番。<a href="/prefecture/kanagawa/fish/aoriika">横須賀</a>の堤防もアクセス良好で人気。</p>
 
 <h2>関西・四国のおすすめポイント</h2>
 <p>和歌山・南紀の地磯、淡路島の堤防、四国・宇和島周辺の藻場。特に高知の柏島は1kg超の宝庫として有名。</p>
@@ -228,7 +228,7 @@ export const blogArticles10: BlogPost[] = [
 <p><a href="/spots/wakkanai-ko">稚内港</a>は最北端の港。5月のサクラマス回遊は釣り人の憧れ。岸からのジグキャストで50cm超も。</p>
 
 <h2>4. 紋別港 (オホーツク海、流氷後の魚影濃い)</h2>
-<p><a href="/spots/hokkaido-monbetsu-detail">紋別港</a>は流氷が抜けた5月から本格シーズン。カレイ・ホッケ・コマイが狙える。</p>
+<p><a href="/spots/monbetsu-port">紋別港</a>は流氷が抜けた5月から本格シーズン。カレイ・ホッケ・コマイが狙える。</p>
 
 <h2>5. 網走港 (オホーツク代表)</h2>
 <p>網走港は観光と釣りが両立できるエリア。カレイ・ホッケに加え、河口でアメマスも。</p>
@@ -324,7 +324,7 @@ export const blogArticles10: BlogPost[] = [
 
 <h2>埼玉エリア (1選)</h2>
 <h3>14. 寄居・荒川</h3>
-<p><a href="/spots/saitama-arakawa-iruma">荒川・寄居エリア</a>は内陸の淡水釣り。ハヤ・ウグイ・コイなど。</p>
+<p><a href="/spots/arakawa-yorii-nagatoro">荒川・寄居エリア</a>は内陸の淡水釣り。ハヤ・ウグイ・コイなど。</p>
 
 <h2>茨城エリア (1選)</h2>
 <h3>15. 大洗サンビーチ</h3>
